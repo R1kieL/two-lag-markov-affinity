@@ -1,0 +1,1551 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,color,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={Two autocorrelations under a random clock},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Two autocorrelations under a random clock}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\|#1\|_\mu}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ph}[1]{\dist(#1,\ZZ)}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. Two averages, one hidden model}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge Two autocorrelations under a random clock\par}
+\vspace{3mm}
+\noindent{\large\itshape When timing noise reveals hidden dissipation\par}
+\vspace{5mm}
+\normalsize
+\noindent
+A hidden rotation can return almost exactly at one sampling
+time and thereby defeat a two-time test. Randomizing the clock
+can prevent this. Uniform averaging changes the optimal ratio
+from four to $2+\sqrt3$. An inverse-square density on a
+positive interval also achieves the latter ratio. We quantify
+how finely that interval must be discretized. A clock with two speeds can protect
+an irrational ratio at a single choice of mixing weights.
+With a common upper speed bound and a fixed horizon, no
+randomization of unit mean improves on the best deterministic
+pair through the additive constant.
+
+\section*{\normalfont\large\scshape 1\quad Two averages, one hidden model}
+Take a finite irreducible stationary Markov jump process
+with time-independent generator $Q$, invariant law $\mu$ and
+microscopic states even under time reversal.
+For a balanced deterministic sign $f=\pm1$ write
+\[
+ \rho(t)=\ip f{e^{tQ}f},\qquad
+ \sigma=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}} .
+\]
+Units are one physical decay time and $k_B=1$. Absent flows
+contribute zero and a one-way edge costs infinity.
+A nominal lag $t$ gives elapsed time $\Lambda t$, with known
+bounded nonnegative multiplier of law $\nu$, independent of
+the chain, and $m_j=\E\Lambda^j$, $m_1>0$.
+For any curve $C$ put $\av C(t)=\E C(\Lambda t)$.
+
+Only the averages are retained. For $0<h<y$, let
+$S_\nu(h,y;\eps)$ be the infimum of $\sigma$ subject to
+\begin{equation}
+ |\av\rho(t)-\av R(t)|\le\eps\quad(t=h,y),
+ \qquad R(t)=e^{-t}\cos t .
+ \label{obs}
+\end{equation}
+The same chain fits both averages. No uniform cap is placed on
+its size or rates. Only the marginal law of each multiplier
+affects \eqref{obs}. The draws may be shared across settings
+or made separately. Errors concern population values.
+All principal results also hold when the full stationary sign
+process must have time-reversal invariant joint distributions.
+
+\next{2}{What does averaging buy?}
+Fix a horizon $b>0$. Write $V_\nu=\sup_{0<h<y\le b}S_\nu(h,y;\eps)$,
+$E=\log(1/\eps)$ and $\tau=\eps^{1/3}$. Define
+\begin{equation}
+ C(r)=\tfrac12\log\frac4{r+1}
+             +\tfrac16\log\frac{r(r-1)}6,\qquad
+ P_\nu=\tfrac12\log\frac{m_3^{2/3}}{m_2}.
+ \label{price}
+\end{equation}
+Moment monotonicity gives $P_\nu\ge0$. Work throughout the
+optimization with $\eps\downarrow0$.
+
+\begin{theorem}\label{opt}
+For any fixed clock $\Lambda=ZU$, with bounded $Z\ge0$ of
+positive mean and independent $U$ uniform on $[0,1]$,
+\begin{equation}
+ V_\nu=E/6+C(2+\sqrt3)-P_\nu+o(1).
+ \label{unif}
+\end{equation}
+Take $r=2+\sqrt3$, $h=(6\eps/(m_3 r(r-1)))^{1/3}$, $y=rh$.
+For a uniform clock one may also allow all positive times.
+
+Allow instead \emph{any} law on $[0,B]$ of mean one, with fixed
+$1\le B<\infty$, even varying with $\eps$. Then
+\begin{equation}
+ \sup_\nu V_\nu=E/6+C(4)+o(1).
+ \label{best}
+\end{equation}
+Every sequence within $o(1)$ of this optimum has
+$\Lambda\to1$ in probability and $y/h\to4$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clock & Ratio & First lag $h/\tau$ & Offset from $E/6$\\
+\midrule
+Deterministic, $\Lambda=1$ & $4$ & .793701 & $+.003953$\\
+Uniform on $[0,2]$ & $4$ & .629961 & $-.083255$\\
+Uniform on $[0,2]$ & $2+\sqrt3$ & .665112 & $-.082865$\\
+Inverse square, page 23 & $2+\sqrt3$ & .832241 & $+.000906$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The gain from adjusting the ratio within the uniform experiment
+is small. The larger effect is at a fixed noninteger ratio.
+At $h\asymp\tau$ a deterministic clock gives only
+$\Theta(h)$ there~\cite[Theorem 2]{pair}.
+Uniform averaging restores the entire logarithmic term.
+
+Scale mixtures of uniforms include boundedly supported
+nonincreasing densities starting at zero~\cite{mix}.
+The range of laws in \eqref{best} is wider still.
+Sections 19--22 prove Theorem~\ref{opt}. For an alternative
+of mean one with speeds only between $.8690$ and $1.1587$,
+see Sections 23--26. The inverse-square law recovers the
+logarithmic term at every ratio in $[3,4]$. On a grid with
+$n$ equal cells even this clock gives only $O(hn^2)$ at a
+fixed interior ratio.
+
+\next{3}{A moment formula for the cost}
+Define, with $r=y/h>1$,
+\begin{align}
+ G_\nu(h,y)&=\frac{m_3}{3m_2}(h+y)+
+             \frac{\eps(h+y)}{m_2 h y(y-h)},\label{g}\\
+ \HH(g)&=z\at z,\qquad z=\sqrt{(1-2g)_+}.\nonumber
+\end{align}
+
+\begin{theorem}\label{moment}
+For every fixed clock as in Section 1 and every fixed integer
+$r\ge2$, as $h\downarrow0$,
+\begin{equation}
+ S_\nu(h,rh;\eps)=\HH(G_\nu(h,rh))+o(1).
+ \label{momentlaw}
+\end{equation}
+For the mixtures $\Lambda=ZU$ of Theorem~\ref{opt}
+the formula holds for every fixed real $r>1$.
+In both cases $\eps\ge0$ may vary arbitrarily, including exact
+observations. The same conclusions hold under any fixed cap
+of at least six hidden states.
+\end{theorem}
+
+\paragraph{High precision.}
+For $\eps=o(h^2)$ this gives $\frac12\log(2/G_\nu)+o(1)$.
+At fixed $r$ the leading expression is optimized by
+$h=(6\eps/(m_3r(r-1)))^{1/3}$ and equals
+$E/6+C(r)-P_\nu$. The real optimizer of $C$ is $2+\sqrt3$.
+The best integer is four. The moment penalty depends on the
+law of the clock and is unchanged by multiplying every
+speed by a common constant.
+
+\paragraph{The equilibrium scale.}
+At $\eps/h^2\to q$ the limiting argument of $\HH$ is
+$q(r+1)/(m_2r(r-1))$. The formula reaches zero at
+$q=m_2r(r-1)/(2(r+1))$. This is an additive asymptotic
+statement. To describe the closure of the equilibrium region, let
+$L(t)=\E e^{-t\Lambda}$. A reversible sign correlation after
+averaging is a mixture of the points $(L(u),L(ru))$, $u>0$,
+by the spectral theorem. Conversely any finite convex mixture
+of these points is attainable to arbitrary accuracy with
+reversible dynamics by mixing symmetric pairs and resetting
+at a sufficiently small positive rate.
+
+\paragraph{Scope.}
+The lower bounds use the Markov property only in physical time.
+The averaged kernels need not form a semigroup. Replacing
+$\sigma$ by an average of separate optimal costs would allow
+different generators for different clock speeds.
+
+\next{4}{A finite clock can distinguish an irrational ratio}
+Let the distinct positive speeds $z_1,\ldots,z_d$ be linearly
+independent over the rationals. Give them strictly positive
+probabilities $p_i$ with sum one. Write $z$ as a column and $p$
+as a row. Set $r>1$ and let $h\to0$ with $\eps=o(h^2)$.
+
+\begin{theorem}\label{finite}
+If there is a nonnegative integer matrix $A$ satisfying
+\begin{equation}
+                  Az=rz,\qquad pA=rp,
+ \label{matrix}
+\end{equation}
+then $S_\nu(h,rh;\eps)=\Theta(\log(1/h))$ when
+$\eps=O(h^3)$. More generally the cost is
+$\Theta(\log(1/(h+\eps/h^2)))$.
+If \eqref{matrix} fails then
+$S_\nu(h,rh;\eps)=\Theta(h)$, with an exact fit for the
+upper bound. Constants may depend on the law and ratio.
+\end{theorem}
+
+\noindent
+Equation~\eqref{matrix} says each later time can be partitioned
+into earlier lengths, with the expected counts of the lengths
+in the same proportions as before. In particular a rational
+noninteger $r$ cannot satisfy it, since a rational eigenvalue
+of an integer matrix must be an integer.
+For one nonzero entry in each row, a permutation of columns
+with multiplicities at least two, Section 10 gives the stronger
+formula \eqref{momentlaw}.
+
+\paragraph{Example.}
+Choose $z_1=1$, $z_2=\sqrt2$ and $r=2\sqrt2$. Then
+\[
+ A=\begin{pmatrix}0&2\\4&0\end{pmatrix},\qquad
+ p_*=2-\sqrt2,\qquad p=(p_*,1-p_*).
+\]
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,83)
+\put(0,63){\makebox(65,0)[r]{$2\sqrt{2}\,h$}}
+\put(0,25){\makebox(65,0)[r]{$4h$}}
+\thinlines
+\put(80,50){\framebox(108,26){$\sqrt{2}\,h$}}
+\put(188,50){\framebox(108,26){$\sqrt{2}\,h$}}
+\multiput(80,12)(76.37,0){4}{\framebox(76.37,26){$h$}}
+\end{picture}
+\end{center}
+\noindent
+The later time $2\sqrt2 h$ splits into two intervals of
+$\sqrt2 h$. The other later time $4h$ splits into four of
+$h$. These counts match the original proportions only for
+$p_1=p_*$. With this choice the moment formula applies.
+With any other fixed choice the cost is of order $h$.
+The two speeds and the two measurement settings are unchanged.
+The clock law changes both averages.
+
+\paragraph{A contrast with continuous mixing.}
+For a uniform clock every fixed ratio greater than one
+satisfies \eqref{momentlaw}. For an independent finite list
+of speeds only exceptional algebraic ratios can do so.
+Sections 13--15 prove Theorem~\ref{finite}.
+
+\next{5}{How precisely must the weights be tuned?}
+Continue with the example on page 4. Use $p_1=p_*+\Delta$,
+$M=\log(1/h)$ and $\eps=k h^3$ for fixed $k>0$.
+Let $S_*$ denote the cost at the tuned probabilities and
+$S_\Delta$ the cost at the perturbed probabilities. In both
+cases the target in \eqref{obs} is averaged with the actual law.
+
+\begin{theorem}\label{tuning}
+For $|\Delta|\to0$,
+\begin{equation}
+ S_\Delta=S_*+O(1)
+ \quad\Longleftrightarrow\quad |\Delta|=O(h^2 M).
+ \label{tune}
+\end{equation}
+For every fixed $0<\alpha<1$, uniformly when
+$|\Delta|\le h^{1+\alpha}$,
+\[
+ S_\Delta=S_*-\tfrac12\log\left(1+
+          \frac{|\Delta|}{h^2M}\right)+O(1).
+\]
+If $|\Delta|=o(h^2M)$ the difference tends to zero.
+When $|\Delta|/(h^2M)\to\infty$, the saving in cost diverges.
+\end{theorem}
+
+\noindent
+The upper bounds use finite rings whose sizes may grow
+with precision. The fixed-weight limit of Theorem~\ref{finite}
+and the moving limits here have different quantifiers.
+In particular a very small physical probability error can change
+the leading behavior.
+
+\paragraph{A family of powers.}
+At $|\Delta|=h^{1+\alpha}$, $0<\alpha<1$, the cost becomes
+\[
+       \tfrac{\alpha}{2}\log(1/h)+\tfrac12\log M+O(1).
+\]
+The loss has the same functional form as a shift away from
+integer timing in the deterministic experiment~\cite{timing}.
+Here the actual lag ratio never moves.
+
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(380,126)
+\put(15,101){\makebox(0,0)[l]{\small Limit of $S_\Delta/M$}}
+\put(49,20){\vector(1,0){300}}
+\put(49,20){\line(0,1){68}}
+\put(42,20){\makebox(0,0)[r]{\small $0$}}
+\put(42,80){\makebox(0,0)[r]{\small $1/2$}}
+\put(49,9){\makebox(0,0){\small $1$}}
+\put(181,9){\makebox(0,0){\small $2$}}
+\put(313,9){\makebox(0,0){\small $3$}}
+\put(352,20){\makebox(0,0)[l]{\small $p$}}
+\put(313,18){\line(0,1){4}}
+\multiput(49,80)(6,0){22}{\line(1,0){2}}
+\multiput(181,20)(0,6){10}{\line(0,1){2}}
+\linethickness{1.1pt}
+\qbezier(49,20)(115,50)(181,80)
+\put(181,80){\line(1,0){145}}
+\put(49,20){\circle{4.5}}
+\put(181,80){\circle*{4.5}}
+\put(201,51){\makebox(0,0)[l]{\small $|\Delta|=h^p,\quad p>1$}}
+\end{picture}
+\end{center}
+\paragraph{Proof guide.}
+The common six-state competitor is on page 6.
+Sections 7--10 give lower bounds at integer ratios and on
+permuted grids. Sections 11--12 pass to real ratios under
+uniform mixing. Sections 13--15 analyze a finite set of speeds.
+The estimates on pages 16--18 quantify changes of probability.
+The global design problem occupies Sections 19--22.
+Sections 23--26 treat a positive interval of speeds and its
+discretization. Pages 27--28 give finite checks. Page 29 records
+dependencies and open questions.
+
+\next{6}{A common upper bound for all clocks}
+In this section uniform estimates hold for $0\le\Lambda\le B$
+with $m_1$ bounded below. If $0<h<y\to0$, put
+$D(t)=(\av\rho(t)-1)/t$. Write $[h,y]D$ for the secant slope.
+
+\begin{lemma}\label{fit}
+Suppose desired values of $D$ satisfy $D(h)=-m_1+o(1)$ and
+$g_0=[h,y]D/m_2\gtrsim y$ with $g_0\to0$.
+There is an exact six-state fit of these two values. When
+$-D(h)/m_1\le1+O(y)$, its cost is at most
+$\tfrac12\log(2/g_0)+o(1)$.
+If instead $g_0\to d\in(0,1/2)$, the cost can tend to $\HH(d)$.
+\end{lemma}
+\begin{proof}
+Use the ring $+++---$ with masses $(1-\theta)/4,\theta/2,
+(1-\theta)/4$ on each sign. To prescribe coefficients
+$1-at+gt^2$ of the physical correlation, set
+$\beta=\sqrt{1-2g(1-\theta)/a^2}$. Give each edge stationary
+flows $a\beta(1\pm b)/(8b)$ with $b=\beta$ across signs and
+$b=\theta$ otherwise. They have common net current.
+Reflection preserves the signs and gives the reverse chain.
+The cost is $a\beta(\at\beta+2\at\theta)$.
+
+For $a$ near one, $g\asymp g_0$, take $\theta=g_0^{1/12}$.
+As in~\cite[Sections 5--6]{pair}, $\sup_{[0,By]}|\rho'''|=
+O(g\theta^{-2}+y\theta^{-8})=o(1)$.
+Indeed the two middle sites have zero crossing rates, the
+third derivative at zero has a small reverse crossing factor,
+and the fourth derivative is bounded by the fourth power of
+the generator norm $O(\theta^{-2})$.
+Hence the ring gives $D_s(t)=-am_1+gm_2t+e(t)$,
+$e(0)=0$, $\sup|e'|=o(y)$, by averaging the integrated
+derivative. Map parameters to
+\[
+ g'=g_0-[h,y]e/m_2,\qquad a'=(g'm_2h+e(h)-D(h))/m_1 .
+\]
+This continuous map preserves a fixed small closed neighborhood
+of one for $a$ and $[g_0/2,2g_0]$ for $g$. At a Brouwer fixed
+point $g\sim g_0$, $1-\beta\sim g$ and $a\le1+O(y)$ under
+the extra assumption. For $g_0\to d>0$ use $\theta=y^{1/12}$
+and a small fixed box about $(1,d)$. Now $\sup|e'|=o(1)$,
+again sufficient. The cost formula gives both conclusions.
+\end{proof}
+
+\next{7}{The entropy seen by a random step}
+For the two extreme values $\av R(h)-\eps,\av R(y)+\eps$,
+the desired $g_0$ in Lemma~\ref{fit} is $G_\nu+O(y^2)$.
+Indeed $\av R(t)=1-m_1t+m_3t^3/3+O(t^4)$ with a differentiable
+Taylor remainder. If $G_\nu$ stays bounded, $\eps/h=O(y)$.
+This proves the upper part of \eqref{momentlaw}.
+When $\liminf G_\nu\ge1/2$, reduce the errors to give any
+fixed limiting $g_0$ below and arbitrarily close to $1/2$.
+
+\paragraph{Path notation.}
+Work in units of $h$, writing $Y_t=f(X_{ht})$, $P_t=e^{htQ}$,
+$s=h\sigma$ and
+\[
+ u_t=\Prb(Y_0\ne Y_t),\qquad
+ T_t=\E[e^{-\ell_t/2}\ind_{\{Y_0\ne Y_t\}}].
+\]
+Here $\ell_t$ is the path log density ratio against stationary
+reversal, the sum of $\log(\mu_i q_{ij}/(\mu_j q_{ji}))$
+over jumps, of mean $ts$. It suffices to consider finite cost.
+Define the function $\phi$ and its inverse $\psi$ by
+\[
+ \phi(v)=\sqrt{1-v^2}\at\sqrt{1-v^2},\quad
+ 0<v\le1,\qquad \psi=\phi^{-1}\text{ on }[0,\infty).
+\]
+
+\begin{lemma}\label{phi}
+For any independent bounded nonnegative step $D$ with
+$\E u_D>0$,
+\begin{equation}
+ s\E D\ge 2\E u_D\,\phi(\E T_D/\E u_D).
+ \label{phiineq}
+\end{equation}
+In particular, if $\E u_D=h\E D/2+O(h^2)$ with
+$\E D$ bounded below and $\sigma=O(\log(1/h))$,
+then $\E T_D\ge (1-o(1))h\E D\,\psi(\sigma)/2$.
+\end{lemma}
+\begin{proof}
+Pair a path with its reverse, keeping the step length.
+Given $|\ell_t|=v$ and whether the sign flipped, the means
+of $\ell_t$ and $e^{-\ell_t/2}$ are $v\tanh(v/2)$ and
+$1/\cosh(v/2)$. The former is twice $\phi$ of the latter.
+Discard the nonnegative same-sign contribution and apply Jensen
+on a flip. Convexity follows from
+$\phi''(v)=(z/(1-z^2)-\at z)/z^3\ge0$ for $z=\sqrt{1-v^2}$.
+The last assertion uses continuity and
+$\psi(t)\sim2e^{-t}$ at infinity.
+\end{proof}
+\noindent
+The step is retained only in this path argument. No
+speed-specific observation is required.
+
+\next{8}{Counting exactly two changes}
+For $j\ge2$ let $L_j(t)=(ju_t-u_{jt})/2$.
+If $N$ counts flips on the $j$ sampled steps of length $t$,
+then $L_j(t)=\E\fl{N/2}$. Let $H_t=e^{thD_0}$ where $D_0$
+has diagonal $q_{ii}$ and off-diagonal $\sqrt{q_{ij}q^*_{ij}}$,
+with adjoint in $\mu$. Forward and reverse escape rates coincide,
+so the jump expansion identifies $\mu_i(H_t)_{ik}$ with
+integrated geometric path overlap between $i,k$. In particular
+$H_t$ is substochastic, nonnegative and positive semidefinite,
+\[
+ (H_t)_{ik}\le\sqrt{(P_t)_{ik}(P_t^*)_{ik}},\qquad
+ \ip\one{H_t\one}\ge e^{-ts/2}.
+\]
+Let $v_t$ be its cross-sign row sums, so $T_t=\ip\one{v_t}$.
+If $a,b$ are forward and reverse step flip chances from each
+site, $v_t^2\le ab$ pointwise and
+$\norm{v_t}^2\le\ip a b=L_2(t)\le L_j(t)$.
+
+\begin{lemma}\label{pairs}
+For any prescribed two positions among $j$ steps, the probability
+$P$ that exactly those two steps flip satisfies
+\[
+ T_t\le\sqrt P+C_j\sqrt{L_j(t)}\,\sqrt{u_t+ts}.
+\]
+\end{lemma}
+\begin{proof}
+At the end of the first prescribed step let $b'$ be the reverse
+chance of that flip and no earlier flip. At the beginning of
+the second let $a'$ require its flip and no later flip.
+Then $0\le b'\le b$, $\ip\one{b-b'}\le L_j(t)$, and similarly
+for $a'$. Thus $g=\sqrt{a'b'}$ satisfies
+$\norm g^2\le L_j(t)$ and
+$\ip\one g\ge T_t-2\sqrt{u_t L_j(t)}$ by Cauchy--Schwarz.
+Delete cross-sign entries in $P_t,H_t$ to get $U,K$.
+For $l$ intervening steps,
+\[
+ P=\ip{b'}{U^l a'}\ge\ip g{K^l g}.
+\]
+Indeed $(K^l)_{ik}^2\le(U^l)_{ik}((U^*)^l)_{ik}$ by summing
+over paths. Average transposed terms and use the geometric
+mean. The two blocks of $K$ are positive semidefinite
+contractions, so $\norm{(I-K^l)\one}^2\le l(u_t+ts/2)$.
+Cauchy--Schwarz in the form $K^l$ proves the assertion.
+\end{proof}
+\noindent
+Requiring no later flip strengthens the first-pair argument
+of~\cite[Section 4]{pair}. It permits a split into unequal
+integer numbers of steps.
+
+\next{9}{Transferring overlap between speeds}
+Here is the step where a common generator matters. Let $D$ be
+a fixed bounded nonnegative random variable of positive mean.
+Assume $s=O(h\log(1/h))$, $\E u_D=h\E D/2+O(h^2)$ and
+$\E L_2(D)=O(w)$ for $h^3\le w=O(h^2)$.
+
+\begin{lemma}\label{linlem}
+There is a bounded $c_h\ge0$ such that
+\begin{equation}
+                 T_D/\sqrt w=c_h D+o_{L^1}(1).
+ \label{linear}
+\end{equation}
+Consequently $\psi(\sigma)=O(\sqrt w/h)$ and
+\[
+     \E T_D^2\ge\tfrac14 h^2\E D^2\,\psi(\sigma)^2-o(w).
+\]
+\end{lemma}
+\noindent\textit{Proof.} Uniformly on any bounded interval $u_t=O(h\log(1/h))$.
+Indeed the semigroup of $(Q+Q^*)/2$ dominates $H_t$
+entrywise, as does $(P_t+P_t^*)/2$. Both have residual
+stationary mass at most $ts/2$. The reversible flip probability
+is nondecreasing by the spectral theorem. Use the positive
+mass of $D$ above some $a>0$ and subadditivity of $u$.
+
+For positive $t,t'$ in a fixed interval $[a,b]$, fix an
+integer $n$ and set $k=\fl{nt'/t}$. Then
+\begin{equation}
+ nT_{t'}\ge T_{nt'}\ge kT_t-C_{a,b,n}\sqrt{L_2(t)}
+                             \sqrt{h\log(1/h)} .
+ \label{transfer}
+\end{equation}
+The first step is subadditivity by substochasticity.
+For the second, use the overlap process killed at its row
+deficits. Count paths with just one sampled flip among $k$
+steps of length $t$ and no flip on the remainder. Starting
+from one chosen flip of mass $T_t$, its lost mass is bounded
+by pairing the cross row sums $v_t$ with the deficits on
+the two sides. Each deficit lies in $[0,1]$ and has stationary
+mean $O_{a,b,n}(h\log(1/h))$ by the union bound on killing
+and sampled flips. Reversibility and Cauchy--Schwarz give
+\eqref{transfer}.
+
+On $[a,b]$ compare two independent copies in both orders.
+After division by $nt'\sqrt w$ the mean absolute difference
+of the normalized slopes tends to zero by sending $h$ to
+zero and then $n$ to infinity.
+
+\next{10}{Integer and permuted grids}
+\noindent\textit{Proof of Lemma~\ref{linlem}, continued.}
+Choose $c_h$ as the mean normalized slope on any fixed interval
+away from zero of positive mass, which is bounded by
+$\E T_D^2\le\E L_2(D)$. Compare with that interval and then
+let the lower cutoff go to zero. The omitted $L^1$ mass is
+uniformly small by Cauchy--Schwarz, and $T_0=0$.
+Lemma~\ref{phi} bounds $c_h$ below by
+$h\psi(\sigma)/(2\sqrt w)-o(1)$. The second moment follows
+by expanding the nonnegative square
+$\E(T_D/\sqrt w-c_hD)^2$. \hfill$\square$
+
+\paragraph{Integer ratio.}
+Suppose $\eps=O(h^2)$ and put $w=h^3+\eps$.
+We may assume $\sigma=O(\log(1/h))$ by the upper fit.
+Writing $D=\Lambda$ and $r$ integral, the two observations give
+\begin{align}
+ \E u_D&=m_1h/2+O(h^2),\nonumber\\
+ 2\E L_r(D)&\le
+ \frac{r(r^2-1)m_3 h^3}{6}+\frac{(r+1)\eps}{2}+O(h^4)
+ =\frac{r(r-1)m_2 h^2}2 G_\nu+O(h^4).
+ \label{budget}
+\end{align}
+Sum Lemma~\ref{pairs} over the disjoint events, using
+$\E L_r=O(w)$ and the uniform bound on $u_t$ in Section 9.
+Then
+\[
+ \E L_r(D)\ge\binom r2\E T_D^2-o(w)
+ \ge\binom r2\frac{m_2h^2}4\psi(\sigma)^2-o(w).
+\]
+Thus $\psi(\sigma)^2\le2G_\nu+o(w/h^2)$.
+Clip at one and use continuity of $\phi$ and
+$\phi(v)=\log(2/v)+o(1)$ at zero. This proves the lower bound
+in \eqref{momentlaw}. For larger tolerances with $G_\nu\ge1/2$
+nonnegativity suffices.
+
+\paragraph{Permuted speeds.}
+Suppose $r z_i=n_i z_{\pi(i)}$, $n_i\ge2$ integral,
+$\pi$ a permutation and $p_i n_i=r p_{\pi(i)}$.
+Replace $\E L_r$ by $\sum_i p_i L_{n_i}(z_{\pi(i)})$.
+The same budget holds and each $L_2(z_i)=O(w)$.
+Equation~\eqref{linear} now holds at each speed separately.
+The proof is unchanged since
+$\sum_i p_i n_i(n_i-1)z_{\pi(i)}^2=r(r-1)m_2$.
+This proves the tuned example on page 4.
+
+\next{11}{Uniform mixing forces a nearly linear profile}
+Write $\Lambda=ZU$ as in Theorem~\ref{opt}. Set
+\[
+ f_0(t)=\E_Z u_{Zt},\qquad H(t)=t^{-2}\int_0^t f_0(s)\dd s,\qquad
+ D(a,b)=f_0(a)+f_0(b)-f_0(a+b).
+\]
+Then the averaged flip probability at nominal lag $ht$ is
+$tH(t)$. Stationarity gives $D(a,b)\ge0$ since half of it
+is the averaged probability of a flip on each of the two
+adjacent intervals. Direct differentiation yields
+\begin{equation}
+ -H'(t)=t^{-3}\int_0^t D(s,t-s)\dd s .
+ \label{uniform}
+\end{equation}
+Consequently $H$ is nonincreasing at \emph{all} real times.
+
+For $\eps=O(h^2)$ and fixed real $r>1$, define $w=h^3+\eps$.
+The observations give $H(1)=m_1h/2+O(w)$ and
+$r(H(1)-H(r))$ has the upper bound in \eqref{budget}.
+In particular
+\begin{equation}
+ \int_0^r |f_0(t)-2H(1)t|\dd t=O_r(w).
+ \label{rigid}
+\end{equation}
+
+\begin{proof}[Proof of \eqref{rigid}]
+Write $e(t)=f_0(t)-2H(1)t$. On $[1,r]$ use
+$f_0(t)=2tH(t)+t^2H'(t)$, monotonicity and the small drop.
+On $[0,1]$, $\int e=0$. Put $d=\min(1,r-1)>0$.
+Equation~\eqref{uniform} and the estimate just proved give
+\[
+ \int_0^1\int_{1-u}^{1+d-u}|e(u)+e(v)|\dd v\dd u=O_r(w).
+\]
+For $u,u'\in[0,1]$ with $|u-u'|<d/2$ the two inner
+intervals overlap in length at least $d/2$. Subtract on that
+overlap and integrate in $u,u'$. We obtain
+\[
+ \int_{|u-u'|<d/2}|e(u)-e(u')|\dd u\dd u'=O_r(w)
+\]
+over that square. Partition $[0,1]$ into equal cells shorter
+than $d/4$. The bound controls the deviation from each cell
+mean and the differences of neighboring means. Their global
+mean is zero, giving \eqref{rigid}.
+\end{proof}
+
+\noindent
+The linear profile in \eqref{rigid} is already averaged over
+$Z$. It does not require uniform control of any hidden
+generator's derivatives.
+
+\next{12}{Why every real ratio works}
+Fix $0<\theta=i/j<1$ rational. For $t\in[1,r]$ use the
+grid with $j$ steps of length $Zt/j$. The event of exactly
+two flips, one in each group of $i$ and $j-i$ steps, contributes
+to $D(\theta t,(1-\theta)t)/2$.
+
+Let $t$ have any fixed smooth probability density $b$ compactly
+supported inside $(1,r)$, independently of $Z$. Apply Sections
+8--9 to the random step $D_0=Zt/j$.
+Equation~\eqref{rigid} and $\E Z=2m_1$ give
+\[
+ \E u_{D_0}=h\E D_0/2+O_b(w),\quad
+ \E L_j(D_0)=O_{b,j}(w),\quad
+ \E D_0^2=3m_2\int b(t)t^2\dd t/j^2 .
+\]
+The same summation over exact two-flip events therefore yields
+\begin{align}
+ \int b(t)D(\theta t,(1-\theta)t)\dd t
+ &\ge\tfrac32 m_2h^2\psi(\sigma)^2
+       \theta(1-\theta)\int b(t)t^2\dd t-o(w).
+ \label{split}
+\end{align}
+
+\paragraph{Passage from rational splits.}
+After division by $w$, the left side is equicontinuous in
+$\theta$ on compact subsets of $(0,1)$. Subtract the linear
+part in \eqref{rigid}, which cancels. In the first term the
+remaining function is integrated against
+$b(s/\theta)/\theta$, a uniformly Lipschitz family in $\theta$
+on such subsets. The second term has the same property.
+Also $h^2\psi(\sigma)^2/w=O(1)$ by Lemma~\ref{linlem} at
+any one rational split.
+
+Thus on every compact subinterval of $(0,1)$ the negative
+part of the difference in \eqref{split} is uniformly $o(w)$,
+by finite rational nets. Integrate in $\theta$ and exhaust
+$(0,1)$ using nonnegativity. Next take smooth weights increasing
+to $t^{-2}$ on $(1,r)$, using homogeneity in the weight.
+One may take both exhaustions after passing to any subsequence
+where $h^2\psi(\sigma)^2/w$ converges.
+Since $\int_0^1\theta(1-\theta)\dd\theta=1/6$,
+\eqref{uniform} now gives
+\[
+ r(H(1)-H(r))\ge
+ \tfrac14 m_2 r(r-1)h^2\psi(\sigma)^2-o(w).
+\]
+The upper budget is the right side of \eqref{budget}.
+This proves Theorem~\ref{moment} by the same inversion as
+on page 10.
+
+\next{13}{When a rotation defeats the averaged test}
+For any bounded positive-mean clock, define
+\[
+ \mathcal B(v)=\E\left[\ph{rv\Lambda}
+                            -r\ph{v\Lambda}\right] .
+\]
+If $\mathcal B(v)>0$ at some $v>0$, then $S_\nu=\Theta(h)$
+for $\eps=o(h^2)$. This conclusion is uniform for weakly
+nearby laws on a common compact interval and nearby ratios.
+
+\paragraph{A lower estimate.}
+Compare to the semigroup generated by $(Q+Q^*)/2$ as on
+page 9. The averaged correlation changes by at most $m_1 t\sigma$
+at nominal time $t$. For the reversible correlation Jensen
+gives $\av\rho(rh)\ge\av\rho(h)^r$ by mixing the spectral
+rates and clock speeds. Lipschitz continuity thus yields
+\begin{equation}
+ \sigma\ge\frac{[(\av R(h)-\eps)_+^r-\av R(rh)-\eps]_+}{2rm_1h}
+ =\frac{(r-1)m_1}4h+o(h).
+ \label{weak}
+\end{equation}
+
+\paragraph{A feasible chain.}
+On an even uniform ring of $n$ sites with semicircle signs,
+use clockwise and reverse rates $2nv,nv$ in scaled time.
+Writing $Z_t$ for the net displacement in sites, the correlation
+$C$ satisfies $1-C(t)=4\E\ph{Z_t/n}$ by counting starts.
+The displacement has mean $nvt$ and variance $3nvt$.
+Thus for sufficiently large fixed $n$,
+\[
+ B=1-\av C(r)-r(1-\av C(1))>0 .
+\]
+Give this ring mass $w$, accelerating rates by $1/h$.
+Add a symmetric pair of correlation $e^{-at}$ with remaining
+mass, and reset the joint state from stationarity at rate $h^2$.
+The physical correlation and cost satisfy
+\[
+ \rho(t)=e^{-h^2t}\bigl((1-w)e^{-at}+w C(t/h)\bigr),\qquad
+ \sigma\le wnv(\log2)/h.
+\]
+The symmetric reset decreases log ratios and ensures
+irreducibility. Reflection reverses the ring, preserving signs
+and the reset law.
+
+Set $a=1+hA$, $w=h^2W$. Divide the two averaged residuals
+by $h^2$. At $t=sh$, $s=1,r$, the limiting equations are
+\[
+ -s m_1 A+s^2m_2/2+W(\av C(s)-1)=0.
+\]
+The determinant is $m_1B>0$ and $W=r(r-1)m_2/(2B)>0$.
+The implicit function theorem gives exact fits. Uniform
+convergence in the two parameters with first derivatives
+gives the same conclusion along converging laws and ratios.
+
+\next{14}{Why the matrix condition is necessary}
+Suppose no rotation on page 13 succeeds. For every real $t$
+we then have
+\begin{equation}
+ \sum_i p_i\ph{tr z_i}\le r\sum_i p_i\ph{t z_i}.
+ \label{torus}
+\end{equation}
+Consider the closure of the one-parameter subgroup
+$t\mapsto(tz,trz)$ in the product of two $d$-tori, taking
+coordinates modulo one. Its projection onto the first torus
+is onto by rational independence. Indeed the long mean of
+each nonconstant Fourier character is zero since its frequency
+is nonzero. Trigonometric approximation gives uniform
+distribution and hence density.
+
+By \eqref{torus} the kernel of the projection is trivial.
+It is thus an isomorphism of compact groups. The closure is
+the graph of a continuous torus homomorphism, given by an
+integer matrix $A$. To see this, restrict each coordinate to
+each input circle. A continuous real lift starting at zero
+is additive by continuity and is integer at one. Along the
+original line $t(Az-rz)$ is integer valued for all $t$, giving
+$Az=rz$.
+
+Use \eqref{torus} on a small multiple of each coordinate
+vector on the graph. Then
+\[
+ \sum_i p_i |A_{ij}|\le r p_j .
+\]
+After multiplication by $z_j$ and summation, the signed
+matrix already gives equality. Positivity of every $p_i,z_j$
+forces $A\ge0$ and $pA=rp$. This proves necessity.
+Conversely a matrix satisfying \eqref{matrix} gives
+\eqref{torus} by the triangle inequality.
+
+\paragraph{A path interpretation.}
+For any row $i$, concatenate $A_{ij}$ successive intervals
+of length $z_j$ in any order. The endpoint flip probability
+is $u_{rz_i}$. Let $L_i$ be the expected integer part of half the
+number of flips. Then
+\[
+ 2\sum_i p_iL_i
+ =r\sum_i p_i u_{z_i}-\sum_i p_i u_{rz_i}.
+\]
+The right side is $O(h^3+\eps)$ by the two observations.
+Every row has at least one interval, and some row has at
+least two because the mean count is $r>1$.
+Select two adjacent intervals of that row with lengths $a,b$.
+Their joint flip probability is at most $L_i$.
+Choose the order so that $a\le b$.
+This argument does not require the two lengths to coincide.
+
+\next{15}{Transferring a small overlap from unequal lengths}
+Set $g=h+\eps/h^2\to0$, $M=\log(1/g)$.
+For a lower bound suppose $\sigma\le M$, so $s\le hM$.
+All supported $u_{z_i}=O(h)$ since the probabilities are fixed
+and positive. We show that the double flip from page 14 forces
+$T_{z_i}=O(hg^c)$ at every supported speed for some $c>0$.
+
+\paragraph{Smoothing.}
+The probability of two adjacent flips of lengths $a\le b$
+dominates $\ip{v_a}{v_b}$. Indeed in the reversal average
+the two possible orders have equal probability by parity.
+Their geometric mean at the middle state dominates the product
+of the two overlap row sums by Cauchy--Schwarz.
+For $b=a$ this gives $T_a=O(h\sqrt g)$.
+Otherwise set $t=b-a$ and let $K_t$ keep only the same-sign
+blocks of $H_t$. The path expansion gives $v_b\ge K_t v_a$.
+Consequently
+\[
+ \ip{v_a}{K_t v_a}=O(h^2g),\qquad
+ \ip{v_a}{K_t\one}=O(h\sqrt g).
+\]
+We also need the second estimate with all blocks retained.
+Split $v_a=v^++v^-$ by starting sign. The two diagonal
+quadratic forms sum to $\ip{v_a}{K_t v_a}$, so
+Cauchy--Schwarz in the form $H_t$ gives
+\[
+ \ip{v_a}{H_t\one}\le
+ \sqrt{\ip{v^+}{H_t v^+}}+\sqrt{\ip{v^-}{H_t v^-}}
+ =O(h\sqrt g).
+\]
+The exceptional set $D=\{H_t\one<g^{1/4}\}$ has mass $O(hM)$
+by Jensen. The cross mass of $H_a$ touching its complement is
+$O(hg^{1/4})$ by symmetry. Inside $D$ the mass is at most
+\[
+ \ip{\ind_D}{H_a\ind_D}
+ \le\mu(D)\,g^{\min(a/t,1)/4}
+\]
+by the spectral theorem and concavity for $a<t$.
+Thus $T_a=O(hg^{c_0})$ for some $c_0>0$.
+
+\paragraph{Other speeds.}
+For any $0<d<a$, $T_a\ge\ip{v_d}{K_{a-d}\one}$.
+On each sign separately the argument of Section 10 of
+\cite{wide} applies, with a spectral power if $d<a-d$.
+We detail the transfer on the next page.
+
+\next{16}{From unequal lengths to perturbed probabilities}
+For $0<d<a$ put $D=\{K_{a-d}\one<g^{c_0/2}\}$.
+It has mass $O(hM)$ by the uniform flip bound of Section 9
+with $M$ in place of $\log(1/h)$ and $s\le hM$.
+Outside $D$ the preceding pairing gives $O(hg^{c_0/2})$.
+On $D_\pm$, the parts of $D$ of each sign, one has
+\[
+ \ip{\ind_{D_\pm}}{H_{a-d}\ind_{D_\pm}}
+      \le\mu(D_\pm)g^{c_0/2}.
+\]
+Pass to $H_d$ by the spectral estimate on page 15 and bound
+cross terms by Cauchy--Schwarz. For lengths larger than $a$
+use subadditivity of $T$ and split into equal shorter lengths.
+This proves the claimed power saving at all finitely many
+speeds. Since the mean flip probability is asymptotic to
+$m_1h/2$, Lemma~\ref{phi} yields $\sigma\gtrsim M$.
+The upper bound follows from Lemma~\ref{fit}.
+Together with Sections 13--14 this proves Theorem~\ref{finite}.
+
+\paragraph{Setup for Theorem~\ref{tuning}.}
+We now return to $r=2\sqrt2$, $z=\sqrt2$,
+$p=p_*+\Delta$ at speed one and $1-p$ at speed $z$,
+$M=\log(1/h)$ and $\eps=kh^3$. Let
+\[
+ U=p u_1+(1-p)u_z,\quad L=pL_2(z)+(1-p)L_4(1),\quad
+ N=p z^2+6(1-p).
+\]
+The measured budget is
+\begin{align}
+ rU-pu_r-(1-p)u_{rz}
+ &=2L+(r+2)\Delta(z u_1-u_z),\label{weights}\\
+ U&=m_1h/2+O(h^3).\nonumber
+\end{align}
+The left side in \eqref{weights} is bounded above by the
+right side of \eqref{budget}. For $|\Delta|\le h^{1+\alpha}$
+this gives $L=O(h^{2+\alpha})$.
+Assume $\sigma\le M$ for the lower bound.
+Use the overlap comparison of Section 9 with $w=L$.
+Its proof needs only $\E L_2=O(L)$ for the proportionality
+statement, so it applies also to arbitrarily small $L$.
+The two masses stay bounded below. Section 8 then gives
+\[
+ pT_1+(1-p)T_z\le m_1\sqrt{L/N}\,(1+o(1)).
+\]
+Indeed the weights of the squared common slope from the two
+grids are $p z^2$ and $6(1-p)$.
+
+\next{17}{Paying for a probability error}
+Define
+\[
+ B=\log\frac{4N(U/m_1)^2}{L},\qquad J=m_1s-UB+U .
+\]
+Here $B\gtrsim M$ by the last page and $B=O(M)$ by
+Lemma~\ref{phi}, the overlap bound and $s=O(hM)$.
+The reversal calculation of~\cite[Section 5]{timing}
+on the joint space of speed and path gives
+\begin{equation}
+ J\ge U-o(h),\qquad |u_z-zu_1|\lesssim J/M .
+ \label{excess}
+\end{equation}
+We give the details because a bound of order $h$ for the last
+difference would lose a logarithm.
+
+For $v=|\ell|$ on a random step put
+$q(v)=v\tanh(v/2)-B-2+e^{B/2}/\cosh(v/2)$.
+The bound $q\ge-o(1)$ is uniform. Below $B/2$ the exponential
+dominates. Above it minimize
+$v-B-2+2(1-e^{-B/2})e^{(B-v)/2}-O(Be^{-B/2})$.
+The expected log ratio on no flip plus the integral of $q$
+on a flip is at most $J-U+o(h)$ by the last overlap estimate.
+Both speed components have nonnegative no-flip contributions.
+Therefore on a unit interval the probability of no flip with
+log ratio above any fixed $cM>0$ is $O_c(J/M)$ by reversal.
+
+The overlap at unit length is $O(h^{1+\alpha/2})$.
+The argument of pages 15--16 gives a uniform power saving
+$T_t=O(h^{1+\gamma})$ for $1/2\le t\le2$ for some $\gamma>0$.
+For $j=1,2$ an excursion $Y_0=Y_j\ne Y_t$ requires a flip
+on a part of length at least $1/2$. Its log ratio is at least
+$\gamma M$ except with probability $O(h^{1+\gamma/2})$ by
+overlap. The complementary part has log ratio below
+$-\gamma M/2$ with probability $O(s e^{-\gamma M/2}/M)$
+by reversal. Thus some unit block has large positive log ratio.
+Either two sampled flips occurred, of probability $O(L)$, or
+no flip occurred. Hence $u_t+u_{j-t}=ju_1+O(J/M)$.
+Subtract at $j=1,2$ using split $1-t$. This gives
+$u_{1+t}=u_t+u_1+O(J/M)$ on $[0,1]$.
+For $0\le a\le1$ this gives
+\[
+ u_a\ge\int_0^1 (u_{a+t}-u_t)\dd t
+      =\int_0^a (u_{1+t}-u_t)\dd t=au_1+O(J/M).
+\]
+Apply this also at $1-a$ and use the $j=1$ identity.
+Thus $u_a=au_1+O(J/M)$ on $[0,1]$. Take $a=z-1$ and
+translate once to prove \eqref{excess}.
+
+\next{18}{The loss as weights move}
+Put $\lambda=|\Delta|/(h^2 M)$ and $Z=J/(hm_1)$.
+Equations~\eqref{budget}, \eqref{weights} and \eqref{excess}
+imply $L\lesssim h^3(1+\lambda Z)$. Hence
+\[
+ \sigma=\frac{U}{hm_1}(B-1)+Z\ge
+          \tfrac12 M-\tfrac12\log(1+\lambda Z)+Z-O(1).
+\]
+Use $1+\lambda Z\le(1+\lambda)(1+Z)$.
+If $\lambda\to0$ we may assume $\sigma\le S_*+O(1)$ in view
+of the six-state fit, giving $Z=O(1)$.
+The last term of \eqref{weights} is then $o(h^3)$ and the
+moment estimate is recovered through the constant because
+$N\to r(r-1)m_{2,*}/2$ and $J\ge U-o(h)$.
+
+\paragraph{A rotation for each direction.}
+Use Section 13 with $v=2.01$ for $\Delta>0$ and $v=7.08$
+for $\Delta<0$. In both cases $d_1=\ph v<1/8$ and
+$d_2=\ph{zv}<1/4$. The mean positions at scaled times
+$1,z,r,rz$ stay a fixed distance from every corner of the
+distance function. Thus for $n$ even of order $M$ with a large
+enough coefficient,
+\[
+ 1-\av C(r)-r(1-\av C(1))
+ =4(r+2)\Delta(d_2-z d_1)+O(h^4).
+\]
+Indeed the respective distances at the means are
+$d_1,d_2,2d_2,4d_1$.
+Poisson deviations outside each affine piece have exponentially
+small probability in $n$ by the moment generating function,
+and Cauchy--Schwarz controls the tail expectation.
+The coefficient of $|\Delta|$ is positive in both cases.
+
+\paragraph{Exact fitting.}
+For $\lambda\ge1$ take fast mass
+$w=(h/M)\min(1,h^{-1/2}/\lambda)$, costing $O(1)$.
+Use a reset at rate $h^3$ and a slow six-state ring.
+To include the reset, subtract $w\E[e^{-h^3\Lambda t}C(\Lambda t/h)]$
+from the desired two averaged values $\av R(t)\pm\eps$
+(minus first) and divide by $1-w$. Fit the slow averages
+including the reset. Their required normalized secant is
+\[
+ g_0\asymp h\bigl(1+\min(\lambda,h^{-1/2})\bigr),
+\]
+since the added slope is of order $w|\Delta|/h^2$.
+The required first divided value is $-m_1+O(1/M)$.
+Lemma~\ref{fit} applies because the reset changes the slow initial slope by $O(h^3)$ and the secant
+by $O(h^3)$. The prefactor error costs $O(1)$.
+For the full quantitative range one may replace $h^{-1/2}$
+by $h^{-1+\alpha/2}$ throughout. This proves
+Theorem~\ref{tuning}, using the ordinary fit for $\lambda<1$.
+
+\next{19}{A universal design bound}
+Let clock laws vary on $[0,B]$ with mean bounded below.
+For a fixed horizon, a sequence reaching $E/6-O(1)$ must have
+$y\to0$, by the bounded-cost fits on page 21.
+The secant argument on pages 6--7 implies $G_\nu=O(\tau)$.
+Indeed, if $G_\nu/\tau$ diverges along a subsequence, keep the
+exact secant and clip the error contribution at $\sqrt\tau$.
+The resulting normalized slope $g_0$ tends to zero but
+$g_0/\tau\to\infty$. The displaced first value satisfies the
+intercept condition since the change divided by $h$ is
+at most $m_2 y\sqrt\tau$. This contradicts the required cost.
+
+It follows that $y=O(\tau)$ and $h,y-h\gtrsim\tau$.
+Pass to limits of the law, $r=y/h$ and $h/\tau$ on compact
+sets, writing $\nu,r$ also for the limits. Direct optimization
+of the upper bound now gives
+\begin{equation}
+ \limsup(S-E/6)\le C(r)-P_\nu .
+ \label{upper}
+\end{equation}
+The derivative of $C$ changes sign at $2+\sqrt3$ on $(1,\infty)$.
+For the uniform mixtures this proves \eqref{unif} by the
+fixed-ratio lower bound in Theorem~\ref{moment}. It also forces
+the stated limiting ratio and normalized scale for any
+$o(1)$-optimal sequence in that problem.
+
+\paragraph{Could a small amount of noise improve the optimum?}
+For the second assertion of Theorem~\ref{opt}, assume the
+right side of \eqref{upper} is at least $C(4)$.
+Normalize the limiting speed to $Z=\Lambda/m_3^{1/3}$.
+Set
+\[
+ D=1-\E Z^2=\E w(Z),\qquad
+ w(z)=(z-1)^2(2z+1)/3 .
+\]
+Since $\E Z^3=1$, the necessary condition becomes
+\begin{equation}
+ D\le1-q(r),\qquad
+ q(r)=\frac{r+1}{5}\left(\frac{12}{r(r-1)}\right)^{1/3}.
+ \label{possible}
+\end{equation}
+If $r=4$, this forces $Z=1$ almost surely, hence $\Lambda=1$
+under the unit-mean convention.
+If $r\ne4$, then $3.45<r<4$ and $D<0.0008$.
+Indeed $q(3.45)>1$ and $q(2+\sqrt3)>0.9992$
+by cubing. We show that every such noninteger competitor
+admits an inexpensive rotation.
+
+\next{20}{A rotation for every possible improvement}
+Write $d(t)=\dist(t,\mathbb Z)$. It suffices to exhibit $v>0$
+such that
+\[
+                \E[d(rv Z)-r d(v Z)]>0 .
+\]
+Absorb the normalization of $Z$ into the frequency and invoke
+Section 13. The strict test persists under weak convergence
+on the common compact support.
+
+\paragraph{Ratios through $3.7$.}
+Take $v=1$. Split at $Z=1/2$ and use $2Z+1\ge2$ above this
+point and $(1-Z)(2Z+1)\ge1$ below it. Then
+\[
+ \E|Z-1|\le\sqrt{3D/2}+3D<0.038.
+\]
+The required expectation is at least
+$d(r)-2r\E|Z-1|>0$, since $d(r)\ge0.3$.
+
+\paragraph{Ratios from $3.7$ to four.}
+Take $v=0.98$. For every $z\ge0$ we claim
+\begin{equation}
+ d(rvz)-r d(vz)\ge 4-r-100 w(z).
+ \label{tent}
+\end{equation}
+For $z<1/2$ use $w(z)\ge1/6$ and $d\le1/2$.
+Otherwise compare with the tent on $[3,4]$ using
+\[
+ d(u)\ge4-u-2(3.5-u)_+,\qquad
+ d(vz)\le1-vz+2(vz-1)_+.
+\]
+Only one of the two positive parts can be nonzero.
+By $(at-b)_+\le a^2t^2/(4b)$ for $b>0$, the two losses
+divided by $w(z)$, respectively, are bounded by
+\[
+ \frac{3(rv)^2}{4(rv-3.5)}<100,\qquad
+ \frac{r v^2}{2(1-v)}<100 .
+\]
+Here the first uses $2z+1\ge2$, the second $z\ge1$.
+This proves \eqref{tent}.
+Since $q'(r)=q(r)(r^2-4r+1)/(3r(r-1)(r+1))<0.01$
+throughout $[3.7,4]$, we have
+$100D\le100(1-q(r))<4-r$. The test is strict.
+
+\paragraph{Conclusion.}
+Thus \eqref{upper} can reach $C(4)$ only at a deterministic
+limiting law and limiting ratio four.
+These are attainable by Theorem~\ref{moment}. This proves
+\eqref{best}, subject only to the bounded-cost fits on the next
+page. The proof does not impose a common cap on the sizes of
+the competing hidden chains.
+
+\next{21}{Why two late readings cannot compete}
+Consider bounded horizons and laws on a common compact interval
+with mean bounded below. Along any sequence with $y$ bounded
+away from zero, we can fit both averages exactly at bounded cost.
+Take limiting times and a weakly limiting law. We use the
+finite renewal perturbations of~\cite[Sections 9--10]{pair},
+recalling the argument because the observations here are integrals.
+
+Alternate signs with independent visits of the same distribution
+of mean $M$ and transform $\widehat p(s)$. At stationarity
+condition first on the residual visit and then on the fresh
+visits to obtain
+\[
+ \widehat\rho(s)=\frac1s-\frac{2(1-\widehat p(s))}
+                          {M s^2(1+\widehat p(s))}.
+\]
+At $\widehat p=(s+1)^{-2}$ this gives $R$.
+The stationary sign law is reversible by uniform location in
+the initial length-biased interval.
+
+With $z=2/(s+2)$ the visit law has weights $(j-1)2^{-j}$ on
+$z^j$, $j\ge2$. Any finite subset of coefficients can be varied
+in a finite Markov chain. The remaining tail after $N$ trials
+is realized by $N$ exponential stages of rate two followed by
+one or two of rate one, according to whether one or zero
+successes occurred conditional on at most one success in the
+first $N$ fair trials. Independently choose branches on each
+entry to either sign.
+
+Vary the visit transform in the mean-preserving direction
+$z^j(1-z)^2$. Its correlation derivative has transform
+\[
+ \widehat W_j=2^{j+1}(s+2)^{-j-2}(1+(s+1)^{-2})^{-2}.
+\]
+On bounded times $W_j(t)=2^{j+1}e^{-2t}t^{j+1}
+(1+O(j^{-2}))/(j+1)!$, with differentiable relative error.
+Indeed the last transform factor minus one has a smooth
+inverse vanishing at zero, so convolution gives this estimate.
+After averaging, the derivative vectors at two distinct
+positive times span the plane since the later value dominates
+exponentially in $j$. At a collision take value and divided
+difference, using $\av W_j'(t)/\av W_j(t)=(j+1)/t+O(1)$.
+At zero take the divided first value and add $z^2-z^3$ to
+vary the mean.
+
+Choose two independent directions. A small fixed reset adds
+positive reverse rates. The implicit function theorem refits
+both readings at locally bounded cost, preserving reversible
+signs. Under weak convergence the residual maps and their
+parameter derivatives converge uniformly on a small box by
+continuity and compactness. The same invertible system thus
+works along the sequence, completing the bounded-horizon proof.
+
+\next{22}{An unrestricted horizon for the uniform clock}
+For a uniform clock on $[0,b]$, replace nominal time $t$ by
+$bt$. Equality of the averaged values at two endpoints $x,y$
+is equivalent to equality of the integrals of $\rho$ and $R$
+over $[0,x]$ and $[x,y]$.
+
+\paragraph{Only the later endpoint escapes.}
+If $x$ tends to a finite limit and $y\to\infty$, use one
+averaged reading and the total integral. The latter has
+derivative $\widehat W_j(0)=1/8$ in every mean-preserving
+direction on page 21, while the finite-time response tends
+to zero with $j$ and is eventually positive.
+This gives rank two, using the mean direction if $x\to0$.
+The finite chains vary smoothly near the base and mix
+exponentially at a uniform rate on a small parameter box.
+The integrals through $y$ and their parameter derivatives
+converge to the infinite ones. As before a small positive
+reset and refitting give bounded cost.
+
+\paragraph{Both endpoints escape.}
+If $x\to\infty$ take a fast family with fixed positive reset
+and an adjustable total integral near that of $R$, as above.
+Give total mass $x^{-2}$ to a pair of slow alternatives and
+use a further global reset at rate $1/x$. In scaled time $s=t/x$
+the alternatives before this reset have correlations
+\[
+ e^{-s},\qquad e^{-4s}\cos(\pi s).
+\]
+These are a symmetric pair and a four-cycle with signs
+$++--$ and physical rates $(4\pm\pi)/(2x)$.
+Both have reversible readouts.
+Vary the share of each continuously from zero to one, refitting
+the fast parameter to match the integral through $x$.
+This is possible uniformly since the slow contribution is
+$O(1/x)$ and the limiting derivative is nonzero.
+
+On $[x,y]$ the two slow contributions after reset are
+$x^{-1}$ times the integrals of $e^{-2s}$ and
+$e^{-5s}\cos(\pi s)$ over $[1,y/x]$.
+They have opposite signs and magnitudes bounded below by a
+positive constant times $\min(1,y/x-1)/x$ in physical units.
+For the negative sign integrate first up to $1.5$ and observe
+that the remaining absolute tail cannot offset the part from
+$1$ to $1.2$. The fast terms are exponentially smaller even
+after division by $\min(1,y/x-1)$.
+An interior share gives the second equality. The cost is
+bounded by the weighted component costs, completing
+Theorem~\ref{opt}.
+
+\next{23}{A clock confined to a positive interval}
+There is a way to retain the moment formula without allowing
+arbitrarily short elapsed times. Fix an integer $m\ge2$,
+$q=(m+1)/m$ and $a>0$. Use the density
+\begin{equation}
+ \nu(\dd x)=(m+1)a\,x^{-2}\ind_{[a,qa]}(x)\dd x .
+ \label{band}
+\end{equation}
+It has mean one when $a=1/((m+1)\log q)$. For a uniform draw
+$U$ on $[0,1]$ set $X=a/(1-U/(m+1))$ to sample this law.
+
+\begin{theorem}\label{bandthm}
+For the clock \eqref{band}, the sharp formula \eqref{momentlaw}
+holds at every fixed $m\le r\le m+1$, under the same conditions
+and state caps as in Theorem~\ref{moment}.
+For $m=3$ its unrestricted-state optimum on a fixed positive
+horizon is $E/6+C(2+\sqrt3)-\frac16\log(49/48)+o(1)$.
+\end{theorem}
+\begin{proof}
+Here is a sufficient condition for any law on a positive compact
+interval. With $X$ of law $\nu$, choose a bounded integer
+$N\ge2$, possibly randomized given $X$. Require
+\begin{equation}
+ D=rX/N,\qquad \E[N F(D)]=r\E F(X)
+       \quad\text{for every bounded measurable }F .
+ \label{pieces}
+\end{equation}
+Then $2\E L_N(D)=r\E u_X-\E u_{rX}$ has the budget
+\eqref{budget}. For $\eps=O(h^2)$ this implies
+$\E L_2(X)=O(w)$ by \eqref{pieces}, $L_2(D)\le L_N(D)$
+and boundedness of $N$. Lemma~\ref{linlem} for $X$ gives
+$T_X/\sqrt w=c_h X+o_{L^1}(1)$, hence the same estimate for
+$D$ by \eqref{pieces}. Sum Lemma~\ref{pairs} as in Section 10
+and use the nonnegative square around $c_h D$ with weight
+$\binom N2$. Since $\E N(N-1)D^2=r(r-1)m_2$, this gives
+exactly the lower bound there. The upper fit is universal.
+
+Condition \eqref{pieces} means $X\mapsto D$ preserves the law
+weighted by length, $x\nu(\dd x)/m_1$, as seen by taking
+$F(x)=xG(x)$. For \eqref{band} this is uniform in $\log x$.
+Use $N=m$ for $rX<(m+1)a$ and $N=m+1$ otherwise.
+On the log interval this adds $\log(r/m)$ modulo $\log q$,
+so the weighted law is preserved.
+
+Finally $m_2=q a^2$, $m_3=q(q+1)a^3/2$ and
+$P_\nu=\frac16\log((q+1)^2/(4q))$.
+For $m=3$ the range of lag ratios includes $2+\sqrt3$.
+Equation~\eqref{upper} proves optimality.
+\end{proof}
+
+\next{24}{How wide must the interval be?}
+Set $r=2+\sqrt3$ throughout this page. Call the ratio of the
+largest to the smallest supported speed the width $W$.
+We distinguish three classes at $\eps=o(h^2)$.
+
+\paragraph{Any clock.}
+For $W<(r+4)/(r+3)=1.14854\ldots$ the cost is $\Theta(h)$.
+Indeed choose $v$ with
+\[
+          (r+3)/(2r)<v X<(r+4)/(2r)
+\]
+throughout the support. Then $3<rv X<4$ and
+$\ph{rvX}>r|vX-1|$. Apply Section 13.
+
+\paragraph{Equal pieces as in \eqref{pieces}.}
+If $W\le4/3$, the only possible counts are three and four
+since $r/W\le N\le rW$. On a log circle of length
+$\log(4/3)$ both choices add $\log(r/3)$.
+This rotation is irrational. A rational ratio of these logs
+would make a positive integer power of $r$ rational, impossible
+by conjugation $2+\sqrt3\mapsto2-\sqrt3$.
+An invariant probability on the circle is uniform since its
+nonconstant Fourier coefficients vanish. The length-weighted
+law must therefore occupy the whole circle, with no endpoint
+atoms. Thus $W=4/3$ and \eqref{band} is the unique such law
+up to scale.
+
+\paragraph{Finitely many rationally independent speeds.}
+A logarithmic guarantee here requires
+$W\ge(r-1)/2=1.36602\ldots$, strictly wider.
+Indeed Theorem~\ref{finite} requires a matrix $A$, and
+$(A^2-4A+I)z=0$ forces $A^2-4A+I=0$ by rational independence.
+Every diagonal entry is positive by the diagonal identities.
+Some row sums to at most three since the weighted mean is $r$.
+For its diagonal entry $d$ we have
+$r\le d+(3-d)W\le1+2W$. Equality in the width bound is
+attained by
+\[
+ A=\begin{pmatrix}1&2\\1&3\end{pmatrix},\qquad
+ z=(1,(r-1)/2)^\top,\qquad p=(1/r,1-1/r).
+\]
+Theorem~\ref{finite} gives the logarithmic order for this
+example. The sharp coefficient here remains open.
+
+\noindent
+For general fixed laws on the band, the companion paper
+\emph{How many speeds does a random clock need?}, Theorem 1,
+gives the sharp width $r/3$ for divergence at $\eps=k h^3$
+with fixed $k\ge0$. It allows unequal pieces.
+
+\next{25}{A curvature bound independent of hidden rates}
+A clock with a density must often be implemented on a grid.
+To compare the two experiments we need a second derivative
+bound. No bound on the fastest transition will be used.
+
+\begin{lemma}\label{curv}
+Write $L=hQ$, $P_t=e^{tL}$, $s=h\sigma$ as on page 7. Then
+\[
+ t^2\norm{L P_t f}^2\le 2(ts+1-\norm{P_t f}^2),\qquad
+ t^2\left|\frac{\dd^2}{\dd t^2}\rho(ht)\right|
+       \le 4ts+8(1-\rho(ht)^2).
+\]
+\end{lemma}
+\begin{proof}
+Start the reversed chain $L^*$ from either probability
+$\mu(1\pm f/2)$. At time $v$ its law is
+$\alpha^\pm_v=\mu(1\pm P_v f/2)$.
+Take any real $g$ of unit norm and put $G_v=P^*_{t-v}g$.
+For one choice of sign let $a,b$ be the opposite flows
+$\alpha_v(i)L^*_{ij},\alpha_v(j)L^*_{ji}$ on an unordered edge.
+Then
+\[
+ t\,\alpha'_t g=\int_0^t\sum_{i<j}(a-b)(G_v(j)-G_v(i))\dd v .
+\]
+Indeed $\alpha'_v G_v=\alpha'_t g$. Apply Cauchy--Schwarz
+jointly in time, edge and the equiprobable sign, multiplying
+the identity by the chosen sign before averaging.
+The factor with weight $a+b$ integrates the derivative of
+$\alpha_v G_v^2$ and averages to at most one.
+The other squared factor is bounded using
+$(a-b)^2/(a+b)\le (a-b)\log(a/b)/2$.
+
+Write $D(\alpha)=\sum_i\alpha_i\log(\alpha_i/\mu_i)$.
+Expanding the log ratio, the integrated instantaneous entropy
+averages to $ts+\E_\pm[D(\alpha_0)-D(\alpha_t)]$.
+The stationary part gives $ts$ because the averaged law is
+$\mu$. The remainder is the integrated negative derivative
+of $D$. For
+$J(x)=((1+x)\log(1+x)+(1-x)\log(1-x))/2$, the drop is
+\[
+ \E_\mu[J(1/2)-J(P_t f/2)]\le 1-\norm{P_t f}^2,
+\]
+since $J$ is even with $J'(x)=\at x\le1$ on $[0,1/2]$.
+The left side of the averaged flow identity is
+$t\ip g{L P_t f}/2$, proving the first estimate by duality.
+Apply it to both factors of
+$\ip{L^*P^*_{t/2}f}{L P_{t/2}f}$.
+Their underlying half-time squared norms are at least
+$\rho(ht)^2$ by contraction. This gives the second estimate.
+\end{proof}
+
+\next{26}{How many clock settings are needed?}
+In \eqref{band} take $m=3$ and mean one. Round $X$ to
+one of the two neighboring points $a j/(3n)$, $3n\le j\le4n$.
+If $X$ lies a fraction $v$ of the way across a cell, choose
+its right endpoint with probability $v$, the left otherwise.
+Let $S_n$ be the cost with this rounded law, including its
+own averaged target. Fix $3<r<4$, $\eps=k h^3$, $k>0$.
+Write $M=\log(1/h)$ and $A=h n^2$.
+
+\begin{theorem}\label{round}
+Uniformly in positive integers $n$, $S_n=O(A)$.
+If $A\to\infty$, put $B=\min(M,\log A)$. Then
+\[
+ \tfrac12 B-\tfrac12\log(1+B)-O(1)\le S_n\le\tfrac12 B+O(1).
+\]
+If $nh/\sqrt M\to\infty$, the difference from the continuous
+band cost tends to zero. In particular for $n=\lceil h^{-p}\rceil$,
+$p\ge0$, we have
+$S_n/M\to\min(1/2,(p-1/2)_+)$.
+\end{theorem}
+\begin{proof}
+For the lower bound assume $\sigma=O(1+B)$ by the upper
+construction below. Page 9 gives $u_t=O(h(1+\sigma))$
+on bounded times since all speeds are bounded away from zero.
+Writing $\widetilde X$ for the rounded speed, Taylor expansion
+with $\E[\widetilde X\mid X]=X$ gives
+\[
+ |\E F(\widetilde X)-\E F(X)|
+ \le \tfrac18(a/(3n))^2\sup_{[a,4a/3]}|F''|
+\]
+since $v(1-v)\le1/4$. Lemma~\ref{curv} at scaled times $X,rX$
+bounds this by $O(h(1+\sigma)/n^2)$ for both readings.
+The target has the same bound by ordinary differentiation.
+Thus Theorem~\ref{bandthm} applies with tolerance enlarged by
+this amount, giving $G=O(h+(1+B)/A)$ and the lower bound.
+For $nh/\sqrt M\to\infty$ the enlargement is $o(h^3)$.
+The direct upper fit has converging moments, proving the
+additive claim.
+
+Use the ring of Section 13 at speed $3n/a$, with an even
+number of sites of order $n$ and sufficiently large constant.
+All early mean positions are integers. At the later time
+$\ph{rj}+\ph{r(j+1)}\ge\ph r>0$ and every point has mass
+at least $c/n$ by the density lower bound. The variance
+estimate thus gives a positive gap bounded away from zero.
+The exact fit of Section 13 costs $O(hn^2)$ uniformly, since
+the ring enters the scaled equations only through bounded
+values and their determinant stays separated from zero.
+
+When $A\to\infty$ mix this ring with mass $h^2/A$ at cost
+$O(1)$ into the six-state fit as on page 18, resetting at
+$h^3$. The ring's positive gap raises the required slow secant by
+order $(h^2/A)/h^2=1/A$, giving order $h+1/A$ in total.
+The first divided value is $-m_1+O(h)$.
+Lemma~\ref{fit} proves the upper bound.
+\end{proof}
+
+\next{27}{Two finite comparisons}
+Take $h=10^{-24}$ and $\eps=2h^3$ throughout.
+Each row uses one hidden model for both clock-averaged readings.
+The table gives outward bounds at the stated designs. It does
+not compare the globally optimized schedules.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ratio & Clock & Bounds on $S_\nu$\\
+\midrule
+$2+\sqrt3$ & Deterministic, speed one & $<1.420\cdot10^{-20}$\\
+           & Uniform on $[0,2]$ & $(26.771664,27.418073)$\\
+           & Inverse square, mean one & $(26.958148,27.515305)$\\[2pt]
+$2\sqrt2$ & Two speeds, $p_1=2-\sqrt2$ & $(27.176921,27.493632)$\\
+          & Same speeds, $p_1=3/5$ & $<2.908\cdot10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lower certificates.}
+Put $u_-=(1-\av R(h)-\eps)/2$ and
+$L_+=(r(u_-+\eps)-(1-\av R(rh)-\eps)/2)/2$.
+For the uniform clock, monotonicity in \eqref{uniform} at
+$2\le r$ gives
+\[
+ (\E T_\Lambda)^2\le\E L_2(\Lambda)
+   \le \E u_\Lambda-\E u_{r\Lambda}/r\le 2 L_+/r.
+\]
+At $p=p_*$ the two grid losses satisfy
+$pL_2(\sqrt2)+(1-p)L_4(1)\le L_+$.
+Superadditivity gives $L_4(1)\ge2L_2(1)$.
+Cauchy--Schwarz yields
+\[
+ (\E T_\Lambda)^2\le
+ \left(\frac{p^2}{2(1-p)}+\frac{(1-p)^2}{p}\right)L_+ .
+\]
+For the inverse-square band \eqref{band} with $m=3$, group
+adjacent pairs to get $L_N(D)\ge\fl{N/2}L_2(D)$.
+Apply \eqref{pieces} and Cauchy--Schwarz to get
+\[
+ (\E T_\Lambda)^2\le r^{-2}\E[N^2/\fl{N/2}]L_+
+                     =(12-r)L_+/r^2,
+\]
+since $\E N=r$ and $N=3,4$. Use these bounds and $u_-$ in
+\eqref{phiineq}.
+
+\paragraph{Six-state fits.}
+In Section 6 set $\theta=h^{1/5}$, $d=(1-\theta)\eps$ and
+\[
+ g=\frac{r+1}{m_2}\left(m_3h/3+\frac{d}{r(r-1)h^2}\right),
+ \qquad
+ a=1+(m_2gh-m_3h^2/3+d/h)/m_1 .
+\]
+The verifier builds the physical generator and directly checks
+the two averages. Degree 32 of the exponential series uses
+exact clock moments for each term and the tail
+$e^z z^{33}/33!$ with $z\ge2t\|Q\|_\infty$.
+For the band we enclose the target by degree 12 with the
+same tail rule at $z=4t$. For the uniform clock
+$\av R(t)=(1+e^{-2t}(\sin(2t)-\cos(2t)))/(4t)$.
+
+\next{28}{Verifying small-cost exact fits}
+For the two small entries of Section 27 apply the mixture
+of Section 13. Write $a$ for the physical decay rate of the
+symmetric pair including the reset. In the following formulas
+$u=1,r$ indexes the two observations.
+\[
+ H_u(a)=\E e^{-auh\Lambda},\qquad
+ C_u=\E[e^{-h^3u\Lambda} C(u\Lambda)],\qquad
+ Y_u=(1-w)H_u(a)+wC_u .
+\]
+We want $Y_u=\av R(uh)$. The following choices specify the
+fast component and bound its allowed mass.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clock & Ring sites $n$ & Speed $v$ & Maximum mass $w_0$\\
+\midrule
+Deterministic & 1024 & 1 & $20h^2$\\
+Two speeds, $p_1=3/5$ & $2^{22}$ & 2 & $500h^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Existence inside a bracket.}
+For all $w\in[0,w_0]$ the first equality determines a unique
+$a(w)\in[.99,1.01]$ by strict monotonicity. Signs at the
+four corners suffice because the constraint is affine in $w$.
+The verifier encloses the initial second gap by bisection on
+$a(0)$ and bounds
+\[
+ \frac{d}{dw}Y_r(a(w),w)
+ =C_r-H_r(a)-\frac{H'_r(a)}{H'_1(a)}(C_1-H_1(a)).
+\]
+The initial gap is positive. Adding $w_0$ times the derivative
+upper bound makes it strictly negative. The intermediate value
+theorem gives an exact simultaneous fit and the entropy is
+at most $w_0 nv\log(2)/h$.
+
+\paragraph{Resolving the fast motion.}
+For the smaller ring the script sums the finite Fourier series
+of the square wave. For the larger it bounds the error in
+$C(t)$ relative to $1-4\ph{vt}$ by $4\sqrt{3vt/n}$
+using the variance from Section 13. The latter estimate
+is sufficient despite the very small tolerance because
+it brackets the exact equations before the existence argument.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify\_random\_clock.py} with mpmath,
+NumPy and SciPy. Keep assertions enabled. The certificates
+use 160 decimal digits of interval arithmetic. The additional
+matrix diagnostics use floating point and supplement the proofs.
+
+\next{29}{Scope and related work}
+\paragraph{What the observations contain.}
+Averaging over a known distribution of durations differs from
+choosing one unknown duration from an interval~\cite{shared}.
+In the latter case the optimizer may change the hidden chain
+with the chosen duration. In the present experiment the
+generator and readout must be shared. The two means contain
+no information about dependence between the clock draws at
+the two settings. Joint estimation errors could depend on it.
+
+\paragraph{Related observations.}
+Stroboscopic reconstruction can start from a full sampled
+transition matrix~\cite{bau}. Instruments with dead times
+can change the statistics of observed transitions~\cite{dead}.
+Here the instrument supplies averaged scalar correlations.
+The clock is independent of the dynamics and the target is
+averaged with the same law. A clock selected by the observed
+state would require a different model.
+
+\paragraph{Dependencies.}
+The six-state construction and the first two flips build on
+\cite{pair}. Section 9 transfers the geometric overlap across
+step lengths before averaging. The entropy accounting in
+Section 17 uses the reversal argument of~\cite{timing} and
+the intermediate-time estimate of~\cite{wide}. Their relevant
+forms are derived here.
+
+\paragraph{Open questions.}
+For a general matrix in \eqref{matrix} the sharp coefficient
+and constant remain open beyond the cases on page 10.
+Other open problems include sharp widths at general ratios,
+the additive transition for rounded
+clocks, rationally dependent speed lists, unbounded multipliers
+and estimates based on finite trajectories.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{pair} Companion paper, \textit{Choosing two lags for
+a binary clock}, Sections 1--13.
+\bibitem{timing} Companion paper, \textit{How precisely must two
+lags be aligned?} Sections 3--13.
+\bibitem{wide} Companion paper, \textit{How far apart should two
+measurements be?} Sections 8--10.
+\bibitem{shared} Companion paper, \textit{Two autocorrelations
+on a shared clock}, Sections 1--8.
+\bibitem{mix} M. G. Pavlides and J. A. Wellner, Nonparametric
+estimation of multivariate scale mixtures of uniform densities,
+\href{https://doi.org/10.1016/j.jmva.2012.01.001}{J. Multivar. Anal. 107 (2012)}.
+\bibitem{bau} M. T. Bauer, U. Seifert and J. van der Meer,
+Stroboscopic measurements in Markov networks,
+\href{https://arxiv.org/abs/2412.15642}{arXiv:2412.15642}.
+\bibitem{dead} A. M. Maier, E. Kunz and U. Seifert, Thermodynamic
+inference with instruments subject to dead times,
+\href{https://arxiv.org/abs/2612.12007}{arXiv:2612.12007}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Optimal entropy production near an exponential autocorrelation},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace ENTROPY PREFACTORS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 16 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\cost}{\Sigma_*}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\ma}{\mathcal A}
+\newcommand{\en}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH NOTE \enspace / \enspace 16 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Optimal entropy production near an\\[2pt]
+exponential autocorrelation\par}
+\vspace{3mm}
+\noindent
+For a fixed positive first correlation we determine the leading entropy
+production required by a small violation of two-lag log convexity and one
+absolute moment. The coefficient is a variational problem independent of the
+small gap. We prove uniformity in the moment, including a concentration
+regime in which a rare population carries the driving. In the sign case
+an electrical network calculation gives a scalar formula under a
+nonconcentration assumption. A six-state family proves that removing
+this assumption can strictly reduce the cost.
+
+\head{1\quad An inverse problem with one extra moment}
+Use the sampling lag as time unit. Consider stationary finite irreducible
+continuous-time Markov chains with time-independent rates $Q_{ij}$,
+stationary law $\mu$ and time-reversal-even states. Write $P_t=e^{tQ}$,
+$P=P_1$, and use the real stationary inner product. We minimize
+\[
+ \Sigma=\sum_{i\ne j}\mu_i Q_{ij}\log\frac{\mu_iQ_{ij}}{\mu_j Q_{ji}},
+\]
+the entropy production in one interval in units of $k_B$. Finite cost
+requires bidirectional edges, and zero forward flux contributes zero.
+For fixed $0<r<1$ and $q>2$ impose
+\[
+ \EE f=0,\quad \EE f^2=1,\quad \EE|f|^q=M\ge1,\quad
+ \ip f{Pf}=r,\qquad \ip f{P^2 f}=r^2-d,\qquad d>0.
+\]
+Denote the infimum by $\Sigma_q(r,d,M)$. Put
+$p=q/(q-2)$ and $\gamma=p-1=2/(q-2)$.
+
+\begin{theorem}\label{thm:main}
+There is a positive, continuous, nonincreasing convex function
+$\mc_{q,r}$ on $[0,\infty)$ and a positive constant $\ma_{q,r}$ such that
+\begin{align}
+ \Sigma_q(r,d,M)&=d\,\mc_{q,r}\big((M-1)/d\big)(1+o(1)),\label{eq:main}\\
+ \mc_{q,r}(t)&\sim\ma_{q,r}t^{-\gamma}\qquad(t\to\infty).
+ \label{eq:tail}
+\end{align}
+The relative error in \eqref{eq:main} tends to zero as $d\downarrow0$
+uniformly in $M\ge1$. Requiring the full stationary readout law to be time
+reversible leaves these asymptotics unchanged.
+\end{theorem}
+
+For $M=1$ the centered unit probe must be a balanced sign. For any fixed
+$M>1$ the leading cost is $\ma_{q,r}d^p/(M-1)^\gamma$.
+The transition between these regimes depends on the ratio $(M-1)/d$.
+An earlier order estimate~\cite{moment} did not identify the limiting
+coefficient. Here we give exact variational representations. Their numerical
+evaluation over all networks remains open in general.
+
+\paragraph{Why the order of limits matters.}
+At $q=4$, changing $M$ from one to a fixed value above one changes
+the leading power of $d$ from one to two. Theorem~\ref{thm:main}
+includes intermediate paths such as $M=1+3d$, along which the leading
+coefficient is $\mc_{4,r}(3)$. Section 10 also proves a separation within
+the sign problem. Even with only six states it can be less costly to
+concentrate the entropy on rare states than to distribute it over
+states of nonvanishing probability.
+
+\newpage
+\head{2\quad Two variational formulas}
+In the auxiliary problems allow any real vector $x$ on any finite network,
+without centering or normalization. We may use any positive finite stationary
+measure $\mu$ and allow disjoint unions. Integrals, inner products, norms and
+$\Sigma$ use this same measure without division by its mass. Define
+\begin{align}
+ D_r(x)&=2r\ip x{Px}-\ip x{P^2x}-r^2\norm x_2^2
+ =-\ip{(P^*-rI)x}{(P-rI)x},\label{eq:D}\\
+ \V_b(x)&=\int\left(|x|^q-\frac q2 b^{q-2} x^2+
+                  (\tfrac q2-1)b^q\right)\dd\mu,\quad b>0.
+\end{align}
+The integrand is nonnegative by convexity as a function of $x^2$.
+Take the following infima only over $D_r(x)>0$ and finite $\Sigma$.
+\begin{equation}
+ \boxed{\displaystyle
+ \mc_{q,r}(t)=\inf_{\V_1(x)\le tD_r(x)}
+       \frac{\Sigma}{D_r(x)},\qquad
+ \ma_{q,r}=\inf\frac{\Sigma\,\norm x_q^{2p}}{D_r(x)^p}.}
+ \label{eq:variational}
+\end{equation}
+Both quotients are unchanged by rescaling the measure. The second is also
+unchanged by rescaling the probe. In the original problem
+$D_r(f)=d$ and $\V_1(f)=M-1$, giving the exact lower estimate
+$\Sigma_q\ge d\mc_{q,r}((M-1)/d)$.
+
+\paragraph{Basic estimates.}
+Set $S=(P+P^*)/2$, $W=(P-P^*)/2$. Then
+\begin{equation}
+ D_r(x)=\norm{Wx}_2^2-\norm{(S-rI)x}_2^2 .
+ \label{eq:symmetric}
+\end{equation}
+We use the following estimates, also for finite measures.
+\begin{equation}
+ \norm{Wx}_2\le C\sqrt\Sigma\,\norm x_\infty,\qquad
+ \norm{Wx}_2\le C_q\Sigma^{1/(2p)}\norm x_q .
+ \label{eq:endpoint}
+\end{equation}
+The first follows by conditional Pinsker and path reversal as in
+\cite{rp,moment}. The second follows by splitting at
+$|x|=\norm x_q\Sigma^{-1/q}$ and using $L^2$ contraction above this threshold.
+The zero-cost case is immediate. For $D_r>0$ these show $\ma_{q,r}>0$.
+Splitting at $|x|=2$ and using that the integrand of $\V_1$ controls
+$|x|^q$ on the tail gives
+\[
+ D_r(x)\le C_q\big(\Sigma+\Sigma^{1/p}\V_1(x)^{2/q}\big).
+\]
+Consequently $\mc_{q,r}(t)\gtrsim_q (1+t)^{-\gamma}$.
+Both infima are finite. For instance a square with binary probe and
+correlation $e^{-at}\cos(\omega t)$ can have first correlation $r$
+and positive gap by choosing $\omega$ sufficiently small and
+$a=\log(\cos\omega/r)>\omega$.
+
+\newpage
+\head{3\quad Mixing networks at the tangent}
+For brevity write $\mc=\mc_{q,r}$ and $\ma=\ma_{q,r}$.
+Additivity of $\Sigma,D_r,\V_1$ under disjoint union proves convexity of
+$\mc$, using mixture weights proportional to the two contributions to $D_r$.
+Monotonicity is immediate, so continuity holds in the interior.
+
+\paragraph{Continuity at zero.}
+Normalize $D_r=1$ by rescaling the measure and take trials with bounded
+$\Sigma$ and $\V_1\to0$. Replacing $x$ by its sign, choosing either value
+at zero, changes it by $o(1)$ in $L^2$ since
+$(|x|-1)^2$ is bounded by a constant times the integrand of $\V_1$.
+The two norms in \eqref{eq:symmetric} stay bounded by Section 2.
+Hence the sign has $D_r=1+o(1)$ and proves right continuity.
+In particular $\mc(0)$ is independent of $q$.
+
+\paragraph{Restoring the exact data.}
+Suppose $d\downarrow0$ and $t=(M-1)/d\to t_0<\infty$.
+Take a fixed trial with $\V_1/D_r<t_0$ when $t_0>0$ and with
+$\V_1=0$ otherwise. Normalize its measure to mass one and write
+$m_j=\EE|x|^j$, $a_i=\ip x{P^i x}$. Four equally weighted copies
+using both signs of the probe and both time directions make it centered
+with a readout-preserving permutation conjugating the chain to its reverse.
+These operations preserve all the displayed quantities.
+
+Give this trial a stationary share $w$. Use symmetric telegraph pairs
+for the remaining mass, all with first multiplier $v$ and with total
+contribution $1-wm_2$ to the variance. Before connecting components,
+the two correlations are $wa_i+(1-wm_2)v^i$ for $i=1,2$.
+At $w=0,v=r$ the Jacobian determinant in $(w,v)$ equals $D_r(x)>0$.
+To connect, add resets to the entire stationary law at rate $\eta=d^2$.
+Every vector centered on the union now propagates with an additional
+factor $e^{-\eta t}$. The implicit function theorem for
+\[
+ e^{-i\eta}\big(wa_i+(1-wm_2)v^i\big),\qquad i=1,2
+\]
+with $i$ the integer lag index gives $w=d/D_r(x)+O(d^2)$, $v=r+O(d)$
+for exact matching.
+
+The least total $q$-moment at these weights is
+\[
+ wm_q+(1-w)\left(\frac{1-wm_2}{1-w}\right)^{q/2}
+ =1+w\V_1(x)+O(w^2).
+\]
+It equals one identically for sign trials. Larger moments are obtained
+by using a fraction of the background for the same variance and giving
+the rest zero readout. Resets preserve the reversing permutation and only
+reduce the cost relative to $w\Sigma$, by addition of balanced fluxes.
+Taking infima and using continuity proves \eqref{eq:main} for bounded $t$.
+
+More explicitly, for a desired background second moment $m$ and
+background absolute moment $M_b\ge m^{q/2}$, use the fraction
+$(m^{q/2}/M_b)^\gamma$ for an equal-probability sign readout of the
+appropriate amplitude. A symmetric two-state chain with rate
+$-\log(v)/2$ in both directions realizes the multiplier $v$. Any
+unused mass may be put on a zero-readout state. A positive global
+reset makes even these disconnected building blocks irreducible.
+
+\newpage
+\head{4\quad Large moment budgets}
+First, rescale a fixed trial in \eqref{eq:variational} to $\lambda x$.
+As $\lambda\to\infty$,
+$\V_1(\lambda x)/D_r(\lambda x)\sim
+\lambda^{q-2}\norm x_q^q/D_r(x)$.
+Choosing the large solution for this ratio to be $t$ gives
+$\limsup t^\gamma\mc(t)\le\ma$.
+
+\paragraph{An upper construction with exact moments.}
+Let $d\downarrow0$ and $(M-1)/d\to\infty$.
+Take any fixed trial for $\ma$, symmetrized as in Section 3,
+with probability mass one and $m_2=1$. Give it variance share
+$w=d/D_r(x)+O(d^2)$ using the same equations and reset rate as in
+Section 3. Its stationary share $b$ can now differ from $w$.
+Multiply the two readouts by $\sqrt{w/b}$ and $\sqrt{(1-w)/(1-b)}$,
+respectively. The data are independent of $b$. To prescribe the moment,
+solve
+\[
+ M=m_q\,w^{q/2} b^{1-q/2}
+     +(1-w)^{q/2}(1-b)^{1-q/2},\qquad 0<b\le w .
+\]
+At $b=w$ the right side is $1+O(w)$ and at zero it diverges.
+Uniformly on this interval the second term is $1+O(w)$. Thus
+$b\sim m_q^\gamma w^p/(M-1)^\gamma$.
+The cost is at most $b\Sigma$. This proves the required upper bound
+with coefficient $\ma$ for the original problem.
+
+\paragraph{Why a lower bound needs more work.}
+The auxiliary quotient defining $\ma$ alone gives a denominator $M^\gamma$
+in place of $(M-1)^\gamma$. The difference is unbounded in relative terms
+as $M\downarrow1$. The next two sections remove the unit background
+contribution even when the stationary masses, dimension and rate scales
+are unrestricted.
+
+Take asymptotically minimizing trials for $\mc(t)$ with $t\to\infty$.
+Rescale their measures so that $\Sigma=1$. Then
+$D_r(x)\asymp t^\gamma$ by Sections 2 and 4.
+Put $b=(tD_r(x))^{-1/q}$, $X=bx$. We have
+\begin{equation}
+ b\to0,\quad \V_b(X)\le1,\qquad
+ D_r(X)=\left(\frac{D_r(x)}{t^\gamma}\right)^{1/p}\asymp1 .
+ \label{eq:rescale}
+\end{equation}
+Here and below each trial is finite. Its total mass need not be bounded.
+We will build an enlarged trial with entropy still one, $q$-moment integral
+at most $1+o(1)$ and the same $D_r$ up to $o(1)$.
+
+\newpage
+\head{5\quad Separating amplitudes on the observation time scale}
+Write $-Q=H+B$, $H=H^*\ge0$, $B^*=-B$.
+Let $c_{ij}$ and $j_{ij}$ be half the sum and half the difference of
+the stationary fluxes $\mu_i Q_{ij},\mu_j Q_{ji}$. Thus
+$\sum_j j_{ij}=0$, $\en(v)=\ip v{Hv}=\sum_{i<j}c_{ij}(v_i-v_j)^2$
+and
+\begin{equation}
+ 4\sum_{i<j}j_{ij}^2/c_{ij}\le\Sigma,\qquad
+ |\ip v{Bu}|\le\sqrt{\Sigma\en(v)}\,\norm u_\infty .
+ \label{eq:current}
+\end{equation}
+Sum only over edges. For the second bound subtract a gradient in the
+current pairing to use $(v_j-v_i)(u_i+u_j)$, then use Cauchy--Schwarz.
+
+Let $R_s=e^{-sH}$. The proof of \eqref{eq:endpoint} applies equally to
+$P_s-R_s$ and $P_s^*-R_s$ for $0\le s\le1$.
+Indeed the path relative entropy with respect to the reversible rates of
+$-H$ is at most $s\Sigma$ in either direction. The holding rates coincide
+and the reverse-average rates give this estimate by convexity of $-\log$.
+Equivalently use \eqref{eq:current} and Duhamel for the bounded part.
+Since $\V_b(X)\le1$, the part $|X|>2b$ has bounded $q$-moment integral.
+The remainder is uniformly bounded by $2b$. Section 2 and
+\eqref{eq:symmetric} thus give $\norm{(R_1-rI)X}_2=O(1)$.
+Set $a=-\log r$. By spectral calculus and the preceding comparison,
+\begin{equation}
+ \sup_{0\le s\le1}\norm{(P_s-e^{-as}I)X}_2=O_r(1)
+ \label{eq:relative}
+\end{equation}
+and likewise for $P_s^*$ and $R_s$. The scalar ratio
+$|e^{-su}-e^{-sa}|/|e^{-u}-e^{-a}|$ is uniformly bounded for $u\ge0$
+by factoring at $a$ and treating large $u$ separately.
+
+\paragraph{Choosing a cutoff.}
+Pick $\eta$ between $b^{2/3}$ and $b^{1/3}$ and split
+$X=X_l+X_h$ at $|X|=\eta$, with equality in the lower part.
+One can arrange $\eta^{q-2}\norm{X_h}_2^2=o(1)$.
+Indeed the integral against $\dd\eta/\eta$ over this interval is bounded
+by $\int_{|X|>2b}|X|^q\dd\mu/(q-2)$ for small $b$, while the logarithmic
+length diverges. Moreover $\norm{X_h}_q^q\le1+o(1)$ since $b/\eta\to0$.
+
+Let $l=\int_0^1 e^{as}R_s X_l\dd s$ and $u=(H-aI)l=X_l-e^a R_1X_l$.
+Both $l-X_l$ and $u$ are $O_r(\eta)$ in supremum norm and
+$O_r(1+\norm{X_h}_2)$ in $L^2$ by \eqref{eq:relative}. Hence both
+tend to zero in $L^q$. In particular $v=X-l$ satisfies
+$\norm v_q^q\le1+o(1)$, but $\norm u_2$ may be large.
+
+The distinction matters for the two-lag functional. Simply removing $l$
+could change its value at leading order. Instead we remove $l$ and
+restore its symmetric generator residual with balanced edges. For the
+error in propagation we will need only the bound \eqref{eq:relative},
+not a uniform bound on $\norm X_2$.
+
+\newpage
+\head{6\quad Reversible leaves preserve both sampled residuals}
+At each vertex with $u_i\ne0$ append a leaf with readout $y_i$, outward
+rate $\delta_i$ from the original vertex, and mass $m_i$ given by
+\begin{equation}
+ y_i=-\operatorname{sign}(u_i)(2|v_i|+|u_i|/\rho),\qquad
+ \delta_i=\frac{u_i}{v_i-y_i},\qquad
+ m_i=\frac{-\mu_i u_i}{a y_i}.
+ \label{eq:leaf}
+\end{equation}
+Choose $\rho\downarrow0$ slowly enough that
+$\rho^{1-q}\norm u_q^q\to0$. Balance the edge by taking the return
+rate $\mu_i\delta_i/m_i=a y_i/(y_i-v_i)$.
+The new rates are positive, the outward rate is at most $\rho$ and
+the return rate at most $2a$. These leaves add no entropy.
+By H\"older,
+\[
+ \sum_i m_i |y_i|^q\le C_{a,q}
+ \big(\norm u_q\norm v_q^{q-1}+\rho^{1-q}\norm u_q^q\big)=o(1).
+\]
+Write $A=H+B$, $A'$ for the enlarged negative generator, $\iota$ for
+extension by zero, and $v'=(v,y)$. The two vertex equations give
+\[
+ (A'-aI)v'=\iota\big((A-aI)X-Bl\big),\qquad
+ \norm{A'\iota-\iota A}_{2\to2}\le\sqrt{\rho^2+2a\rho}.
+\]
+For the norm bound square the two edge contributions in the weighted
+inner product. The adjoint has the same identities with $B$ replaced by
+$-B$. They control sampled data without multiplying a small coupling by
+the possibly diverging norm of $X$.
+
+Indeed set $Z_s=(P_s-e^{-as}I)X$ and
+$E_s=(e^{-sA'}-e^{-as}I)v'-\iota Z_s$. Differentiation gives
+\[
+ E'_s=-A'E_s-(A'\iota-\iota A)Z_s+e^{-as}\iota Bl,\qquad E_0=0.
+\]
+In the integral solution the middle term contributes $O_r(\sqrt\rho)$
+at $s=1$ by \eqref{eq:relative}. Pair the last term with any unit test vector
+propagated by the enlarged adjoint. By \eqref{eq:current} its contribution
+is at most $\norm l_\infty/\sqrt2$, since the integral of the adjoint
+Dirichlet energy is at most $1/2$ and removing leaf terms reduces energy.
+Both errors tend to zero, also for the reversed dynamics.
+
+The two factors in \eqref{eq:D} are bounded by \eqref{eq:relative}.
+Consequently $D'_r(v')=D_r(X)+o(1)$. Inserting this trial into
+\eqref{eq:variational} yields
+$\ma\le (1+o(1))/D_r(X)^p=(1+o(1))t^\gamma/D_r(x)$.
+This proves \eqref{eq:tail}. Together with Sections 3--4 it proves
+\eqref{eq:main} along every sequence, giving the asserted uniformity.
+\hfill$\square$
+
+\paragraph{Scope of the construction.}
+The extra states belong to an auxiliary variational trial. Its stationary
+mass is not fixed. Their role is to cancel a large generator residual while
+consuming a vanishing share of the high moment. The original physical
+realizations in Sections 3--4 are normalized probability models.
+
+\newpage
+\head{7\quad Sign probes and a nonconcentration hypothesis}
+For $M=1$, the unrestricted leading coefficient is $\mc(0)$.
+We now evaluate the corresponding optimum for a restricted class of
+\emph{sequences}. Return to probability measures, balanced signs and
+the data $r,r^2-d$ with $r$ fixed, $d\downarrow0$. Define the nonnegative
+local rates of path relative entropy in the two directions by
+\[
+ h_i^+=\sum_{j\ne i} Q_{ij}\log(Q_{ij}/Q^*_{ij}),\qquad
+ h_i^-=\sum_{j\ne i} Q^*_{ij}\log(Q^*_{ij}/Q_{ij}) .
+\]
+Here $Q^*$ is the stationary reverse generator. The exit rates agree at
+each state, so the two sums are nonnegative and each has mean $\Sigma$.
+Our condition is uniform integrability of
+\begin{equation}
+ \frac{h^++h^-}{2\Sigma}\qquad\text{under the respective stationary laws.}
+ \label{eq:UI}
+\end{equation}
+Equivalently, every sequence of sets of vanishing stationary probability
+carries a vanishing fraction of entropy production, with both endpoints of
+each edge counted equally. A uniform positive minimum state mass suffices.
+There is no restriction on the largest transition rate.
+
+\begin{theorem}\label{thm:diffuse}
+Put $a=-\log r$ and define, using the continuous value at $b=a$,
+\begin{equation}
+ \psi_a(b)=\int_0^1 e^{-(1-t)b-ta}\dd t
+          =\frac{e^{-a}-e^{-b}}{b-a},\qquad
+ K(a)=\max_{b>0}\frac{ab}{a+b}\psi_a(b)^2 .
+ \label{eq:K}
+\end{equation}
+The infimum of $\liminf\Sigma/d$ over sequences satisfying
+\eqref{eq:UI} is exactly $1/K(a)$. A four-state family attains this
+limit with a time-reversible readout. The maximizing $b$ is unique.
+The global minimum of $1/K(a)$ over $a>0$ is $4e$, only at $a=1/2$.
+\end{theorem}
+
+\paragraph{The four-state family.}
+On uniform signs $(f,g)$ switch $f$ at rate $(a'+\omega fg)/2$
+and $g$ at rate $(b-\omega fg)/2$. The generator on this basis is
+$\left(\begin{smallmatrix}-a'&\omega\\-\omega&-b\end{smallmatrix}\right)$.
+At $\omega=0,a'=a$ the first correlation has derivative $-r$ in $a'$.
+It is even in $\omega$, so adjust $a'=a+O(\omega^2)$ to keep $r$ exact.
+The opposite off-diagonal entries of the propagator have magnitude
+$\omega\psi_a(b)+O(\omega^3)$ for $\omega>0$ by differentiation.
+Consequently
+\[
+ d=\omega^2\psi_a(b)^2+O(\omega^4),\quad
+ \Sigma=\omega[\at(\omega/a')+\at(\omega/b)]
+       =\omega^2(1/a+1/b)+O(\omega^4).
+\]
+All sufficiently small gaps occur by continuity. Reflection of $g$
+preserves the readout and conjugates the two time directions.
+
+\newpage
+\head{8\quad Controlling rare states and fast rates}
+For the lower bound it suffices to consider $\Sigma=O(d)\to0$.
+We give details because simply expanding the matrix exponential in the
+antisymmetric part is not uniform in the rates or the dimension.
+All estimates below are along a sequence satisfying \eqref{eq:UI}.
+
+\paragraph{Two consequences of uniform integrability.}
+First, $(Wf)^2/\Sigma$ is uniformly integrable.
+Conditional Pinsker applied to paths from state $i$ gives
+\[
+ |(Wf)_i|^2\le\tfrac12\int_0^1(P_s h^+)_i\dd s .
+\]
+The integrated operator preserves constants and the stationary law.
+It preserves uniform integrability by splitting $h^+/\Sigma$ into
+a bounded part and a tail of small $L^1$ norm.
+
+Second, for any uniformly bounded vectors $u$ with $\norm u_2=o(1)$,
+\begin{equation}
+ |\ip v{Bu}|\le o(\sqrt\Sigma)\,\sqrt{\en(v)}
+ \label{eq:rare}
+\end{equation}
+uniformly in $v$. Indeed by the current pairing in Section 5 the squared
+factor before the energy is bounded by
+$\sum_{i<j}(j_{ij}^2/c_{ij})(u_i+u_j)^2$.
+It is $o(\Sigma)$ by \eqref{eq:UI} since
+$\sum_j j_{ij}^2/c_{ij}\le\mu_i(h_i^++h_i^-)/4$.
+This also applies to families uniform in a bounded time parameter.
+
+\paragraph{A first-order response without a rate cutoff.}
+The bounded form of the comparison in Section 5 gives
+$\norm{(P_t-R_t)f}_2=O(\sqrt\Sigma)$, uniformly for $0\le t\le1$,
+and likewise for the adjoint.
+By \eqref{eq:symmetric} and the sign bound \eqref{eq:endpoint},
+$\norm{(R_1-rI)f}_2=O(\sqrt\Sigma)$.
+The scalar argument for \eqref{eq:relative} now gives
+$\norm{P_t f-e^{-at}f}_2=O_r(\sqrt\Sigma)$ in both directions.
+
+Define $x_0=R_1 f/r$ and $x=\max(-1,\min(1,x_0))$ pointwise.
+In the two Duhamel expansions around $R_t$, replace $P_t f$ and
+$P_t^* f$ inside the integrals by $e^{-at}x$.
+The replacements are uniformly bounded and their errors vanish in $L^2$.
+Use \eqref{eq:rare} with $v=R_{1-t}w$ and
+$2\int_0^1\en(R_{1-t}w)\dd t\le\norm w_2^2$.
+Taking the difference and dividing by two yields
+\begin{equation}
+ Wf=-\psi_a(H)Bx+o_{L^2}(\sqrt\Sigma).
+ \label{eq:response}
+\end{equation}
+The clamped vector makes the next argument possible even when
+$\norm{Hf}_2$ is unbounded.
+
+\newpage
+\head{9\quad Two ways of measuring the same current}
+For a fixed $K_0<\infty$ take $\norm w_2\le1$, $\norm w_\infty\le K_0$
+and put $g=\psi_a(H)w$. Then $\norm g_\infty$, $\norm{Hg}_2$ and
+$\en(g)$ are bounded by the integral and scalar formulas.
+We have $\norm{x_0-f}_2+\norm{(H-aI)x_0}_2=O_r(\sqrt\Sigma)$,
+by boundedness of $(b-a)e^{-b}/(e^{-b}-r)$ with the singularity removed.
+Writing $e_0=x_0-x$, the monotone one-Lipschitz clipping residual satisfies
+\[
+ \en(e_0)\le\ip{e_0}{Hx_0}=o(1).
+\]
+Also $\en(x)$ is bounded. Since $\en(xg^2)$ is bounded by the edge product
+rule, we obtain
+$\ip{Hx}{xg^2}=a\norm g_2^2+o(1)$.
+Here $x^2\to1$ in $L^2$, using $f^2=1$ and $|x|\le1$.
+
+On each oriented edge use $\Delta x=x_j-x_i$, $\bar x=(x_i+x_j)/2$,
+and similarly for $g$. Give edge vectors the squared norm
+$\sum_{i<j}c_{ij}|\cdot|^2$. Consider
+$U=\bar g\,\Delta x$ and $V=\bar x\,\Delta g$.
+They sum to the gradient of $xg$, so any $\lambda U-(1-\lambda)V$
+has the same pairing with the divergence-free current. In particular
+\[
+ |\ip g{Bx}|^2\le\Sigma\norm{\lambda U-(1-\lambda)V}_c^2 .
+\]
+Indeed the current pairing is twice the edge sum against $U$ up to sign.
+This change by a gradient is the electrical network step of the proof~\cite{net}.
+
+The mixed term has a useful sign,
+\[
+ 4\ip U V_c=\ip{x^2}{H(g^2)}
+ =\ip{x^2-1}{2gHg-\Gamma_g}\ge-o(1),
+ \qquad
+ (\Gamma_g)_i=\mu_i^{-1}\sum_j c_{ij}(g_i-g_j)^2\ge0 .
+\]
+Also $\norm V_c^2\le\en(g)$ and
+\[
+ \ip{Hx}{xg^2}=
+ \norm U_c^2+2\ip U V_c+
+ \tfrac14\sum_{i<j}c_{ij}|\Delta x|^2|\Delta g|^2 .
+\]
+Thus minimizing over $0\le\lambda\le1$ gives, for $g\ne0$,
+\begin{equation}
+ |\ip g{Bx}|^2\le\Sigma\left[
+ \frac{a\norm g_2^2\en(g)}{a\norm g_2^2+\en(g)}+o(1)\right].
+ \label{eq:parallel}
+\end{equation}
+The error is uniform for each fixed $K_0$. The harmonic combination is
+the same as that of two conductances in series.
+
+\newpage
+\head{10\quad The scalar maximum and a strict separation}
+The function $F_a(b)=1/\psi_a(b)^2$ is strictly convex.
+It is $e^{2a}$ times the square of the positive strictly convex function
+$x/(1-e^{-x})$ at $x=b-a$. To see convexity, write the latter as
+$x/2+(x/2)\coth(x/2)$ and use $t\coth t>1$ for $t\ne0$ in the
+second derivative, with the limit at zero.
+For $g\ne0$ put $b=\en(g)/\norm g_2^2$. Jensen on the spectral
+measure of $g$ gives
+\[
+ 1\ge\norm w_2^2=\ip g{F_a(H)g}\ge \norm g_2^2 F_a(b).
+\]
+Thus the bracket in \eqref{eq:parallel} is at most $K(a)+o(1)$.
+By \eqref{eq:response}, $|\ip w{Wf}|/\sqrt\Sigma\le\sqrt{K(a)}+o(1)$
+for all the bounded tests of Section 9. Truncate $Wf/\sqrt\Sigma$
+at height $T$ and divide the truncation by its $L^2$ norm.
+Along a subsequence with positive limiting norm of $Wf/\sqrt\Sigma$,
+these normalized tests are uniformly bounded at fixed large $T$,
+by uniform integrability from Section 8. Send $T$ to infinity after
+taking the subsequence limit. This gives
+$\limsup d/\Sigma\le\limsup\norm{Wf}_2^2/\Sigma\le K(a)$.
+
+The ratio $[ab/(a+b)]/F_a(b)$ vanishes at both endpoints.
+At its maximum, subtracting that value times $F_a$ from the numerator
+gives a strictly concave function with maximum zero. This proves uniqueness.
+Finally, with $x=ta+(1-t)b$,
+\[
+ \psi_a(b)^2\le\frac1{2e}\left(\int_0^1x^{-1/2}\dd t\right)^2
+ \le\frac1{2e}\int_0^1x^{-1}\dd t
+ \le\frac1{4e}(1/a+1/b).
+\]
+Equality requires $a=b=1/2$. This proves Theorem~\ref{thm:diffuse}.
+\hfill$\square$
+
+\paragraph{The unrestricted optimum can be strictly smaller.}
+For every $0<r\le e^{-4}$ we have
+\begin{equation}
+ \mc(0)<60<65<1/K(-\log r). \label{eq:separation}
+\end{equation}
+Indeed $K(a)\le\sup_{b>0} b/F_4(b)$ for $a\ge4$ by monotonicity of
+$\psi_a$ and $ab/(a+b)\le b$. The tangent to $F_4$ at $b=13/20$
+has slope greater than 65 and intercept greater than one.
+For the other side, use the square of Section 7 at
+$(a',b,\omega)=(3/2,1,4/5)$ as a trial in \eqref{eq:variational}.
+Its first correlation $r_1>0.14$, second $r_2<-0.0227$ and
+$\Sigma<1.355$. Thus $D_r=2rr_1-r_2-r^2>0.0227$.
+Section 3 realizes the improvement with one such square and one symmetric
+pair, since this square already has the required reversal symmetry.
+It spends its entropy on a population of order $d$.
+
+\newpage
+\head{11\quad Interpretation, checks and open problems}
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../figures/entropy_prefactor.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} Leading entropy cost divided by the gap
+for a sign probe, against $a=-\log r$. The four-state curve is optimal
+under \eqref{eq:UI}. The competing construction uses a rare driven square
+plus a reversible pair. Its curve is a feasible upper bound on the
+unrestricted coefficient.}
+
+\paragraph{Reading the separation.}
+A uniform state-count bound does not imply \eqref{eq:UI}. The competing
+six-state family has two more states than the first family but its active
+states have vanishing stationary mass. Conversely \eqref{eq:UI} can hold
+on growing networks if the entropy remains spread out.
+The endpoint sign inequality in~\cite{binary} gives the additional bound
+$\mc(0)\ge 2/(1-r^2)+\tau_r$, with $\tau_r>0$ explicit there.
+As $a\downarrow0$, $K(a)\sim a$ by testing $b=\sqrt a$ in \eqref{eq:K}
+and using $\psi_a\le1$. The two regimes then give the same leading
+equivalent $\mc(0)\sim 1/a$. Equality at a general fixed $r$ remains open.
+
+\paragraph{Variational scope.}
+The formulas in \eqref{eq:variational} require no small-gap limit inside
+the optimization. One can restrict to positive rational masses and
+rational stationary fluxes, with rational probe values. Indeed positive
+circulations are approximated by rational cycle weights. For $t>0$ first
+use left continuity to make the constraint strict. At $t=0$ keep the signs
+exact. This gives countable upper approximations, with no certified finite
+cutoff on the network size.
+
+\paragraph{Checks.}
+The accompanying script \texttt{verify\_entropy\_prefactor.py} checks both
+directions of the leaf construction, the electrical estimate, the square
+and dilution families, and the inequalities used in \eqref{eq:separation}.
+The variational arguments and asymptotics require the analytic proofs.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{moment} \emph{Two autocorrelations and one moment bound hidden dissipation},
+companion working paper (2026).
+\bibitem{rp} E. Rold\'an and J. M. R. Parrondo, Entropy production and Kullback--Leibler
+divergence between stationary trajectories of discrete systems,
+\href{https://arxiv.org/abs/1201.5613}{arXiv:1201.5613}.
+\bibitem{binary} \emph{Hidden dissipation and state count from two binary correlations},
+companion working paper (2026), Section 3.
+\bibitem{net} R. Lyons and Y. Peres, \href{https://doi.org/10.1017/9781316672815.003}
+{Probability on Trees and Networks}, Chapter 2, electrical current and energy.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

@@ -1,0 +1,953 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={How precisely must two lags be aligned?},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Time alignment and hidden dissipation}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\loss}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. Precision in value and in time}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge How precisely must two lags be aligned?\par}
+\vspace{3mm}
+\noindent{\large\itshape The time tolerance of a binary autocorrelation test\par}
+\vspace{5mm}
+\normalsize
+\noindent
+Two autocorrelations at lags $x$ and $4x$ can force arbitrarily
+large hidden dissipation. A fixed noninteger ratio can lose this
+entire guarantee. We determine the time scale separating these
+behaviors at the optimal first lag and the loss beyond it.
+The proof charges a change of clock speed only to selected paths.
+
+\section*{\normalfont\large\scshape 1\quad Precision in value and in time}
+A finite irreducible Markov jump process with time-independent
+rates $q_{ij}$ starts in its stationary distribution $\mu$.
+All microscopic states are even under time reversal.
+For a deterministic balanced sign $f=\pm1$, put
+\[
+ \rho(t)=\ip f{e^{tQ}f},\qquad R(t)=e^{-t}\cos t,\qquad
+ \sigma=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}} .
+\]
+Here $Q$ acts on column functions, $k_B=1$ and time is in decay
+units. Absent flows contribute zero and one-way edges cost
+infinity. Write $S(x,y;\eps)$ for the infimum of $\sigma$ when
+$|\rho(t)-R(t)|\le\eps$ at $t=x,y$. There is no uniform cap
+on hidden states or rates. All errors refer to population values.
+
+\begin{theorem}\label{main}
+Take $x=(\eps/2)^{1/3}$, $y=4x+\Delta$ and
+$M=\log(1/x)$. As $x\downarrow0$ with $\Delta=o(x)$,
+\[
+ S(x,y;\eps)=\frac12\log\frac{4}{5x}+O(1)
+ \quad\Longleftrightarrow\quad |\Delta|=O(x^3 M).
+\]
+For sufficiently small fixed $c>0$, the remainder is $o(1)$
+throughout $|\Delta|\le c x^3 M$. If
+$|\Delta|/(x^3 M)\to\infty$, the loss tends to infinity.
+The conclusions persist under a requirement that the entire
+stationary sign process be time reversible.
+\end{theorem}
+
+\noindent
+The aligned value is the unrestricted optimum through its
+constant term~\cite{pair}. The timing scale is
+$x^3 M=(\eps/6)\log(2/\eps)$. Section 15 also treats an uncertain second time. It gives the
+new first lag to use when the timing error is much larger than
+this scale.
+
+\next{2}{The size of the loss}
+Let $m\ge2$ be a fixed integer. Set $\eps=kx^3$ with $k$ in
+a fixed compact subinterval of $(0,\infty)$, and write
+\[
+ y=x(m+\eta),\qquad \lambda=\frac{|\eta|}{x^2 M},\qquad
+ g=(m+1)\left(\frac13+\frac{k}{m(m-1)}\right),\qquad
+ S_0=\frac12\log\frac{2}{gx}.
+\]
+The following loss function comes from optimizing over how
+much entropy to spend on a fast auxiliary process.
+\begin{equation}
+ \loss(b)=\sup_{z\ge0}\bigl\{\tfrac12\log(1+2bz)-z\bigr\}
+ =\begin{cases}
+ 0,&0\le b\le1,\\
+ (\log b-1+1/b)/2,& b>1.
+ \end{cases}
+ \label{loss}
+\end{equation}
+
+\begin{theorem}\label{envelope}
+Fix $0<\nu<1$. Uniformly for $|\eta|\le x^{1+\nu}$,
+there are constants $0<c<C<\infty$ depending only on $m,\nu$
+and the range of $k$ such that
+\begin{equation}
+ S_0-\loss(C\lambda)-o(1)
+ \ \le\ S(x,y;\eps)\ \le\
+ S_0-\loss(c\lambda)+o(1).
+ \label{bounds}
+\end{equation}
+In particular
+\[
+ S(x,y;\eps)=S_0-\tfrac12\log(1+\lambda)+O(1).
+\]
+The same bounds hold for reversible signs. At $m=4$, $k=2$,
+$\nu=1/2$ one can take $C=10^7$ and $c=1/20280$.
+For shifts toward the first lag one can take $c=1/14520$.
+\end{theorem}
+\noindent
+Thus a fixed interval of normalized shifts preserves the additive
+constant. A sufficiently large fixed shift in the same units
+strictly reduces it. The constants displayed here bracket the
+transition. Its exact profile remains open.
+
+\paragraph{Polynomial displacements.}
+For $|\eta|=x^{1+\alpha}$ with $0<\alpha<1$, the formula reads
+\[
+ S=\frac{\alpha}{2}\log(1/x)+\frac12\log\log(1/x)+O(1).
+\]
+Both the leading coefficient and the next logarithm are determined.
+
+\paragraph{Strategy.}
+Sections 3--6 identify which histories can carry an extra
+oscillation. Sections 7--10 control how much it can change a
+measurement. Sections 11--13 build matching competitors.
+Sections 15--16 optimize the worst-case guarantee when the
+second time lies in a prescribed interval.
+
+\next{3}{Working in units of the first lag}
+Use the stationary process on the time scale $t\mapsto xt$ and
+write $P_t=e^{t xQ}$, $Y_t=f(X_{xt})$. Let
+\[
+ F(t)=\Prb(Y_0\ne Y_t)=\frac{1-\rho(xt)}2,\quad
+ u=F(1),\quad s=x\sigma,\quad
+ L=\frac{mu-F(m)}2,\quad N=\binom m2 .
+\]
+The variable $D$ counts changes between consecutive labels on
+the unobserved unit grid from zero to $m$. Then
+$L=\E\lfloor D/2\rfloor$ by parity. In particular $\Prb(D\ge2)\le L$. We also have $L>0$ by irreducibility.
+For a lower bound we can assume $\sigma\le M$.
+
+\paragraph{A preliminary displacement estimate.}
+For $R_1(t)=\rho(xt)$ and $V=(1-R_1(t)^2)/2$,
+\begin{equation}
+ t|R_1'(t)|\le V+\sqrt{tsV}.
+ \label{rough}
+\end{equation}
+To see this, integrate $\ip a{xQb}$ over $0\le r\le t$, with
+$a=P_r^* f$, $b=P_{t-r}f$ and adjoint in $\mu$.
+Each integrated energy $\mathcal D(a)=-\ip a{xQa}$ or
+$\mathcal D(b)$ is at most $V$ by differentiating squared norms
+and projecting on $f$. Cauchy--Schwarz bounds the symmetric
+part by $V$. For $w_{ij}=\mu_i xq_{ij}$ the skew pairing is
+\[
+ \tfrac12\sum_{i<j}(w_{ij}-w_{ji})(a_i+a_j)(b_j-b_i).
+\]
+Its magnitude is at most $\sqrt{s\mathcal D(b)}$ by $|a_i|\le1$
+and $\sum_{i<j}(w_{ij}-w_{ji})^2/(w_{ij}+w_{ji})\le s/2$
+on present edges, proving \eqref{rough}.
+
+At $m+\eta$, $F=O(x)$. On the way to $m$, up to a first
+doubling of this value the derivative is $O(x\sqrt M)$ by
+\eqref{rough}, so no doubling occurs. Since $R(t)=1-t+t^3/3+O(t^4)$,
+\begin{equation}
+ u=x/2+O(x^3),\qquad L=O(x^3+x|\eta|\sqrt M)\le u^{2+\nu/2}
+ \label{coarse}
+\end{equation}
+for all sufficiently small $x$. We need the stronger estimate
+\begin{equation}
+ |F(m+\eta)-F(m)-\eta u|
+ \le C_1|\eta|\,J/M+o(x^3).
+ \label{linear}
+\end{equation}
+Here $J$ will be the excess above an entropy charge already
+forced by the integer grid. Constants in the proof are uniform
+in the number of states and the rates.
+
+\next{4}{The entropy already charged to the grid}
+Let $\ell_{a,b}$ denote the path log density ratio against
+stationary reversal on $[a,b]$ in scaled units. It is the sum of
+$\log(w_{ij}/w_{ji})$ over jumps, of mean $(b-a)s$. Put
+$\ell=\ell_{0,1}$, $Y=\{Y_0\ne Y_1\}$, and
+\[
+ T(t)=\E[e^{-\ell_{0,t}/2}\ind_{\{Y_0\ne Y_t\}}].
+\]
+We use the first-pair estimate of~\cite{pair}, with a proof for
+completeness.
+\begin{lemma}\label{over}
+$T(1)\le \sqrt{L/N}(1+O(\sqrt{uM}))$.
+\end{lemma}
+\begin{proof}
+Let $H_t=e^{tD_0}$, where $D_0$ has the diagonal of $xQ$ and
+off-diagonal $\sqrt{(xQ)_{ij}(xQ)^*_{ij}}$.
+The path expansion gives $\mu_i(H_t)_{ij}$ as the integrated
+geometric mean of the two path densities between $i,j$.
+Indeed, forward and reverse escape rates coincide and geometric
+averaging of jump densities replaces each jump rate by the
+geometric mean. Arithmetic averaging dominates it, so $H_t$
+is substochastic. Self-adjointness of $D_0$ gives a positive
+semidefinite semigroup.
+Entrywise $(H_t)_{ij}\le\sqrt{(P_t)_{ij}(P_t^*)_{ij}}$ and
+$\ip{\ind}{H_t\ind}\ge e^{-ts/2}$ by Jensen.
+
+Let $U,K$ be $P_1,H_1$ with cross-sign entries deleted.
+Then $K$ is still a positive semidefinite contraction.
+Write $a_i,b_i$ for the forward and reverse unit flip chances from
+$i$. Put $A=\sum\mu_i\sqrt{a_i b_i}\ge T(1)$ by Cauchy--Schwarz.
+For $j<l$ let $b_i^{(j)}$ be the chance given the state at time $j$
+that step $j$ is the first flip. Then $b^{(j)}\le b$,
+$\sum\mu_i(b_i-b_i^{(j)})\le L$. For $v=\sqrt{a b^{(j)}}$
+componentwise, $\|v\|^2_\mu\le\ip a b\le L$ by the first two
+steps and $\ip v\ind\ge A-\sqrt{uL}$.
+
+With $k'=l-j-1$, the first two flips occur at $j,l$ with
+probability
+\[
+ p_{jl}=\ip{b^{(j)}}{U^{k'}a}\ge\ip v{K^{k'}v}.
+\]
+Indeed, average each term with its transpose, take the geometric
+mean, and use $(K^{k'})_{ir}^2\le(U^{k'})_{ir}((U^*)^{k'})_{ir}$
+by path Cauchy--Schwarz. The spectral theorem gives
+$\|(I-K^{k'})\ind\|^2_\mu\le k'(u+s/2)$ since the removed mass
+is at most $u$. Cauchy--Schwarz in the form $K^{k'}$ gives
+\[
+ A\le\sqrt{p_{jl}}+\sqrt{uL}+\sqrt{Lk'(u+s/2)}.
+\]
+The events are disjoint and their total probability is at most $L$.
+Use the smallest probability and $s=O(uM)$.
+\end{proof}
+
+\next{5}{Excess entropy and exceptional histories}
+Set
+\[
+ B=\log(4Nu^2/L),\qquad J=s-uB+u/M .
+\]
+By \eqref{coarse}, $B\ge \nu M/3$ eventually. Jensen on $Y$
+and Lemma~\ref{over} give
+$u\exp(-s/(2u))\le T(1)$ since the mean log ratio on $Y^c$
+is nonnegative. Thus $B\le 4M$ eventually.
+
+\begin{lemma}\label{tail}
+We have $J\ge u/(2M)$. For every fixed $a>0$,
+\begin{align}
+ \E[\ell\,\ind_{Y^c,\ \ell>aM}]&\le (1+o(1))J, \label{no}\\
+ \E[|\ell|\,\ind_{Y,\ |\ell|>B+aM}]&\le C_a J . \label{yes}
+\end{align}
+\end{lemma}
+\begin{proof}
+Reversal preserves $Y$ and interchanges $\ell$ and $-\ell$.
+Conditional on $|\ell|=v$ and either label event, the means of
+$\ell$ and $e^{-\ell/2}$ are $v\tanh(v/2)$ and $1/\cosh(v/2)$.
+Consider
+\[
+ q(v)=v\tanh(v/2)-B-2+e^{B/2}/\cosh(v/2).
+\]
+For $v<B/2$ this is positive for large $M$. For $v\ge B/2$
+it is bounded below by $-O(B e^{-B/2})$ by comparison with
+\[
+ v-B-2+2(1-e^{-B/2})e^{(B-v)/2}-O(B e^{-B/2})
+\]
+and minimization. For $v>B+aM$ it is at least a positive
+multiple of $v$. By Lemma~\ref{over},
+\[
+ \E[\ell\,\ind_{Y^c}]+\E[q(|\ell|)\ind_Y]
+ =s-u(B+2)+e^{B/2}T(1)\le J-u/M+o(u/M).
+\]
+The first term on the left is nonnegative. On positive log ratios
+it integrates $\ell(1-e^{-\ell})$ against the forward law.
+This proves the claims.
+\end{proof}
+
+\paragraph{A useful consequence.}
+On any unit interval and for any event $G$, even one depending
+on other times, the positive part of its log ratio satisfies
+\begin{equation}
+ \E[\ind_G(\ell_{t,t+1})_+]\le 8M\Prb(G)+5J .
+ \label{charge}
+\end{equation}
+Indeed $q(v)\ge v/3$ for $v>8M$ and large $M$.
+On intervals of bounded length $d$, the negative tail satisfies
+$\Prb(\ell_{t,t+d}<-aM)\le e^{-aM}ds/[aM(1-e^{-aM})]$
+by pairing paths. This is $o(J/M)$.
+
+\next{6}{An excursion inside a quiet interval}
+A sign can change and return between observations. A key
+estimate is that, for every integer $1\le j\le m$,
+\begin{equation}
+ \sup_{0\le t\le j}\Prb(Y_0=Y_j\ne Y_t)\le C_2 J/M .
+ \label{exc}
+\end{equation}
+
+\paragraph{Overlap at an intermediate time.}
+Let $e_\pm$ indicate the two signs. The mass of $H_t$ between
+different signs is $T(t)$. Put $\gamma=\nu/4$, so
+$T(1)\le\sqrt L\le u^{1+\gamma}$. For $1/2\le t\le1$ let
+$A_\pm$ consist of sites of sign $\pm$ with
+$H_t e_\mp>u^{\gamma/2}$. The cross mass from sites outside
+these sets is $O(T(1)+u^{1+\gamma/2}M)$.
+Indeed on plus sites with $H_{1-t}e_+\ge1/2$ use
+$\ip{H_{1-t}e_+}{H_t e_-}\le T(1)$.
+The remaining plus sites have mass $O(uM)$, since
+\[
+ \ip{e_+}{(I-H_{1-t})e_+}
+ \le\ip{e_+}{(I-H_1)e_+}\le s/2+T(1).
+\]
+The same argument applies to minus sites.
+
+For the mass between the two exceptional sets, use
+\[
+ \ip{\ind_{A_+}}{H_t\ind_{A_+}}
+ \le \ip{\ind_{A_+}}{H_{1-t}\ind_{A_+}}
+ \le u^{-\gamma/2} T(1),
+\]
+and the equivalent minus bound, then Cauchy--Schwarz.
+Symmetry covers entries with just one exceptional endpoint.
+Hence $T(t)=O(u^{1+\gamma/2}M)$. Subadditivity by path
+splitting and substochasticity extend this to $1/2\le t\le m$.
+
+\paragraph{From overlap to a probability.}
+One of the two subintervals in \eqref{exc} has length at least
+$1/2$. A flip there with log ratio below $\gamma M/2$ has
+probability at most $e^{\gamma M/4}T(d)=o(J/M)$ for its
+length $d$. By Section 5 the complementary interval has log
+ratio at least $-\gamma M/4$ except on a set of probability
+$o(J/M)$. Thus some unit interval has log ratio at least
+$\gamma M/(4m)$. Either there were two or more grid flips,
+of probability at most $L$, or no grid flip, covered by
+\eqref{no}. This proves \eqref{exc}.
+
+\paragraph{Average slope.}
+It follows that $F(t)+F(j-t)=ju+O(J/M)$ by parity.
+Use $1-t$ as the splitting point for $j=1,2$ and subtract
+to get $F(t+1)=F(t)+u+O(J/M)$ on $[0,1]$. For $a\in[0,1]$,
+the union bound gives
+\[
+ F(a)\ge\int_0^1(F(a+t)-F(t))\,dt
+      =\int_0^a(F(1+t)-F(t))\,dt=au+O(J/M).
+\] Reflection about $1/2$
+gives the upper bound. Using the other $j$ now gives
+\begin{equation}
+ \sup_{0\le t\le m}|F(t)-tu|=O(J/M).
+ \label{average}
+\end{equation}
+
+\next{7}{Changing time for selected histories}
+We need to move two observation times while keeping the cost of
+the change small. We give the finite version used here.
+Let $Q_0=xQ$. A selection made from the history up to a fixed time $t_0$
+marks paths of total probability $p$, possibly separated into
+classes. Their initial subdistributions are $\alpha_i=\mu_i g_i$
+in each class. Write
+\[
+ \Ent(\alpha)=\sum_i\alpha_i\log\frac{\alpha_i}{\mu_i\sum_j\alpha_j}.
+\]
+Zero classes are omitted. Suppose two consecutive reference
+intervals are changed in length by factors $1+\theta_l$,
+$|\theta_l|\le d\le1/2$. At the intermediate observation one
+may split each class by its sign.
+
+\begin{lemma}\label{move}
+The relative entropy cost of reproducing the marked observations
+at the new times, on the old time grid, is at most
+\begin{equation}
+ d^2\left(\sum_{\rm initial}\Ent(\alpha)+p\log2+
+          \E[\ind_{\rm marked}\ell_{t_0,T}]\right),
+ \label{action}
+\end{equation}
+where $T$ is the changed final time. The event probabilities
+compared must use only the initial class and the two signs.
+\end{lemma}
+\begin{proof}
+In one interval let $\alpha(t)$ evolve under $Q_0$ in actual
+time. At reference time $t$ use the flows of $\alpha((1+\theta)t)$.
+On an unordered edge with directed flows $a,b$, multiply the
+rates by $1+\theta(a-b)/(a+b)$ and $1-\theta(a-b)/(a+b)$,
+respectively. Use one for a zero denominator.
+The net flow becomes $(1+\theta)(a-b)$, so the prescribed
+marginal solves the forward equation exactly.
+
+The log likelihood of the controlled path against the reference
+includes both jumps and the escape-rate integral. Taking its
+mean and using $(1+z)\log(1+z)-z\le z^2$ gives a bound per edge
+of $\theta^2(a-b)^2/(a+b)$ per unit of reference time.
+Since $2(a-b)^2/(a+b)\le(a-b)\log(a/b)$ and
+$1/(1+\theta)\le2$, integrate the latter times $d^2$ in actual
+time. Summed over edges the entropy production is
+\[
+ \sum_{i\ne j}\alpha_i (Q_0)_{ij}\log(w_{ij}/w_{ji})
+       -\frac{\dd}{\dd t}\Ent(\alpha(t)).
+\]
+Integrate first from positive times and use continuity at zero.
+The split increases the sum of entropies by at most $p\log2$.
+Unmarked paths can be left unchanged. The chain rule and the
+nonnegative final entropies prove \eqref{action}.
+\end{proof}
+
+\next{8}{Only a small part of a moving observation matters}
+Take $0<h\le1/8$ and mark the event $A=\{Y_0\ne Y_h\}$.
+We will compare four choices of times
+\[
+ i\in\{0,h\},\qquad j\in\{m+v,m+v+h\},
+ \qquad v\in\{-h,0,h\}.
+\]
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(408,79)
+\put(14,38){\vector(1,0){380}}
+\put(20,38){\circle*{4}}\put(88,38){\circle*{4}}
+\put(105,38){\circle*{4}}\put(156,38){\circle*{4}}
+\put(224,38){\circle*{4}}\put(337,38){\circle*{4}}\put(354,38){\circle*{4}}
+\put(20,24){\makebox(0,0){\small$-1/2$}}
+\put(88,24){\makebox(0,0){\small$0$}}
+\put(105,24){\makebox(0,0){\small$h$}}
+\put(156,24){\makebox(0,0){\small$1/2$}}
+\put(224,24){\makebox(0,0){\small$1$}}
+\put(331,24){\makebox(0,0)[r]{\small$m+v$}}
+\put(360,24){\makebox(0,0)[l]{\small$m+v+h$}}
+\put(20,46){\line(0,1){6}}\put(20,52){\line(1,0){136}}
+\put(156,46){\line(0,1){6}}
+\put(88,64){\makebox(0,0){\small Mark at $1/2$}}
+\put(224,59){\makebox(0,0){\small Middle sign}}
+\put(345,59){\makebox(0,0){\small Choose $j$}}
+\put(96,8){\makebox(0,0){\small Choose $i$}}
+\end{picture}
+\end{center}
+\noindent
+For each choice consider the double flip
+$Y_i\ne Y_1,\ Y_1\ne Y_j$. Define
+\[
+ p_{ij}=\Prb(A,Y_i\ne Y_1,Y_1\ne Y_j).
+\]
+The alternating sum over the four choices is unchanged if
+$A$ is dropped, since otherwise $Y_0=Y_h$. Twice the probability
+without restricting to $A$ is $F(1-i)+F(j-1)-F(j-i)$. Hence
+\begin{equation}
+ |F(m+v+h)-2F(m+v)+F(m+v-h)|
+ =2|p_{0,m+v}-p_{h,m+v}-p_{0,m+v+h}+p_{h,m+v+h}|.
+ \label{mixed}
+\end{equation}
+
+\paragraph{Reference times.}
+Compare to the event with the same initial mark and label $Y_i$
+at the times $i,1+i,m+i$. Its probability $q_i$ is at most
+$L$ by stationarity. It is independent of $j$.
+Mark at $t_0=1/2$. The reference lengths are $1/2+i,m-1$,
+the new lengths $1/2,j-1$. The proportional changes are at
+most $2h$. Each initial class records $Y_i$.
+
+\paragraph{Selecting rare histories.}
+Use a two-sided stationary extension and write
+$Y^-=\{Y_{-1/2}\ne Y_{1/2}\}$. For the reverse flip chance put
+$D_1=\{b>\sqrt u\}$, of stationary mass at most $\sqrt u$.
+The part
+\[
+ A'=A\cap\bigl((Y^-)^c\ \cup\ \{X_{x/2}\in D_1\}\bigr)
+\]
+has probability $O(J/M)$. If $A$ holds without $Y^-$, time $0$ or $h$ is an excursion
+inside that unit interval. Use \eqref{exc} twice.
+The probability of a flip on this interval ending in $D_1$ with
+$\ell_{-1/2,1/2}\le B+M/4$ is at most
+\[
+ e^{B/2+M/8}\sum_{i\in D_1}\mu_i\sqrt{a_i b_i}
+ \le e^{B/2+M/8}u^{1/4}\sqrt L=o(J/M).
+\]
+This uses reversal and rowwise Cauchy--Schwarz for the overlap
+ending at each $i$. Equation~\eqref{yes} covers larger log ratios.
+
+\paragraph{The remainder.}
+Outside $A'$ the marked subdistribution at time $1/2$ is bounded
+by $\sqrt u\,\mu$ because it requires a unit flip.
+Its contribution to $p_{ij}$ is at most
+$\sqrt u\, F(j-1)=O(u^{3/2})$ by \eqref{average}.
+We will use this truncation only for the larger $h$.
+
+\next{9}{From the average to the local slope}
+Write $p',q'$ for the changed and reference event probabilities
+under either selection, and $K$ for the cost in \eqref{action}.
+Projection onto that event gives
+\begin{equation}
+ p'\log(p'/q')-p'+q'\le K,\qquad
+ |p'-q'|\le 2K+\sqrt{2q'K}.
+ \label{bern}
+\end{equation}
+For the second bound use the elementary inequality
+\[
+ z\log(z/w)-z+w\ge (z-w)^2/(2\max(z,w)).
+\]
+
+\paragraph{Larger steps, $h\ge u^{1/8}$.}
+Use $A'$. For a mark of mass $p$ with two initial labels,
+$\sum\Ent(\alpha)\le p\log(2/p)$ by $0\le g_i\le1$.
+Thus the initial term is $O(J)$ since $p=O(J/M)$ and
+$J\ge u/(2M)$. The path term in \eqref{action} is also $O(J)$
+by \eqref{charge}. One may extend the final time to $m+1/2$
+before summing over unit blocks. The conditional mean of each
+added path log ratio is nonnegative, being a relative entropy
+against the reverse chain started at the same state.
+Thus $K=O(h^2J)$.
+If $p'\ge h^2J/M$, then $\log(p'/q')\ge M/2$ eventually by
+$q'\le L$ and \eqref{coarse}. Hence $p'=O(h^2J/M)$ by
+\eqref{bern}. This absorbs the discarded $O(u^{3/2})$ term.
+The left side of \eqref{mixed} is therefore $O(h^2J/M)$.
+
+\paragraph{Smaller steps.}
+Keep the full mark $A$, of mass $O(u)$ by \eqref{average}.
+The initial and path terms give $K=O(h^2uM)$ by the same
+argument. Subtract $q_i$ from each $p_{ij}$ in \eqref{mixed}.
+The reference terms cancel exactly. Thus the left side is
+\[
+ O(h^2 u M+h\sqrt{L u M}).
+\]
+
+\paragraph{Summing the estimates.}
+For $u^4\le h<1/16$ compare the backward secant at $m$ of
+length $h$ with that of length $2h$ using $v=-h$ and dividing
+by $2h$. Double until the length lies in $[1/16,1/8)$.
+The larger steps contribute $O(J/M)$ in total. The smaller
+ones contribute
+$O(u^{1/8}uM+M\sqrt{L u M})=o(J/M)$.
+The last secant is $u+O(J/M)$ by \eqref{average}.
+Take $v=0$ to transfer to the forward secant.
+For $|\eta|<u^4$ the rough estimate \eqref{rough} suffices
+with error $o(x^3)$. This proves \eqref{linear}.
+
+\next{10}{The lower bound and the interval of zero loss}
+The integer-grid excess is related to the two observations by
+\[
+ \begin{split}
+ L&=\tfrac12\{(m+\eta)u-F(m+\eta)\}
+         +\tfrac12\{F(m+\eta)-F(m)-\eta u\}\\
+ &\le L_0+C_1|\eta|J/(2M)+o(x^3),\\
+ L_0&=\tfrac14\{(m^3-m)/3+(m+1)k\}x^3
+     =Ng x^3/2 .
+ \end{split}
+\]
+Set $z=J/x$. By Section 5 and the definitions of $J$ and $B$,
+\begin{align*}
+ \sigma
+ &=\frac ux\log(4Nu^2/L)+z-\frac{u}{xM}\\
+ &\ge S_0+z-\tfrac12\log(1+2C\lambda z)-o(1).
+\end{align*}
+Here $C$ may be any constant at least $C_1/(2Ng)$, uniformly
+in $k$. The prefactor replacement costs $O(x^2M)$ since
+$B=O(M)$. Minimization in $z$ gives the lower estimate
+in \eqref{bounds}. In particular the lower bound stays at
+$S_0-o(1)$ whenever $C\lambda\le1$.
+
+\paragraph{Tracking a conservative constant.}
+For $m=4,k=2,\nu=1/2$ we detail the estimates to make the
+size of the certified interval explicit. All the following
+inequalities are for sufficiently small $x$.
+Here $\gamma=1/8$. In \eqref{exc} the unit threshold is $M/128$,
+so \eqref{no} and the union bound give $C_2=1000$.
+Reflection and integration give a bound $20000 J/M$ in
+\eqref{average}. In detail, each reflection costs at most
+$2100 J/M$, the unit translation at most $4200 J/M$,
+and the same cost bounds the error in the integrated lower
+bound. Two further reflections suffice for any $t$.
+
+The mark $A'$ has mass at most $3000 J/M$, using
+$q(v)\ge M/5$ on $v>B+M/4$ in Section 5.
+Its initial entropy is at most $6000J$ by the monotonicity
+of $p\log(2/p)$ near zero and $J\ge u/(2M)$.
+Using four blocks in \eqref{charge} gives $K\le 450000 h^2 J$.
+For larger steps this gives $p_{ij}\le2\cdot10^6 h^2J/M$ including
+the discarded part, by \eqref{bern}.
+Thus \eqref{mixed} costs at most $16\cdot10^6h^2J/M$.
+The last secant costs at most $640000J/M$. The doubling sum,
+the forward transfer and the smaller steps together allow
+$C_1=10^7$ in \eqref{linear}, so taking $C=10^7$ is safe.
+
+\next{11}{A fast ring at a controlled entropy rate}
+We now build models for the upper estimate. Write $r=m+\eta$,
+$\xi=\operatorname{sgn}(\eta)$, choosing either sign at zero, and
+\[
+ d=\frac{1}{2(m+\sqrt m)},\qquad
+ v=1+\xi d,\qquad K_*=\frac{8v^2}{d^2}.
+\]
+A uniform even ring with $n$ sites carries opposite signs on
+its two semicircles. In scaled time take clockwise and reverse
+rates $nv(1\pm b)/(2b)$ with $b=M^{-1/2}$.
+Choose the smallest even $n$ for which
+$2nv\at b\ge K_*M$. The entropy rate in scaled time is
+$K_*M+o(M)$. With displacement $Z_t$ in sites given by a difference
+of independent Poisson counts, its correlation $C(t)$ satisfies
+\[
+ 1-C(t)=4\E\dist(Z_t/n,\mathbb Z).
+\]
+This follows by counting starting sites. We claim
+\begin{equation}
+ 1-C(1)=4d+o(x^2 M),\qquad
+ 1-C(r)=4(rd+|\eta|)+o(x^2 M).
+ \label{triangle}
+\end{equation}
+
+\paragraph{A tail estimate at the two times.}
+At a mean of $vt$ revolutions, the distances to the nearest
+corners of the triangular function are $d$ and
+$1/2-md+O(|\eta|)=\sqrt m\,d+O(|\eta|)$, respectively.
+Put $W=Z_t/n-vt$. For fixed $a$ of either sign,
+\begin{align*}
+ \log\E e^{aMW}
+ &=nvt\left\{\frac{\cosh(aM/n)-1}{b}
+                 +\sinh(aM/n)-aM/n\right\}\\
+ &=a^2M v^2 t/K_*+O(1).
+\end{align*}
+Indeed $n\asymp M^{3/2}$ and $\at b/b=1+O(1/M)$.
+Let $D$ denote the distance to the nearest corner.
+The error of the local affine extension is at most
+$2(|W|-D)_+$. Apply the exponential bound to both tails with
+$|a|=D K_*/(2v^2 t)$, valid uniformly here. Then
+\[
+ \E(|W|-D)_+\le O(M^{-1})\exp(-M D^2 K_*/(4v^2t)+O(1))
+ = O(x^2/M),
+\]
+since $M|\eta|\to0$. This proves \eqref{triangle}. In particular,
+\[
+ 1-C(r)-r(1-C(1))=4|\eta|+o(x^2 M).
+\]
+This is why a slight excess or shortfall of one revolution at
+the first lag is useful. It keeps both readings on affine pieces.
+
+\next{12}{A slow ring that fits the remaining data}
+Give the fast ring stationary mass $w=zx/(K_*M)$ for
+$0\le z\le1/2$, with the rates of Section 11 divided by $x$.
+Give the remaining mass to a balanced sign with correlation
+$T$. At rate $x^2$ reset the joint state from stationarity.
+For $w=0$ just retain the slow component with this reset.
+Independence gives
+\[
+ \rho(t)=e^{-x^2t}\{(1-w)T(t)+w C(t/x)\},
+ \qquad \sigma\le\sigma_T+z+o(1).
+\]
+Reset flows are symmetric and decrease the edge log ratios in
+magnitude. Both rings have reflections preserving signs and
+reversing their currents. These reflections also preserve the
+reset law, proving full reversibility of the observed process.
+
+\paragraph{The required two values.}
+Set $\rho(x)=R(x)-\eps$ and $\rho(y)=R(y)+\eps$.
+Solve the mixture formula for $T(x),T(y)$.
+For $D_T(t)=(T(t)-1)/t$ write $g_0=[x,y]D_T$ for its secant
+slope. The Taylor formula and \eqref{triangle} give
+\begin{align}
+ D_T(x)&=-1+\frac{4dz}{K_* M}+O(x^2+x/M),\label{intercept}\\
+ g_0&=gx+\frac{4w|\eta|}{r(r-1)x^2}+o(x)
+        +O\left(x\frac{w|\eta|}{x^2}\right).
+ \label{curv}
+\end{align}
+For clarity, the exact added secant from the rotation before
+division by $1-w$ is
+$w(1-C(r)-r(1-C(1)))/(r(r-1)x^2)$.
+In particular $g_0\gtrsim x$ and $g_0=O(x^\nu)$.
+
+\paragraph{Construction.}
+Use six states in cyclic order $+++---$ with masses
+$(1-\theta)/4,\theta/2,(1-\theta)/4$ on each sign,
+$\theta=x^{\nu/12}$. For initial coefficients
+$1-at+Gt^2$, put
+\[
+ \beta=\sqrt{1-2G(1-\theta)/a^2},\qquad I=a\beta/4 .
+\]
+Stationary clockwise and counterclockwise edge flows are
+$I(1\pm b')/(2b')$, with $b'=\beta$ at the two changes of
+sign and $b'=\theta$ otherwise. Divide by the departure mass
+to obtain rates. The common current proves stationarity and
+\begin{equation}
+ \sigma_T=a\beta(\at\beta+2\at\theta).
+ \label{slow}
+\end{equation}
+The reflection through the two middle sites reverses the current.
+
+\next{13}{Completing the fit and optimizing the loss}
+Write $Q_s$ for the slow generator, $c,c^*$ for its forward and
+backward rates of crossing between signs, and $T_s$ for its
+correlation. Since $Q_s f=-2fc$ and $Q_s^*f=-2fc^*$,
+direct multiplication gives $T_s'(0)=-a$ and
+$T_s''(0)=4\ip c{c^*}=2G$.
+
+\paragraph{Exact interpolation.}
+Take $|a-1|\le C'/M$ and $g_0/2\le G\le2g_0$.
+At every internal edge one end has $c=c^*=0$.
+At a crossing edge one factor of $c_i^*(Q_s)_{ij}c_j$ is
+$O(G)$. The diagonal uses $c_i c_i^*=O(G)$. Consequently
+\[
+ |T_s'''(0)|=4|\ip{fc^*}{Q_s(fc)}|=O(G\theta^{-2}),\quad
+ \sup_{t\ge0}|T_s^{(4)}(t)|=O(\theta^{-8})
+\]
+by $\|Q_s\|_\infty=O(\theta^{-2})$ and contraction.
+Thus $D_{T_s}(t)=-a+Gt+e(t)$ with $e(0)=0$ and
+$\sup_{[0,y]}|e'|=o(x)$ by integrating $T_s'$.
+Map the rectangle to
+\[
+ G'=g_0-[x,y]e,\qquad a'=G'x+e(x)-D_T(x).
+\]
+By \eqref{intercept}--\eqref{curv} this continuous map is into
+itself for large fixed $C'$. A Brouwer fixed point fits both
+values exactly. It has $G/g_0\to1$ and $a\le1+o(1/M)$.
+
+\paragraph{Price.}
+In \eqref{slow}, $1-\beta\sim G$ and $|\log G|=O(M)$.
+Using the upper bound on $a$ gives
+\[
+ \sigma\le S_0+z-\tfrac12\log\left(1+
+       \frac{4\lambda z}{m(m-1)gK_*}\right)+o(1).
+\]
+Optimize with \eqref{loss}, whose maximizing $z$ lies in
+$[0,1/2]$. This proves Theorem~\ref{envelope} with
+$c=2/(m(m-1)gK_*)$ or any smaller common constant.
+For $m=4$ the two $K_*$ are $1352$ and $968$.
+
+\paragraph{Larger displacements.}
+If $\eta\to0$ and $\lambda\to\infty$, replace $z$ in this
+construction by $\min(1/2,x^{-1/2}/\lambda)$.
+One may increase $K_*$ by a factor of two, so the tail bound
+still holds without $M|\eta|\to0$. Then
+$g_0\asymp x(1+\lambda z)$ is $O(\sqrt x)$ and $g_0/x\to\infty$.
+Use $\nu=1/2$ in the interpolation estimates. The saving diverges.
+A subsequence argument gives the necessity in Theorem~\ref{main},
+and Theorem~\ref{envelope} proves sufficiency.
+
+\next{14}{Finite examples on both sides of alignment}
+Fix $x=10^{-24}$ and $\eps=2\cdot10^{-72}$. At $y=4x$ we have
+$S>27.519449$. At each shifted time the following table gives
+a feasible upper bound and hence a lower bound on the amount
+lost relative to exact alignment. All entries are rounded
+outward.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Earlier, $4x-|\Delta|$}&
+  \multicolumn{2}{c}{Later, $4x+|\Delta|$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$|\Delta|$& Cost at most & Loss at least & Cost at most & Loss at least\\
+\midrule
+$10^{-65}$ &26.907374&0.612075&26.981172&0.538277\\
+$10^{-64}$ &25.807292&1.712158&25.889739&1.629711\\
+$10^{-63}$ &24.661423&2.858026&24.744848&2.774602\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+These are individual bounds. They do not order the two unknown
+optima at opposite displacements.
+
+\paragraph{Aligned lower estimate.}
+Use the second inequality of~\cite[Eq.~(17)]{pair}, with
+$c_0=1-R(x)+\eps$, $d_0=(1-R(4x)-\eps)/4$,
+\[
+ z_0^2=1-\frac{4c_0-4d_0}{6d_0^2},\qquad
+ S\ge(d_0/x)z_0\at z_0 .
+\]
+The intermediate lag $2x$ is eliminated in this inequality.
+
+\paragraph{Shifted witnesses.}
+In Section 11 take $n=2^{18}$ and $b=1/6$.
+The fast mass is $w=x/(2nv\log(7/5))$.
+For $t=1,r$ the distances of the means from the corners exceed
+$0.083,0.166$, respectively. Apply the centered Poisson generating
+function with exponents $\pm0.012,\pm0.006$ on the counts.
+The errors in using the two affine pieces are each below $10^{-52}$.
+
+Use the mixture with the reset of Section 12.
+Replace $\eps$ by $(1-\theta)\eps$ when specifying its two
+desired values, with $\theta=x^{1/5}$. Calculate $g_0,D_T(x)$
+using the affine pieces. Set $G=g_0$, $a=g_0x-D_T(x)$.
+The actual correlations are then checked using the two-sided
+Poisson error and a degree 24 matrix exponential with tail
+$e^z z^{25}/25!$ for $z\ge t\|Q_s\|_\infty$ at the physical
+times. All six models have both errors below $\eps$.
+
+\next{15}{Choosing a schedule with an uncertain second time}
+The preceding results also give a design rule when an interval
+of possible times is known in advance. First note a consequence
+with exact timing, using the global comparison arguments from
+the companion paper.
+
+\begin{corollary}\label{class}
+Allow arbitrary positive $x<y$ depending on $\eps\downarrow0$.
+A schedule stays within bounded additive error of the best
+two-time guarantee if and only if
+\begin{equation}
+ x\asymp\eps^{1/3},\qquad y/x=O(1),\qquad
+ \min_{m\in\{2,3,\ldots\}}|y-mx|=O(\eps\log(1/\eps)).
+ \label{classlaw}
+\end{equation}
+\end{corollary}
+\begin{proof}
+By the proof of Theorem 1 in~\cite[Sections 6--11]{pair}, any
+sequence reaching $\tfrac16\log(1/\eps)-O(1)$ must have
+$x\asymp\eps^{1/3}$ and $y/x$ in a compact subset of
+$(1,\infty)$. Every limiting ratio is an integer. Section 13
+here excludes any subsequence approaching such an integer
+with $\lambda\to\infty$. Conversely \eqref{classlaw} involves
+only finitely many integers and implies $\lambda=O(1)$.
+Apply Theorem~\ref{envelope}.
+\end{proof}
+
+\paragraph{A bounded range of ratios.}
+Now let the first time $x$ be exact and the second lie in
+$[y-W,y+W]$. Fix $1<A<B'<\infty$ with an integer in the
+interior. Require all possible second times divided by $x$
+to lie in $[A,B']$. For $\eps,W\downarrow0$ put
+\[
+ t_*=\max\left\{\eps^{1/3},
+        \left(\frac W{\log(1/W)}\right)^{1/3}\right\}.
+\]
+
+\begin{theorem}\label{robust}
+Over the schedules just described, the best worst-case guarantee is
+\begin{equation}
+ \sup_{x,y}\ \inf_{|e|\le W} S(x,y+e;\eps)
+ =\frac12\log\frac1{t_*}+O(1).
+ \label{minimax}
+\end{equation}
+A schedule attains this precision if and only if
+$x\asymp t_*$ and
+$\min_{m\ge2,\ m\ {\rm integer}}|y-mx|=O(t_*^3\log(1/t_*))$.
+One can take $x=t_*$ and an interior integer ratio.
+The result also holds for reversible signs.
+\end{theorem}
+\noindent
+When timing dominates, the recommended first lag grows with the
+uncertainty. The ratio restriction is part of this minimax
+theorem. Corollary~\ref{class} has no such restriction.
+
+\next{16}{Proof of the worst-case guarantee}
+Write $t=t_*$. Since $W=O(t^3\log(1/t))$, a schedule satisfying
+the two stated conditions has every possible second time
+within $O(t^3\log(1/t))$ of an integer multiple. Enlarge the
+value tolerance to $t^3$. Theorem~\ref{envelope} gives the
+lower bound $\frac12\log(1/t)-O(1)$, uniformly in the actual
+second time. In particular the displayed design is feasible
+for small $W$.
+
+\paragraph{Excluding long first lags.}
+If $x$ stays bounded away from zero, the exact fits
+of~\cite[Sections 9--11]{pair} give bounded cost along
+subsequences, including $x\to\infty$. If $x\to0$ with
+$x/t\to\infty$, the exact two-point fit of Section 12 with
+$w=0$ and zero displacement of the target values costs at most
+$\frac12\log(1/x)+O(1)$. Indeed the secant is
+$(x+y)/3+O(x^2)\asymp x$ and the interpolation in Section 13
+uses only this size and the initial slope.
+Thus it remains to consider $x=O(t)$.
+If $t^3=\eps$, the upper bound and necessity follow at the
+nominal time from Corollary~\ref{class} and~\cite[Theorem 1]{pair}.
+
+\paragraph{When timing dominates.}
+Suppose $W=t^3\log(1/W)$. Choose a time $y'$ in the
+allowed interval so that, on a subsequence, either $y'/x$
+has a noninteger limit or
+\[
+ y'/x=m+\eta,\qquad \eta\to0,\qquad
+ |\eta|\ge W/x,\qquad |\eta|\ge|y/x-m|.
+\]
+Take limits of the endpoint ratios. If they differ use an
+interior noninteger ratio. At a common integer limit choose
+the endpoint farther from that integer. In the noninteger
+case the exact construction of~\cite[Section 7]{pair} costs
+$O(x)$. In the integer case put
+\[
+ U=\min\{\sqrt t,\ |\eta|/(x M)\},\qquad w=x^2 U/|\eta| .
+\]
+We have $U\gtrsim t$ since $x^2M=O(t^2\log(1/t))$.
+Use Section 11 with $2K_*$, thus $w\le x/M$ and the rotation
+cost is bounded. Fit the exact values. The rotation adds
+$(4+o(1))U/(m(m-1))$ to the secant, since
+$|\eta|\gtrsim x^2 M$. Thus $g_0\asymp U$, $-D_T(x)\le1+O(x)$.
+Taking $\theta=U^{1/12}$ in Section 13 gives the fit at cost
+at most $\frac12\log(1/U)+O(1)$.
+This proves the upper bound. If $x/t\to0$, then
+$x^2 M=o(t^2\log(1/t))$, forcing $U/t\to\infty$.
+The same loss occurs for $x\asymp t$ with a nominal displacement
+much larger than $t^3\log(1/t)$. This proves necessity by
+subsequences. \hfill$\square$
+
+\paragraph{Example.}
+For $W=\eps^\alpha$, $0<\alpha<1$, use
+$x=(\eps^\alpha/(\alpha\log(1/\eps)))^{1/3}$ and $y=4x$
+if the ratio range contains four in its interior.
+The worst-case guarantee is
+\[
+ \frac{\alpha}{6}\log(1/\eps)+\frac16\log\log(1/\eps)+O(1).
+\]
+For $\alpha\ge1$ the original scale $x\asymp\eps^{1/3}$
+already suffices for the full logarithmic guarantee.
+
+\next{17}{Scope and connections}
+\paragraph{Putting the time scales together.}
+At the optimal first lag, a displacement of order
+$\eps\log(1/\eps)$ is the largest scale on which the cost
+can stay within bounded additive error for $\Delta=o(x)$.
+A sufficiently small constant on this scale preserves the full
+additive expansion. For a fixed noninteger limiting ratio,
+the cost is instead of order $x$ by~\cite[Theorem 2]{pair}.
+This distinction concerns simultaneous tolerances on population
+values. Estimating correlations from a finite record involves
+different sources of uncertainty.
+
+\paragraph{Time rescaling.}
+Changing the speed of probability evolution through an auxiliary
+current is used in thermodynamic uncertainty relations.
+Koyuk and Seifert~\cite{ks} study time-dependent driving.
+Shiraishi~\cite[Secs.~2--3]{sh} analyzes current rescaling and the
+quadratic cost from an edge current squared divided by its
+traffic. Section 7 uses a finite change of rate, chosen from
+the changing marginal, and pays for the label retained between
+the two intervals. The comparison processes can be
+time-dependent. Every admissible model in our optimization
+remains time homogeneous.
+
+\paragraph{Why the loss has a threshold.}
+The charged part of the entropy already explains the flips
+at integer times. Only the excess can change the local slope
+to first order in \eqref{linear}. Paying extra entropy increases
+the permissible integer-grid error linearly, but its benefit
+enters through a logarithm. This competition gives \eqref{loss}.
+Its two arguments in \eqref{bounds} have different coefficients.
+Finding the sharp limiting loss at each fixed $\lambda$, and the
+effect of limiting the number of states, are open problems.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{pair} Companion paper, \textit{Choosing two lags for a
+binary clock}, Sections 1--13. Theorem 1 gives the
+optimal aligned schedule. The present estimates refine Lemma 3.
+\bibitem{ks} T. Koyuk and U. Seifert,
+Thermodynamic uncertainty relation for time-dependent driving,
+\href{https://arxiv.org/abs/2005.02312}{arXiv:2005.02312}.
+\bibitem{sh} N. Shiraishi,
+Optimal thermodynamic uncertainty relation in Markov jump
+processes, \href{https://arxiv.org/abs/2106.11634}{arXiv:2106.11634}.
+\end{thebibliography}
+\noindent
+\textit{Reproduction.} Run \texttt{python -B verify\_timing.py} with
+mpmath, NumPy and SciPy. Section 14 uses interval arithmetic.
+The 144 marked comparisons, 864 interval changes and additional
+path-overlap tests are numerical diagnostics.\par
+\smallskip\noindent
+\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

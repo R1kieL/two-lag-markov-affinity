@@ -1,0 +1,118 @@
+name: Reproduce the papers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUNBUFFERED: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.5"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            followup/rigidity/requirements.txt
+
+      - name: Check the manifest and install dependencies
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          python -m pip install -r requirements.txt -r followup/rigidity/requirements.txt 'check-jsonschema==0.40.0' 'pybtex==0.26.1'
+          python -m pip check
+
+      - name: Validate the software record and all 22 paper and collection citations
+        run: |
+          check-jsonschema --schemafile https://raw.githubusercontent.com/citation-file-format/citation-file-format/396f738fb025b1d8acdb02a56ffc923f95dc8999/schema.json CITATION.cff
+          python - <<'PY'
+          from pathlib import Path
+          from pybtex.database import parse_file
+          from pypdf import PdfReader
+          keys, paths = set(), set()
+          for bib in map(Path, ["CITATION.bib", "followup/CITATION.bib", "followup/rigidity/CITATION.bib"]):
+              for key, entry in parse_file(str(bib)).entries.items():
+                  pdf = bib.parent / entry.fields["file"]
+                  assert key not in keys and pdf not in paths
+                  keys.add(key)
+                  paths.add(pdf)
+                  assert not entry.persons.get("author")
+                  assert entry.fields["url"] == f"https://github.com/R1kieL/two-lag-markov-affinity/blob/v0.1/{pdf.as_posix()}"
+                  with PdfReader(pdf) as reader:
+                      assert reader.metadata.title == entry.fields["title"].strip("{}")
+          assert len(keys) == 22
+          PY
+
+      - name: Install Tectonic and Poppler
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 -o tectonic.tar.gz \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir texbin
+          tar -xzf tectonic.tar.gz -C texbin tectonic
+          echo "$RUNNER_TEMP/texbin" >> "$GITHUB_PATH"
+          if ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+
+      - name: Reproduce both follow-ups
+        run: |
+          mkdir -p reproduction/followup/rigidity/output/pdf "$RUNNER_TEMP/ordered"
+          python -B followup/rigidity/reproduce.py --full --keep "$RUNNER_TEMP/rigidity" 2>&1 | tee reproduction/rigidity-checks.txt
+          cp "$RUNNER_TEMP/rigidity/output/pdf/rigidity.pdf" reproduction/followup/rigidity/output/pdf/
+          cp followup/{ordered.tex,check_ordered.py} "$RUNNER_TEMP/ordered"
+          (cd "$RUNNER_TEMP/ordered" && python -I -B check_ordered.py) | tee reproduction/ordered-checks.txt
+          (cd "$RUNNER_TEMP/ordered" && SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted --keep-logs ordered.tex)
+          if grep -E 'Overfull|undefined references|Missing character|LaTeX Warning:|^!' "$RUNNER_TEMP/ordered/ordered.log"; then
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ordered/ordered.pdf" reproduction/followup/
+
+      - name: Run the 45 checks and rebuild 19 papers, the reference volume and ten figures
+        run: |
+          python -B reproduce.py --full --keep "$RUNNER_TEMP/rebuilt" 2>&1 | tee reproduction/collection-checks.txt
+          mkdir -p reproduction/output/pdf reproduction/figures
+          cp "$RUNNER_TEMP"/rebuilt/output/pdf/*.pdf reproduction/output/pdf/
+          cp "$RUNNER_TEMP"/rebuilt/figures/*.pdf reproduction/figures/
+          cp "$RUNNER_TEMP"/rebuilt/two_lags.png reproduction/
+
+      - name: Compare the papers and figures and record the environment
+        run: |
+          python -B .github/compare_outputs.py reproduction | tee reproduction/comparison.txt
+          cd reproduction
+          python -m pip freeze > python-packages.txt
+          {
+            git rev-parse HEAD
+            python --version
+            tectonic --version
+            pdftoppm -v 2>&1
+            echo "Runner image $ImageOS $ImageVersion"
+          } > build.txt
+          find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: two-lag-papers-${{ github.sha }}
+          path: reproduction/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Two autocorrelation lags in continuous time},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace FINITE GAPS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 16 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{K_{\rm ct}}
+\newcommand{\ks}{k_{\rm step}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small COMPANION PAPER \enspace / \enspace 16 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Two autocorrelation lags in continuous time\\[3pt]
+Strict bounds and a dimension gap\par}
+\vspace{3mm}
+\noindent
+How much can a scalar autocorrelation reveal when the hidden dimension is unknown?
+We prove that the sharp one-step contraction bound is strictly below the continuous-time
+infimum at every positive gap. A sequence of finite semidefinite tests converges to
+the exact generator-sector infimum. In two positive-correlation examples, integer
+certificates confine it to within $0.01\%$ of a two-dimensional construction. Elsewhere
+the ratio between the best two-dimensional cost and the unrestricted cost is unbounded.
+We give a five-state Markov example and solve the leading sector cost near the origin.
+
+\head{1\quad Data and three optimization problems}
+Take a real finite-dimensional Hilbert space and a unit vector $f$. Normalize the physical
+sampling interval to one. For a contraction $T$ the data are
+\begin{equation}
+ r=\ip f{Tf},\qquad s=\ip f{T^2 f},\qquad
+ d=r^2-s,\qquad 0<d<1-r^2 . \label{eq:data}
+\end{equation}
+These include normalized autocorrelations of a stationary scalar observable.
+For ordinary detailed balance $s=\norm{Tf}^2\ge r^2$. The sign test also appears
+in the binary sensor study of Dobrynin and Stroujkova~\cite{sensor}.
+
+Write $G=-H+A$ with $H=H^*\ge0$ and $A^*=-A$. Its sector constant is the least $k$
+such that $|\ip u{Av}|\le k\sqrt{\ip u{Hu}\ip v{Hv}}$ for all real vectors. Equivalently,
+$A=H^{1/2}JH^{1/2}$ with $\norm J\le k$ and $J^*=-J$. We use three costs.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\ks$ minimizes the one-step constant in \eqref{eq:lens} over contractions with
+the data. It is $2\sqrt{x}/(1-x)$, $x=d/(1-r^2)$.
+\item $\K$ is the infimum of $K(G)$ for $T=e^G$ in arbitrary finite dimension.
+Write $K_2$ for the same infimum restricted to dimension two. A damped planar rotation
+with complex multiplier $r+i\sqrt d$ shows finiteness.
+\item $F_*$ minimizes the largest absolute affinity of a simple cycle in the sense of
+an infimum over finite, irreducible, stationary Markov jump models. States are even
+under time reversal and the real instantaneous readout is centered and normalized.
+For rates $q_{ij}$ the affinity of $C$ is $\sum_{ij\in C}\log(q_{ij}/q_{ji})$.
+\end{itemize}
+The microscopic inequality of Ohga, Ito and Kolchinsky~\cite{oik} implies
+\begin{equation}
+ F_*\ \ge\ 2\pi\K\ >\ 2\pi\ks . \label{eq:main}
+\end{equation}
+The strict step is proved below. The Markov class comes with positivity and cycle
+constraints. The companion small-gap analysis~\cite{small} treats $d\downarrow0$ at
+fixed $0<r<1$. Here we also allow both correlations to tend to zero.
+
+\newpage
+\head{2\quad A rigidity estimate for sampled semigroups}
+Complexify the space with the inner product linear in the second variable. For $k>0$ define
+\begin{equation}
+ F_k(T)=I-T^*T+i k^{-1}(T-T^*)\succeq0 . \label{eq:lens}
+\end{equation}
+We call \eqref{eq:lens} the one-step condition. Conjugation gives the other sign. This
+is the sectorial contraction condition of Arlinski\u{\i} and Zagrebnov~\cite{az}.
+For real contractions it amounts to
+$|\ip u{(T-T^*)v}|\le k\sqrt{D(u)D(v)}$ with $D(u)=\norm u^2-\norm{Tu}^2$.
+To see this, test on $u+itv$ and vary real $t$.
+
+\begin{lemma}\label{lem:rigid}
+Suppose $P_t=e^{tG}$ with $K(G)\le k$, $T=P_1$. Then \eqref{eq:lens} holds.
+For sequences with $k$ in a compact subinterval of $(0,\infty)$ and unit complex
+vectors $z$, one has the dimension-independent implication
+\[
+ \ip z{F_k(T)z}\longrightarrow0\quad\Longrightarrow\quad
+ \norm{(I-T)z}\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Write $c=1/k$, $U_t=H^{1/2}P_tz$. Differentiation of $P_t^*P_{1-t}$ and of
+$\norm{P_tz}^2$ gives
+\begin{align}
+ \int_0^1\norm{U_t+icJU_{1-t}}^2\dd t
+ &\le 2\int_0^1\norm{U_t}^2\dd t+2ic\int_0^1\ip{U_t}{JU_{1-t}}\dd t
+ =\ip z{F_k(T)z}. \label{eq:loss}
+\end{align}
+Let $B_t=P_tz+icP_{1-t}z$. Since
+$B'_t+G^*B_t=-2H^{1/2}(U_t+icJU_{1-t})$, integration from $t$ to one yields
+\[
+ \sup_{0\le t\le1}\norm{P_tz-Y(t)}
+ \le \sqrt{2\ip z{F_k(T)z}},\qquad
+ Y(t)=e^{(1-t)G^*}B_1-icP_{1-t}z.
+\]
+Indeed test the integral against a unit vector $v$ and use
+$2\int_0^{1-t}\norm{H^{1/2}P_uv}^2\dd u\le1$. The right-hand formula defines $Y$
+also for real $t<0$, with norm at most $1+2c$.
+
+There is a common complex sector about the positive real axis where both semigroups are
+contractive. In fact $\operatorname{Re}\ip v{wGv}\le0$ for
+$\operatorname{Re}w\ge k|\operatorname{Im}w|$. Thus $\norm{GP_t}\le C/t$ by Cauchy's
+estimate, and $Y$ is uniformly Lipschitz on $[0,1/2]$.
+For fixed $L>1$ consider the holomorphic functions
+\[
+ P_{L+t}z-P_LY(t)
+\]
+on the intersection where $L+t$ and $1-t$ lie in the common open sector.
+They are uniformly bounded and converge to zero on $(0,1)$. Their norms tend to zero
+at each fixed interior point by scalar Vitali convergence, applied after pairing with
+a unit vector chosen separately for each member at the target point.
+
+At $t=-L+u$, $0<u<1/2$, this gives $P_uz=P_LY(-L+u)+o(1)$. Applying $I-T$ and using
+$\norm{(I-T)P_L}\le C/L$ gives a limiting upper bound $C'/L$.
+Also $\norm{P_uz-z}\le C''u+o(1)$ from the estimate for $Y$. Send $L$ to infinity
+and then $u$ to zero.
+\end{proof}
+
+\newpage
+\head{3\quad A strict cost at every fixed gap}
+\begin{theorem}\label{thm:strict}
+For every pair in \eqref{eq:data}, $\K(r,s)>\ks(r,s)$. The strict inequality
+persists after taking the infimum over all finite dimensions and all rate scales.
+\end{theorem}
+\begin{proof}
+We include the one-step argument to identify the equality mechanism.
+Put $a=\norm{(T-T^*)f}/2$. The identity
+$s=\norm{(T+T^*)f/2}^2-a^2$ implies $a^2\ge d$. Compress to the orthonormal pair
+$f,(T-T^*)f/(2a)$, writing $M$ for the compression and $D$ for the restriction
+of the defect form $I-T^*T$ to the same plane. Then
+\[
+ M=\begin{pmatrix}r&b\\c&z_0\end{pmatrix},\quad c-b=2a,\quad
+ 0\le D\le I-M^{\mathsf T}M .
+\]
+Write $A_0=1-r^2$. Positivity of the two-dimensional restriction of \eqref{eq:lens}
+and completion of a square give
+\begin{align}
+ \frac{4a^2}{k^2}\le\det D
+ &\le\frac{(A_0-b^2)(A_0-c^2)}{A_0}
+       -A_0\left(z_0+\frac{rbc}{A_0}\right)^2
+ \le \frac{(A_0-a^2)^2}{A_0}. \label{eq:plane}
+\end{align}
+The last step uses $b^2,c^2\le A_0$ and $(b^2+c^2)/2\ge a^2$. This gives
+$k\ge\ks$. Equality holds for the contraction
+\[
+ T_0=\begin{pmatrix}r&-\sqrt d\\ \sqrt d &r x\end{pmatrix},
+ \qquad x=d/A_0 .
+\]
+Every equality case contains this block on an invariant plane, since equality of the
+positive determinants forces $D=I-M^\mathsf TM$ and the square completion fixes $M$.
+
+Now assume semigroups exist with $k\downarrow\ks$. By \eqref{eq:plane} their restricted
+matrices $F_k(T)$ have determinants $\det D-4a^2/k^2\to0$. Choose unit complex vectors
+in the planes with quadratic forms tending to zero. The defect has smallest eigenvalue
+at least $\det D\ge4d/k^2$ since $D\le I$. This contradicts Lemma~\ref{lem:rigid}.
+\end{proof}
+
+\paragraph{What the proof rules out.}
+An invariant plane for a sampled operator need not be invariant for the generator.
+Repeated eigenvalues, logarithm branches and extra hidden dimensions can all matter
+for a direct embedding argument. The uniform implication in Lemma~\ref{lem:rigid}
+uses only the sector and the one-step defect. It also excludes sequences in which
+the hidden dimension or the fastest relaxation rate diverges.
+
+\paragraph{Cycle-length information.}
+If every simple cycle has at most $N$ vertices, the microscopic bound~\cite{oik} gives
+$K(G)\le\cot(\pi/N)\tanh(\F_{\max}/(2N))$ in the stationary inner product.
+Thus any certified lower bound $l$ on $\K$ yields the Markov lower bound
+$2N\operatorname{artanh}(l\tan(\pi/N))$ when $l<\cot(\pi/N)$. A value at or above
+that threshold excludes finite affinity in this class.
+
+\newpage
+\head{4\quad Semidefinite tests on a finer clock}
+For step count $m$ and $k>0$, seek a real symmetric matrix $X$ indexed by
+$0,\ldots,2m$ such that $X\succeq0$, $X_{00}=1$, $X_{0m}=r$, $X_{0,2m}=s$ and
+\begin{equation}
+ k(X_{ij}-X_{i+1,j+1})+i_{\rm c}(X_{i,j+1}-X_{i+1,j})
+ \succeq0\quad(0\le i,j<2m). \label{eq:gram}
+\end{equation}
+Here $i_{\rm c}=\sqrt{-1}$, and the inequality concerns the whole Hermitian matrix.
+Every semigroup of cost at most $k$ supplies the Gram matrix of $P_{j/m}f$.
+This is a linear-operator interpolation problem in the sense of~\cite{pep}.
+
+\begin{lemma}\label{lem:interp}
+With $r,s$ allowed to vary, the feasible pairs at fixed $m,k$ are the closure of
+the pairs from $T=S^m$ with $\norm S\le1$ and $F_k(S)\succeq0$.
+\end{lemma}
+\begin{proof}
+The set of feasible Gram matrices is compact since their diagonal entries decrease from
+one. Perturb a feasible matrix by a small convex mixture with a strictly feasible one,
+allowing the data to move. Distinct numbers in $(0,1)$ on the diagonal of $S$ and a
+unit probe nonzero in all $2m+1$ coordinates supply strictness by the Vandermonde
+determinant. Realize the new matrix by independent vectors $x_j$.
+
+On the span of $x_j$ for $j<2m$ put $S_0 x_j=x_{j+1}$. Define
+$L(x+S_0x)=x-S_0x$ there, using the domain of sums. Strictness makes the map
+well-defined. The compressed numerical range of $L$ lies strictly inside
+$|\operatorname{Im}z|\le k\operatorname{Re}z$ on unit vectors, by expanding
+$\ip{x+S_0x}{x-S_0x}$. In coordinates of the sum space and its orthogonal complement
+the specified columns are $\binom{L_{11}}{L_{21}}$. Complete them to
+\[
+ L=\begin{pmatrix}L_{11}&L_{21}^{\mathsf T}\\L_{21}&tI\end{pmatrix}.
+\]
+For large $t$ the two sector inequalities hold by Schur complementation. Its Cayley
+transform $S=(I-L)(I+L)^{-1}$ extends the shift and satisfies the required one-step
+condition. This proves density. The converse follows by taking the Gram matrix of
+the powers.
+\end{proof}
+
+\paragraph{Squaring and regularization.}
+If $F_k(S)\succeq0$, then $F_k(S^2)\succeq0$ by the identity
+\[
+ 2F_k(S^2)=(I+S)^* F_k(S)(I+S)+(I-S)^*\overline{F_k(S)}(I-S).
+\]
+Also
+\begin{equation}
+ \norm{(I-S^2)S^j}\le\frac{\sqrt{1+k^2}}{j+1} . \label{eq:regular}
+\end{equation}
+Indeed, for the strict case use $I-S^2=(I+S)L(I+S)$ and the sector form bound for
+$L$ to obtain $|\ip u{(I-S^2)v}|\le\sqrt{1+k^2}\sqrt{D_{S^*}(u)D_S(v)}$.
+Here $D_S(v)=\norm v^2-\norm{Sv}^2$. Split $S^j$ at all $j+1$ positions
+and use Cauchy--Schwarz and telescoping. Scaling $S$ toward zero gives the general case.
+
+\newpage
+\head{5\quad The hierarchy converges to the exact infimum}
+\begin{theorem}\label{thm:limit}
+Let $k_m$ be the infimum of $k$ passing \eqref{eq:gram} for the fixed data in
+\eqref{eq:data}. Then $k_{2^j}\uparrow \K$ as $j\to\infty$. More generally $k_m\to\K$
+along all even $m$. At fixed $k$ the feasible pairs for even $m$ are within $O_k(m^{-2})$
+in data space of a continuous-time pair of cost at most $k$.
+\end{theorem}
+\begin{proof}
+Set $m=2l$, $T=S^2$ and $C=2(T-I)(T+I)^{-1}$. The norm of the imaginary part
+$(S-S^*)/(2i)$ is at most $\beta=k/(1+\sqrt{1+k^2})$. In fact testing the one-step
+condition on a unit extremal eigenvector gives $2\beta'\le k(1-(\beta')^2)$ for its
+absolute eigenvalue $\beta'$. Consequently $\operatorname{Re}T\ge-\beta^2I$ by expanding
+the square into Hermitian and skew parts. Thus $(I+T)^{-1}$ is bounded uniformly in $S$.
+By squaring and the Cayley identity $C$ generates contractions of sector constant at most $k$.
+
+Since $T=(I+C/2)(I-C/2)^{-1}$, expanding it and $e^C$ through degree two gives
+$T-e^C=C^3R$, where $R$ commutes with $C$ and $\norm R\le1/4+1/6$.
+The two bounds follow respectively from the contraction resolvent and the integral Taylor
+remainder. Equation \eqref{eq:regular} gives $\norm{CT^j}\le C_k/(j+1)$.
+Analyticity gives $\norm{Ce^{tC}}\le C_k/t$. Hence
+\[
+ \norm{T^l-e^{lC}}\le\sum_{j=0}^{l-1}\norm{T^j C^3R e^{(l-1-j)C}}=O_k(l^{-2}).
+\]
+In each summand split the longer of the two propagation times into three comparable
+pieces to absorb the three factors of $C$. The same estimate holds at $2l$.
+Lemma~\ref{lem:interp} supplies the data-space assertion by arbitrarily small perturbation.
+
+\paragraph{Recovering exact data.}
+Let $D_k$ denote the continuous-time pairs of cost at most $k$ in finite dimension.
+It is convex by orthogonal sums with weighted probes. We claim every point of
+$\overline{D_k}$ with $d>0$ is interior to $D_{k'}$ for any $k'>k$.
+Otherwise a supporting line with nonzero real normal $(u,v)$ exists there for
+$\overline{D_{k'}}$ by convexity. This set has interior by mixtures of real exponential modes.
+Take a sequence approaching the point in $D_k$. The functions
+$g_n(z)=\ip{f_n}{e^{zG_n}f_n}$ have a subsequential holomorphic limit $g$ on a common
+sector about the positive axis by contractivity. Near $z=1$, the realification of $zG_n$
+has sector constant at most $k'$ by rotation of the numerical range. Hence
+$\operatorname{Re}[u g(z)+v g(2z)]$ has a local extremum at one and is constant.
+
+On the positive axis each $g_n$ has total variation at most $\sqrt{1+k^2}$.
+Indeed integrate $|g_n'(t)|$, splitting at $t/2$ and using the sector form bound
+and the two energy identities for $P,P^*$. Thus $g$ has limits at both ends.
+The relation $u g(t)+v g(2t)=\mathrm{const}$ forces $g$ to be constant by dyadic
+iteration in one direction or the other, including $|u|=|v|$. Its constant is nonnegative,
+since for real $t>0$ each contraction $P_t$ satisfies
+$\sum_{j=0}^\infty x^j g_n(jt)=\ip{f_n}{(I-xP_t)^{-1}f_n}\ge0$ for $0<x<1$.
+Pass to the limit and then let $x\uparrow1$. This contradicts $d>0$.
+The claim and the data-space estimate give the desired limit. Squaring proves
+nesting on dyadic grids.
+\end{proof}
+
+\newpage
+\head{6\quad Two certificates for positive correlations}
+We use the first cosine observable on the homogeneous five-site ring of forward and reverse
+rates 2 and 1. Let $\theta=2\pi/5$ and set
+\[
+ R=e^{-3h(1-\cos\theta)},\qquad r=R\cos(h\sin\theta),\quad
+ y=R\sin(h\sin\theta),\quad s=r^2-y^2.
+\]
+Here $h$ sets the physical data before rescaling the interval to one. With $m=40$
+we obtain the following strict brackets. Upper endpoints are rounded upwards.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & Lower bound on $\K$ & Upper bound on $\K$ & Relative width & $2\pi\K$ lower bound\\
+\midrule
+0.100 & 0.303400 & 0.303421912 & $0.00723\%$ & 1.906318\\
+0.359 & 0.451725 & 0.451770027 & $0.00997\%$ & 2.838271\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the upper bounds take the principal real logarithm of
+$T(z)=\left(\begin{smallmatrix}r&-y\\y&z\end{smallmatrix}\right)$ with $z=0.31068281$
+and $0.34565832$, respectively. The two-dimensional form of this search is described
+in the companion paper~\cite{small}. For $G=\log T(z)$, the sector constant is
+$|G_{12}-G_{21}|/(2\sqrt{\det[-(G+G^\mathsf T)/2]})$.
+
+\paragraph{A rational separating inequality.}
+For even $m$ average $X$ with $((-1)^{i+j}X_{ij})$. This preserves both data and positivity,
+using conjugation in \eqref{eq:gram}. Opposite-parity entries now vanish. Conjugating the
+Hermitian matrix by the diagonal with entries $1,-i,1,-i,\ldots$ gives the real matrix
+\[
+ \mathcal L_k(X)_{ij}
+ = k(X_{ij}-X_{i+1,j+1})+(-1)^i(X_{i,j+1}-X_{i+1,j}).
+\]
+Each stored witness consists of two rationals $A,B$ and a rational positive definite
+$80\times80$ matrix $V$. For $k$ the corresponding lower endpoint the residual functional
+\[
+ X_{0,80}+A X_{0,0}+B X_{0,40}-\operatorname{tr}(V\mathcal L_k(X))
+\]
+has positive definite coefficient matrices on the two parity blocks. Consequently feasibility
+would give $s+A+Br\ge0$. In each example interval arithmetic gives
+$s+A+Br<-10^{-7}$. The separation persists in a neighborhood of $k$ by continuity.
+
+\paragraph{Reproduction.}
+The two JSON files store lower triangles and common denominators. The standalone checker
+clears all denominators and uses fraction-free elimination with positive leading minors,
+then evaluates the ring data and logarithms with interval arithmetic. The optional
+semidefinite solver only proposes witnesses. Its termination status has no role in the
+proof. The numerical widths above concern the continuous-time sector problem.
+Multiplication by $2\pi$ transfers the lower bounds to the largest microscopic affinity
+by \eqref{eq:main}.
+
+\paragraph{Finite Markov costs with a cycle cap.}
+Let $F_{\le N}$ be the infimum of the maximum absolute affinity when all simple cycles have length
+at most $N$. Apply the inverse bound of Section 3. For $N=3,4$ the matching upper
+formula at the trial cost follows from the invariant blocks in Section 10. For $N=5$ use the chains of joined pentagons in~\cite[Sections 24--27]{small}.
+They fit the two readings exactly in finite networks with no uniform state cap.
+The intervals are rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$h$ & $F_{\le3}$ & $F_{\le4}$ & $F_{\le5}$\\
+\midrule
+0.100 & $(3.50348,3.50380)$ & $(2.50608,2.50628)$ & $(2.24111,2.24174)$\\
+0.359 & $(6.30933,6.31055)$ & $(3.89492,3.89538)$ & $(3.40806,3.40930)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under the five-cycle cap the widths relative to the lower endpoints are below
+$0.029\%$ and $0.037\%$. These are bounds on the physical infimum. The optimal
+network can differ from the five-site source of the observations.
+
+\newpage
+\head{7\quad When a third mode makes a large difference}
+Take $r=-p$, $s=3p^2/4$ for sufficiently small $p>0$. Every two-dimensional
+real generator reproducing the data has
+\begin{equation}
+ K(G)\ \ge\ \frac{3\pi/4}{-\log(p/2)} . \label{eq:two}
+\end{equation}
+Indeed in a basis beginning with $f$, the propagator has diagonal entries $-p,z$
+and the product of its off-diagonals is $-p^2/4$. Its positive determinant requires
+$z<p/4$, hence negative trace. Two real eigenvalues would both be negative. For a
+real two-dimensional exponential this would force a scalar matrix, excluded by the gap.
+Thus $|z+p|<p$. Its eigenvalues have real part at most $-p/2$, imaginary part of
+magnitude at most $p/2$, and modulus at least $p/2$. Every logarithm branch has
+an eigenvalue whose imaginary part has magnitude at least $3\pi/4$ and decay at most
+$-\log(p/2)$. The numerical range sector gives \eqref{eq:two}.
+
+\paragraph{A three-dimensional construction.}
+Put $u=3/4$, $\omega=p/(u+2p)$, and define
+\[
+ T_f=\begin{pmatrix}-2p&-y\\y&1/4\end{pmatrix},\qquad
+ y^2=4p^2+\frac{\omega u^2-s}{1-\omega}.
+\]
+Take $T=T_f\oplus[u]$ and probe $(\sqrt{1-\omega},0,\sqrt\omega)$.
+Its two moments are exactly $-p,s$. The fast block has determinant $p/4+O(p^2)$
+and eigenvalues asymptotic to $p$ and $1/4$. Writing $L=\log(1/p)$, the principal log
+has the form $G_f=\left(\begin{smallmatrix}-a&-w\\ w&-b\end{smallmatrix}\right)$ with
+$a\sim L$, $b\to\log4$, $w=O(\sqrt p\,L)$. These estimates follow by linear interpolation
+of the logarithm at the two eigenvalues. The sector cost $w/\sqrt{ab}=O(\sqrt{pL})$
+is smaller than \eqref{eq:two} by an unbounded factor as $p\downarrow0$.
+
+\paragraph{A five-state Markov construction.}
+Choose $\gamma=1/10$, put $a'=a-\gamma$, $b'=b-\gamma$, and
+$\xi=w/\sqrt{a'b'}<1$. On a square with alternating rates $a',b'$ of leaving along
+the ring, split that rate into clockwise and reverse fractions $(1\pm\xi)/2$.
+The conditional stationary law $\mu$ on the ring is proportional to the reciprocals of
+the alternating rates. Every site jumps to a hub at rate $\gamma$. The hub returns at
+rate $-\log u-\gamma$ with distribution $\mu$. All spokes balance and the full square
+maximizes absolute cycle affinity, giving $4\log[(1+\xi)/(1-\xi)]$.
+
+On the normalized cosine and sine of the square the generator acts as $G_f$ up to
+orientation. The centered, normalized ring-occupation indicator is an orthogonal mode
+with multiplier $u$. The same squared probe weights therefore give the two exact data.
+At $p=10^{-6}$ the bounds and constructions yield
+\[
+ K_2>0.1623,\qquad \K<0.00984,\qquad F_*<0.08202.
+\]
+Thus using the two-dimensional optimum as a universal generator lower bound would
+exclude a concrete Markov chain. The two positive-$r$ cases of Section 6 remain open
+as exact equalities.
+
+\newpage
+\head{8\quad The exact sector cost near the origin}
+Let $\varepsilon\downarrow0$, $r/\varepsilon\to R$, $s/\varepsilon\to S$,
+$L=\log(1/\varepsilon)$. We allow data beyond \eqref{eq:data} in this section.
+Put $u=(S-R)_+$, $v=(-S)_+$ and assume $u+v>0$. Define
+\[
+ h_1(b)=b(e^{-b}-e^{-2b}),\qquad h_2(b)=be^{-2b},\qquad
+ b_0=\arg\max_{b>0} h_1(b)=1.4455749\ldots .
+\]
+The maximizer is unique by differentiation, since $e^b(1-b)+2b-1$ starts at zero,
+has positive initial slope and strictly negative second derivative for $b>0$.
+
+\begin{theorem}\label{thm:origin}
+The optimum over finite-dimensional real contraction generators satisfies
+\begin{equation}
+ \lim_{\varepsilon\downarrow0}\frac{\K(r,s)}{\sqrt{\varepsilon L}}=\sqrt{\Lambda},
+ \qquad \Lambda=\min_{b>0}\max\left\{\frac{u}{h_1(b)},\frac{v}{h_2(b)}\right\}.
+ \label{eq:origin}
+\end{equation}
+The minimizer is $\log(1+u/v)$ clipped to $[1/2,b_0]$, using $b_0$ for $v=0$.
+Three dimensions suffice at leading order. In particular, if $r=-p$, $s=o(p)$,
+the cost is asymptotic to $1.95985964\ldots\sqrt{p\log(1/p)}$.
+\end{theorem}
+
+\paragraph{Uniform expansion.}
+It suffices for the lower bound to consider $k=K(G)=O(\sqrt{\varepsilon L})$.
+Write $G=-H+kB$, $B=H^{1/2}JH^{1/2}$, $\norm J\le1$. For $t=1/2,1$ set
+\[
+ R_t=\int_0^t e^{-(t-z)H}B e^{-zH}\dd z .
+\]
+The function $\exp[t(-H+\zeta B)]$ has norm at most one for $|\zeta|\le1$ by
+accretivity. Cauchy estimates give symmetric and skew parts
+$e^{-tH}+O(k^2)$ and $kR_t+O(k^3)$, uniformly in dimension and rates.
+The identity $\rho(2t)=\norm{\operatorname{Re}P_t f}^2-
+\norm{(P_t-P_t^*)f/2}^2$, with $\operatorname{Re}P_t=(P_t+P_t^*)/2$, gives
+$\norm{e^{-H/2} f}=O(\sqrt{\varepsilon L})$. Consequently
+\begin{equation}
+ \rho(2t)=\ip f{e^{-2tH}f}-k^2\norm{R_t f}^2+o(\varepsilon).
+ \label{eq:expansion}
+\end{equation}
+
+Project $f$ onto the spectral interval $[L-6\log L,\infty)$ to get $f_>$. The discarded
+norm is $O(L^{-5/2})$ by the preceding estimate. With $z_0=\sqrt L H^{-1/2}f_>$,
+$\norm{z_0}\le1+o(1)$, and
+\begin{equation}
+ \sqrt L R_t f=H^{1/2}e^{-tH}J z_0+o(1). \label{eq:fast}
+\end{equation}
+Indeed on $0<z<t/2$ replace the left heat factor $H^{1/2}e^{-(t-z)H}$ by its value
+at zero, with error $O_t(z)$. The right factor on $f_>$ has norm at most
+$C z^{-1/2}e^{-zL/4}$ for large $L$. Thus the unscaled error is $O_t(L^{-3/2})$.
+The second half and the extension of the frozen integral to infinity cost exponentially
+little, using the integrable left singularity $(t-z)^{-1/2}$ on the original interval.
+The discarded input contributes $o(1)$ after scaling by the uniform derivative bound.
+
+\newpage
+\head{9\quad One partner rate and a third mode}
+\paragraph{Lower bound in Theorem~\ref{thm:origin}.}
+Let $\nu$ be the spectral measure of $Jz_0$ under $H$, of mass at most $1+o(1)$.
+By \eqref{eq:expansion}--\eqref{eq:fast}, the nonnegative quantities
+$\ip f{(e^{-H}-e^{-2H})f}$ and $\ip f{e^{-2H}f}$ give
+\[
+ u\le \frac{k^2}{\varepsilon L}\int h_1\dd\nu+o(1),\qquad
+ v\le \frac{k^2}{\varepsilon L}\int h_2\dd\nu+o(1).
+\]
+Clipping the rates to $[1/2,b_0]$ increases both coordinates weakly.
+On the interior $h_1$ is increasing, $h_2$ is decreasing and the graph of $h_2$
+against $h_1$ is concave, since
+\[
+ h_2''h_1'-h_2'h_1''=e^{-3b}(-2b^2+3b-2)<0 .
+\]
+By Jensen's inequality one point of this arc dominates the normalized pair of averages.
+This proves the lower bound. The minimizing rate follows from monotonicity and
+$h_1/h_2=e^b-1$.
+
+\paragraph{Exact matching for the upper bound.}
+Fix the minimizing $b$, write $q=e^{-b}$, and take $\lambda>\Lambda$. Put
+$D_1=R+\lambda b q$ and $D_2=S+\lambda b q^2$, so $D_1>D_2>0$.
+Choose $D_2/D_1<u_0<1$ and $\omega=\varepsilon D_2/u_0^2$. Define
+\[
+ x=\frac{r-\omega u_0}{1-\omega},\qquad
+ y^2=x^2-\frac{s-\omega u_0^2}{1-\omega},\qquad
+ T=\begin{pmatrix}x&-y\\y&q\end{pmatrix}\oplus[u_0].
+\]
+The first and third coordinates of the unit probe carry weights $1-\omega,\omega$.
+The data are exact. The two-dimensional block has
+\[
+ y^2\sim\varepsilon\lambda b q^2,\qquad
+ \det T_{\rm block}\sim q\varepsilon(D_1-D_2/u_0)>0 .
+\]
+Its eigenvalues are positive and distinct for small $\varepsilon$, one tending to $q$ and
+the other asymptotic to $\varepsilon(D_1-D_2/u_0)$. The log is affine in the block,
+with slope asymptotic to $L/q$. Its negative diagonal entries in magnitude are
+$L+O(1)$ and $b+o(1)$, since the larger eigenvalue is $q+O(\varepsilon)$.
+The skew entry has magnitude asymptotic to $L\sqrt{\lambda b\varepsilon}$.
+Thus $K(\log T)\sim\sqrt{\lambda\varepsilon L}$. Let $\lambda\downarrow\Lambda$.
+\hfill$\square$
+
+\paragraph{The cost of fixing the dimension.}
+For the data in Section 7 the construction gives
+$\K\sim\sqrt{p\log(1/p)/h_1(b_0)}$. A planar rotation with multiplier $-p+ip/2$
+gives $K_2=O(1/\log(1/p))$. Combining with \eqref{eq:two} shows that
+\[
+ \frac{K_2}{\K}=\Theta\!\left(\frac{1}{\sqrt p\,(\log(1/p))^{3/2}}\right).
+\]
+The extra mode has vanishing probe weight. It compensates the second moment while
+the fast block supplies the small negative first correlation.
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{../figures/dimension.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} For the same two data $(-p,3p^2/4)$, the cost of the
+three-dimensional trial falls much faster than the lower bound for every planar
+realization. The vertical scale is logarithmic.}
+
+\newpage
+\head{10\quad Markov costs near the origin}
+Keep the notation of Section 8. Write $F_{\le N}$ for the infimum under the additional
+restriction that every simple cycle has length at most $N$.
+
+\begin{theorem}\label{thm:markov}
+For $N=3,4$,
+\begin{equation}
+ \lim_{\varepsilon\downarrow0}\frac{F_{\le N}}{\sqrt{\Lambda\varepsilon L}}
+ =2N\tan(\pi/N).
+\end{equation}
+For unrestricted networks,
+\begin{equation}
+ 2\pi\ \le\ \liminf\frac{F_*}{\sqrt{\Lambda\varepsilon L}}
+ \ \le\ \limsup\frac{F_*}{\sqrt{\Lambda\varepsilon L}}\ \le\ 4\sqrt3 .
+ \label{eq:markov}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lower bounds follow from Theorem~\ref{thm:origin} and the microscopic sector bound.
+In the construction of Section 9 take $u_0=1$. For each sufficiently small fixed
+$\varepsilon$, embed the logarithm of the two-dimensional block into a triangle or square.
+For clarity, write its rates of diagonal decay as $a',b'>0$, its skew magnitude as $w$,
+and $K=w/\sqrt{a'b'}$. Use the following vertex masses and edge fluxes, before common
+normalization.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For the triangle take masses $(x_0,y_0,y_0)$ with $y_0=3/\min(a',b')$ and
+$x_0=2/(\max(a',b')-1/y_0)$. The eigenmodes of the symmetric part are
+$(0,1,-1)$ and $(-2y_0/x_0,1,1)$.
+\item For the square take alternating masses $2/a',2/b'$ and the first cosine and sine.
+\end{itemize}
+The forward and reverse fluxes $1\pm K\tan(\pi/N)$ give exactly the desired block in
+the normalized basis, with orientation chosen for the sign of the skew entry~\cite{small}.
+Attach one extra state by a single reversible edge with small conductance $\delta$.
+Choose its mass equal to the sum of the ring masses. At $\delta=0$ the centered
+occupation contrast is the extra unit multiplier. Use its squared probe weight $\omega$
+and weight $1-\omega$ on the measured ring mode, normalized in the full space.
+
+At fixed $\varepsilon$, vary the upper-left entry $x$ and the squared off-diagonal
+parameter $y^2$ of the sampled block near their given values. At zero bridge conductance
+the two data are
+\[
+ (1-\omega)x+\omega,\qquad (1-\omega)(x^2-y^2)+\omega.
+\]
+The Jacobian determinant is $-(1-\omega)^2$. All rates, normalized probes and data are
+smooth nearby, with the ordering of the two unequal rates fixed. The implicit function
+theorem gives exact matches at positive $\delta$ tending to zero. This preserves the
+cycle cap. Taking the infimum, the cost is at most
+$2N\operatorname{artanh}[K\tan(\pi/N)]$. This proves the two capped limits.
+
+\paragraph{An improved unrestricted construction.}
+Take $2l$ sites, $l\ge2$, unit conductance per edge and oriented circulation
+$j=\pi/(2l)$. On the first half define the measured profile $X_i=i(l-i)$,
+$0\le i\le l$, and set $X_{i+l}=-X_i$. Put mass $2/[a\,i(l-i)]$ at each interior
+site of each half and $4/(lb)$ at both endpoints. Then $HX=aX$, with $H$ the
+conductance Laplacian divided by the vertex masses.
+
+\newpage
+\noindent
+As $a\to\infty$ with $l,b$ fixed, the unique bounded nonconstant mode has rate tending
+to $b$ and profile tending up to scale to $Y_i=1-2i/l$ on the first half and
+$Y_{i+l}=-Y_i$. To see this, the interior Dirichlet Laplacian is positive definite,
+while the interior mass matrix is $O(1/a)$. Eliminating the interior at bounded spectral
+parameter gives linear interpolation and the two-endpoint Laplacian of two parallel
+paths of conductance $1/l$ each. The constant and the linear trial profile give two
+bounded eigenvalues by min--max. Restricting to functions zero at both endpoints bounds
+all remaining rates below by $c_l a$.
+
+Let $B$ be the skew operator from $j$ in the same mass metric.
+The two energies are $2l(l^2-1)/3$ and $8/l$. Summing the oriented areas gives
+$|\ip Y{BX}|=2\pi(l^2-1)/(3l)$. Hence the limiting energy-normalized coupling is
+\[
+ \Gamma_l=\frac{\pi}{2\sqrt3}\sqrt{1-l^{-2}} .
+\]
+Use actual fluxes $1\pm tj$, so the generator is $-H+tB$ with
+$\norm{H^{-1/2}BH^{-1/2}}\le1$ by the microscopic bound in the limit $t\to0$.
+Write $a=L-\log U$, $t=\sqrt{\lambda\varepsilon L}/\Gamma_l$, with $\lambda>\Lambda$
+and $U$ in a compact positive interval. For the normalized probe $X$,
+\[
+ \rho(1)=\varepsilon(U-\lambda b q)+o(\varepsilon),\qquad
+ \rho(2)=-\varepsilon\lambda bq^2+o(\varepsilon).
+\]
+Indeed \eqref{eq:expansion} holds directly since $e^{-a}=\varepsilon U$. In
+\eqref{eq:fast} only the bounded nonconstant mode survives, with squared coupling
+tending to $\Gamma_l^2$. These estimates are uniform on the indicated compact sets.
+
+As above add a pendant with half the total probability and use squared contrast weight
+$\varepsilon V$. At zero bridge conductance the two data divided by $\varepsilon$ are
+$(U+V-\lambda bq,V-\lambda bq^2)+o(1)$. The limiting map matches $(R,S)$ at the
+strictly positive pair $(D_1-D_2,D_2)$. For each small $\varepsilon$ choose a positive
+bridge conductance making the scaled change uniformly $o(1)$ on a small closed ball
+about this pair. The perturbed map still matches the exact scaled data. Indeed, subtract
+the error from the target and apply the inverse affine map. This continuous self-map
+of the ball has a fixed point.
+
+The only nonzero cycle cost is $4l\operatorname{artanh}(tj)\sim2\pi t$.
+First let $\varepsilon\downarrow0$, then $\lambda\downarrow\Lambda$ and $l\to\infty$.
+This gives the upper bound in \eqref{eq:markov}.
+\end{proof}
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{sensor} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require
+hidden dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}, Eq.~(S8.13).
+\bibitem{oik} N. Ohga, S. Ito and A. Kolchinsky, Thermodynamic bound on the asymmetry of cross-correlations,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett. \textbf{131}, 077101 (2023)}.
+\bibitem{small} \emph{The cost of a small autocorrelation gap in Markov networks},
+companion working paper, Sections 2--5, 13 and 24--27 (2026).
+\bibitem{az} Yu. Arlinski\u{\i} and V. Zagrebnov, Numerical range and quasi-sectorial contractions,
+\href{https://arxiv.org/abs/0810.3072}{arXiv:0810.3072}, Eq.~(2.2) and Theorem 2.7.
+\bibitem{pep} N. Bousselmi, J. M. Hendrickx and F. Glineur, Interpolation conditions for linear
+operators and applications to performance estimation problems,
+\href{https://arxiv.org/abs/2302.08781}{arXiv:2302.08781}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.
+The general two-dimensional optimality question for positive $r$ remains open here.}
+\end{document}

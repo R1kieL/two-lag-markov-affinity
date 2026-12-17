@@ -1,0 +1,1837 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=21mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,pict2e,booktabs,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Equality in the two-lag response bound for Markov networks},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Markov networks \enspace / \enspace Two-lag response}
+\fancyhead[R]{\footnotesize\itshape Working paper \enspace 17 December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\head}[2]{\hypertarget{sec#1}{}\section*{#1\quad #2}\addcontentsline{toc}{section}{#1\quad #2}}
+\newcommand{\next}[2]{\newpage\head{#1}{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\grad}{\mathcal D}
+\newcommand{\whj}{\widehat j}
+\newcommand{\zb}{Z^0}
+\newcommand{\sumw}{\sum_{m,e}}
+\newcommand{\nav}[2]{\hyperlink{sec#1}{#2}}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\scshape Stochastic thermodynamics \hfill 17 December 2026}\par
+\vspace{2mm}\hrule height .45pt\vspace{6mm}
+\noindent{\LARGE Equality in the two-lag response bound\\[2pt]
+for Markov networks\par}
+\vspace{4mm}
+\noindent
+How much cycle driving is needed for the autocorrelation at twice
+a lag to fall just below the square of the first correlation?
+An operator norm bound gives a candidate leading cost. We prove
+that finite Markov networks can approach this cost at only one
+first correlation, $1/e$. The separation holds even along sequences
+with growing state spaces, arbitrarily slow hidden motions and
+unbounded standardized readouts. If we charge only the cycles in
+one decomposition of the stationary current, finite Markov chains
+can recover the operator answer at any finite list of lags.
+
+\head{1}{The observable statement}
+Consider stationary irreducible finite continuous-time Markov chains
+with constant rates $q_{xy}$ and microscopic states even under time
+reversal. Use a centered real state function $f$ of variance one.
+For $\rho(t)=\mathbb E[f(X_0)f(X_t)]$ and a lag $h>0$, write
+\[
+                 r=\rho(h),\qquad d=r^2-\rho(2h).
+\]
+Ordinary detailed balance gives $d\le0$, since the lag operator
+is self-adjoint and $\rho(2h)$ is the squared norm of its action
+on $f$.
+Let $F_*(r,d)$ be the infimum, at these two exact correlations,
+of $\F_{\max}$, the maximum absolute sum of $\log(q_{xy}/q_{yx})$
+on a simple cycle. A one-way edge gives infinite cost.
+The maximum on a tree is zero. All finite sizes and all readouts
+above are allowed. For $a>0$ set
+\begin{equation}
+ m(a,x)=\sqrt{ax}\int_0^1 e^{-ua-(1-u)x}\dd u,\qquad
+ M(a)=\max_{x>0}m(a,x).
+ \label{scalar}
+\end{equation}
+
+\begin{theorem}\label{physical}
+For $0<r<1$, let $a=-\log r$. Then
+\[
+ C(r)=\lim_{d\downarrow0}F_*(r,d)/\sqrt d
+ \quad\text{exists, with}\quad
+ \begin{cases}
+ C(r)>2\pi/M(a)&\text{if }r\ne 1/e,\\
+ C(r)=2\pi e&\text{if }r=1/e .
+ \end{cases}
+\]
+The strict inequality is uniform on compact subsets of
+$(0,1)\setminus\{1/e\}$.
+\end{theorem}
+
+The new assertion is strictness for unrestricted networks.
+We do not determine the size of the positive increment.
+The companion paper~\cite{pref} gives a variational formula with a
+higher-order error estimate. Here the proof at leading order is
+self-contained.
+
+\medskip\hrule height .35pt\smallskip
+\noindent{\small\textbf{Reading paths.}\quad
+\nav{2}{Rigidity, p.~2}\quad
+\nav{5}{Cost, p.~5}\quad
+\nav{23}{Contradiction, p.~23}\quad
+\nav{24}{Other cycle costs, p.~24}}
+
+\next{2}{A rigidity theorem for two decay rates}
+On a finite connected graph with vertex masses $\mu_x>0$ of
+sum one, choose positive edge conductances $c_{xy}=c_{yx}$ and
+currents $j_{xy}=-j_{yx}$ with $\sum_y j_{xy}=0$.
+Impose the budget
+\begin{equation}
+        \left|\sum_{e\in C}\eta_e\right|\le\pi
+        \quad\text{for each simple cycle }C,\qquad
+        \eta_{xy}=j_{xy}/c_{xy}.
+        \label{budget}
+\end{equation}
+Call a signed sum of edge values the gain of a traversal.
+Use the orientation of each step in the sum. We allow parallel edges, counting a pair as
+a possible two-edge cycle. Edge sums count each undirected edge
+once unless a traversal is specified. Write $\Delta v_{xy}=v_y-v_x$,
+use the mass inner product and define
+\[
+ H v(x)=\mu_x^{-1}\sum_y c_{xy}(v_x-v_y),\qquad
+ B v(x)=\mu_x^{-1}\sum_y j_{xy}v_y .
+\]
+Thus $H$ is nonnegative, $B^*=-B$ and both kill constants.
+Use $\E(v)=\ip v{Hv}=\sum_e c_e|\Delta v_e|^2$ and sum the
+energies for a vector. Unmarked vertex norms are mass $L^2$ norms.
+
+\begin{theorem}\label{rigid}
+Fix $a,b>0$. Suppose that along a sequence satisfying \eqref{budget}
+two real coordinates $Z=X+\iu Y$ obey
+\begin{equation}
+ \E(X),\ \E(Y),\ \ip Y{BX}\longrightarrow1,\qquad
+ \norm{HX-aX}+\norm{HY-bY}\longrightarrow0.
+ \label{near}
+\end{equation}
+Then $a=b$.
+\end{theorem}
+
+The last pairing approaches equality in the sector inequality
+$|\ip Y{BX}|\le\sqrt{\E(X)\E(Y)}$. The pair can change with the
+network. No lower bound on the positive spectrum is required.
+The conclusion for fixed $a\ne b$ excludes even sequences tending
+to equality. It is stronger than excluding exact equality on each
+fixed graph.
+
+When $a\ne b$, the function $F=aX^2+bY^2$ will be nearly preserved
+by the current in a weak sense. Yet $F$ varies on every circle
+of positive radius. We exploit this tension twice, with functions
+of $F$ that vary independently on those circles.
+
+\paragraph{How the argument works.}
+Sections 3--5 derive Theorem~\ref{physical} from Theorem~\ref{rigid}.
+On most of the energy, the driven cycles must trace almost perfect
+circles. Sections 6--8 use the signed cycle budget to bound how
+much two independent coordinates with small Laplacians can vary on
+such cycles. Sections 9--13 localize in amplitude and identify
+edge increments with small divergence. Sections 14--21 show that
+these increments can be integrated to vertex functions. This step
+uses a change of time on each circle that preserves all cycle sums.
+Sections 22--23 show that for $a\ne b$ the resulting pair violates
+the graph bound. Sections 24--28 are independent of this proof and identify the
+sharp cost for a chosen decomposition of the current.
+
+\next{3}{The energy and the area of a cycle}
+Orient each nonzero-current edge so $j_e>0$, all others arbitrarily, and
+put $\theta_e=|\eta_e|$. Decompose $j$ into positive flows $p_i$
+on directed simple cycles by repeatedly subtracting the minimum
+remaining current around such a cycle. Each subtraction eliminates
+at least one edge. Balance guarantees a directed cycle as long as
+current remains. This uses current-aligned cycles as
+in~\cite{pbs,oik}. Use duration $\theta_e$ on each step, so each
+cycle has length $L_i=\sum_{e\in i}\theta_e\le\pi$. In particular
+$\theta_e\le\pi$ globally. Allocate conductance $p_i/\theta_e$ to
+each occurrence. We may split an edge into these proportional
+copies, leaving all operators and \eqref{budget} unchanged. The
+added two-edge cycles have zero gain.
+
+On a closed polygon $z$ of duration $L$ in $\mathbb C^k$, put
+\[
+ E=\tfrac12\int_0^L |z'|^2\dd t,\quad
+ A=-\im\int_0^L \bar z\cdot z'\dd t,\quad D=E-A .
+\]
+For a nonconstant Fourier mode $\exp(-2\pi\iu n t/L)$ the ratio
+$A/E$ is $L/(\pi n)$. Thus $D\ge0$ if $L\le\pi$.
+Apply this to the linearly interpolated $Z$ on each cycle, with
+subscripts $i$ on $E,D$. Each directed step contributes
+$Y_x X_y-X_xY_y$ to the area. Hence
+\begin{equation}
+ \tfrac12\E(Z)=\tfrac12\E_{\rm zero}(Z)+\sum_i p_i E_i,\qquad
+ \epsilon:=\tfrac12\E(Z)-\ip Y{BX}
+ =\tfrac12\E_{\rm zero}(Z)+\sum_i p_iD_i\ge0 ,
+ \label{defect}
+\end{equation}
+Here $\E_{\rm zero}$ is the energy on zero-current edges.
+The areas add with sign because the edge contributes
+$j_{xy}(Y_x X_y-X_xY_y)$ to the pairing. Rescaling the coordinates
+separately gives the sector inequality, the equilibrium form of
+the short-time correlation estimate of~\cite{oik}. In particular,
+on centered functions $\|J\|\le1$ for $J=H^{-1/2}BH^{-1/2}$.
+
+\paragraph{Near equality.}
+If $E_i>0$ and $q_i=D_i/E_i$ is small, put $u=t/L_i$, $W_i=\int_0^1
+Z(L_i u)\dd u$, $R_i^2=E_i L_i/(2\pi^2)$. There is a phase with
+\begin{align}
+ Z(L_i u)&=W_i+A_i(u)+R_i e_i(u),\qquad
+ A_i(u)=R_i e^{\iu\alpha_i-2\pi\iu u},\nonumber\\
+ \|e_i\|_{H^1}+\|e_i\|_\infty&\le C\sqrt{q_i},\qquad
+ 1-L_i/\pi\le q_i,\qquad \sum_{e\in i}\ell_e^3\le C q_i .
+ \label{profile}
+\end{align}
+Here $\ell_e=\theta_e/L_i$. Indeed the ratio bound on all modes
+gives $1-L_i/\pi\le q_i$. On modes other than the first clockwise
+one it improves to $A/E\le1/2$, so they carry at most $2q_i E_i$
+in derivative energy. The modulus of the first coefficient is
+between $R_i\sqrt{1-2q_i}$ and $R_i$. Normalize it to $R_i$,
+then integrate the derivative error using zero mean to obtain
+the uniform estimate.
+
+Finally $Z$ has a constant derivative on each edge. The best constant approximation
+to $e^{-2\pi\iu u}$ on an interval of length $\ell$ has squared
+error $\ell(1-(\sin(\pi\ell)/(\pi\ell))^2)\ge c\ell^3$.
+Apply this to the derivative to get the mesh estimate.
+
+\next{4}{Reduction to equilibrium response}
+Rescale the lag to one. This does not affect any affinity.
+For positive $d$ and finite cost, the cost must be positive.
+Indeed if all cycle sums vanish then the log rate ratios are
+potential differences, giving detailed balance. Following~\cite{pref}, set
+$t=\F_{\max}/(2\pi)$ for a chain of positive finite cost.
+Use the stationary probabilities as $\mu$. On an edge with opposing
+stationary fluxes $p,q$ take
+\[
+       c=\frac{p-q}{\log p-\log q},\qquad j=\frac{p-q}{2t},
+\]
+using $c=p$ when $p=q$. Logarithms of the masses telescope on
+cycles, so \eqref{budget} holds. Conversely, for any such network
+and real $t$ the off-diagonal fluxes
+\begin{equation}
+ \mu_x Q_{xy}(t)=c_{xy}\psi(t\eta_{xy})+t j_{xy},
+ \qquad \psi(z)=z\coth z,\qquad \psi(0)=1
+ \label{param}
+\end{equation}
+define a stationary generator with cost at most $2\pi |t|$.
+Use one edge per pair in this reduction. The fluxes are positive
+with log ratio $2t\eta_{xy}$, since $\psi(z)\pm z$ are positive
+on the real axis and their ratio is $e^{2z}$. The two fluxes
+differ by $2tj$, which also proves stationarity by balance.
+The two constructions are inverse at the chosen $t$. The diagonal gives zero row sums.
+
+Let $P=\exp(\lambda Q(t))$ with a clock multiplier $\lambda$ near one.
+Since $|\eta|\le\pi$, the form of $-Q(t)$ differs from $H-tB$ by
+at most $C|t|^2 H$ in absolute quadratic form, also for small complex
+$t$. The sector estimate holds after complexification by the norm
+bound on $J$. Thus $-\lambda Q(t)$ is accretive on a fixed complex
+polydisc about $(0,1)$, and $\|P\|\le1$ there. For real parameters
+$Q(t)^*=Q(-t)$. Cauchy estimates and the exponential derivative give
+\begin{align}
+ S_P&=(P+P^*)/2=e^{-\lambda H}+O(t^2),\nonumber\\
+ D_P&=(P-P^*)/2=t\R+O(t^3+|t||\lambda-1|),\quad
+ \R=\int_0^1 e^{-(1-u)H}B e^{-uH}\dd u .
+ \label{response}
+\end{align}
+Indeed $\psi$ is even and $Q'(0)=B$. Integrating on fixed complex
+circles gives graph-independent bounds for the Taylor coefficients,
+including the first $\lambda$ derivative of the symmetric remainder. For $r=\ip f{Pf}$,
+\begin{equation}
+ d=\|D_P f\|^2-\|(S_P-rI)f\|^2,
+ \label{gap}
+\end{equation}
+by expanding $\ip{P^*f}{Pf}$.
+
+If the spectral mass of a unit vector $f$ concentrates at $a>0$
+(the norm outside each fixed neighborhood tends to zero),
+then $\R f=m(a,H)J f+o(1)$. In the integral substitute
+$B=H^{1/2}JH^{1/2}$ and replace $H^{1/2}e^{-uH}f$ by
+$\sqrt a\, e^{-ua}f$. The error tends to zero for fixed $0<u<1$,
+with an integrable majorant $C_a/\sqrt{u(1-u)}$.
+We extend $J$ by zero on constants.
+
+\next{5}{Only one first correlation can give equality}
+\noindent\emph{Proof of Theorem~\ref{physical} from Theorem~\ref{rigid}.}
+On simple graphs satisfying \eqref{budget} put
+\[
+ \Lambda(a)=\lim_{\delta\downarrow0}\ \sup_{\substack{
+  f\text{ centered},\ \|f\|=1\\\|(H-aI)f\|\le\delta}}\|\R f\| .
+\]
+The limit exists by nesting. Section 4 gives $\Lambda(a)\le M(a)$.
+On uniform $n$-cycles choose $\theta=\pi/n$ and set the first
+frequency's decay rate to $a$. There $J$ maps the first cosine
+to a signed sine with factor $(\pi/n)\cot(\pi/n)$, by taking the
+ratio $2\theta\sin(2\pi/n)/(2-2\cos(2\pi/n))$. Thus
+$\Lambda(a)\ge ae^{-a}>0$.
+
+\paragraph{The coefficient.}
+For $t=O(\sqrt d)$ in \eqref{gap} with $\lambda=1$,
+$\|(e^{-H}-rI)f\|=O(t)$. The spectral mass concentrates at $a$.
+Project onto bands shrinking to $a$ slowly and renormalize. The
+change in $\R f$ is $o(1)$ by \eqref{response}. Thus
+$\sqrt d\le t(\Lambda(a)+o(1))$. This also holds along $r_n\to r$
+with $a$ the limiting rate. Larger orders of cost cannot decrease
+a finite limiting ratio.
+
+Conversely, choose residual at most $d^2$ and response at least
+$\Lambda(a)-d$. For $0\le t\le 2\sqrt d/\Lambda(a)$ choose
+$\lambda=1+O(d^2+t^2)$ continuously so that $\ip f{Pf}=r$ exactly.
+At $\lambda=1$ the mismatch is $O(d^2+t^2)$ and the clock derivative
+tends to $-ar$ there, with uniformly bounded second derivative.
+These statements follow from spectral localization and
+\eqref{response}. Now $\|(S_P-rI)f\|=O(d^2+t^2)$, so the gap
+starts nonpositive and is $t^2\|\R f\|^2+O(d^2)$ throughout.
+Continuity realizes $d$ at $t\sim\sqrt d/\Lambda(a)$. The two
+directions therefore give
+\begin{equation*}
+                  C(r)=2\pi/\Lambda(a).
+\end{equation*}
+
+\paragraph{The maximizing rate.}
+Put $q(x)=1/x-1/(e^x-1)$, continued at zero. It is the mean of
+$u$ under density proportional to $e^{-xu}$ on $[0,1]$ and
+$q'=-\var(u)$. Differentiating \eqref{scalar} gives
+\[
+ \partial_b\log m(a,b)=1/(2b)-q(b-a).
+\]
+A zero requires $1/2<b<3/2$, since $q<1$ and
+$2bq(b-a)>2bq(b)>1$ for $b\ge3/2$ by $e^b>1+2b$.
+At a crossing, $(bq)'\ge q-bq(1-q)=q(3/2-b)>0$.
+Thus there is a unique maximizer $b$. It equals $a$ only at $a=1$.
+
+If $\Lambda(a)=M(a)$, a maximizing sequence has $\|J f\|\to1$
+and $Jf$ concentrates at $b$, by Section 4 and decay of $m$ at
+both ends. Normalize its projection onto $[b/2,2b]$ to $g$ and
+put $X=f/\sqrt a$, $Y=H^{-1/2}g$. The residuals in \eqref{near}
+vanish by construction. Since $\|H^{1/2}X-f\|\to0$,
+$\ip Y{BX}=\ip g{J H^{1/2}X}\to1$, and the energies tend to one.
+Theorem~\ref{rigid} forces $a=1$.
+The same reasoning at a limiting $a$ applies to $\Lambda(a_n)\to
+M(a)$ with $a_n\to a$, giving uniform strictness by continuity of
+$M$ (the maximizing interval is fixed). The rings give equality at
+$a=1$.\hfill$\square$
+
+\paragraph{A scale for the result.}
+For $r=e^{-2}$ the maximum occurs at $b\simeq0.8410674$.
+The value $2\pi/M(2)\simeq18.97322435$ is the sharp coefficient
+for the cost in Section 24 without a cap. For the all-cycle cost,
+Theorem~\ref{physical} gives a strict inequality against the exact
+expression $2\pi/M(2)$, without specifying an increment.
+
+
+\next{6}{A tree at the scale of the cycles}
+Let $\mathcal C$ be any collection of simple cycles of absolute
+gain greater than $2\pi/3$ in~\eqref{budget}, possibly overlapping.
+Let $U$ be any map of the vertices into $\mathbb R^2$ and $s>0$.
+Suppose $\diam U(C)\le s$ on each $C\in\mathcal C$.
+Other edges are inactive. Sections 6--7 need only \eqref{budget},
+without balance. We adapt the layering partition of~\cite{cd}.
+
+\begin{lemma}\label{tree}
+Suppose also that every connected component of the inactive edges
+has $U$-diameter at most $s$. Add auxiliary edges of length $s$
+between every pair of vertices on each $C\in\mathcal C$ and between
+every pair in each inactive component. Give the original edges
+length $|\Delta U|$. Let $r$ be distance to a root in this augmented
+graph. For $j\ge0$, group the vertices with $js\le r<(j+1)s$
+by connectivity in the \emph{original} graph on $r\ge js$.
+Each group has augmented diameter at most $200s$.
+\end{lemma}
+\begin{proof}
+An original edge has length at most $s$. Expand a shortest descent
+to the root to an original walk using the corresponding cycle or
+inactive component for each auxiliary step. Throughout that step
+the distances $r$ stay between its endpoint values, because every
+vertex used is within $s$ of both endpoints and these differ by $s$
+in depth. Erase loops. On the resulting simple path a later vertex
+can exceed an earlier depth by at most $s$. Each point $v$ on it is
+within augmented distance $r(x)-r(v)+2s$ of its start $x$.
+
+Suppose $x,y$ in one group have distance greater than $200s$.
+Then $j\ge99$. Use the two expanded descents and an original
+connecting path in $r\ge js$. On the $x$ descent take the middle
+segment from the first depth at most $(j-2)s$ to the first depth
+at most $(j-35)s$. Its depths lie in $((j-36)s,(j-1)s]$ by
+the edge bound and the bound on upward excursions.
+The $y$ descent misses the segment, since an intersection would
+give distance less than $2(37+2)s$ between the starts. Thus the segment
+can be completed to a simple cycle by an outside path using the
+remaining portions of the descents and the connecting path.
+
+For $k=5,15,25$, between the first depths at most $(j-k)s$ and
+$(j-k-4)s$ the drop exceeds $3s$. Some edge there lies on a cycle
+of $\mathcal C$, since an inactive component spans at most $s$ in
+depth. Pick one such cycle for each $k$. Its vertices all have
+depths in $[(j-k-6)s,(j-k+2)s]$. The three bands are disjoint.
+The chosen cycles cannot meet the $y$ descent, by the same distance
+argument with one extra step of length $s$. They miss the rest of the outside
+path as well. Before the middle segment depths exceed $(j-2)s$,
+after it they are at most $(j-34)s$, and on the connecting path
+they are at least $js$. Visits to the three cycles on the middle
+segment occur in order since upward excursions are at most $s$.
+
+Replace the portion between first and last visits to each of the
+three cycles by either of its arcs. The endpoints are distinct
+because a whole edge was visited. All eight choices give simple
+cycles. Their signed gains have range equal to the sum of the three
+absolute gains, strictly greater than $2\pi$, contradicting
+\eqref{budget}.
+\end{proof}
+
+\begin{center}
+\setlength{\unitlength}{1pt}\small
+\begin{picture}(368,78)
+ \linethickness{.5pt}
+ \put(12,46){\line(1,0){38}}
+ \put(110,46){\line(1,0){44}}
+ \put(214,46){\line(1,0){44}}
+ \put(318,46){\line(1,0){38}}
+ \multiput(50,46)(104,0){3}{%
+  \qbezier(0,0)(30,37)(60,0)
+  \qbezier(0,0)(30,-37)(60,0)
+  \put(0,0){\circle*{3.2}}\put(60,0){\circle*{3.2}}}
+ \put(80,46){\makebox(0,0){$C_1$}}
+ \put(184,46){\makebox(0,0){$C_2$}}
+ \put(288,46){\makebox(0,0){$C_3$}}
+ \put(12,46){\circle*{3.2}}\put(356,46){\circle*{3.2}}
+ \put(12,46){\line(0,-1){37}}\put(356,46){\line(0,-1){37}}
+ \put(12,9){\line(1,0){129}}\put(356,9){\line(-1,0){129}}
+ \put(184,9){\makebox(0,0){\itshape outside path}}
+\end{picture}\par
+\noindent\footnotesize\textbf{Three disjoint detours.}
+Keep the outside path fixed. Each lens offers two arcs with
+gain difference greater than $2\pi/3$ in absolute value.
+\end{center}
+
+\next{7}{A rank estimate for slow potentials}
+Allocate $c_{Ce}\ge0$ on $e\in C\in\mathcal C$ with
+$\sum_C c_{Ce}\le c_e$. Set
+\[
+        M_C=\sum_{e\in C}c_{Ce}\Delta U_e\Delta U_e^{\mathsf T}.
+\]
+Let $\E_{\rm in}$ be the energy on inactive edges and
+$\|\mathcal L_c U\|_1=\sum_x|\sum_y c_{xy}(U_x-U_y)|$,
+with unweighted summation and the Euclidean vector norm.
+
+\begin{lemma}\label{rank}
+For an absolute constant $C_0$ and sufficiently small $\kappa>0$,
+\[
+ \sum_{C\in\mathcal C}\lambda_{\min}(M_C)
+ \le C_0\left(\kappa\,\E(U)
+          +\frac{s}{\kappa}\|\mathcal L_c U\|_1+\frac{\E_{\rm in}(U)}{\kappa}\right)
+\]
+whenever $\diam U(C)\le s$ for all selected cycles. The assumption on inactive components
+in Lemma~\ref{tree} is unnecessary here.
+\end{lemma}
+\begin{proof}
+Remove only inactive edges whose endpoints lie in different cells
+of a uniformly shifted square grid of side $s/2$ in the $U$ plane.
+A shift exists with $\sum_{\rm removed}c_e|\Delta U_e|\le
+3\E_{\rm in}(U)/s$ by the union bound over coordinates. Now apply
+Lemma~\ref{tree} in each remaining component.
+
+The groups form a rooted tree by nesting of their superlevel
+components. Each such component at level $j>0$ reaches the
+layer $j$ by following an original path to the root until just
+before depth first drops below $js$. The next vertex lies in its
+unique parent at level $j-1$. Every remaining edge is
+inside one group or between a parent and child. Take a representative
+$z_i$ in the $U$ image of each group. Within a group $|U-z_i|\le200s$,
+since $U$ is 1-Lipschitz for the augmented distance.
+Parent and child representatives are within $401s$ by an edge
+crossing the depth threshold.
+
+Put $t=\kappa/s$. Choose a unit vector $n_i$ at the root.
+Given $n_i$, set
+\[
+ N_i(z)=\frac{n_i+t(z-z_i)}{|n_i+t(z-z_i)|},\qquad
+ n_j=N_i(z_j)\quad\text{for a child }j.
+\]
+In a group $i$ at level $j$ interpolate from $N_{\rm parent}(U)$
+to $N_i(U)$ with parameter $r/s-j$, using $N_i$ alone at level zero.
+The resulting test $V$ has $|V|\le1$.
+For $|z-z_i|\le 202s$ both maps have derivative
+$t(I-n_i n_i^{\mathsf T})+O(t^2s)$, by differentiating the
+normalization and using $|n_i-n_{\rm parent}|=O(ts)$. They
+agree at $z_i$, so their difference is $O(t^2s^2)$. Thus on a remaining edge
+\[
+ \Delta V=t(I-n_i n_i^{\mathsf T})\Delta U+O(t^2s)|\Delta U|.
+\]
+Indeed the interpolation parameter changes by at most
+$|\Delta U|/s$ within a group. Across a threshold the distances in
+parameter from the common map have sum at most $|\Delta U|/s$.
+On each cycle of $\mathcal C$ a common $n_i$ works up to the same
+error, since depths span at most $s$ and all its groups lie at
+one node and its children. Pair with $\Delta U$ and sum. The
+remaining unallocated leading terms are nonnegative. The pairing
+on the full graph is at most $\|\mathcal L_c U\|_1$, and removed edges cost
+at most $6\E_{\rm in}(U)/s$. Division by $t$ proves the claim.
+\end{proof}
+
+\next{8}{Some circles have appreciable relative radius}
+Assume \eqref{near}. Then $\epsilon\to0$ and
+$\|Z\|+\|HZ\|=O(1)$, since
+$a\|X\|^2=\E(X)+o(\|X\|)$ and similarly for $Y$.
+Use the split edges of Section 3 throughout. We index networks
+by $n$ and use $o(1)$ for quantities tending to zero as
+$n\to\infty$. Write $w_i=p_i E_i$.
+Let $\G$ consist of cycles of positive energy with $q_i$ below a
+threshold tending to zero sufficiently slowly that $\sum_{i\in\G}
+w_i\to1$, by \eqref{defect}. Call these cycles good. The remaining
+edges, including zero-current edges, have total energy $o(1)$.
+On good cycles $L_i>2\pi/3$ eventually and \eqref{profile} gives
+\begin{equation}
+ \sum_{e\in i} c_e\,\Delta Z_e\Delta Z_e^{\mathsf T}
+       =w_i(I_2+o(1)),\qquad S_i=(|W_i|^2+R_i^2)^{1/2}.
+ \label{isotropic}
+\end{equation}
+Here $Z$ is a real column. Indeed on cycle $i$ the left side
+is $p_i/L_i$ times the integral of the outer product of the
+normalized-time derivative. For the ideal circle each diagonal
+integral is $2\pi^2 R_i^2$ and the off-diagonal one is zero.
+The relative error is uniformly $O(\sqrt{q_i})$. Also
+$\sum_e c_e\theta_e|\Delta Z_e|^2=o(1)$ since the good meshes
+vanish uniformly and $\theta_e\le\pi$ elsewhere.
+
+\begin{lemma}\label{mac}
+On a subsequence some $h_0>0$ satisfies
+$\liminf\sum_{i\in\G,\,R_i\ge h_0 S_i}w_i>0$.
+\end{lemma}
+\begin{proof}
+Otherwise retain only good cycles with $R_i\le h S_i$ for fixed
+small $h>0$. They carry $1-o(1)$ weight.
+Group vertices by $D\le|Z|<2D$ with $D=2^{k+\xi}$,
+$k\in\mathbb Z$, for a uniform random shift $\xi\in[0,1)$.
+Zeros form a separate group. Keep a retained cycle active only
+if it lies in one group. On it $|Z|=S_i(1+O(h))$ and
+$\diam Z=O(h S_i)$, so the expected lost weight is $O(h)$.
+
+Apply Lemma~\ref{rank} in each nonzero induced subgraph with
+$s=C hD$, using only active cycles. Sum and take expectations.
+The inactive energy costs $O(h)+o(1)$ before division by $\kappa$.
+In the Laplacian term, the sum of $D\|\mathcal L_c Z\|_1$ over
+the induced graphs is at most
+\[
+ \|Z\|\|HZ\|+2\sum_{\rm cut} c_e|\Delta Z_e|\max(|Z_x|,|Z_y|).
+\]
+Its expectation is bounded, since the probability of a cut is
+at most $C|\Delta Z_e|/\max(|Z_x|,|Z_y|)$ for a nonzero endpoint.
+By \eqref{isotropic} this gives $1-O(h)\le C(\kappa+h/\kappa)$
+in the limit. Let $h$ and then $\kappa$ decrease to zero.
+\end{proof}
+
+\paragraph{Why relative size matters.}
+Put mass $p$ uniformly on a regular $m$-cycle and $1-p$ on one
+idle state. Use symmetric ring rates $(1-\delta)/(4\sin^2(\pi/m))$
+in each direction for $H$, leave each ring site for the idle state
+at rate $\delta\in(0,1)$ and return by balance. Put $\theta=\pi/m$
+on ring steps in one orientation and zero elsewhere. A simple
+cycle through the idle state uses at most a proper arc. Set
+$Z_j=\sqrt{2/p}\exp(-2\pi\iu j/m)$ and $Z_{\rm idle}=0$. Then
+\[
+ HZ=Z,\quad \E(X)=\E(Y)=1,\quad
+ \ip Y{BX}=(1-\delta)(\pi/m)\cot(\pi/m).
+\]
+Thus $m\to\infty$ and $\delta\downarrow0$ give \eqref{near} at equal
+rates even with $p\to0$ arbitrarily fast.
+
+\next{9}{Keeping every amplitude scale}
+A fixed cutoff in $Z$ could miss the whole signal. We make copies
+of the split graph indexed by those integers $k$ for which some
+good cycle with $R_i\ge h_0 S_i$ has $2^k\le S_i<2^{k+1}$.
+Take their disjoint union. In copy $k$ make the substitutions
+\begin{equation}
+ Z\gets Z/2^k,\qquad (\mu,c,j)\gets 2^{2k}(\mu,c,j).
+ \label{scale}
+\end{equation}
+The operators and budget are unchanged. Each $p_i$ is multiplied
+by $2^{2k}$ and $E_i$ by $2^{-2k}$, so $w_i$ is unchanged.
+The labels $S_i,R_i$ are divided by $2^k$.
+Total mass need no longer be one. From this point on, sums are
+on the union unless specified otherwise. The target family
+\[
+        \mathcal A=\{i\in\G:1\le S_i<2,\ R_i\ge h_0 S_i\}
+\]
+has weight bounded below by Lemma~\ref{mac}, since every qualifying
+original cycle belongs to this family in exactly one copy.
+
+\paragraph{Error fields.}
+Before copying, polarization of the nonnegative quadratic form
+in \eqref{defect} gives edge fields $r^1,r^2$ such that for all $v$
+\begin{align}
+ \ip v{BX-HY}&=\sum_e c_e r^1_e\Delta v_e,\qquad
+ \ip v{BY+HX}=\sum_e c_e r^2_e\Delta v_e,\nonumber\\
+ &\hspace{12mm}\sum_e c_e(|r^1_e|^2+|r^2_e|^2)\le4\epsilon .
+ \label{fields}
+\end{align}
+Indeed each functional is bounded by $\sqrt{2\epsilon\E(v)}$,
+so represent it on the space of gradients. Scale $r^1,r^2$ like $Z$.
+The identities persist, with the bound now local as follows.
+
+\paragraph{Uniform accounting.}
+Use bins $[2^l,2^{l+1})$, $l\in\mathbb Z$. Mark each edge at
+\emph{both} endpoint amplitudes $|Z|$ and each vertex at its own.
+Zero labels require no mark. In each single bin the following
+bounds hold uniformly in $l$, since each original mark contributes
+at most once for each of its labels, with unchanged weight.
+For example an endpoint originally in bin $j$ appears in bin
+$l$ only in copy $k=j-l$. This counts an edge at most twice,
+even if a jump crosses many scales.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Good $w_i$ indexed by $S_i$, marked $c|\Delta Z|^2$ and
+$\mu|Z|^2$ each sum to $O(1)$.
+\item Marked $c|\Delta Z|^2$ outside good cycles,
+$c\theta|\Delta Z|^2$, $c|r^j|^2$ and
+$\mu(|HX-aX|^2+|HY-bY|^2)$ each sum to $o(1)$.
+\end{itemize}
+Choose $T\to\infty$ so slowly that all these small bounds and
+the uniform good-cycle errors $\sqrt{q_i}$ and $\max\ell_e$
+are $o(T^{-100})$. All later estimates use this same choice.
+There are finitely many types of error, each with a uniform
+upper bound tending to zero, so one may take $T$ equal to an
+inverse $200$th root of a positive upper bound.
+
+\next{10}{A weighted network with a small area deficit}
+Let $\I$ consist of the good cycles with $T^{-4}\le S_i\le T/8$.
+Set
+\begin{equation}
+ g(S)=\frac{S^{1/2}}{(1+S^2)^{3/2}},\qquad
+ g_i=\begin{cases}g(S_i)&i\in\I,\\ T^{-5/2}&i\notin\I.\end{cases}
+ \label{weight}
+\end{equation}
+Multiply $c,j$ on each cycle by $g_i$ to give $c^0,j^0$.
+Use the second factor also on zero-current edges. Balance and
+the budget persist, and $c^0\ge c_* T^{-5/2} c$ for an absolute
+$c_*>0$. Use the edge inner product $\ip uv_0=\sum c^0_e u_e v_e$,
+its norm $\|\cdot\|_0$ and $\E^0(v)=\|\Delta v\|_0^2$.
+We keep $H,B$ and $\mu$ for the original operators and masses
+after \eqref{scale}.
+By dyadic summation
+\begin{equation}
+ \sum_{i\in\I}g_i w_i(1+S_i^2)=O(1).
+ \label{tight}
+\end{equation}
+The sum is tight in $S_i$, meaning the limsup outside $[1/N,N]$
+tends to zero as $N\to\infty$. Both tails decay at least as $N^{-1/2}$. Indeed
+$g(S)(1+S^2)\le\min(S^{1/2},S^{-1/2})$ and each bin carries
+bounded weight. The lower bound on $c^0/c$ will be used for
+the weak divergence estimate in Section 13.
+
+Set $\zb$ to $Z$ times a smooth radial cutoff equal to one on
+$[2T^{-8},T/2]$ and zero outside $[T^{-8},T]$. Choose values
+between zero and one and a uniformly Lipschitz product by rescaling
+a fixed transition on each of the two boundary intervals. On edges outside $\I$,
+\[
+ \sum_{e\notin\I} c_e^0|\Delta\zb|^2
+             =O(T^{-5/2}\log T)=o(T^{-2}).
+\]
+Indeed a nonzero increment needs a marked endpoint in the cutoff
+range. On $\I$ the outer cutoff has no effect. If an edge touches
+$|Z|\le 2T^{-8}$ then $R_i\ge c_* S_i$, and all such intervals
+together occupy $O(T^{-8}/S_i+T^{-100})=O(T^{-4})$ in normalized
+time. This follows from \eqref{profile}, the mesh and the chord
+formula on the ideal circle. Indeed any two such endpoints have
+ideal separation $O(T^{-8}+R_i T^{-100})$, bounding their circular
+time distance by $O(T^{-8}/R_i+T^{-100})$. Add one mesh width
+at each end. Their intervals carry $O(T^{-4})$ of the original
+energy by the derivative estimate in \eqref{profile}. Where changed,
+endpoint values move by at most $2T^{-8}=O(T^{-4}R_i)$, and the
+new energy there is bounded by a constant times the old one.
+Thus for linear interpolation of the new endpoint values,
+\begin{equation}
+ \|\zb(L_i\,\cdot)-W_i-A_i\|_{H^1\cap L^\infty}
+                    \le C T^{-2}R_i \quad(i\in\I).
+ \label{cut}
+\end{equation}
+In particular $\E^0(\zb)=O(1)$. Its defect $\epsilon_0$ in
+\eqref{defect} for $c^0,j^0$ is $o(T^{-2})$. On $\I$ use the
+triangle inequality for the square root of $D$, with
+$0\le D\le2E$. The change costs $O(T^{-4})$ in squared norm
+after summation. Outside $\I$ use the displayed energy bound.
+
+\next{11}{A potential for the nonconstant part of the area}
+Let $\grad$ be the gradient subspace of real edge fields and
+$P_0$ its orthogonal projection in $\|\cdot\|_0$. On $\I$ use
+the mean over each normalized edge interval
+\[
+ f_e=\ell_e^{-1}\int_e 2\re(\bar W_i A_i(u))\dd u,\qquad
+ \Gamma_e=\theta_e f_e,\qquad K_e=2\theta_e R_i^2 .
+\]
+Use zero elsewhere. Write $a_e=-\im(\overline{\zb_x}\zb_y)$ on
+every directed edge. On each cycle $c^0\theta$ is constant, and
+$\sum_{e\in i}\theta_e f_e=0$ by the full angular mean.
+Consequently $K\perp\grad$ \emph{and} $\ip{\Gamma}{K}_0=0$.
+Balance alone would give only the first conclusion. Also
+\begin{equation}
+ \|\Gamma\|_0+\|K\|_0=O(1),\qquad
+ \|a-\Gamma-K\|_0=o(1),\qquad
+ \sum_e c_e^0 f_e|\Delta\zb|^2=o(1).
+ \label{areaest}
+\end{equation}
+Indeed in duration $\pi$ the ideal area density is
+$2R_i^2+2\re(\bar W_i A_i)$ and the speed is constant.
+By \eqref{cut} the actual density in duration $L_i$ differs from
+the step approximation above by $O(T^{-2} S_i R_i)$ in normalized
+$L^2$. In the product defining area, multiply the derivative
+error by $O(S_i)$ and the position error by $O(R_i)$. The ideal
+oscillation within a step costs $O(S_i R_i\max\ell_e)$. Integrate on each step and use Jensen. Its squared edge
+error is $O(T^{-4}g_i w_i S_i^2)$ on this cycle. For the last sum
+use the zero mean of the ideal $f$ and the $O(T^{-2}R_i^2)$
+error in squared speed in $L^1$. Sum by \eqref{tight}.
+Off $\I$, $|a_e|\le T|\Delta\zb|$ suffices.
+
+\begin{lemma}\label{area}
+There is a real vertex potential $P$ with
+$\|\Delta P-\Gamma\|_0=o(1)$.
+\end{lemma}
+\begin{proof}
+Choose $t>0$ with $\epsilon_0=o(t)$ and $tT^2\to0$.
+Change to $c'=c^0(1+tf)$ and write $P'$ for the new gradient
+projection. Use the signed budget field
+\[
+        \eta'=\theta-tP'\big(\Gamma/(1+tf)\big).
+\]
+The gradient changes no cycle sum. The current $c'\eta'$ is
+balanced since the correction removes precisely the gradient
+component of the added flow. As $\|tf\|_\infty=o(1)$,
+$P'(\Gamma/(1+tf))=P_0\Gamma+o(1)$ in edge norm, by testing the
+two projection equations on their difference. In fact if $v=P'(\Gamma/(1+tf))$ then
+$\ip{v-P_0\Gamma}{w}_0=-\ip{tfv}{w}_0$ for every gradient $w$,
+and $\|v\|_0=O(1)$ by norm equivalence.
+
+Apply \eqref{defect} to the new network and the same $\zb$, allowing
+reorientation. The current change is
+$t c^0(\Gamma-(1+tf)v)$. By \eqref{areaest} the energy change is
+$o(t)$. The defect divided by $t$ is
+\[
+ 0\le o(1)-\ip{\Gamma-P_0\Gamma}{a}_0
+       =o(1)-\|\Gamma-P_0\Gamma\|_0^2.
+\]
+Take $\Delta P=P_0\Gamma$.
+\end{proof}
+
+\next{12}{The increments to be integrated}
+Let $P_i$ be the mean of the linear interpolation of $P$ around
+cycle $i$ in its original time. We first record a useful convention.
+On each fixed band $1/N\le S_i\le N$ of good cycles,
+\begin{equation}
+  P(L_i u)=P_i-\im(\bar W_i A_i(u))+o(R_i)
+  \quad\text{in }H^1\cap L^\infty
+ \label{Pmodel}
+\end{equation}
+uniformly after discarding cycles of total $w_i=o(1)$.
+Indeed the sum of $\|\Delta P-\Gamma\|_{0,i}^2$ tends to zero,
+where the subscript restricts the norm to cycle $i$. Discard
+cycles where this exceeds $\delta_n w_i$ for $\delta_n\downarrow0$
+slowly. Convert to derivative norm using $c^0=g_i p_i/\theta_e$
+and integrate the mean-zero difference. More explicitly, in
+original time the bound reads
+\[
+       \sum_{e\in i}\int_e |P'-f_e|^2\dd t
+       =\frac{\|\Delta P-\Gamma\|_{0,i}^2}{g_i p_i}
+       \le\delta_n E_i/g_i .
+\] Here $P'$
+denotes the derivative of the linear interpolant.
+The derivative of $-\im(\bar W_i A_i)$ in duration $\pi$ is
+the continuous ideal $f$. Passing to normalized time costs
+$o(R_i)$ by the mesh and $L_i\to\pi$.
+On the discarded cycles the sum of
+$\|\Delta P\|_{0,i}^2+\|\Delta\zb\|_{0,i}^2$ is $o(1)$.
+Both energies are tight in $S_i$ by Sections 10--11 and negligible
+off $\I$. We use this convention only on fixed bands.
+
+Fix smooth real $\Phi$ supported on a compact subset of
+$\mathbb C\setminus\{0\}$. With $\bar\Phi_e$ the endpoint average
+of $\Phi(Z)$, put on every current cycle
+\begin{equation}
+ M_i^\Phi=\frac1{L_i}\sum_{e\in i}\theta_e\bar\Phi_e,\qquad
+ k_e^\Phi=-\frac{2\theta_e}{g_i}(\bar\Phi_e-M_i^\Phi).
+ \label{k}
+\end{equation}
+Use zero on zero-current edges. The original $Z$ is used here.
+Then $\|k^\Phi\|_0^2$ is bounded, negligible outside $\I$ and tight
+in $S_i$. Indeed on each cycle it contributes
+$4p_i L_i\var_i(\bar\Phi_e)/g_i$ with probabilities $\theta_e/L_i$.
+Writing $\Delta\Phi$ for the endpoint difference, Cauchy--Schwarz
+around the cycle gives
+\[
+ \var_i(\bar\Phi_e)\le
+  \left(\sum_{e\in i}|\Delta\Phi|\right)^2
+   \le L_i \sum_{e\in i}|\Delta\Phi|^2/\theta_e .
+\]
+Thus the cost is at most $C g_i^{-1}\sum_{e\in i}c_e|\Delta\Phi|^2$. For bad cycles, mark an endpoint in the support on each contributing
+edge. Even the factor $T^{5/2}$ is absorbed by Section 9.
+On good cycles in a fixed band the cost is $O_{\Phi,N}(w_i)$.
+
+Small good cycles in $S_i$ miss the support entirely. For large
+$S_i$, contact requires $R_i\ge c S_i$. Endpoints meeting the
+support occupy at most $C_\Phi/S_i+o(T^{-100})$ in normalized
+step length, by the chord estimate of Section 10. The cost is at most
+\[
+ \frac{C_\Phi w_i}{g_i S_i^2}
+                   \left(S_i^{-1}+T^{-100}\right).
+\]
+Sum by dyadic bins, using $1/g_i=O(\min(S_i,T)^{5/2})$ here.
+This gives the claimed tail bound, including $O(T^{-1/2})$
+above $T/8$.
+
+\next{13}{A small divergence from the decay equations}
+Take $\Phi(z)=h(F(z))$ for
+$F(z)=a x^2+b y^2$, $z=x+\iu y$, where
+$h\in C^\infty_c((0,\infty))$ extended by zero. Then
+\begin{equation}
+ |\ip{k^\Phi}{\Delta v}_0|
+     =|\ip v{B\Phi(Z)}|
+     \le o(1)(\|v\|_\infty+\|\Delta v\|_0)
+ \label{weak}
+\end{equation}
+uniformly in real vertex tests $v$. Indeed $c^0_e k_e^\Phi=
+-2p_i(\bar\Phi_e-M_i^\Phi)$, so the constant term cancels on
+each cycle. With $\phi_x=\Phi(Z(x))$ the remaining terms on
+the cycle sum to
+\[
+ -p_i\sum_{xy\in i}(\phi_x+\phi_y)(v_y-v_x)
+ =p_i\sum_{xy\in i}(v_x\phi_y-v_y\phi_x).
+\]
+This gives the signed identity
+$\ip{k^\Phi}{\Delta v}_0=\ip v{B\Phi(Z)}$. Below $\Phi_x,\Phi_y$
+denote partial derivatives on the coordinate plane.
+
+Call a vertex relevant if $|Z|$ lies in a fixed compact subinterval
+of $(0,\infty)$ containing the radial support of $\Phi$. Call an
+edge relevant if it has such an endpoint. Write $B$ using differences
+by balance and expand at each endpoint to obtain
+\[
+ \ip v{B\Phi(Z)}
+ =\ip{v\Phi_x(Z)}{BX}+\ip{v\Phi_y(Z)}{BY}
+          +O_\Phi\left(\|v\|_\infty
+               \sum_{\rm relevant}c_e\theta_e|\Delta Z_e|^2\right).
+\]
+The last sum is $o(T^{-100})$. On nonrelevant edges both the
+exact and expanded terms are zero even if their segment crosses
+the support.
+
+For $w=v\Phi_x(Z)$ or $v\Phi_y(Z)$,
+\[
+ \|w\|\le C_\Phi\|v\|_\infty,\qquad
+ \E(w)^{1/2}\le C_\Phi(\|v\|_\infty+T^{5/4}\|\Delta v\|_0).
+\]
+Use the marked mass and energy bounds of Section 9, the product
+rule and $c^0\ge c_* T^{-5/2}c$. The gradient of $w$ is supported
+on relevant edges. Thus \eqref{fields} and the marked errors
+allow replacement of $BX,BY$ by $HY,-HX$, and then by $bY,-aX$,
+with the error in \eqref{weak}. For instance the cost of replacing
+$BX$ in the first term is at most
+\[
+ \left(\sum_{\rm relevant} c_e |r^1_e|^2\right)^{1/2}
+                  \E(v\Phi_x(Z))^{1/2}.
+\]
+The remaining terms vanish since
+$bY\Phi_x(Z)-aX\Phi_y(Z)=0$.
+
+\paragraph{What remains.}
+The small divergence in \eqref{weak} alone would allow circulations
+around individual cycles. We need the increments to be close to
+gradients on the entire graph. We will split them among copies
+indexed by intervals of the potential $P$. The splitting will
+preserve both their energy and the estimate \eqref{weak} in the
+limit, even though the means $P_i$ can be unbounded.
+
+\next{14}{A test on curves of variable duration}
+We give an integration lemma independent of the preceding network.
+Use the energy and area of Section 3 in $\mathbb C^2$. Fix a real
+$G\in C_c^\infty(\mathbb C^2\times\mathbb C^2)$ with zero integral
+on every first harmonic, meaning that
+\begin{equation}
+ \int_0^\pi G(z(t),z'(t))\dd t=0
+   \quad\text{if }z(t)=w+A e^{-2\iu t},\qquad w,A\in\mathbb C^2 .
+ \label{zero}
+\end{equation}
+In particular $G(z,0)=0$. The test need not be a differential
+of a function of position. We will apply it on cycles obtained
+by varying the flow, for which both the order of the vertices
+and the durations can change.
+
+\begin{lemma}\label{action}
+On a closed polygon of duration $L$, with $|z|\le 2$ and $|z'|\le20$,
+put $D_+=E-A+2000(L-\pi)_+$. Then
+\[
+ D_+\ge0,\qquad
+ \left|\int_0^L G(z,z')\dd t\right|\le C_G\sqrt{E D_+}.
+\]
+Zero-duration stationary steps are allowed, with integral zero.
+The letter $A$ in $D_+$ denotes signed area.
+\end{lemma}
+\begin{proof}
+For $L\ge 3\pi/2$, $|A|\le2\sqrt{2LE}$, so $D_+\ge E/2+L$.
+Use $|G|\le C_G|z'|$. For $0<L\le\pi/2$ the Fourier estimate
+gives $D_+\ge E/2$. Subtract $\partial_v G(z(0),0)z'$ from the
+integrand, with zero integral by closure. The remainder is bounded by
+$C_G(|z-z(0)|+|z'|)|z'|$, with integral $O_G(E)$.
+
+For $\pi/2<L<3\pi/2$ write $E_\perp$ for the derivative energy
+outside the first clockwise harmonic. Then
+\[
+ E-A\ge E_\perp/4+(1-L/\pi)(E-E_\perp).
+\]
+Since $E\le200 L$, this implies
+$D_+\ge c(E_\perp+|L-\pi|E)$.
+In normalized time compare $z$ to its mean plus the first harmonic,
+using duration $\pi$ for the comparison velocity. The uniform
+position error is $O(\sqrt{E_\perp})$ and the $L^2$ velocity
+error is $O(\sqrt{E_\perp}+|L-\pi|\sqrt E)$.
+These follow by integrating the omitted derivative and rescaling
+the retained one.
+
+Make the same linear subtraction as before in both integrands.
+Along the interpolation between their arguments, both first
+derivatives of the remainder have $L^2$ norm $O_G(\sqrt E)$.
+Indeed its position derivative is bounded by $C_G|v|$ and its
+velocity derivative by $C_G(|z-z(0)|+|v|)$. The comparison
+integral vanishes by \eqref{zero}. Applying Cauchy--Schwarz to
+the interpolated difference gives the bound
+\[
+ C_G\sqrt E\big(\sqrt{E_\perp}+|L-\pi|\sqrt E\big)
+       \le C'_G\sqrt{E D_+}.
+\]
+\end{proof}
+
+\paragraph{Why the correction is present.}
+For the curve $z(t)=(e^{-2\pi\iu t/L},0)$ with $L>\pi$ the
+uncorrected expression $E-A=2\pi^2/L-2\pi$ is negative.
+The same is true for sufficiently fine polygonal approximations.
+The next step will bound the total correction over a decomposition,
+without requiring every varied cycle to be short.
+
+\next{15}{Integration by two signed perturbations}
+Consider a sequence of finite graphs, possibly disconnected.
+Give edges weights $c^0>0$, a signed field $\beta$ satisfying
+\eqref{budget} in place of $\eta$, and a balanced flow $\whj\ge0$
+in the chosen orientation. No relation $\whj=c^0\beta$ is required.
+Let $U$ be a vertex map to the ball of radius two in $\mathbb C^2$.
+Take durations $\tau_e\ge\max(\beta_e,|\Delta U_e|/20)$.
+Write $E_e=|\Delta U_e|^2/(2\tau_e)$,
+$A_e=-\im(\bar U_x\cdot U_y)$, and $\gamma_e=\int_e G(U,U')\dd t$
+along the linear step. Zero durations give zero terms.
+
+\begin{lemma}\label{lift}
+Suppose, for a fixed $K$, that
+\begin{align}
+ \sum_e\whj_e E_e&=O(1),\qquad
+ \sum_e\whj_e(E_e-A_e)=o(1), \label{hyp1}\\
+ \sum_e\whj_e(\tau_e-\beta_e)&=o(1),\quad
+ \|\tau-\beta\|_0+\|(\tau+|\beta|-K\whj/c^0)_+\|_0=o(1).
+ \label{hyp2}
+\end{align}
+For every $G$ as in \eqref{zero}, $\dist_0(\gamma,\grad)=o(1)$.
+\end{lemma}
+\begin{proof}
+Test against an arbitrary balanced signed flow $q$ with
+$\sum q_e^2/c^0_e\le1$. Write $\omega>0$ for a bound tending to
+zero on all small errors in \eqref{hyp1}--\eqref{hyp2}.
+Choose $\omega^{1/4}\le t\le\omega^{1/8}$ so that
+\[
+ R(t)=t\sum_{t|q_e|\ge\whj_e}|q_e|\whj_e/c^0_e=o(t^2).
+\]
+Indeed each term with $q_e\whj_e\ne0$ contributes at most
+\[
+ \frac{|q_e|\whj_e}{c^0_e}
+          \int_{\whj_e/|q_e|}^\infty\frac{\dd t}{t^2}
+        = q_e^2/c^0_e
+\]
+to the integral of $R(t)/t^2$ against $\dd t/t$. All other terms
+vanish. The logarithmic length diverges. By \eqref{hyp2},
+\[
+ t\sum_{t|q|\ge\whj}|q|(\tau+|\beta|)
+       \le K R(t)+t\omega=o(t^2).
+\]
+
+Decompose $\whj\pm tq$ into simple cycles in their own orientations.
+For both signs together the sum of $(L-\pi)_+$ weighted by cycle
+flows is $o(t^2)$. Indeed charge each traversal $\tau-\beta$ if
+forward and $\tau+|\beta|$ if reversed, by the signed budget.
+The sum of these nonnegative charges on any cycle dominates
+$(L-\pi)_+$, since its signed $\beta$ gain is at most $\pi$.
+Forward costs are at most $2\omega+2t\omega$ by \eqref{hyp2}.
+Reversal requires $t|q|\ge\whj$ and then the reversed flow
+has magnitude at most $t|q|$.
+
+The combined energy is
+$2\sum\max(\whj,t|q|)E_e=2\sum\whj E_e+o(t^2)$ since
+$E_e\le200\tau_e$. The combined area is exactly $2\sum\whj A_e$.
+Thus \eqref{hyp1} makes the total weighted $D_+$ of order $o(t^2)$.
+
+By Lemma~\ref{action} and Cauchy--Schwarz the sum of weighted
+absolute cycle integrals for either sign is $o(t)$. A reversed step differs from $-\gamma_e$ by $O_G(\tau_e)$,
+already paid for. Subtract and divide by $2t$ to get
+$\sum q_e\gamma_e=o(1)$ uniformly. Such flows divided by $c^0$
+form the unit ball in $\grad^\perp$.
+\end{proof}
+
+\next{16}{A bounded image of every ideal circle}
+Return to the weighted graph. Lemma~\ref{lift} needs bounded positions
+and speeds. Clipping the original coordinates at a fixed height
+can destroy near equality. Instead we use the potential of Section 11.
+
+Fix a spacing $D\ge1$. For each integer $m$ in a finite set make a
+copy of the graph of Section 10. The set may depend on the graph,
+and all estimates below are uniform in this set. At each vertex put
+\begin{equation}
+ H_m=1+|\zb|^2/2-\iu(P-mD),\qquad
+ U_m=(\zb/H_m,1/H_m),\qquad \lambda_m=\arg H_m .
+ \label{cayley}
+\end{equation}
+Use the branch in $(-\pi/2,\pi/2)$. We have $|U_m|\le2$.
+Up to an affine change this is the Cayley transform from Heisenberg
+coordinates to the sphere. Indeed
+$2|U_{m,1}|^2+|2U_{m,2}-1|^2=1$. The circle geometry is classical
+\cite{jl,pp}. We need the following time parametrization and estimates.
+
+\paragraph{The model.}
+Drop $i,m$ in formulas on one ideal circle, in duration $\pi$.
+Substitute $z=W+A$, $A=R e^{\iu\alpha-2\iu t}$ and
+$P-mD=\delta-\im(\bar W A)$ with $\delta=P_i-mD$. This gives
+\[
+ H_m=d_0+\bar W A,\quad d_0=1+S^2/2-\iu\delta,\quad
+ Q=|d_0|^2-|W|^2R^2=1+S^2+(|W|^2-R^2)^2/4+\delta^2.
+\]
+With $\sigma=t+\lambda_m$, direct differentiation gives
+\begin{equation}
+ \frac{\dd\sigma}{\dd t}=\frac{Q}{|H_m|^2}>0,\qquad
+ \left|\frac{\dd U_m}{\dd\sigma}\right|
+ =\frac{2R\sqrt{|d_0-|W|^2|^2+|W|^2}}{Q}\le 2 .
+ \label{speed}
+\end{equation}
+Indeed $\lambda'_m=-2\re(\bar W A/H_m)$ and
+\[
+        U'_m=\frac{-2\iu A}{H_m^2}
+               (d_0-|W|^2,-\bar W).
+\]
+The squared radical in \eqref{speed} is $Q-|W|^2$ and $Q\ge R^2$.
+The new duration is
+$\pi$, and $U_m$ is constant plus a complex vector times
+$e^{-2\iu\sigma}$. Indeed the latter is
+$e^{-2\iu t}\bar H_m/H_m$, and $H_m,e^{-2\iu t}\bar H_m$
+span the affine functions of $e^{-2\iu t}$ since $Q>0$.
+
+The clock derivative is bounded by
+$(|d_0|+|W|R)/(|d_0|-|W|R)\le C(1+R^2)$, using
+$|d_0|-|W|R\ge1+(|W|-R)^2/2$.
+For bounded $S$ it is bounded above and away from zero.
+
+\begin{center}
+\setlength{\unitlength}{1pt}\small
+% Left and right point pairs are exp(-2it) and (1+2 exp(-2it))/(2+exp(-2it))
+% for t = k*pi/12, k = 0,...,11. Filled disks mark the same twelve times.
+\begin{picture}(336,112)
+ \linethickness{.45pt}
+ \put(76,65){\circle{78}}
+ \put(260,65){\circle{78}}
+ \put(76,8){\makebox(0,0){$e^{-2\iu t}$}}
+ \put(260,8){\makebox(0,0){$e^{-2\iu\sigma}$}}
+ \put(135,65){\vector(1,0){66}}
+ \put(168,80){\makebox(0,0){\footnotesize change of time}}
+ \put(115.0000,65.0000){\circle*{3.8}}
+ \put(299.0000,65.0000){\circle*{3.8}}
+ \put(109.7750,45.5000){\circle*{3.8}}
+ \put(298.3827,58.0885){\circle*{3.8}}
+ \put(95.5000,31.2250){\circle*{3.8}}
+ \put(296.2143,50.5250){\circle*{3.8}}
+ \put(76.0000,26.0000){\circle*{3.8}}
+ \put(291.2000,41.6000){\circle*{3.8}}
+ \put(56.5000,31.2250){\circle*{3.8}}
+ \put(279.5000,31.2250){\circle*{3.8}}
+ \put(42.2250,45.5000){\circle*{3.8}}
+ \put(251.6173,26.9115){\circle*{3.8}}
+ \put(37.0000,65.0000){\circle*{3.8}}
+ \put(221.0000,65.0000){\circle*{3.8}}
+ \put(42.2250,84.5000){\circle*{3.8}}
+ \put(251.6173,103.0885){\circle*{3.8}}
+ \put(56.5000,98.7750){\circle*{3.8}}
+ \put(279.5000,98.7750){\circle*{3.8}}
+ \put(76.0000,104.0000){\circle*{3.8}}
+ \put(291.2000,88.4000){\circle*{3.8}}
+ \put(95.5000,98.7750){\circle*{3.8}}
+ \put(296.2143,79.4750){\circle*{3.8}}
+ \put(109.7750,84.5000){\circle*{3.8}}
+ \put(298.3827,71.9115){\circle*{3.8}}
+\end{picture}\par
+\noindent\footnotesize\textbf{The same twelve times.}
+At $W=R=1$, $\delta=0$, equally spaced old phases $x$ become
+$(1+2x)/(2+x)$. Each circle is traversed once.
+\end{center}
+
+\next{17}{Summing over all translates}
+On the actual graph use the fields
+\begin{equation}
+ \beta_{me}=\theta_e+\Delta\lambda_{me},\quad
+ \tau_{me}=\max(\beta_{me},|\Delta U_{me}|/20),\quad
+ \whj_e=c^0_e\theta_e
+ \begin{cases}
+   1+R_i^2 & e\in i\in\I,\\
+   1 & e\notin\I .
+ \end{cases}
+ \label{time}
+\end{equation}
+The budget of $\beta$ holds even on cycles crossing many of the
+original flow cycles, because the change is a vertex gradient.
+The auxiliary flow $\whj$ is balanced separately on each copy.
+We verify \eqref{hyp1}--\eqref{hyp2} on the disjoint union.
+It is essential to sum the errors over $m$ in these conditions.
+A bound on a single translate could depend on the unrestricted
+spread of the means $P_i$ after summation.
+
+\paragraph{Two increment bounds.}
+For one edge put $d_m=|\Delta U_m|+|\Delta\lambda_m|$.
+Uniformly in $D\ge1$ and all positions,
+\begin{equation}
+ \sum_m d_m^2\le C(|\Delta\zb|^2+|\Delta P|^2).
+ \label{square}
+\end{equation}
+Further, split an increment by changing first $\zb$, then $P$.
+The first part $d_m^z$ satisfies \eqref{square} with $\Delta P=0$.
+The second satisfies $\sum_m d_m^P\le C|\Delta P|$.
+To see this, put $h=1+|z|^2/2$, $v=P-mD$. In \eqref{cayley}
+the combined $z$ derivative norm is bounded by
+$C\sqrt h/(h^2+v^2)^{1/2}$ and the $P$ derivative by
+$C h/(h^2+v^2)$. For example differentiating the argument
+in $P$ gives $-h/(h^2+v^2)$, while the $P$ derivative of the
+two coordinates has norm $\sqrt{1+|z|^2}/(h^2+v^2)$.
+Since the shifts are separated by at least one,
+\[
+       \sum_m\frac{h}{h^2+(P-mD)^2}\le 2/h+\pi
+\]
+by comparison with the maximum and integral. Integrate along
+each part of the step, using the triangle inequality in
+$\ell^2$ or $\ell^1$.
+
+For one translate, dropping $m,e$, we have
+\begin{equation}
+ 0\le\tau-\beta+|\Delta U|^2/\tau
+             \le C\min(d_m,d_m^2/\theta) .
+ \label{timecost}
+\end{equation}
+For $\tau=0$ take the quotient to be zero. The linear estimate
+uses $\tau-\beta\le d_m$ and $|\Delta U|\le20\tau$.
+If $d_m<\theta/2$ then $\tau=\beta>\theta/2$, giving the quadratic
+estimate. Otherwise it follows from the linear one for $\theta>0$.
+Use only the linear bound when $\theta=0$.
+Thus for $\theta>0$ the sum in $m$ is bounded by either
+\[
+ C\frac{|\Delta\zb|^2+|\Delta P|^2}{\theta}
+ \qquad\text{or}\qquad
+ C\left(\frac{|\Delta\zb|^2}{\theta}+|\Delta P|\right).
+\]
+For the second bound apply \eqref{timecost} according as
+$d_m^z$ or $d_m^P$ is larger.
+
+\next{18}{No loss from large radii or large offsets}
+In Sections 18--19 a tail consists of whole cycle copies.
+First remove all edges off $\I$ and cycles outside a fixed band
+$1/N\le S_i\le N$ in $\I$. Next remove the exceptional cycles of
+\eqref{Pmodel} in this band. Finally remove copies in the remaining
+band with $|P_i-mD|>B$. A quantity has negligible tails if these
+contributions become arbitrarily small by taking $N$, then $B$
+large and then the graph index sufficiently large. Sums involving
+$\whj$ vanish on zero-current edges. For clarity, there are two
+different indices of copies. The scale in Section 9 is already
+included in $e$, while $m$ translates the potential.
+
+\paragraph{Position and time.}
+The sum $\sumw c_e^0 d_m^2$ is bounded and has negligible tails.
+For the first two removals this follows from \eqref{square} and
+Sections 10--12. On the remaining band, $|P-P_i|+|\zb|\le C_N$.
+Thus the sum of squared derivatives in Section 17 for
+$|P_i-mD|>B$ tends uniformly to zero, also along each edge
+interpolation. For instance for $B>2C_N+2$, the sum is bounded by
+$C'_N\sum_{k\ge \lfloor B\rfloor}(1+k)^{-2}$, by grouping the
+offsets in unit intervals. Integrating proves the last tail estimate.
+This handles the squared norms in \eqref{hyp2} on tails because
+$\tau-\beta\le C d_m$ and
+$\tau+|\beta|\le 2\theta+C d_m$, while $\whj/c^0\ge\theta$.
+We may take $K\ge2$.
+
+\paragraph{The flow factor.}
+The sum of the left side of \eqref{timecost} against $\whj$
+is bounded and has negligible tails as well. For the part
+$c^0\theta$ use the quadratic estimate and the preceding paragraph.
+On fixed bands this works also for the extra factor $R_i^2$.
+For its contribution outside the band use the second bound of
+Section 17. On any union of cycles in $\I$ one has
+\begin{align*}
+ \sum c^0 R_i^2|\Delta\zb|^2 &\le C\sum g_i w_i S_i^2,\\
+ \sum c^0 R_i^2\theta|\Delta P|
+ &\le\left(\sum c^0 R_i^4\theta^2\right)^{1/2}\|\Delta P\|_0
+ \le C\left(\sum g_i w_i S_i^2\right)^{1/2}.
+\end{align*}
+These are sums before translation. For the first one use
+\eqref{cut}. For the second use the identity
+\[
+ \sum_{e\in i} c^0_e R_i^4\theta_e^2
+ =g_i p_i L_i R_i^4\le C g_i w_i S_i^2 .
+\]
+Apply \eqref{tight}. This is why the linear, summable estimate in
+$\Delta P$ is useful. A quadratic estimate alone would leave
+the uncontrolled weight $R_i^2$ on the potential energy.
+
+\paragraph{Area.}
+For a whole cycle of new duration $L'$,
+$L'=L_i+\sum(\tau-\beta)$. Its absolute total area is bounded by
+$2E$ if $L'\le2\pi$, by Fourier expansion. For $L'>2\pi$
+it is at most $2\sqrt{2L'E}\le C(E+\sum(\tau-\beta))$.
+Since $\whj$ is constant around the cycle, the same tail control
+holds for the area sums in \eqref{hyp1}. Zero-flow edges only
+require the squared norm estimates.
+
+\next{19}{Verification on a fixed band}
+Fix $N,B$ and use the remaining cycles of Section 18.
+All small errors here are uniform on that family. In particular
+$R_i$ may tend to zero even in this fixed band.
+There are at most $2B+2$ remaining translates per cycle.
+In original time $s=L_i u$ let
+\[
+ x=\Delta U_m/\theta,\quad y=\beta/\theta,\quad
+ v=\tau/\theta=\max(y,|x|/20)
+\]
+be step functions. Use $x_*,y_*$ for the derivatives
+$\dd U_m/\dd t,\dd\sigma/\dd t$ of the ideal model of Section 16
+at $t=\pi u$. In normalized $L^2$,
+\begin{equation}
+ \|x-x_*\|_2+\|y-y_*\|_2+\|v-y_*\|_2=o(R_i).
+ \label{derivatives}
+\end{equation}
+Indeed \eqref{cut} and \eqref{Pmodel} give $o(R_i)$ in $H^1$
+before applying the smooth formulas \eqref{cayley} on a compact set.
+The same estimate holds after application by the chain rule.
+Taking edge averages of derivatives costs $o(R_i)$ on the smooth
+models, whose first two derivatives are $O_{N,B}(R_i)$.
+Changing duration $L_i$ to $\pi$ in these derivatives has the
+same order. The constant one in $y$ is unchanged. Finally use
+$|x_*|\le 2y_*$ and the Lipschitz maximum. The linear interpolant of
+$U_m$ is uniformly $o(R_i)$ from its model as well. In particular
+the estimates apply to differences of actual vertex values, even
+though \eqref{cayley} need not commute with interpolation.
+
+Here $y_*\ge c_N>0$, so $v-y$ vanishes unless
+$|x-x_*|+|y-y_*|\ge c_N/2$. Its integral is therefore $o(R_i^2)$
+by \eqref{derivatives} and Cauchy--Schwarz on this exceptional set
+of measure $o(R_i^2)$. For an absolute $K$ large enough,
+$2y_*\le K(1+R_i^2)$ by \eqref{speed}. Thus the positive excess
+of $v+|y|$ over this bound and $v-y$ have $L^2$ norms $o(R_i)$.
+
+The energy and area in new time differ by $o(R_i^2)$ from their
+ideal integrals, which coincide. For energy compare $|x|^2/v$
+with $|x_*|^2/y_*$. Where $v\ge c_N/2$ the absolute difference
+is bounded by
+\[
+ C_N\left((|x|+|x_*|)|x-x_*|+|x_*|^2|v-y_*|\right).
+\]
+Use Cauchy--Schwarz, $\|x\|_2=O_{N,B}(R_i)$ and
+$\|x_*\|_\infty=O_{N,B}(R_i)$. The complement has measure
+$o(R_i^2)$ and $|x|^2/v\le400v$. For area subtract a common constant from
+both closed curves so their size is $O_{N,B}(R_i)$, then use
+\eqref{derivatives}. The duration factors converge to $\pi$.
+
+To sum, multiply action and duration errors by
+$\whj=O_N(g_i p_i)$. For the squared terms use, for instance,
+\[
+ \sum_{e\in i} c^0_e(\tau_{me}-\beta_{me})^2
+       =g_i p_i L_i\int_0^1 (v-y)^2\dd u .
+\]
+The same rule applies to the squared positive excess. Since $p_i R_i^2=O(w_i)$,
+summing and then using Section 18 proves \eqref{hyp1}--\eqref{hyp2}.
+
+\next{20}{Recovering the original clock}
+Take a smooth real $\chi$ supported in $[-1,1]$ with
+$\sum_{m\in\mathbb Z}\chi(u-m)^2=1$, obtained by normalizing
+translates of a bump positive on $(-1,1)$. At fixed $D\ge1$ include
+a finite set of indices $m$ covering all nonzero terms at all
+$P_i/D$ and $P_x/D$. On copy $m$ define
+\begin{equation}
+ k_{me}=\chi(P_i/D-m) k_e^\Phi\quad(e\in i),\qquad
+ k_{me}=0 \quad\text{on zero-current edges.}
+ \label{split}
+\end{equation}
+
+The squared norm of the new array, summed over $m$, is exactly
+$\|k^\Phi\|_0^2$. The same equality holds if we restrict to any
+fixed family of cycles and keep all their translates.
+
+\begin{lemma}\label{recover}
+For each fixed $D$,
+$\dist_0((k_{me}),\grad)=o(1)$ on the disjoint union of copies.
+\end{lemma}
+\begin{proof}
+First multiply \eqref{split} on good cycles by a fixed smooth
+cutoff $\zeta(S_i)$ supported in a compact subset of $(0,\infty)$,
+and use zero elsewhere. We construct a single function for
+Lemma~\ref{lift} for this truncated field.
+
+The construction must be local in the new variables, because
+the perturbed cycles of Section 15 can change from one original
+cycle to another at a shared vertex. No formula attached to a
+whole original cycle would suffice.
+
+At an ideal position $u=(u_1,u_2)=U_m$ and velocity
+$v=\dd U_m/\dd\sigma$ recover the following, on the open set
+$u_2\ne0$, $l>0$,
+\begin{align*}
+ z&=u_1/u_2,\qquad l=1+\im(v_2/u_2)=\dd t/\dd\sigma,\\
+ A&=\frac{\iu}{2l}\frac{v_1 u_2-u_1 v_2}{u_2^2},\qquad W=z-A,\\
+ S&=(|W|^2+|A|^2)^{1/2},\qquad
+ \delta=-\im(1/u_2)+\im(\bar W A).
+\end{align*}
+Indeed $\arg u_2=-\lambda_m$, $z'= -2\iu A$ in old time
+and $\delta=P_i-mD$. Define there for $S>0$
+\begin{equation}
+ G_0(u,v)=-2l\frac{\zeta(S)}{g(S)}
+     \chi(\delta/D)\left(\Phi(z)-
+      \av_\alpha\Phi(W+e^{\iu\alpha}A)\right)
+ \label{pull}
+\end{equation}
+using a uniform angular average. The factor $l$ converts the
+desired integral in old time to one in new time. The parameters
+of this formula are global, with the offset recovered from $u,v$.
+
+Multiply by a smooth compactly
+supported cutoff in this open chart, identically one on all ideal
+positions and velocities with $S\in\operatorname{supp}\zeta$ and
+$|\delta|\le D$. They form a compact subset by Section 16,
+including $A=0$. Extend by zero. On any ideal image this extra
+cutoff changes no value, since elsewhere the displayed expression
+already vanishes.
+
+\next{21}{Centering and comparison of edge integrals}
+Set
+\begin{equation}
+ G(u,v)=G_0(u,v)-\av_\alpha
+ G_0\left(u+(e^{\iu\alpha}-1)\frac{\iu v}2,e^{\iu\alpha}v\right).
+ \label{center}
+\end{equation}
+The arguments in the average traverse the first harmonic with
+initial position $u$ and velocity $v$. Hence $G$ satisfies
+\eqref{zero}. It is smooth and compactly supported since these
+linear transformations and their inverses are uniformly bounded.
+Indeed they form an action of the circle, with inverse obtained
+by replacing $\alpha$ by $-\alpha$.
+On every ideal image of Section 16 it agrees with $G_0$, since
+$l\,\mathrm d\sigma=\dd t$ and the mean in \eqref{pull} is
+taken in original time. We have used the same $G$ on every copy.
+
+Let $\gamma$ be the edge integrals from Lemma~\ref{lift}. Their
+squared norm has negligible tails in the sense of Section 18 since
+$|\gamma_{me}|\le C_G|\Delta U_{me}|$. The same holds for the
+truncated field by Section 12, \eqref{split} and $\sum_m\chi^2=1$.
+On a fixed remaining band use Section 19. With scalar
+$v=\tau/\theta$ and vector $x=\Delta U_m/\theta$, the integrand
+on a step in original time is
+\[
+           \mathcal P(U_m,x,v)=v\,G(U_m,x/v)
+\]
+using the interpolated position and zero value for $v=0$.
+Its normalized $L^2$ error from the ideal
+$y_*G(U_{m,*},x_*/y_*)$ is $o(R_i)$. Indeed for fixed position
+$\mathcal P$ is Lipschitz in $(x,v)$ on $|x|\le20v$. For $v>0$
+its two derivatives are the velocity derivative of $G$ and
+$G-\partial_2G\cdot(x/v)$, both bounded, and continuity deals
+with the tip of the cone.
+For the position change use the ideal arguments and the bounded
+$y_*$. By \eqref{pull} the ideal expression equals
+\[
+  -\frac{2\zeta(S_i)}{g_i}\chi(P_i/D-m)
+         \left(\Phi(W_i+A_i(u))-\av_u\Phi(W_i+A_i(u))\right).
+\]
+Replacing the profile by the step averages $\bar\Phi_e$ of the
+actual endpoint values and its mean by $M_i^\Phi$ costs $o(R_i)$
+in the same norm by \eqref{profile}. The resulting integral on
+each step is exactly the truncated field, since the step has
+original duration $\theta_e$.
+
+Integrate the error on each step and apply Jensen with weight
+$g_i p_i/\theta_e$. The total squared error per remaining cycle
+copy is $o(g_i p_i R_i^2)$. Sum, then use the negligible tails.
+By Lemma~\ref{lift} the truncated field is close to gradients.
+Finally let $0\le\zeta\le1$ exhaust $(0,\infty)$, using cutoffs
+equal to one on increasing bands. Section 12 gives the assertion
+without a cutoff.
+\end{proof}
+
+\next{22}{Potentials with small Laplacians}
+Take $\Phi$ as in Section 13. On each edge write
+$\chi_m(x)=\chi(P_x/D-m)$, with $\bar\chi_{me}$ its endpoint average.
+Then
+\begin{equation}
+ \lim_{D\to\infty}\limsup_{n\to\infty}
+          \sumw c^0_e|k_{me}-\bar\chi_{me}k_e^\Phi|^2=0 .
+ \label{replace}
+\end{equation}
+Indeed the two arrays of coefficients on one edge have $\ell^2$
+norm at most one. Restrict to fixed bands by Section 12, discarding
+the exceptions of \eqref{Pmodel} at negligible cost. On what remains
+$|P-P_i|\le C_N$, giving $\ell^2$ error $O_N(1/D)$ by bounded
+overlap. In more detail, the contribution on a fixed good band
+apart from the exceptions is bounded by
+$C_N D^{-2}\|k^\Phi\|_0^2$. Outside that band the crude squared
+factor four is enough. This proves \eqref{replace}.
+
+For tests $v_m$ on the translated copies use $v=\sum_m\chi_m v_m$
+on the untranslated graph. Then
+\[
+ \|v\|_\infty\le C\sup_m\|v_m\|_\infty,\qquad
+ \Delta v=\sum_m\bar\chi_m\Delta v_m+
+                    \sum_m\bar v_m\Delta\chi_m .
+\]
+The two edge norms are bounded respectively by
+\[
+(\sum_m\|\Delta v_m\|_0^2)^{1/2}\quad\text{and}\quad
+C D^{-1}\sup_m\|v_m\|_\infty\|\Delta P\|_0.
+\]
+For the latter bound use
+$\sum_m|\Delta\chi_m|\le C|\Delta P|/D$ edgewise. Even a long
+jump involves only the indices present at its endpoints.
+The norms $\|\Delta P\|_0$ and $\|k^\Phi\|_0$ are bounded independently
+of $D$.
+
+For both functions to be chosen in Section 23 take $D=D_n\to\infty$
+sufficiently slowly, using Lemma~\ref{recover} at fixed $D$ first. Explicitly choose
+spacings $D^{(j)}\to\infty$ so that the limsup in \eqref{replace}
+is below $1/j$. Use $D^{(j)}$ starting at an increasing graph index
+beyond which both errors at that spacing are below $2/j$.
+Write $k=(k_{me})$ and use norms on the union. By \eqref{weak},
+\eqref{replace} and Cauchy--Schwarz,
+\begin{equation}
+ \dist_0(k,\grad)=o(1),\qquad
+ |\ip k{\Delta v_\bullet}_0|\le
+ o(1)\left(\|v_\bullet\|_\infty+\|\Delta v_\bullet\|_0\right).
+ \label{twoest}
+\end{equation}
+
+Apply Hahn--Banach on the subspace of pairs
+$(v_\bullet,\Delta v_\bullet)$ with this sum norm. There exist a
+vertex field $b_0$ and an edge field $b_1$ with
+$\|b_0\|_1+\|b_1\|_0=o(1)$ such that the signed pairing equals
+$\sum_x b_0(x)v_\bullet(x)+\ip{b_1}{\Delta v_\bullet}_0$.
+Here $\ell^1$ is unweighted on all copied vertices, dual to the
+supremum norm. The dual norm for the pair is the maximum of the two
+dual norms, so neither estimate incurs a dimension factor. Project
+$k-b_1$ onto gradients to obtain $\Delta V^\Phi$. Then
+\begin{equation}
+ \|\Delta V^\Phi-k\|_0=o(1),\qquad
+ \|\mathcal L_{c^0} V^\Phi\|_1=\|b_0\|_1=o(1).
+ \label{slow}
+\end{equation}
+No bound on $V^\Phi$ or on an inverse spectral gap has been used.
+
+\next{23}{The contradiction at unequal rates}
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+Assume $a\ne b$. On every target circle $z=W_i+A_i(u)$,
+$i\in\mathcal A$, the second harmonic of $F(z)=a x^2+b y^2$
+has amplitude $|a-b|R_i^2/2\ge |a-b|h_0^2/2$. Thus the range
+is an interval of uniformly positive length in a fixed bounded
+subset of $[0,\infty)$. Choose two smooth functions compactly
+supported in $(0,\infty)$ agreeing with $s,s^2$ on a common
+interval that meets every such range in an interval of positive
+length. One can take the left endpoint sufficiently small and the
+right endpoint above every maximum. Let $\Phi_1,\Phi_2$ be their
+compositions with $F$.
+
+The covariance matrix of $(\Phi_1,\Phi_2)$ in uniform angle on
+each target circle has smallest eigenvalue bounded below by a
+positive constant. Indeed a linear combination constant on the
+circle would give a polynomial constant on an interval. Both
+coefficients must vanish. Compactness applies to the parameter
+closure $1\le S_i\le2$, $h_0 S_i\le R_i\le S_i$ and all phases.
+
+For example on a centered circle with the uncut pair $(F,F^2)$
+in polar angle $\alpha$, $F=c_0+c_2\cos(2\alpha)$ with
+$c_2=(a-b)R_i^2/2$. The determinant of the covariance is
+$c_2^6/16$ by orthogonality of the second and fourth harmonics.
+Equal rates destroy this obstruction.
+
+For the pair of fields
+$k^\Phi$ before translation the energy matrix on cycle $i$ is
+$4p_i L_i/g_i$ times the covariance matrix of the endpoint averages
+from Section 12. Hence by \eqref{profile} its smaller eigenvalue
+is at least $c w_i$ on $\mathcal A$, since $g_i$ and $R_i$ there
+are bounded above and below. Over the translates this
+lower bound sums to the same value, by \eqref{split}.
+
+Take $V=(V^{\Phi_1},V^{\Phi_2})$ from Section 22.
+Its energy is bounded and $\|\mathcal L_{c^0}V\|_1=o(1)$.
+Summed over target cycle copies, the smaller eigenvalues of its
+energy matrices still total at least a fixed positive constant.
+Indeed \eqref{slow} and Cauchy--Schwarz bound the sum of matrix
+norm errors by $o(1)$. For two edge vectors $v,w$ the matrix
+difference $vv^{\mathsf T}-ww^{\mathsf T}$ has operator norm
+at most $(|v|+|w|)|v-w|$. The smallest eigenvalue changes by
+no more than that norm.
+
+Fix $N>2$ and retain good cycle copies with $1/N\le S_i\le N$
+and $\chi(P_i/D-m)\ne0$. Discard those where the squared error
+in \eqref{slow} on that copy exceeds $w_i$. Their total weight
+is $o(1)$, and the model energies there are $O_N(w_i)$ per copy.
+On retained copies $\E_i^0(V)\le C_N w_i$, so
+\[
+ \diam V(i,m)\le\sqrt{\E_i^0(V)L_i/(g_i p_i)}\le C'_N .
+\]
+All retained cycles have gain $>2\pi/3$ in the original budget.
+The omitted copies with zero $\chi$ have zero model energy.
+Thus the inactive energy has limsup tending to zero with $N$
+by Section 12, \eqref{split} and \eqref{slow}. Apply Lemma~\ref{rank} with $c^0$,
+the original signed field and $s=C'_N$. Let the network index
+tend to infinity, then $N\to\infty$, then $\kappa\downarrow0$.
+For fixed $N$ the Laplacian term vanishes first, however large
+$C'_N$ is. The inactive term vanishes next. Finally the bounded
+energy is multiplied by a factor tending to zero. This contradicts
+the target sum.
+\end{proof}
+
+\paragraph{Consequence for cycle caps.}
+Let $C_{\le N}(r)$ restrict the cost coefficient to networks with
+all simple cycles of length at most $N$. For fixed $0<r<1$,
+$r\ne1/e$, combining Theorem~\ref{physical} with
+\cite[Section 17]{pref} gives
+\[
+ \inf_{N\ge7}\left(C_{\le N}(r)-\frac{2N\tan(\pi/N)}{M(a)}\right)>0 .
+\]
+Indeed $C_{\le N}(r)\ge C(r)$, and the subtracted terms tend to
+$2\pi/M(a)<C(r)$. The finitely many remaining differences are
+positive by the fixed-cap theorem.
+
+\next{24}{What if only a decomposition is charged?}
+Here the cycle list is part of the optimization. This section
+and the next three are independent of Theorem~\ref{rigid}. Fix any
+finite list of distinct positive lags $t_j$ and real data $r_j$,
+not all one. For a real matrix $G=-D+A$, $D=D^{\mathsf T}\ge0$,
+$A=-A^{\mathsf T}$, define $K(G)$ as the least $\|J\|$ such that
+$A=D^{1/2}JD^{1/2}$ with $J$ skew. If no such matrix exists, use
+$K(G)=\infty$. This is precisely the sector constant defined by
+$|u^{\mathsf T}Av|\le K(G)\sqrt{u^{\mathsf T}Du\,v^{\mathsf T}Dv}$.
+Set
+\[
+ k=\inf\{K(G):\|f\|=1,\ f^{\mathsf T} e^{t_jG} f=r_j\text{ for all }j\}
+\]
+over all finite dimensions and assume $k<\infty$. Denote the same
+infimum over the chains of Section 1 by $k_{\rm M}$, using the
+stationary inner product for their generators.
+
+Decompose the stationary net current into positive flows on
+simple cycles following that current on every edge, as in Section 3.
+Charge only the largest affinity of the \emph{used} cycles.
+All other simple cycles, including other cycles aligned with the
+current, are ignored. Let $F_{\rm dec}^{(n)}$ be the infimum of
+this charge over the chain, readout and decomposition, with the
+exact data and at most $n\ge3$ vertices per used cycle.
+Write $F_{\rm dec}$ for the version without a cap.
+An empty decomposition costs zero. Every one-way edge must appear
+in the decomposition and gives infinite cost.
+
+\begin{theorem}\label{control}
+We have $k_{\rm M}=k$, $F_{\rm dec}=2\pi k$ and
+\begin{equation}
+ F_{\rm dec}^{(n)}
+ =\begin{cases}
+ 2n\operatorname{artanh}(k\tan(\pi/n))&k<\cot(\pi/n),\\
+ +\infty&k\ge\cot(\pi/n).
+ \end{cases}
+ \label{dec}
+\end{equation}
+\end{theorem}
+
+\paragraph{Lower bound.}
+The decomposition bound of~\cite[Eq.~(8)]{oik} gives, for maximum
+used affinity $F<\infty$, the sector bound
+$K(Q)\le\cot(\pi/n)\tanh(F/(2n))$. We recall the argument.
+Use opposing
+stationary fluxes $c\pm j$ with $c$ their arithmetic mean.
+On each used cycle of length $m$ set $u_e=j_e/c_e>0$ following
+the flow. Jensen gives $\sum u_e\le m\tanh(F/(2m))$. For the
+polygon of any two coordinates, absolute double area is at most
+\[
+ \frac{\cot(\pi/m)}{2m}\left(\sum |\Delta Z|\right)^2
+ \le\frac{\cot(\pi/m)}{2m}\sum u_e\sum\frac{|\Delta Z|^2}{u_e}.
+\]
+Multiply by the cycle flow and sum as in Section 3. The factor
+$\cot(\pi/m)\tanh(F/(2m))$ increases with $m$ to $F/(2\pi)$.
+Rescaling coordinates proves the bound. Since $K(Q)\ge k$ this
+gives the claimed lower estimates, including impossibility at the
+threshold where the hyperbolic tangent would have to reach one.
+
+\next{25}{A finite product of driven rings}
+For completeness, the polygon estimate allows arbitrary crossings.
+Maximize signed double area at unit perimeter, fixing translation.
+A zero edge reduces the claim by induction, since
+$\cot(\pi/m)/m$ increases with $m$, and two edges enclose zero.
+The same monotonicity and that of $\tanh x/x$ in decreasing
+$x>0$ justify the comparison across lengths in Section 24.
+At a positive maximum with all edges nonzero the multiplier for
+perimeter is positive by scaling. At a vertex with incoming and
+outgoing unit tangents $p,q$ and lengths $l,h$, the area gradient
+is a right-angle rotation of $lp+hq$, up to sign, and the perimeter
+gradient is $p-q$. These equations rule out $p=\pm q$. Dot with
+$p+q$ to get $l=h$. For equal lengths use Fourier modes on the
+$m$-cycle. The ratio of absolute double area to
+$\sum|\Delta Z|^2$ on a nonconstant harmonic $s$ is
+\[
+ \frac{|\sin(2\pi s/m)|}{2-2\cos(2\pi s/m)}
+        =\tfrac12|\cot(\pi s/m)|\le\tfrac12\cot(\pi/m).
+\]
+Summing modes and using equal lengths proves the claim.
+
+\paragraph{Realizing a matrix.}
+For the reverse direction of Theorem~\ref{control}, first take a
+fixed $G=-D+D^{1/2}JD^{1/2}$ with $D>0$ and
+$\|J\|<\cot(\pi/n)$. Pad by an independent damped coordinate if
+needed. In orthogonal coordinates $J$ has planar blocks
+$\kappa_l R$ with $R$ a positive quarter turn and $\kappa_l\ge0$.
+Allow zero blocks. Choose $\lambda>0$ with $L=D-\lambda I\ge0$.
+
+In each plane take $N$ independent copies of a uniform $n$-cycle,
+with product law $\nu$ across all planes. For each factor $i$ let
+$\xi_i$ be the vector in its plane of length $\sqrt{2/(\lambda N)}$
+at its current angle, in steps $2\pi/n$. Set
+\begin{equation}
+ Z=\sum_i\xi_i,\qquad g(z)=e^{-z^{\mathsf T}Lz/2},
+ \qquad \mu(x)=\nu(x)\,g(Z(x))/\mathbb E_\nu g(Z).
+ \label{tilt}
+\end{equation}
+For a forward step in factor $i$ of plane $l$, assign opposing
+stationary fluxes $c_i\pm j_i$ with
+\begin{equation}
+ c_i=\frac{\nu(x)\lambda g(Z-\xi_i)}
+ {2(1-\cos(2\pi/n))\,\mathbb E_\nu g(Z)},\qquad
+ j_i=\kappa_l\tan(\pi/n)c_i .
+ \label{fiber}
+\end{equation}
+These are constant when that factor alone varies. Both fluxes are
+positive since $\kappa_l\tan(\pi/n)<1$. At a state the two
+steps in the same factor have the same $c_i$ and opposite signed
+$j_i$. Dividing by the source mass gives an irreducible generator
+$Q$ stationary for $\mu$. Use the coordinate rings as the
+decomposition, omitting zero currents. The maximum charged affinity
+is $2n\operatorname{artanh}(\|J\|\tan(\pi/n))$, and the lower
+bound argument gives $K(Q)\le\|J\|$.
+
+\next{26}{Convergence of the readout}
+Keep $n,G,\lambda$ fixed and send $N$ to infinity. Write $Q=-H+B$
+using the arithmetic means and half differences in \eqref{fiber}.
+The two neighbors of a point on a regular polygon give exactly
+\begin{equation}
+ HZ=\lambda\sum_i \xi_i\frac{g(Z-\xi_i)}{g(Z)},\qquad BZ=JHZ .
+ \label{product}
+\end{equation}
+These equations use columns of functions. In the first, summing
+the two edge differences removes all but
+$2(1-\cos(2\pi/n))\xi_i$. The second follows from
+$\tan(\pi/n)\sin(2\pi/n)=1-\cos(2\pi/n)$.
+
+\paragraph{The effective drift.}
+Under $\nu$ the vectors have mean zero and
+$\mathbb E_\nu \xi_i\xi_i^{\mathsf T}=\Pi_l/(\lambda N)$ with $\Pi_l$
+the orthogonal projection onto plane $l$. This also holds for $n=3$.
+Consequently
+\[
+ \|Z\|_{L^4(\nu)}=O(1),\qquad
+ \left\|\sum_i \xi_i\xi_i^{\mathsf T}-I/\lambda\right\|_{L^4(\nu)}
+             =O(N^{-1/2}).
+\]
+Expand fourth powers of the centered independent summands. Only
+indices occurring at least twice contribute. These bounds carry
+over to $\mu$ because $g\le1$ and
+$\mathbb E_\nu g\ge e^{-\operatorname{tr} L/(2\lambda)}$.
+Since $|Z|\le C\sqrt N$ pointwise,
+\[
+ \frac{g(Z-\xi_i)}{g(Z)}
+  =1+\xi_i^{\mathsf T}LZ+O((1+|Z|^2)/N),
+\]
+by Taylor expansion of the exponential on a bounded interval.
+The $O(N)$ summands in \eqref{product} each multiply the
+remainder by a vector of size $O(N^{-1/2})$. Thus
+\[
+ HZ=\lambda Z+\lambda\Big(\sum_i \xi_i\xi_i^{\mathsf T}\Big)LZ+
+ O_{L^2(\mu)}(N^{-1/2})=DZ+O_{L^2(\mu)}(N^{-1/2})
+\]
+by the two fourth moment estimates.
+
+Also $\mathbb E_\mu[(HZ)Z^{\mathsf T}]\to I$.
+Indeed cancellation of $g(Z)$ in \eqref{product} and averaging
+the $i$th factor first gives the sum of
+$\Pi_l\,\mathbb E_\nu g(Z-\xi_i)/(N\mathbb E_\nu g(Z))$,
+whose ratios of expectations tend uniformly to one by the expansion.
+Hence $\mathbb E_\mu Z\to0$ by stationarity, and
+$\mathbb E_\mu ZZ^{\mathsf T}\to D^{-1}$.
+
+For $U=D^{1/2}(Z-\mathbb E_\mu Z)$ we obtain
+$\mathbb E_\mu UU^{\mathsf T}\to I$ and
+$\|QU-GU\|_{L^2(\mu)}\to0$. Since $\|e^{tG}\|\le e^{-\lambda t}$,
+Duhamel's formula gives, for all $t\ge0$,
+\begin{align*}
+ \|e^{tQ}U-e^{tG}U\|_{L^2(\mu)}
+ &=\left\|\int_0^t e^{(t-s)Q}e^{sG}(QU-GU)\dd s\right\|_{L^2(\mu)}\\
+ &\le \lambda^{-1}\|QU-GU\|_{L^2(\mu)} .
+\end{align*}
+Thus the normalized readout $f^{\mathsf T}U/\|f^{\mathsf T}U\|$
+approximates the entire scalar correlation uniformly.
+
+\next{27}{Exact matching at finitely many times}
+Suppose $k<\cot(\pi/n)$, since the other case was settled by
+the lower bound. Fix $k<k'<\cot(\pi/n)$ and take a finite real
+matrix $G$ in the operator problem, of cost less than $k'$ and
+giving the exact data. Its symmetric dissipation may have a kernel. Write
+$h(z)=f^{\mathsf T}e^{zG}f$. We use a finite-dimensional variant
+of the interior argument in~\cite{finite}.
+
+For every complex $z$ sufficiently close to one, use
+\[
+  G_z=\begin{pmatrix}(\re z)G&-(\im z)G\\
+                      (\im z)G& (\re z)G\end{pmatrix}.
+\]
+We have $K(G_z)<k'$. Indeed $K(G)\le c$ is equivalent to
+$-cD\preceq\iu A\preceq cD$, since this implies $A=0$ on the
+kernel of $D$ and one may conjugate by $D^{-1/2}$ on its support.
+Equivalently the complex numerical range lies in the closed sector
+of half-angle $\arctan c$ about the negative real axis. Over the
+complex numbers $G_z$ is unitarily equivalent to
+$zG\oplus\bar z G$. Both rotations stay within a sector of half-angle
+strictly less than $\arctan k'$. The readout $(f,0)$ gives
+$(\re h(t_j z))_j$.
+
+The data are interior to the convex hull of these vectors.
+Otherwise there is a supporting linear functional with nonzero
+real coefficients $u_j$. By the harmonic maximum principle
+$\sum_j u_j h(t_j z)$ is constant. But $h$ is entire, bounded on
+the positive real axis and nonconstant. Hence infinitely many
+Taylor coefficients at zero are nonzero. For all those positive
+orders $p$, $\sum_j u_j t_j^p=0$. Divide by the largest $t_j^p$
+with nonzero coefficient and let $p\to\infty$, a contradiction.
+
+Finitely many such points suffice, by enclosing the data in a
+small simplex inside the hull and expanding its vertices as finite
+mixtures. Their hull still contains the data after sufficiently
+small perturbations. First add $-\epsilon I$ to each realified
+matrix, which gives positive definite dissipation without increasing
+the cost. Next approximate the resulting points by Sections 25--26.
+We now have a convex combination of finite Markov data equal to the
+specified data.
+
+Take the independent product of these chains and sum their centered
+unit readouts with coefficients equal to the square roots of the
+mixing weights. Independence and centering cancel all cross terms,
+and the correlations mix exactly with variance one. Each coordinate ring
+lifts to copies indexed by the remaining states with both fluxes
+scaled by the same stationary factor. Thus the ring cap persists
+and the maximum used affinity is at most
+$2n\operatorname{artanh}(k'\tan(\pi/n))$. This proves \eqref{dec}
+by taking $k'\downarrow k$. Finally take $n\to\infty$ to obtain
+$F_{\rm dec}=2\pi k$ and $k_{\rm M}=k$.\hfill$\square$
+
+\paragraph{Smaller computations.}
+For each plane, permuting the $N$ copies preserves rates and
+readouts. The process of the $n$ occupation counts in each plane is
+Markov, since a count transition rate is the rate for one factor
+times the number at its starting angle. Each labeled ring projects
+to a simple ring of length $n$. At a given projected step all
+preimages have the same stationary flux ratio by \eqref{fiber}, so
+summing the fluxes preserves it. This reduces $n^N$ labeled
+configurations to $\binom{N+n-1}{n-1}$ per plane in
+\texttt{product\_cycles.py}.
+
+\next{28}{Two distinct physical questions}
+In the product of Section 25, alternate forward steps in two copies
+of one driven plane ($N\ge2$), taking $n$ steps in each. This gives a simple
+cycle with \emph{twice} the affinity of either coordinate ring.
+Theorem~\ref{control} prices a chosen decomposition. Theorem~\ref{physical}
+prices every simple cycle, including such mixed cycles.
+
+For the two lags of Section 1 the abstract sector infimum satisfies
+$k\sim\sqrt d/M(a)$. For the lower bound repeat Sections 4--5 with
+$-H+tH^{1/2}JH^{1/2}$ and $\|J\|\le1$, where $t$ is the sector
+constant. For the upper bound take $H=\operatorname{diag}(a,b)$
+at the maximizing $b$, $J$ a quarter turn and $f$ the first
+coordinate. The response norm is $M(a)$. The clock adjustment of
+Section 5 gives exact data. Consequently
+\[
+       \lim_{d\downarrow0}\frac{F_*(r,d)}{F_{\rm dec}(r,d)}
+        =\frac{C(r)M(a)}{2\pi}>1\qquad(r\ne1/e,\ 0<r<1).
+\]
+The ratio tends to one at $1/e$. Neither cost gives a direction of
+current. Individual eigenvalue localization \cite{koi} and
+short-time cross-correlations \cite{oik} involve different data.
+Earlier restrictions on topology and readouts are in \cite{pref,order}.
+
+\paragraph{Review.}
+Check the original paths in Section 6, the reversal costs of
+Section 15 and the order of limits in Sections 18--23. The
+construction in Sections 24--27 is independent of that argument.
+The two accompanying scripts test finite identities, examples
+and failure cases. They cannot certify the limiting estimates.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.3pt}\setlength{\parskip}{0pt}
+\bibitem{pref}
+\emph{The cost of a small autocorrelation gap in Markov networks},
+companion working paper, 16 December 2026, Sections 2--5 and 17--27.
+\bibitem{order}
+\emph{Obstructions to sharp response in Markov networks of unbounded
+size}, companion working paper, 16 December 2026, Sections 13--22.
+\bibitem{finite}
+\emph{Two autocorrelation lags in continuous time. Strict bounds and
+a dimension gap}, companion working paper, 16 December 2026, Section 5.
+\bibitem{oik}
+N. Ohga, S. Ito and A. Kolchinsky,
+Thermodynamic bound on the asymmetry of cross-correlations,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett.
+\textbf{131}, 077101 (2023)}, Eqs.~(3), (8) and Appendix B.3.
+\bibitem{koi}
+A. Kolchinsky, N. Ohga and S. Ito, Cycle affinity and winding localize
+eigenvalues of Markov generators,
+\href{https://arxiv.org/abs/2605.15884}{arXiv:2605.15884} (2026).
+\bibitem{pbs}
+P. Pietzonka, A. C. Barato and U. Seifert, Affinity- and
+topology-dependent bound on current fluctuations,
+\href{https://arxiv.org/abs/1605.07542}{J. Phys. A \textbf{49},
+34LT01 (2016)}, Eq.~(18).
+\bibitem{cd}
+V. Chepoi and F. Dragan, A note on distance approximating trees in
+graphs, \href{https://doi.org/10.1006/eujc.1999.0381}{European
+J. Combin. \textbf{21}, 761--766 (2000)}, Claim 1.
+\bibitem{jl}
+D. Jerison and J. M. Lee, The Yamabe problem on CR manifolds,
+\href{https://doi.org/10.4310/jdg/1214440849}{J. Differential Geom.
+\textbf{25}, 167--197 (1987)}, Section 4.
+\bibitem{pp}
+J. Parkkonen and F. Paulin, Counting and equidistribution in Heisenberg
+groups, \href{https://doi.org/10.1007/s00208-015-1350-5}{Math. Ann.
+\textbf{367}, 81--119 (2017)}, Section 7.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting
+independent review.}
+\end{document}

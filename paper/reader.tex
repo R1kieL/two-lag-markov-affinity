@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,microtype,booktabs,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Autocorrelation and hidden dissipation}}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Autocorrelation and hidden dissipation}
+\fancyhead[R]{\small\itshape Collected working papers}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\paperlink}[3]{\href{paper:#1:#2}{#3}}
+\newcommand{\entry}[4]{\par\vspace{2.4mm}\noindent
+ \paperlink{#2}{1}{\makebox[7mm][l]{\textit{#1}}\makebox[.84\linewidth][l]{#3}
+ \hfill\makebox[10mm][r]{#4}}\par}
+\newcommand{\parttitle}[1]{\par\vspace{7mm}\textsc{#1}\par\vspace{1mm}
+ \hrule height .3pt}
+\newcommand{\chapter}[1]{\newpage{\LARGE #1}\par\vspace{6mm}}
+\begin{document}
+\thispagestyle{empty}
+\small\textsc{Stochastic thermodynamics}\hfill\textsc{December 2026}\par
+\vspace{2mm}\hrule height .5pt
+\vspace{20mm}
+{\fontsize{34}{38}\selectfont Autocorrelation\\[2pt]and hidden dissipation\par}
+\vspace{7mm}
+{\large\itshape Inference in finite Markov networks\par}
+\vfill
+\includegraphics[width=\linewidth]{motif.pdf}
+\begin{center}
+\small\itshape A stationary record can look the same in both directions.
+\end{center}
+\vfill
+\hrule height .5pt\vspace{3mm}
+{\normalsize Twelve working papers\hfill Monochrome edition\par}
+\vspace{2mm}
+\small 16 December 2026\hfill Unsigned manuscripts for review
+\chapter{Contents}
+The letters identify individual papers. Numbers at right refer to this
+volume. Select a title to open the corresponding paper.
+\parttitle{I\quad Precision, sampling and hidden states}
+\entry{A}{resolution}{The entropy floor at finite resolution}{5}
+\entry{B}{grid}{One extra lag can expose divergent dissipation}{217}
+\entry{C}{clock}{How many hidden states does a binary clock need?}{238}
+\entry{D}{hierarchy}{The entropy price of a damped cosine}{257}
+\parttitle{II\quad Observations and entropy production}
+\entry{E}{curve}{A binary autocorrelation with four hidden states}{278}
+\entry{F}{binary_clock}{Two binary correlations and state count}{297}
+\entry{G}{entropy_prefactor}{Entropy near an exponential autocorrelation}{332}
+\entry{H}{moment}{Two autocorrelations and one moment}{343}
+\parttitle{III\quad Inference of cycle affinity}
+\entry{I}{sharp_gap}{The sharp cost of an autocorrelation gap}{349}
+\entry{J}{stability}{Near the maximal autocorrelation gap}{358}
+\entry{K}{finite_gap}{Two autocorrelation lags in continuous time}{374}
+\entry{L}{prefactor}{The cost of a small autocorrelation gap}{385}
+\vfill
+\textit{Navigation.} Each article retains its own equation, section and
+page numbering. The running folio at lower left returns to this page.
+The outline also opens individual sections.\par
+\vspace{4mm}
+\small The papers were developed with AI assistance. They overlap and
+have not undergone independent peer review. The collection records a
+research program in progress. Seven companion papers on choosing
+times and clocks are listed separately in the repository guide.
+
+\chapter{What information is available?}
+In every paper the microscopic chain is stationary, finite and
+time homogeneous. The physical states are even under time reversal.
+The observations are scalar. The inverse problem varies with both
+the retained information and the quantity being minimized.
+\parttitle{Two values of a general readout}
+\vspace{3mm}
+Normalize the mean and variance, then write $r=\rho(h)$ and
+$s=\rho(2h)$. A positive gap $d=r^2-s$ rules out ordinary detailed
+balance. \paperlink{sharp_gap}{1}{Paper I} gives the sharp affinity
+cost of the gap alone. \paperlink{stability}{1}{Paper J} asks what
+the nearly optimal chains look like.
+\paperlink{finite_gap}{1}{Paper K} retains the two values separately.
+\paperlink{prefactor}{1}{Paper L} describes the optimal small-gap
+coefficient. \paperlink{prefactor}{17}{Section 17 of L} tests when a bound
+on simple-cycle length permits equality.
+\parttitle{Bounds on the distribution of the readout}
+\vspace{3mm}
+With unconstrained readout amplitudes, a rare component can carry
+the correlations while consuming vanishing entropy. A bound on a
+standardized absolute moment above order two changes the conclusion.
+\paperlink{moment}{1}{Paper H} proves an explicit lower bound.
+\paperlink{entropy_prefactor}{1}{Paper G} studies its small-gap regime.
+\parttitle{An equally likely binary signal}
+\vspace{3mm}
+Two measurements also fix the probability of successive sampled sign
+changes. They need not reveal how many microscopic jumps occur.
+\paperlink{binary_clock}{1}{Paper F} treats the two-measurement
+problem and small state counts. \paperlink{curve}{1}{Paper E}
+compares the costs of reproducing an entire curve with different
+networks. \paperlink{hierarchy}{15}{Paper D, Section 15} explains
+how much a fixed finite record can miss without a state cap.
+\parttitle{How to read the costs}
+\vspace{3mm}
+Entropy production weights fluxes by their log ratios. Affinity sums
+log rate ratios around a cycle and is unchanged by rescaling the
+clock. Their minimizers may differ. Reversibility of the observed
+record also does not imply reversible hidden dynamics.
+
+\chapter{A guide to the directed limit}
+For the balanced signal $r_k(t)=e^{-t}\cos(kt)$ use units of one
+decay time. Set $L=\log(1/(1-k))$ and $E=\log(1/\varepsilon)$.
+The table gives entropy production per decay time to a bounded
+additive error. The state cap counts all microscopic states.
+\par\vspace{5mm}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+State cap & Exact curve, $k\uparrow1$ & Uniform error, $k=1$\\
+\midrule
+Four & $L$ & $E$\\
+Five & $3L/4+(\log L)/2$ & $E/2$\\
+Six & $L/2$ & $E/4+3(\log E)/4$\\
+Seven or more & $L/2$ & $E/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line includes the infimum over all finite sizes.
+Exact fitting at $k=1$ requires infinite entropy.
+\parttitle{When the frequency and tolerance change together}
+\vspace{3mm}
+\paperlink{resolution}{2}{A, Theorems 1 and 2} give the joint
+laws. At five states a third branch $L/2+E/6$ can beat both
+entries in the table. See \paperlink{resolution}{43}{A, Section 43}
+for finite examples. For exact fitting,
+\paperlink{clock}{1}{C, Theorem 1} gives the additive constant at
+five states and sharpens the strong-driving bounds of D.\par
+\vspace{3mm}
+At six states even an entire fixed grid can have bounded cost.
+See \paperlink{grid}{9}{B, Section 9} for the aliasing construction.
+\parttitle{Choosing the moving lag at six states}
+\vspace{3mm}
+Start with $h,2h,\ldots,jh$ at fixed $0<h\le10^{-4}$.
+At $k=1$ one additional lag $w$ recovers the full-axis cost to
+bounded error exactly in these ranges, up to constant factors.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Fixed readings & Range for $w$ & Proof\\
+\midrule
+Five & $\varepsilon^{1/3}\lesssim w\lesssim(\varepsilon E)^{1/4}$
+ & \paperlink{resolution}{58}{A, Theorem 4}\\
+Six & $\sqrt{\varepsilon}\,E^{3/2}\lesssim w\lesssim(\varepsilon E)^{1/4}$
+ & \paperlink{resolution}{44}{A, Theorem 3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\parttitle{How long should the experiment run?}
+\vspace{3mm}
+At $k=1$ take a fixed horizon $0<b<\pi$.
+Five readings guarantee $E/6$ until $b_\dagger\simeq.47872247$,
+then $E/4$ until $b_*\simeq.93047458$, then $E/4+(\log E)/2$.
+At $b_*$ four readings improve from $E/6$ to $5E/21+(\log E)/7$.
+Each threshold belongs to the higher range. Six readings recover
+the full cost on every such interval.
+See \paperlink{resolution}{145}{A, Section 145} for the table.\par
+\vspace{2mm}
+If the horizon falls short by $\lambda$, read
+\paperlink{resolution}{146}{A, Theorem 12} for the first improvement
+with four or five readings, and
+\paperlink{resolution}{165}{Theorem 14} for the second improvement
+with five. \paperlink{resolution}{182}{Section 182} compares the three
+shortfalls. All errors concern population correlations.\par
+\vspace{2mm}
+Moving just the third early reading can change the guarantee by
+an unbounded amount even when the relative change tends to zero.
+See \paperlink{resolution}{184}{A, Section 184} for the timing law and
+\paperlink{resolution}{211}{Section 211} for two certified chains
+fitting the same five observations.
+\paperlink{resolution}{202}{Theorem 18} quantifies clustering.
+\paperlink{resolution}{209}{Theorem 19} tests general schedules
+when the shortfall from $b_*$ is at least of order $E^{-2}$.
+\end{document}

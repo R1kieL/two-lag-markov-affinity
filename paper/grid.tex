@@ -1,0 +1,1189 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={One extra lag can expose divergent dissipation},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace SAMPLING}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 15 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathsf T}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\res}{\mathcal R}
+\newtheorem{lemma}{Lemma}
+\newcommand{\I}{\mathrm i}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH ARTICLE \enspace / \enspace 15 DECEMBER 2026}\par
+\vspace{4mm}
+\noindent{\LARGE\bfseries\color{ink}One extra lag can expose divergent dissipation\par}
+\vspace{2mm}
+\noindent{\large\color{sea}Sampling a binary autocorrelation with six hidden states\par}
+\vspace{4mm}
+\noindent
+An entire grid of exact correlations can be consistent with bounded
+entropy production even when the continuous curve requires infinite
+dissipation. For a damped cosine we construct a strictly positive
+six-state fit at this boundary. Six arbitrary fixed short lags still
+admit bounded costs. Six grid values and one irrational offset force
+the full curve. For an offset of $\sqrt2$ steps, the entropy that can
+be certified at the boundary grows as the double logarithm of inverse
+absolute precision, up to constant factors. An arithmetic criterion characterizes the other
+offsets with the same order. Two lags shrinking with the cube root of
+the error suffice for a single logarithm even without a state cap.
+
+\head{1\quad The exact sampling threshold}
+Consider a stationary irreducible continuous-time Markov chain on
+at most six states. Rates are constant and microscopic states are
+even under time reversal. Let $Q$ act on column functions, let $\mu$
+be stationary and let $f=\pm1$ have mean zero. Write
+\[
+ \rho(t)=\ip f{e^{tQ}f}_\mu,\qquad r_k(t)=e^{-t}\cos(kt),
+ \qquad .9\le k\le1,\quad \delta=1-k .
+\]
+For positive lags $T$ let $S(T,k,\epsilon)$ be the infimum of
+\[
+ \sigma=\sum_{i\ne j}P_{ij}\log(P_{ij}/P_{ji}),\qquad P_{ij}=\mu_i q_{ij},
+\]
+under $|\rho(t)-r_k(t)|\le\epsilon$ for each $t\in T$.
+One-way edges have infinite cost. Absent pairs contribute zero.
+Use $S(T,k)$ for exact fits. Put $\G_h=h\{1,2,\ldots\}$ and
+$\HH_{h,\xi}=\{h,2h,\ldots,6h,\xi h\}$.
+
+\begin{theorem}\label{exact}
+Fix $0<h\le.01$. As $k\uparrow1$,
+\begin{align*}
+ S(\G_h,k)&=O_h(1),\\
+ S(\HH_{h,\xi},k)&=
+ \begin{cases}
+ O_{h,\xi}(1),&\xi>0\text{ rational},\\
+ \tfrac12\log(1/\delta)+O(1),&\xi>0\text{ irrational}.
+ \end{cases}
+\end{align*}
+The bounded cases include $k=1$ with all off-diagonal rates positive.
+In the irrational case the curve is forced and $S(\HH_{h,\xi},1)=\infty$.
+For every fixed set $T\subset(0,\pi)$ of at most six lags,
+$S(T,k)$ stays bounded through $k=1$.
+\end{theorem}
+Thus seven is the minimum number of fixed short lags that can force
+diverging dissipation in this model. The competing curves need not
+themselves be damped cosines.
+
+\newpage
+\head{2\quad What survives finite precision?}
+Entropy is measured per decay time in units of $k_B$. All logarithms
+are natural. Errors are simultaneous deterministic tolerances on
+population correlations. For $0<\epsilon<1$ define
+\begin{equation}
+ T_0=\log(1/\epsilon),\qquad
+ B=B_\xi(\epsilon)=\min_{m\ge1}\left\{
+ m+\log^+\frac{|\sin(\pi m\xi)|}{\epsilon}\right\}.
+ \label{arithmetic}
+\end{equation}
+Here $m$ is an integer, $\log^+x=\max(0,\log x)$ and $\log^+0=0$.
+Only $m\le1+T_0$ need be checked since $m=1$ gives that upper bound.
+
+\begin{theorem}\label{noise}
+For fixed $0<h\le.01$ and any fixed $\xi>0$, put $L=\log(1/\delta)$,
+allowing $L=\infty$. As $\delta,\epsilon\to0$ with $\epsilon>0$,
+\begin{equation}
+ S(\HH_{h,\xi},k,\epsilon)\asymp_{h,\xi}
+ \min\{L,\log(2+B_\xi(\epsilon))\}.
+ \label{law}
+\end{equation}
+The same order holds with the entire integer grid exact and tolerance
+$\epsilon$ only on the extra value. For $\xi=\sqrt2$ one can replace
+$\log(2+B)$ by $\log T_0$. Section 16 characterizes exactly which
+ratios allow this replacement. Section 19 covers entire intervals.
+\end{theorem}
+
+\begin{theorem}\label{shrink}
+Uniformly as $h,\delta\to0$,
+\[
+ S(\G_h,k)\asymp \log\frac1{\delta+h}.
+\]
+The same order holds for just the first two grid values.
+\end{theorem}
+If the step can depend on the tolerance, two points already give
+$\tfrac16\log(1/\epsilon)+O(1)$ at $k=1$ with $h=(3\epsilon)^{1/3}$.
+See Theorem~\ref{adaptive} for the joint limit.
+
+\paragraph{An example with explicit constants.}
+Take $h=.01$ and $\delta=10^{-100}$. The interval certificate in
+Section 20 gives the comparison below.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Data, with a six-state cap & Entropy rate\\
+\midrule
+All positive integer multiples of $h$, exact fit & feasible below $68.026$\\
+First six multiples and $\sqrt2h$, exact fit & necessarily above $116.57$\\
+All multiples exact, error $10^{-637}$ at $\sqrt2h$ & feasible below $68.026$\\
+All $t\ge h$, tolerance $10^{-457}$ & feasible below $68.026$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three feasible rows use the same generator. The lower and upper
+bounds apply to different data requirements. The extra-lag discrepancy
+of this particular fit is between $10^{-638}$ and $10^{-637}$.
+
+\paragraph{Proof plan.}
+Sections 3--4 give entropy estimates. Sections 5--8 construct positive
+rates at the boundary. Sections 9--10 give upper bounds and match
+finite sets. Sections 11--15 recover short-time information under errors.
+The notation $\asymp$ means bounds on both sides by positive constant
+multiples, with possible dependence on the subscripted parameters.
+
+\newpage
+\head{3\quad From two nearby values to an entropy lower bound}
+This section works at any finite size. Let $r=\rho(t)$, $s=\rho(2t)$
+and define $u=(1-r)/2$, $B=(1-2r+s)/4$. These are the probability
+of a sampled sign change and the probability of changes on both
+successive intervals. If $r^2>s$, put
+\[
+ z=\sqrt{1-B/u^2}=\frac{\sqrt{r^2-s}}{1-r}.
+\]
+We use the binary endpoint bound of~\cite{binary} in the form
+\begin{equation}
+ t\sigma\ \ge\ 2u z\at z .
+ \label{endpoint}
+\end{equation}
+For completeness, the entropy of the stationary path law relative
+to its reversal is $t\sigma$ by the jump likelihood ratio. Retaining
+only the endpoints decreases relative entropy. For their joint law
+$M_{ij}=\mu_i(e^{tQ})_{ij}$ let $p_i,p_i^*$ be conditional change
+probabilities given the first and the second state, respectively.
+Conditional independence at the middle time gives $\EE_\mu pp^*=B$.
+On unordered crossing pairs use weights $(M_{ij}+M_{ji})/u$ and set
+$x=|M_{ij}-M_{ji}|/(M_{ij}+M_{ji})$. Their entropy is
+$2u$ times the weighted mean of $x\at x$. The weighted mean of
+$\sqrt{1-x^2}$ is at most $\EE_\mu\sqrt{pp^*}/u\le\sqrt B/u$
+by grouping directed transitions by source. Jensen gives \eqref{endpoint}
+since $y\mapsto x\at x$ with $x=\sqrt{1-y^2}$ is decreasing and
+convex, with second derivative $(x/(1-x^2)-\at x)/x^3$.
+
+\paragraph{Allowing errors.}
+For the target,
+\[
+ 2u=t+O(t^2),\qquad
+ z=\frac{e^{-t}\sin(kt)}{1-e^{-t}\cos(kt)},\qquad
+ 1-z=\delta+\tfrac12 k(1+k^2)t+O(t^2).
+\]
+If the two values each have error at most $C_0t^3$, then still
+$2u/t=1+O(t)$ and $1-z=O(\delta+t)$. Indeed
+$B=O(t^2(\delta+t))$ and $u\asymp t$. Thus
+\begin{equation}
+ \sigma\ge\tfrac12\log\frac1{\delta+t}-O_{C_0}(1).
+ \label{lower}
+\end{equation}
+This proves the lower part of Theorem~\ref{shrink} and will be used
+at a reconstructed time much shorter than the sampling step.
+Taking $t\downarrow0$ for the exact full curve gives a crossing cost
+at least $k\at k$. To see the separation by edges, divide the
+crossing part of the endpoint entropy by $t$ and take its limit.
+One may assume finite cost throughout this argument.
+
+\newpage
+\head{4\quad The complete curve as a benchmark}
+Here we give the full-curve estimates from~\cite{clock} needed below.
+For an exact fit the sign-changing flux in each direction is $1/4$
+by $-\rho'(0)=1$. Use an orientation on each unordered edge and put
+$c=(P_{ij}+P_{ji})/2$, $J=P_{ij}-P_{ji}$, $x=|J|/(2c)$.
+Write $\times$ and $I$ for crossing and internal pairs.
+With $e=2\sum_\times |J|$ the crossing entropy is at least
+$\max(e\at e,k\at k)$ by Jensen with weights $4c$ and Section 3.
+
+\paragraph{Internal cost.}
+Decompose the net currents into directed simple cycles by successively
+subtracting the smallest flow on a cycle. Drop purely internal cycles,
+leaving $J'$ unchanged on crossings and $|J'|\le |J|$. Each remaining
+cycle has at least two crossings and at most four internal edges,
+so $v=2\sum_I |J'|\le2e$. On centered functions put
+$g=(1+k^2)(-Q)^{-1}f-f$. Integration of $\rho$ gives $g\perp f$.
+With $\E(g)=-\ip g{Qg}_\mu=\sum c(\Delta g)^2$,
+\[
+ \frac{\E(g)+k^2}{2}=\ip g{(Q-Q^*)f/2}_\mu
+   =-\sum_I J'f_i\Delta g .
+\]
+For the second equality write the middle term as
+$\sum J\bar g\,\Delta f$ with endpoint averages, replace $J$ by $J'$
+and subtract $\sum J'\Delta(fg)=0$. Cauchy--Schwarz gives
+$k^2\le\sum_I(J')^2/c\le2\sum_I|J'|x$. The internal entropy is
+at least $v\at(k^2/v)\ge2e\at(k^2/(2e))$ by Jensen and monotonicity.
+Adding the crossing bound minimizes the resulting expression at $e=k$.
+Below $k$ it decreases. Above $k$ the derivative is
+$\at e+e/(1-e^2)-2\psi(k^2/(2e))>0$,
+where $\psi(y)=y/(1-y^2)-\at y$ and $2\psi(k/2)\le\psi(k)$ by series.
+Thus for the entire curve
+\begin{equation}
+ \sigma\ge k\at k+2k\at(k/2).
+ \label{full}
+\end{equation}
+
+\paragraph{A matching leading term.}
+At $k=1$ take signs $+++---$, $\mu=(2,2,4,3,2,3)^\T/16$ and
+\[
+ Q_*=\begin{pmatrix}
+ -5/2&5/2&0&0&0&0\\
+ 1/2&-27/10&8/5&0&3/10&3/10\\
+ 0&1/10&-4/5&0&1/60&41/60\\
+ 4/3&0&0&-3/2&1/6&0\\
+ 0&0&0&9/4&-7/3&1/12\\
+ 0&0&0&0&7/6&-7/6
+ \end{pmatrix}.
+\]
+Directly $\mu^\T Q_*=0$ and $\ip f{(sI-Q_*)^{-1}f}_\mu
+=(s+1)/((s+1)^2+1)$. For $k<1$ use $kQ_*+\delta(\one\mu^\T-I)$.
+This gives $r_k$ since reset acts as $-\delta I$ on centered functions.
+Only the crossings are one-way at the limit, with total flux $1/2$.
+The cost is $L/2+O(1)$.
+
+\newpage
+\head{5\quad A six-state realization at the boundary}
+To hide a mode on a grid it suffices to add a damped sine of a suitable
+frequency. The difficulty at $k=1$ is to make every microscopic rate
+strictly positive. We will also need to control the size of the
+neighborhood as the frequency grows.
+
+\begin{lemma}\label{chart}
+For all sufficiently large $b$ put $a=1+4b+b^2$. There is a fixed
+integer $N$ such that for $u=b^{-N}$ and
+$|A|,|B|,|C|,|S|,|Z|\le b^{-N}$ the curve
+\begin{align}
+ &e^{(-1+u A)t}\big[(1-u C-u^2 Z)\cos((1+u B)t)
+                  +u S\sin((1+u B)t)\big]\notag\\
+ &\qquad +u e^{-at}\big[C\cos(bt)-\sin(bt)/b\big]
+                  +u^2 Z e^{-\eta t}
+ \label{chartcurve}
+\end{align}
+is realized by a balanced sign on six states with positive off-diagonal
+rates and $\sigma=O(\log b)$. Here $\eta$ is a smooth function of the
+parameters tending to $2$ uniformly. Its first derivatives in
+$A,B,C,S,Z$ are bounded by a fixed power of $b$. The construction
+depends continuously on $b$.
+\end{lemma}
+
+\paragraph{Base chain.}
+Start with the directed unit-rate cycle $0,1,2,3,0$ and split state
+zero into three copies. On macro states set
+\[
+ f=(1,1,-1,-1)^\T,\quad g=(1,-1,-1,1)^\T,\quad d=fg.
+\]
+Lift macro functions constantly over the copies. Every transition
+to the split state chooses its copy with row law $\alpha=(3,2,1)/6$.
+Each copy goes to one at rate one. For internal motion let
+$\Pi=\one\one^\T/3$ in dimension three and take
+\[
+ H=bK+b^2(\Pi-I),\qquad
+ K=\tfrac13\begin{pmatrix}-9&3&6\\7&-8&1\\2&5&-7\end{pmatrix}.
+\]
+Write $T=I-H$ and $\pi=\alpha T^{-1}$. Each macro state has mass
+$1/4$, with conditional law $\pi$ over the copies by balance.
+The base generator $Q_0$ acts on $f,g,d$ by
+$Q_0f=-f+g$, $Q_0g=-f-g$, $Q_0d=-2d$.
+The two remaining eigenvalues are $-a\pm\I b$ by the quotient
+modulo macro functions, since $K$ has eigenvalues $0,-4\pm\I$.
+All six eigenvalues are simple.
+
+\paragraph{Perturbations.}
+Use first-order changes $p_i,r_i,s_i$ to the forward, backward and
+opposite-vertex rates, respectively. Thus their initial values are
+$1,0,0$. Take $p_0=p_1$, $p_2=p_3$. Add a further change $w$ to
+the three forward rates out of zero with $\pi w=0$. Allow the two
+coefficients of $K$ and $\Pi-I$ to vary independently.
+
+\newpage
+\head{6\quad The first variation of the correlation}
+Write a dot for a derivative at the base chain. Use $z=s+1$,
+$D=z^2+1$, $F(s)=(s+a)^2+b^2$ and
+\[
+ \Lambda(s)=(\alpha-\pi)(sI+T)^{-1}w .
+\]
+As $w$ ranges over $\pi w=0$, $\Lambda$ ranges bijectively over all
+real affine numerators divided by $F$. Indeed $\alpha-\pi$ is a
+nonzero row of sum zero. It and its product with $T$ are independent
+since that row plane has a nonreal conjugate pair. Their common
+nullspace consists of constants.
+
+Use subscripts $e,o$ for sums on even and odd macro vertices, and
+$\Sigma$ for the sum of all four entries. The derivative of the
+Laplace transform $\widehat\rho$ is
+\begin{equation}
+ D^2\dot{\widehat\rho}(s)=P(z)+z\Lambda(s),
+ \qquad P(z)=A_0z^2+B_0z+C_0 ,
+ \label{first}
+\end{equation}
+where
+\begin{align}
+ 4\dot\mu^\T f&=-f^\T p-g^\T r-(f+g)^\T s_{\rm vec},\notag\\
+ 4A_0&=-p_\Sigma-3r_e+r_o-2s_\Sigma,\qquad
+ A_0+C_0=r_o-r_e,\notag\\
+ B_0&=2A_0+2r_e+s_\Sigma .
+ \label{macro}
+\end{align}
+Here $s_{\rm vec}=(s_0,s_1,s_2,s_3)^\T$ separates the rate changes
+from the transform variable $s$.
+
+\paragraph{Derivation.}
+For perturbations constant on copies use
+the identity
+$\dot\mu^\T v=\mu^\T\dot Q(-Q_0)^{-1}v$ on centered functions.
+The inverse sends $f,g,d$ to $(f+g)/2,(g-f)/2,d/2$.
+The forward and adjoint four-state resolvents applied to $f$ give
+$(zf+g)/D$ and $(zf-g)/D$. Thus the numerator is
+\[
+ (\dot\mu^\T d)D+\tfrac14(zf-g)^\T\dot Q_{\rm macro}(zf+g),
+\]
+giving \eqref{macro}. Changing only the internal motion has no
+effect on any macro correlation.
+
+For the copy perturbation the macro masses have zero derivative
+since $\pi w=0$. Extend $w$ by zero and put $y=(sI+T)^{-1}w$.
+The full resolvent acting on $w$ gives $y$ on the copies, extended
+by zero, plus the macro resolvent acting on $(\alpha y)\one_{\{3\}}$.
+Hence
+\[
+ \ip f{(sI-Q_0)^{-1}w}_\mu
+  =\tfrac14[\pi y-(s+2)\alpha y/D]=-z\Lambda(s)/(2D),
+\]
+using $\alpha y=-s\pi y$. The forward difference of the macro
+resolvent of $f$ from zero to one is $-2/D$. Their product gives
+the remaining term of \eqref{first}.
+
+\newpage
+\head{7\quad The mode with zero first-order residue}
+Let $v,l^\T$ be right and left eigenvectors of the branch $-\eta$
+from $-2$, normalized by $v_1=-1$, $l^\T v=1$. Initially $v=d$.
+Define
+\[
+ R=\ip f v_\mu,\qquad W=l^\T f .
+\]
+Both vanish at the base chain. Their product is the coefficient of
+$e^{-\eta t}$. Under $\dot\mu^\T f=0$ the first variations are
+\begin{equation}
+ 2\dot R=f^\T r-g^\T s_{\rm vec}-\Lambda(-2),\qquad
+ 2\dot W=g^\T r+g^\T s_{\rm vec}+\Lambda(-2).
+ \label{hidden}
+\end{equation}
+In particular $\dot R+\dot W=r_0-r_2$.
+
+\paragraph{Verification.}
+Put $U$ equal to the resolvent at $-2$ on the spectral complement
+of $d$, extended by zero on $d$. Eigenvector differentiation gives
+$\dot R=\dot\mu^\T g+\ip f{U\dot Qd}_\mu$ and
+$\dot W=l^\T\dot Q U f$, since the normalization terms vanish.
+On macro functions $Uf=(g-f)/2$ and the row $\mu^\T\diag(f)U$
+is $-(f+g)^\T/8$ after grouping copies. The macro row of $l^\T$
+is $d^\T/4$. For the copy term,
+$\ip f{Uw}_\mu=\Lambda(-2)/4$ by Section 6 and
+$l^\T w=-\alpha(T-2I)^{-1}w/4=-\Lambda(-2)/2$ by the left
+eigenvector equation and $\pi w=0$.
+Substitution using the mean equation in \eqref{macro} gives
+\eqref{hidden}. Internal changes alone leave both projections zero.
+
+\paragraph{A strictly positive direction.}
+Seek zero mean variation, $\dot R=0$ and
+$\dot{\widehat\rho}=-1/F(s)$, corresponding to the sine in
+\eqref{chartcurve}. Matching the two highest powers at infinity
+and the value at $s=-1$ in \eqref{first} gives
+\[
+ A_0=-1,\quad B_0=2a-2,\quad C_0=-1/F(-1).
+\]
+The remaining equation fixes $w$ uniquely. Indeed $-D^2-PF$ is
+of degree at most two and vanishes at $z=0$, so division by $zF$
+has precisely the allowed form. Evaluating at $s=-2$ gives
+$\Lambda(-2)=P(-1)+4/F(-2)$. Equations \eqref{macro}--\eqref{hidden}
+therefore reduce to
+\begin{align}
+ r_e-r_o&=1+1/F(-1),\qquad 2r_e+s_\Sigma=2a,\notag\\
+ r_0+r_1+s_1+s_2&=2/F(-2)-1/F(-1)=:4q .
+ \label{direction}
+\end{align}
+Take $r_0=r_1=r_3=s_0=s_2=q$. Then
+$s_1=q$, $r_2=1+1/F(-1)+q$ and $s_3=2a-2r_e-3q$.
+All are positive for large $b$ since $q\sim1/(4a^2)$.
+The sum and mean equations fix the two forward changes.
+Also $\dot W=-1-1/F(-1)$ is bounded away from zero.
+
+\newpage
+\head{8\quad From a direction to exact positive rates}
+Use actual rate increments now. Fix the five specified reverse and
+opposite rates to $u q$. The other nine variables are the two forward
+increments, $r_2,s_1,s_3$, two coordinates of $w$ and the two
+internal increments. Use nine local outputs in three groups.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item the mean and $R$,
+\item the two decay rates and two positive frequencies of the simple
+nonreal pairs,
+\item the slow sine coefficient and the fast cosine and sine coefficients.
+\end{itemize}
+These are smooth near the base, even on extending rates to signed
+perturbations. The remaining cosine coefficient follows from
+$\rho(0)=1$, the constant term being the squared mean.
+
+\paragraph{Invertibility.}
+If the differential of these outputs vanishes at fixed $u=0$,
+then $\dot{\widehat\rho}=0$ since $\dot{(RW)}=0$.
+By \eqref{first}, $P=0$ and $w=0$, using the highest two powers
+and $z=0$ as above. Equations \eqref{macro} and \eqref{hidden}
+then give successively $r_2=0$, $s_1+s_3=0$, $s_1=s_3=0$ and
+both forward changes zero. The two internal variations change the
+fast pole by independent real and imaginary increments. Thus these
+also vanish. This proves local invertibility.
+
+Set the mean to zero and prescribe the indicated poles and three
+coefficients from \eqref{chartcurve}. Set $R=uV$ temporarily.
+The remaining scalar equation is
+\[
+ V\,\frac{W(u,A,B,C,S,V)}{u}=Z .
+\]
+The quotient extends smoothly to $u=0$ since the solution there
+is the base chain for all nearby parameters. At the origin the
+derivative in $V$ is $\dot W$ from Section 7. Invert once more.
+This realizes \eqref{chartcurve} exactly, with $V=0$ for $Z=0$.
+
+\paragraph{Uniformity for large frequencies.}
+Here are details on the polynomial dependence used in Lemma~\ref{chart}.
+Base matrix entries are polynomial or rational in $b$. Eigenvalues,
+normalized eigenvectors and projections near these simple roots can
+be obtained from the characteristic polynomial and linear systems.
+At the base their entries and the Jacobians just inverted are rational
+in $b$ over the complex numbers. In particular both norms and inverse
+norms are at most polynomial. Denominators nonzero there stay away
+from zero by inverse powers on sufficiently small inverse-power balls.
+For a polynomial system with inverse Jacobian norm and second derivatives
+bounded by $b^m$, freezing the inverse at the center gives a contraction
+on a ball of radius $b^{-2m-2}$ for parameter changes sufficiently
+small by an inverse power. Implicit differentiation gives polynomial
+bounds for any fixed number of derivatives. This applies successively
+to the systems above, using $W/u=\int_0^1 W_u(tu,\ldots)\dd t$.
+Thus $N$ can be taken large enough that the increments divided by $u$
+differ from Section 7 by $o(b^{-4})$.
+
+\newpage
+\head{9\quad Cost of the construction and the uniform grid}
+Every external off-diagonal rate is now positive and bounded below by
+an inverse power of $b$ by \eqref{direction}. All external rates stay
+bounded. The stationary masses stay bounded below since
+$\pi=(1,1,1)/3+O(b^{-2})$. Thus the external entropy is $O(\log b)$.
+The internal fluxes in each direction are of order $b^2$, with differences
+$O(b)$ since the leading internal term is symmetric and the mass changes
+can be made $o(b^{-2})$. The log ratios are $O(1/b)$, so internal
+entropy is bounded. This proves Lemma~\ref{chart}. \hfill$\square$
+
+\paragraph{One harmonic is enough.}
+Set the five adjustable parameters in \eqref{chartcurve} equal to
+zero. We have a strictly positive realization at $k=1$ of
+\begin{equation}
+ \rho_b(t)=e^{-t}\cos t-\frac{b^{-N}}{b}e^{-at}\sin(bt).
+ \label{invisible}
+\end{equation}
+For general $k$ use $kQ+\delta(\one\mu^\T-I)$.
+The correlation becomes $e^{-\delta t}\rho_b(kt)$ and the cost is
+at most $k\sigma$ since reset adds equal fluxes to opposing directions.
+For a grid choose
+\[
+ b=\frac{m\pi}{kh}
+\]
+with $m$ a sufficiently large integer. This matches \emph{every}
+multiple, with uniformly bounded cost as $k\uparrow1$ at fixed $h$.
+The same holds for any fixed set of commensurate lags, in particular
+when $\xi$ is rational. For $h\downarrow0$ take $m=1$ to obtain
+$O(\log(1/h))$. The full-curve construction of Section 4 also gives
+$O(1+\log(1/\delta))$. Taking the better bound proves the upper
+part of Theorem~\ref{shrink}, since
+$\max(h,\delta)\le h+\delta\le 2\max(h,\delta)$.
+
+\paragraph{An upper bound at every precision.}
+For fixed positive $\xi$ the error at the additional lag is exactly
+\begin{equation}
+ b^{-N-1} e^{-(ka+\delta)\xi h}|\sin(m\pi\xi)|.
+ \label{tiny}
+\end{equation}
+Take an integer $n$ attaining \eqref{arithmetic}. Then $n\le B$ and
+$|\sin(\pi n\xi)|\le\epsilon e^B$. We can increase the damping
+without losing this approximation. Choose
+\[
+ j=\lceil C(1+B)/n\rceil,\qquad m=jn.
+\]
+Here $C$ is a sufficiently large constant depending on $h,\xi$.
+Then $C(1+B)\le m\le(C+1)(1+B)$ and
+$|\sin(\pi m\xi)|\le j|\sin(\pi n\xi)|\le j\epsilon e^B$.
+Since $ka\xi h\ge\pi^2 m^2\xi/h$, the expression in \eqref{tiny}
+is at most $\epsilon$, uniformly for $B\ge1$. The cost is
+$O_{h,\xi}(\log(2+B))$. Combining with Section 4 proves the upper
+bound in Theorem~\ref{noise}, even if the entire grid is exact.
+
+The choice of internal motion in Section 5 matters here. Increasing
+the fast circulation alone would give an internal cost of order $b$.
+The larger symmetric contribution lets us hide the discrepancy at
+low cost while keeping a nonreal pair.
+
+\newpage
+\head{10\quad Six arbitrary fixed short lags}
+Take any $0<t_1<\cdots<t_6<\pi$. First let $k=1$. We use all
+five free parameters of Lemma~\ref{chart}, including the real mode,
+to match $t_2,\ldots,t_6$. Vary the fast frequency to match $t_1$.
+Use coordinates $x=(A,B,C,S,uZ)$ and divide the mismatch by $u$.
+At $x=0$ its values are $-e^{-at_i}\sin(bt_i)/b$.
+
+\paragraph{The limiting Jacobian.}
+At the last five times the derivative in $x$ tends to the evaluation
+matrix of
+\begin{equation}
+ te^{-t}\cos t,\quad -te^{-t}\sin t,\quad -e^{-t}\cos t,\quad
+ e^{-t}\sin t,\quad e^{-2t}-e^{-t}\cos t .
+ \label{fivefunctions}
+\end{equation}
+In the last column the factor $uZ$ supplies the missing first-order
+coordinate. Derivatives of $\eta$ multiply a zero coefficient there.
+
+The matrix is invertible. After multiplication by $e^t$ the span
+is that of the four trigonometric terms with coefficients affine in $t$,
+together with $e^{-t}$. Five zeros give four zeros after applying
+$\partial_t+1$ by Rolle's theorem. This removes the real exponential
+and is invertible on the four other terms. A nonzero combination
+of those terms cannot have four zeros in an interval shorter than
+$\pi$. Indeed applying $\partial_t^2+1$ leaves a sinusoid and loses
+at most two zeros unless the result vanishes identically. To see the
+zero count, for a positive solution $v$ of $v''+v=0$ on the interval
+factor the operator as $v^{-1}\partial_t[v^2\partial_t(\,\cdot\,/v)]$.
+A nonzero sinusoid has at most one zero there. The case of a pure
+real exponential is immediate.
+
+\paragraph{A sign change at the first sample.}
+The normalized equations have derivatives through order two bounded
+by powers of $b$ on a sufficiently small inverse-power ball, by
+Section 8 and $1/u=b^N$. Their inverse Jacobian at zero stays bounded.
+The same contraction argument therefore gives a continuous solution
+$x(b)=O(e^{-at_2}/b)$ for large $b$, well inside the parameter range.
+The normalized first mismatch is
+\[
+ -e^{-at_1}\sin(bt_1)/b+O(e^{-at_2}/b).
+\]
+Here the first derivative stays bounded along this exponentially short
+displacement. At successive extrema of $\sin(bt_1)$ the signs are
+opposite for large $b$. An intermediate frequency gives all six matches.
+
+For $k$ near one apply this argument at $kt_i$ and reset as in Section 9.
+The estimates are uniform on this compact perturbation of the times.
+Choose a single sufficiently large pair of successive extrema indexed
+by the same integers. Frequencies then range over a compact interval,
+hence costs are bounded. Smaller sets can be enlarged to six.
+
+\newpage
+\head{11\quad Recovering short-time information from noisy data}
+We turn to the lower bounds, with $h\in(0,.01]$ fixed.
+The proof must allow fast frequencies to grow with the desired precision.
+We first locate two slow eigenvalues. We then rule out a collision
+involving three fast modes and use interpolation on the remaining
+spectrum. The geometric step strengthens the exact sampling argument
+of~\cite{clock} to cover near collisions.
+
+\paragraph{A sector bound.}
+For any eigenvalue $\lambda$ of an $n$-state generator,
+\begin{equation}
+ |\Imag\lambda|\le\cot(\pi/n)(-\Real\lambda)
+                  \le\sqrt3(-\Real\lambda)\qquad(n\le6).
+ \label{sector}
+\end{equation}
+Decompose stationary directed flux into simple cycles. In the
+stationary quadratic form of $Q$ each contributes a positive multiple
+of the form of the cyclic shift minus identity on its vertices.
+Each Fourier mode satisfies the sector inequality separately. Sum
+and apply the bound to an eigenvector.
+
+\paragraph{A slow pair persists.}
+Let $P$ be the characteristic polynomial of $e^{hQ}$ on the centered
+space of dimension at most five. Its coefficient $\ell^1$ norm is
+at most $32$ by contraction. Apply the recurrence for $\rho(jh)$
+at $j=0,1$. With $\zeta=e^{(-1+\I k)h}$ the six grid errors imply
+\[
+ |\Real P(\zeta)|,\ |\Real(\zeta P(\zeta))|\le32\epsilon .
+\]
+Since $\Imag\zeta$ is bounded below for fixed $h$, a root lies within
+$O_h(\epsilon^{1/5})$ of $\zeta$. By \eqref{sector} the corresponding
+generator eigenvalue must be on the principal logarithm branch.
+Thus a conjugate pair $-p\pm\I q$ satisfies
+$|p-1|+|q-k|=O_h(\epsilon^{1/5})$. This includes the exact case.
+
+For sufficiently small $\epsilon$ uniformly over $.9\le k\le1$,
+the number $R+\I I_0=\exp((-p+\I q)/4)$ satisfies
+\begin{equation}
+ I_0>.173,\qquad R>.754,\qquad |-p+\I q|<1.42 .
+ \label{slow}
+\end{equation}
+Indeed the first two strict inequalities hold at $p=1$ by taking
+the endpoints $.9,1$ for $q$. We can also require $p,q\le1.01$.
+
+\paragraph{Possible additional modes.}
+There are at most three more centered eigenvalues, counted with
+multiplicity. Call a conjugate pair $-d\pm\I w$ high if $wh\ge\pi/2$,
+taking $w>0$. There can be at most one high pair, and it must be simple.
+If present, the only possible additional exponent is a real $-c$.
+For interpolation we must prevent both members of the pair and
+that real exponent from nearly coinciding after sampling.
+
+\newpage
+\head{12\quad A geometric exclusion of triple collisions}
+Suppose the high pair and the extra real exponent occur. We need two
+exclusions. First,
+\begin{equation}
+ |e^{(-d+\I w)h}-e^{-ch}|\ge .01 e^{-dh}.
+ \label{split}
+\end{equation}
+Second, if $wh\ge3$ then $c<10d$. Thus a pair near an alias cannot
+coexist with a much faster real decay.
+
+\paragraph{Eliminating three coordinates.}
+Let $e_j$ sum the order-$j$ principal minors of $-Q$. These are the
+elementary symmetric functions of its eigenvalues. For principal blocks
+$T=(-Q)_{DD}$ of size three, the average of $\tr T^{-1}$ weighted by
+$\det T$ is $4e_2/e_3$ since each smaller minor occurs four times.
+These restrictions describe killing on exit, so the weights are positive.
+Grouping conjugate pairs gives
+\[
+ e_3\ge c(d^2+w^2),\qquad
+ e_2=d^2+w^2+2dc+2p(2d+c)+p^2+q^2 .
+\]
+If \eqref{split} fails, $|e^{\I wh}-e^{(d-c)h}|<.01$, so $wh>6$ and
+$|(d-c)h|<.011$. Thus $w>600$, $c>.99d$. Failure of the second
+claim gives $w\ge300$, $c\ge10d$. In either case
+\[
+ \frac{e_2}{e_3}\le\frac1c+\frac1w+
+ \frac{2.02(2d/c+1)+2.05/c}{w^2}<.0055 ,
+\]
+using $d\ge w/\sqrt3$. Choose a block with
+$\gamma=1.42\tr T^{-1}<.032$.
+
+\paragraph{The slow rotation needs more room.}
+For an eigenvector $z$ at $-p+\I q$ scale its planar coordinates
+to diameter one. Their convex hull $H$ contains zero by centering.
+The three points outside $D$ span a triangle $C$. We have
+\[
+ z_D=T^{-1}Q_{D,D^c}z_{D^c}+(p-\I q)T^{-1}z_D .
+\]
+The first matrix is stochastic. In column $i$ of $T^{-1}$ every
+entry lies between zero and the diagonal $g_i$ by first hitting $i$.
+Hence $H$ lies in $C$ plus the sum of the segments
+$[0,(p-\I q)g_i z_i]$. Their lengths sum to at most $\gamma$.
+Thus the longest side $l$ of $C$ is at least $1-\gamma$.
+
+List the vertices $v_j$ counterclockwise. The normals
+$N_j=-\I(v_{j+1}-v_j)$ sum to zero, so
+$\sum_j(N_j\cdot u)_+\le l|u|$ for any planar vector $u$.
+The rotated points $(R+\I I_0)v_j$ belong to $H$ by stochasticity
+of $e^{Q/4}$. Summing the three support inequalities gives
+\[
+ \gamma l\ge\sum_j N_j\cdot[(R+\I I_0-1)v_j]
+ =\tfrac12 I_0\sum_j|N_j|^2-2(1-R)\operatorname{area}(C).
+\]
+For altitude $y$ over $l$, $\sum|N_j|^2\ge3l^2/2+2y^2$.
+This also works at zero area. Minimizing in $y$ forces
+$\gamma\ge l[3I_0/4-(1-R)^2/(4I_0)]>.04l$ by \eqref{slow},
+a contradiction. This proves both claims.
+
+\newpage
+\head{13\quad Interpolation at a controlled spectral scale}
+Form the direct sum $A$ of the centered generator and the two-dimensional
+target rotation generator with decay one. Then $\rho(t)-r_k(t)$ is
+a matrix element of $e^{tA}$ between vectors of norms $\sqrt2$.
+Use the stationary Hilbert norm on the chain. The semigroup is
+contractive by Jensen and stationarity. Its dimension is at most seven.
+
+Retain any conjugation-invariant selection of the spectrum, including
+whole generalized eigenspaces, of dimension $m$, with decay rates
+at most $D_0\ge1$. Denote this restriction by $A_0$.
+Set $j_0=0$ or $1$, with $j_0+m-1\le6$. For $0\le t\le h$ we claim
+\begin{equation}
+ e^{t A_0}=\chi e^{\xi h A_0}
+       +\sum_{j=j_0}^{j_0+m-1} c_j e^{jh A_0},\qquad
+ |\chi|+\sum |c_j|\le \frac{\exp(C_1(1+hD_0))}{s_*}.
+ \label{interp}
+\end{equation}
+Here $C_1$ may depend on $\xi$. Normally $s_*=1$. The exception is a
+retained high pair with $x=wh$ within $.1$ of $n\pi$ for a positive
+integer $n$. In that case set $s_*=|\sin(n\pi\xi)|$. We require
+$s_*>0$ when applying this estimate.
+
+\paragraph{Resolving the high pair.}
+Use nodes $z=e^{h\lambda}$ for retained exponents, with multiplicities.
+Nodes other than the high pair are in the closed right half-plane
+on the principal branch, of modulus at least $r=e^{-hD_0}$.
+The high pair is separated from the target and slow pair by a fixed
+gap in modulus by \eqref{sector}. It is separated from a remaining
+real node by at least $.01r$ by \eqref{split}.
+
+Use $\chi=0$ if there is no high pair or if
+$|\sin x|\ge c_\xi s_*$, where
+$c_\xi=\min(.05,1/(4(1+\xi)))$. Otherwise the exceptional case
+applies and $|x-n\pi|\le(\pi/2)|\sin x|$. Hence
+$|\sin(\xi x)|\ge s_*/2$. Choose
+\[
+ \chi=\frac{\Imag e^{(-d+\I w)t}}{\Imag e^{(-d+\I w)\xi h}} .
+\]
+It satisfies the bound in \eqref{interp} and makes the two corrected
+values $e^{t\lambda}-\chi e^{\xi h\lambda}$ equal.
+Only one division by $s_*$ is needed in the entire interpolation.
+
+\paragraph{Low nodes.}
+Interpolate $z^{-j_0}(z^{t/h}-\chi z^\xi)$ on the low nodes by
+Hermite interpolation with principal powers. Divided differences
+are bounded by $(1+|\chi|)\exp(C(1+hD_0))$ using Cauchy's formula on
+$r/2<|z|<2$, $|\arg z|<3\pi/4$. Each boundary point is at distance
+at least a fixed multiple of $r$ from the low nodes.
+
+\newpage
+\head{14\quad Removing the unknown fast rates}
+Append the two high nodes last in Newton order, using their corrected
+exponential values divided by $z^{j_0}$. When $\chi=0$ in the
+separated case the high nodes have distance at least $2r c_\xi s_*$.
+In the correction case division of the two equal values by $z^{j_0}$
+introduces a divided difference bounded by $(1+|\chi|)r^{-2}$.
+At an exact collision use just one node since both exponents are
+simple. In mixed divided differences the end nodes are separated
+by at least $.01r$. Thus the recursion preserves the single factor
+$1/s_*$ in \eqref{interp}. Converting to powers of $z$ costs only
+a constant at degree at most six. Multiplication by $z^{j_0}$ now
+gives \eqref{interp} on every Jordan block by matching derivatives
+on the low nodes.
+
+\paragraph{Exact data.}
+Take the entire spectrum and $j_0=0$. For an irrational offset,
+$s_*>0$. Zero error at the seven positive lags and at zero forces
+zero error on $[0,h]$ by \eqref{interp}. Analyticity gives the full
+curve. Sections 3--4, 9 and 10 now prove Theorem~\ref{exact}.
+
+\paragraph{A spectral cut chosen after seeing the generator.}
+In the noisy case put $B=B_\xi(\epsilon)$. We first consider $B$
+large. Fix $K>10$ large and $\gamma>0$ small. Among the eight
+disjoint intervals
+\[
+ (D_j,KD_j],\qquad D_j=\gamma B K^{-j}/h,\qquad j=0,\ldots,7 ,
+\]
+one has no decay rate of $A$. Denote its left endpoint by $D$.
+Then $hD\asymp B$ and $D\ge1$ for sufficiently large $B$.
+Split the space at this gap into a slow part with rates at most $D$
+and a fast part with rates greater than $KD$.
+
+Both projections are uniformly bounded. Indeed $U=e^{A/(KD)}$ has
+norm at most one, with fast spectrum inside $|z|\le e^{-1}$ and
+slow spectrum outside $|z|\ge e^{-1/K}$. Integrate $(zI-U)^{-1}$
+on the circle halfway between. Its adjugate is bounded by dimension
+and the determinant of $zI-U$ is bounded away from zero by the gap.
+The contour integral gives the fast projection $P_F$ and, on inserting
+$z^n$, a bound on $U^n P_F$. By contraction at the remaining time,
+\begin{equation}
+ \norm{e^{tA}P_F}\le C_2 e^{-c_3 KD t}\qquad(t\ge0)
+ \label{truncate}
+\end{equation}
+with absolute constants for $K\ge10$.
+
+If the fast part is nonempty, the retained spectrum has no exceptional
+pair of Section 13. Otherwise $wh\ge\pi-.1>3$ and the only remaining
+candidate for the fast part is a real decay $c>KD\ge10d$.
+Section 12 excluded exactly this possibility.
+
+\newpage
+\head{15\quad Error propagation to two earlier times}
+Apply \eqref{interp} to the slow part of Section 14 with $D_0=D$.
+There are two different sources of error to control.
+
+\paragraph{At least one mode discarded.}
+Now $s_*=1$ and $m\le6$, so we may take $j_0=1$.
+Every slow sample used has error at most
+\[
+ \epsilon+C e^{-c_3 KD h\min(1,\xi)}
+\]
+by \eqref{truncate}. This avoids the value at zero, where the
+fast component need not be small. The slow contribution to the
+difference on $[0,h]$ is bounded by
+\[
+ C\exp(C_1(1+hD))
+       \left(\epsilon+C e^{-c_3 KD h\min(1,\xi)}\right).
+\]
+Choose $K$ so large that $c_3 K\min(1,\xi)>2C_1+1$, then $\gamma$
+so small that $C_1\gamma<1/4$ and $\gamma<1/10$.
+Since $hD\asymp B$ and $B\le1+T_0$, this bound is $O(e^{-c_4 B})$
+for some $c_4>0$.
+
+\paragraph{Every mode retained.}
+Take $j_0=0$ and use exact normalization at zero. In the exceptional
+case the integer in Section 13 satisfies
+$n\pi\le .1+\sqrt3 h D$, so $n\le B/4$ for large $B$.
+By definition of $B$,
+\[
+ \log^+(s_*/\epsilon)\ge B-n\ge3B/4 .
+\]
+In particular $s_*>0$, even if $\xi$ is rational. The sample errors
+after interpolation are bounded by
+$\epsilon\exp(C_1(1+hD))/s_*=O(e^{-B/2})$.
+With no exceptional pair the same estimate follows from $s_*=1$.
+
+\paragraph{Entropy from two reconstructed times.}
+Take $t=M\log B/B$ with a sufficiently large fixed $M$ depending on
+the sampling scheme. For large $B$ we have $2t\le h$.
+At both $t$ and $2t$ the discarded part is $O(B^{-4})$
+by \eqref{truncate}. Thus both errors are $O(t^3)$ and \eqref{lower}
+yields
+\begin{equation}
+ S(\HH_{h,\xi},k,\epsilon)\ge
+ \tfrac12\log\frac1{\delta+(\log B)/B}-O_{h,\xi}(1).
+ \label{quant}
+\end{equation}
+For bounded $B$ the first two measured values already imply a fixed
+positive lower bound by \eqref{endpoint}, since their target gap
+$e^{-2h}\sin^2(kh)$ stays positive. This proves the lower bound in
+\eqref{law}. The same bound holds by inclusion when all integer
+multiples are exact and only the extra lag has tolerance $\epsilon$.
+Together with Section 9 this proves Theorem~\ref{noise}.\hfill$\square$
+
+\newpage
+\head{16\quad Which offsets retain the double logarithm?}
+The arithmetic minimum in \eqref{arithmetic} separates a resonance
+at small integer frequency from the price of damping a larger
+frequency. It gives a finite calculation even for an offset with
+unusually good rational approximations. The constants in the entropy
+bounds are not specified by this calculation.
+
+\begin{corollary}\label{iff}
+For fixed $h,\xi$ as above the order law
+\[
+ S(\HH_{h,\xi},k,\epsilon)\asymp_{h,\xi}
+ \min\{L,\log\log(1/\epsilon)\}
+\]
+holds uniformly as $\delta,\epsilon\to0$ if and only if there exist
+finite $p\ge1$ and $C>0$ such that for every integer $m\ge1$,
+\begin{equation}
+ |\sin(\pi m\xi)|\ge \exp(-C m^p).
+ \label{type}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Under \eqref{type}, every $m\le(T_0/(2C))^{1/p}$ contributes at
+least $T_0/2$ to \eqref{arithmetic}. Every larger $m$ costs at least
+$(T_0/(2C))^{1/p}$. Thus $\log(2+B)\asymp\log T_0$.
+A rational $\xi$ has bounded $B$ for all precisions.
+If \eqref{type} fails for an irrational ratio, there are increasing
+integers $m_j$ with
+$T_j=-\log|\sin(\pi m_j\xi)|\ge m_j^j$.
+Choose $k=1$ and $\epsilon_j=e^{-T_j}$. Then $B\le m_j$ while
+$\log T_j\ge j\log m_j$. Apply Theorem~\ref{noise}.
+\end{proof}
+
+\paragraph{Two examples.}
+For $\sqrt2$, the nearest integer $n$ to $m\sqrt2$ satisfies
+$|2m^2-n^2|\ge1$. Hence $|\sin(\pi m\sqrt2)|\ge c/m$ and
+$T_0-O(\log T_0)\le B\le T_0+1$. The last bound uses
+$m\le T_0+1$ at the minimum. For an exceptional irrational, take
+$m_1=2$ and $m_{j+1}$ divisible by $m_j$ with
+$m_{j+1}>m_j\exp(2\exp(m_j^2))$. Set $\xi=\sum_j 1/m_j$.
+Then the distance from $m_j\xi$ to the nearest integer is positive
+and at most $2m_j/m_{j+1}$. This proves irrationality and violation
+of \eqref{type} simultaneously.
+
+\paragraph{What the precision scale means.}
+At $k=1$ a conventional offset such as $\sqrt2$ gives
+$S\asymp\log\log(1/\epsilon)$. Writing $\epsilon=10^{-d}$,
+the growth is of order $\log d$ in the number of accurate decimal
+places. In contrast, reducing the grid spacing at zero tolerance gives
+order $\log(1/h)$ by Theorem~\ref{shrink}. Both comparisons concern
+population data. Neither sets a sampling budget for a noisy trajectory.
+
+\newpage
+\head{17\quad Computing the arithmetic minimum}
+The finite minimization in \eqref{arithmetic} needs very few terms.
+Write $\|x\|_{\mathbb Z}$ for distance to a nearest integer.
+The sine magnitude is increasing in that distance. A harmonic $m$
+can only win if it improves strictly on all smaller distances.
+
+\paragraph{Continued fractions.}
+It is enough to check denominators $q_j$ of convergents $p_j/q_j$
+of $\xi$, starting with one and ignoring any duplication. To see why,
+take $q_j\le m<q_{j+1}$ and any integer $p$. Consecutive convergent
+vectors form an integer basis by the determinant recurrence. Write
+\[
+ (p,m)=u(p_j,q_j)+v(p_{j+1},q_{j+1})
+\]
+with integer coefficients. If $v=0$, then $u\ge1$. Otherwise the
+two coefficients have opposite signs and $|u|\ge1$ by the constraint
+on $m$. The errors $q_j\xi-p_j$ and $q_{j+1}\xi-p_{j+1}$ have
+opposite signs or the latter is zero. Hence
+$|m\xi-p|\ge|q_j\xi-p_j|$. The sign and determinant properties follow
+by substituting the positive remaining continued fraction into the
+two consecutive convergents. For a rational ratio stop at its reduced
+denominator, where the sine vanishes. Since $q_{j+2}\ge q_{j+1}+q_j$,
+only $O(\log(2+T_0))$ candidates are needed.
+
+\paragraph{The square-root-of-two choice.}
+For $\xi=\sqrt2$ the minimum occurs at one for all tolerances.
+Indeed, with $n$ nearest to $m\sqrt2$,
+\[
+ |\sin(\pi m\sqrt2)|\ge 2|m\sqrt2-n|
+ \ge\frac{2}{2\sqrt2\,m+1/2}.
+\]
+For $m\ge3$ this exceeds $e^{1-m}$, and at $m=2$ the actual
+sine magnitude exceeds $.5>e^{-1}$. Thus $m+\log|\sin(\pi m\xi)|$
+is strictly larger than its value at one for every $m>1$.
+Taking the maximum with $m$ after adding $T_0$ preserves the comparison.
+
+\paragraph{Worked examples.}
+At $\epsilon=10^{-637}$ the arithmetic parameter for exact $\sqrt2$
+is about $1467.710$. For the exact rational $1.414=707/500$ it is
+$500$. These numbers do not directly measure the entropy rate.
+The constants in Theorem~\ref{noise} may depend on the ratio.
+Run \texttt{python -B grid\_precision.py} and repeat with
+\texttt{--ratio 1.414}. The script uses exact rational reduction
+and interval logarithms. Its \texttt{--digits} option sets the
+absolute tolerance to ten raised to minus the specified integer.
+
+\newpage
+\head{18\quad Choosing the step from the tolerance}
+At a fixed precision there is another option if the sampling times
+can be chosen. The following result also holds with no state cap
+or any cap of at least six. The time unit is the known decay time.
+
+\begin{theorem}\label{adaptive}
+Let $h=c\epsilon^{1/3}$ for fixed $c>0$, and let the measured set
+contain $h,2h$ and be contained in $(0,Mh]$ for fixed $M\ge2$.
+With the same simultaneous tolerance at all lags, as
+$\delta,\epsilon\to0$ with $\epsilon>0$,
+\[
+ S(T,k,\epsilon)=\frac12\log\frac1{\delta+\epsilon^{1/3}}+O_{c,M}(1).
+\]
+In particular at $k=1$ the rate is
+$\tfrac16\log(1/\epsilon)+O_{c,M}(1)$.
+\end{theorem}
+\begin{proof}
+The lower bound is \eqref{lower} at $t=h$. For the upper bound put
+$k'=k-\epsilon/(Mh)^2$. Eventually $0<k'<1$.
+The frequency derivative of $r_k(t)$ has magnitude at most $t^2$
+for $0\le k\le1$. Hence the entire curve $r_{k'}$ fits all the
+tolerances. Apply the six-state construction of Section 4 with
+$1-k'=\delta+\epsilon^{1/3}/(Mc)^2$.
+\end{proof}
+
+\paragraph{A concrete choice.}
+Write $r=r_k(h),\,s=r_k(2h)$. For sufficiently small errors,
+a conservative version of \eqref{endpoint} uses
+\[
+ z_-=\frac{\sqrt{(r-\epsilon)^2-s-\epsilon}}{1-r+\epsilon},
+ \qquad \sigma\ge\frac{1-r-\epsilon}{h}z_-\at z_- .
+\]
+Since $1-z_-^2=(1-2r+s+3\epsilon)/(1-r+\epsilon)^2$,
+\[
+ 1-z_-=\delta+h+3\epsilon/(2h^2)+o(\delta+h).
+\]
+The last two explicit terms are minimized at $h=(3\epsilon)^{1/3}$.
+This optimizes the displayed leading error expression. No optimality
+over all experimental designs is asserted.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Tolerance & Step, rounded & Rate floor at $k=1$\\
+\midrule
+$10^{-6}$ & $0.01442250$ & $2.208918$\\
+$10^{-9}$ & $0.00144225$ & $3.406704$\\
+$10^{-12}$ & $0.00014422$ & $4.564869$\\
+$10^{-15}$ & $0.00001442$ & $5.717072$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \texttt{python -B grid\_precision.py --two-lag --digits 6}.
+The table assumes target centers and the exact cube-root step.
+Bounds are rounded down. Actual errors and attainable lag resolution
+may depend on the sampling schedule.
+
+\newpage
+\head{19\quad Observing a whole interval away from zero}
+The contrast with Theorem~\ref{adaptive} persists even with a continuum
+of measured lags. Keep the six-state cap. All time sets here are fixed
+as the precision improves.
+
+\begin{corollary}\label{away}
+For $T\subset[t_*,\infty)$ with $t_*>0$,
+\[
+ S(T,k,\epsilon)=O_{t_*}(\min\{L,\log T_0\})
+ \qquad(\delta,\epsilon\to0,\ \epsilon>0).
+\]
+If $T$ contains a nonempty open interval this estimate holds on both
+sides up to positive factors depending on $T$. For the entire positive
+axis, allowing measurements arbitrarily near zero, the corresponding
+order is $\min\{L,T_0\}$.
+\end{corollary}
+\begin{proof}
+For the first upper bound, use the reset version of \eqref{invisible}
+with $b$ a sufficiently large multiple of $\sqrt{T_0}$. The discrepancy
+is at most $b^{-N-1}e^{-ka t_*}$ simultaneously at every time in $T$.
+The cost is $O_{t_*}(\log T_0)$ and the exact benchmark is also available.
+
+For the lower bound choose $t_0>0$ in the interval and fix $h\le.01$
+so small that $t_0+jh$ for $0\le j\le6$ and $t_0+\sqrt2h$ all belong
+to the interval. In Section 11 the two recurrences now bound the real
+parts of $e^{(-1+\I k)t_0}P(\zeta)$ and its product with $\zeta$.
+The common nonzero factor does not affect localization of the slow
+pair. Section 12 therefore applies.
+
+Use the full seven-coefficient interpolation with $j_0=0$ on any
+retained subspace, replacing $t$ there by $t-t_0$ and multiplying the
+identity by $e^{t_0 A_0}$. This uses only the indicated shifted times.
+The negative exponent costs at most a factor $\exp(C_{h,t_0}(1+hD))$
+in the coefficient bound, by the same contour and high-pair calculations.
+The sine denominator for $\sqrt2$ costs at most $O(1+hD)$.
+Choose the gap of Section 14 with $T_0$ replacing $B$, then take $K$
+large and $\gamma$ small as in Section 15. All fast sample contributions
+are bounded by $C e^{-c_3 KD t_0}$. Thus the slow difference is
+exponentially small in $T_0$ on $[0,h]$, and the two recovered times
+of Section 15 give the desired lower order.
+
+Finally the whole positive axis includes the lags in
+Theorem~\ref{adaptive}, giving the lower order $\min\{L,T_0\}$.
+For the upper bound, $r_{k-\epsilon}$ meets all tolerances since
+$t e^{-t}\le1$. Section 4 gives the claimed order.
+\end{proof}
+
+\newpage
+\head{20\quad An interval certificate at step $.01$}
+Fix $b=100\pi$, $a=1+4b+b^2$ and $u=10^{-21}$. For the entire range
+$1-10^{-90}\le k\le1$ we certify a strictly positive chain fitting
+\begin{equation}
+ e^{-t}\cos(kt)-\frac u b e^{-at}\sin(bt).
+ \label{certcurve}
+\end{equation}
+This calculation uses fixed parameters directly. It requires no
+numerical threshold for the local existence lemma.
+
+\paragraph{The defining system.}
+Use Section 5, the five fixed rates $u q$ of Section 7 and the nine
+rate increments of Section 8, with $\pi$ fixed at its base value.
+The unknowns are those nine numbers, six masses $\mu$, six right
+eigenvector entries $v$ and $\eta$. Impose
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item normalization, $\mu^\T f=0$, five stationary equations,
+$v_1=-1$, $\ip f v_\mu=0$ and $Qv=-\eta v$,
+\item $\tr Q^j=(-\eta)^j+2\Real[(-1+\I k)^j+(-a+\I b)^j]$
+for $1\le j\le4$,
+\item $\ip f{Q^jf}_\mu$ equal to the derivatives of \eqref{certcurve}
+at zero for $1\le j\le3$.
+\end{itemize}
+These 22 equations are polynomials of degree at most four in the
+unknowns. Since $0,-\eta$ are eigenvalues, Newton's identities fix
+the other four roots. All are distinct. The constant and real modes
+have zero coefficient by the two orthogonality conditions. Hence
+the remaining four coefficients are fixed by the three derivatives
+and normalization. This proves equality for every $t$ at an exact root.
+
+\paragraph{Enclosure.}
+Run \texttt{python -B grid\_certificate.py} with mpmath 1.3.0.
+Newton iteration at $k=1$ proposes a center $x_0$ and a numerical
+inverse $Y$. Write $G_k(x)$ for the equations. On the closed
+sup-norm box of radius $10^{-55}$ about $x_0$, interval arithmetic
+certifies uniformly in $k$
+\[
+ \norm{YG_k(x_0)}_\infty<10^{-81},\qquad
+ \norm{I-YG_k'(x)}_\infty<10^{-38}.
+\]
+The second bound ensures $Y$ is invertible. Thus $x-YG_k(x)$ is a
+contraction into this box for each $k$. The four-shift centered
+derivative stencil is exact for these polynomials. The program checks
+positive masses, $1<\eta<3$, all rates above $4\cdot10^{-33}$ off the
+diagonal and $68.02503<\sigma<68.02504$. At $\xi=\sqrt2$ the discrepancy
+is $(u/b)e^{-a\xi h}|\sin(\pi\xi)|$. The code encloses this quantity
+and the stronger lower bound \eqref{full} used in the table on page 2.
+For every $t\ge .01$ the error is at most $(u/b)e^{-.01a}<10^{-457}$.
+Rounded rates printed with \texttt{--rates} are illustrative.
+As an additional numerical check, \texttt{verify\_grid.py} evaluates
+the full matrix exponential at 720 decimal digits for $\delta=10^{-100}$.
+The discrepancy at the extra lag is about $3.85674434\,10^{-638}$.
+
+\newpage
+\head{21\quad Interpretation and scope}
+The observations in this paper consist of one binary marginal and
+a list of two-time correlations. The entropy refers to microscopic
+fluxes. In particular the sign trajectories of the directed square
+are reversible in law by reflection, even at the endpoint $k=1$.
+
+\paragraph{Three distinct obstructions.}
+\begin{itemize}
+\item A grid has an exact ambiguity. A fast damped sine can vanish at
+every sampled time. At the directed boundary, a positive realization
+requires a sign calculation on small reverse rates. The nonzero
+derivative of the left projection in Section 7 also makes the
+independent real coefficient in Section 10 available at second order.
+\item For one extra lag, irrationality prevents exact coincidence.
+At nonzero tolerance, dissipative high-frequency modes can still be
+undetectable. Their damping makes the discrepancy small even when
+the offset is well separated from a resonance.
+\item Without the six-state cap, any fixed finite set of time points
+admits bounded-cost fits in the limit, even under the stronger joint
+probability constraints for the square~\cite{hier}. The cap in the
+recovery theorem is essential.
+\end{itemize}
+
+\paragraph{Context.}
+Aliasing in identifying a continuous-time matrix from its exponential
+was studied by Yue, Thunberg and Goncalves~\cite{alias}.
+Bauer, Seifert and van der Meer~\cite{strobe} study thermodynamic
+inference when sampled propagators are available. Our constraints
+give only scalar matrix elements of these propagators. Correlation
+asymmetry bounds such as~\cite{raux} use different observables.
+The exact full-curve estimates and the geometry of the six-state
+spectrum draw on the companion note~\cite{clock}. Here the main
+questions concern the costs of aliases at the singular boundary and
+the effect of errors on all measured lags.
+
+\paragraph{Open problems.}
+The constants in the two order laws remain undetermined. We also
+leave open the optimal schedules under a specified statistical
+observation model. A tolerance on population quantities does not
+by itself prescribe a trajectory length or confidence level.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{binary} Companion note, Hidden dissipation and state count
+from two binary correlations, \texttt{paper/binary\_clock.tex}, Section 2.
+\bibitem{clock} Companion note, How many hidden states does a binary
+clock need? \texttt{paper/clock.tex}, Sections 3--4 and 14--17.
+\bibitem{hier} Companion note, The entropy price of a damped cosine,
+\texttt{paper/hierarchy.tex}, Sections 15--19.
+\bibitem{alias} Z. Yue, J. Thunberg and J. Goncalves, Inverse problems
+for matrix exponential in system identification,
+\href{https://arxiv.org/abs/1605.06973}{arXiv:1605.06973}.
+\bibitem{strobe} M. T. Bauer, U. Seifert and J. van der Meer,
+Stroboscopic measurements in Markov networks,
+\href{https://arxiv.org/abs/2412.15642}{arXiv:2412.15642}.
+\bibitem{raux} P. Raux, A. M. Maier and U. Seifert,
+Lower bounds on entropy production from dynamical correlation functions,
+\href{https://arxiv.org/abs/2608.03619}{arXiv:2608.03619}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

@@ -1,0 +1,7 @@
+/tmp/
+/output/pdf/*.log
+/output/review/
+__pycache__/
+/RESEARCH_MEMORY.md
+/SESSION_NOTES.md
+/challenge.txt

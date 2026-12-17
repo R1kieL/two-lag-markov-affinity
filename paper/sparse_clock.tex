@@ -1,0 +1,1298 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,color,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={How many speeds does a random clock need?},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape How many speeds does a random clock need?}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\|#1\|_\mu}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ph}[1]{\dist(#1,\ZZ)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Sref}{S_{\rm band}}
+\newcommand{\dlt}{\delta}
+\newcommand{\sm}{\sigma}
+\newcommand{\kmin}{\kappa_-}
+\newcommand{\kmax}{\kappa_+}
+\newcommand{\lag}{\mathcal L}
+\newcommand{\Cost}{\mathcal K}
+\newcommand{\lam}{\lambda}
+\newcommand{\Sun}{S_{\rm grid}}
+\newcommand{\Spair}{S_{\rm pair}}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\dlog}{\log(1/h)}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\rr}{r_\star}
+\newcommand{\phs}{\varphi}
+\newcommand{\dmin}{d_{\mathbb Z}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. The experiment}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge How many speeds does a random clock need?\par}
+\vspace{3mm}
+\noindent{\large\itshape Arithmetic of entropy inference from two autocorrelations\par}
+\vspace{5mm}
+\normalsize
+\noindent
+Four fixed speeds suffice to retain the entropy guarantee of
+the continuous reference clock at lag ratio $2+\sqrt3$.
+For errors up to $11h^3/4$, three cannot do so even if
+recalibrated at every precision. At ratio $7/2$
+the required number grows logarithmically. We prove matching
+orders at every rational ratio strictly between three and
+four, and a logarithmic upper bound throughout that interval.
+The constructions use partitions of elapsed time, with no
+requirement to approximate the full clock distribution.
+
+\section*{\normalfont\large\scshape 1\quad The experiment}
+Let $Q$ be a time-independent generator of a finite irreducible
+stationary Markov chain with invariant law $\mu$. All states
+are even under time reversal. Take a fixed deterministic sign
+$f=\pm1$ of mean zero. Use decay-time units and $k_B=1$.
+Define
+\[
+ \rho(t)=\ip f{\ex^{tQ}f},\quad R(t)=\ex^{-t}\cos t,\quad
+ \sm=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}} .
+\]
+Omit terms with zero forward flow. A one-way edge costs infinity.
+
+A multiplier $X$ independent of the chain changes a nominal
+duration $t$ into $Xt$. For fixed $3<r<4$ and $k\ge0$, let
+$S_\eta$ be the infimum of $\sm$ subject to
+\begin{equation}
+ \abs{\E_\eta[\rho(htX)-R(htX)]}\le k h^3,\qquad t=1,r .
+ \label{obs}
+\end{equation}
+Here $\eta$ is the known law of $X$. Only two population
+means are used. The same chain fits both averages, with no
+common bound on its size or rates. Each law has its own
+averaged target. The results also hold if the entire sign
+process must be reversible. All limits are as $h\downarrow0$.
+
+\next{2}{The cost of a short list}
+All clocks have mean one and support in the fixed band
+\[
+ [a,b],\qquad a=\frac1{4\log(4/3)},\qquad b=4a/3.
+\]
+The benchmark is $\nu(\dd x)=4a\,x^{-2}\dd x$ on this band.
+For $m_j=\E_\eta X^j$ put
+\begin{equation}
+ F_r(\eta,k)=\frac{r(r-1)m_2/2}
+ {r(r^2-1)m_3/12+(r+1)k/4},\qquad
+ S_0(\eta)=\tfrac12\log(F_r(\eta,k)/h).
+ \label{formula}
+\end{equation}
+For $\nu$, $m_2=4a^2/3$, $m_3=14a^3/9$ and
+$S_\nu=S_0(\nu)+o(1)$ by~\cite[Theorem 5]{random}.
+We say a design \emph{retains} this guarantee if
+$\liminf(S_\eta-S_\nu)\ge0$. Matching means a difference
+tending to zero.
+
+\begin{theorem}\label{four}
+Let $\rr=2+\sqrt3$. For $r=\rr$ and $0\le k\le11/4$ the
+minimum number of speeds needed to retain the guarantee is
+four. Four fixed speeds can also match it. The minimum may
+allow laws that vary with $h$. A single fixed four-speed rule
+strictly improves the additive constant for every fixed
+$k\ge0$. The smallest support width $\max X/\min X$ allowing
+a divergent cost at $\rr$ is $\rr/3$, even among arbitrary
+fixed laws on the band.
+\end{theorem}
+
+\begin{theorem}\label{sparse}
+For every fixed $3<r<4$, clocks with $O_r(\dlog)$ speeds
+match the guarantee. For rational $r$, order $\dlog$ is
+necessary even to keep $S_\eta$ bounded away from zero.
+More generally, if $r$ is not an algebraic integer, any
+fixed cap on the number of speeds gives $S_\eta=\Theta(h)$
+uniformly over the allowed clocks.
+\end{theorem}
+
+\noindent
+The four-speed construction and lower bound are on pages
+3 and 10--12. Sections 13--14 give the rational obstruction.
+Sections 15--18 give the upper bound and Sections 19--22
+make it concrete at $7/2$. The sharp estimate for unequal
+pieces, used throughout, occupies Sections 5--8. Sections
+23--24 examine identical numerical readings and Section 25
+treats a digital dial.
+
+\next{3}{A four-speed rule}
+Put $s=\sqrt3$, $r=2+s$ on this page. For $0.21\le t\le1$
+start with relative lengths $z$ and probabilities $p$,
+\[
+\begin{split}
+ z&=(1,\ 2s/3,\ (7-2s)/3,\ r/3)^\top,\\
+ p&=(2-s,\ 2-s+t(9-5s)/2,\ t(7s/2-6),\
+               (2s-3)(1-t/2)).
+\end{split}
+\]
+Use the speeds $x=z/(pz)$. For $t=1/2$ they are
+\begin{center}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Index & Speed & Probability & Indices in a partition of $rx_i$\\
+\midrule
+1 & .87330021 & .26794919 & $4,4,4$\\
+2 & 1.00840023 & .35288568 & $1,1,2,2$\\
+3 & 1.02930027 & .03108891 & $1,1,2,4$\\
+4 & 1.08640025 & .34807621 & $2,2,2,3$ or $1,2,4,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row use the first choice with probability
+$t/(2-t)$. The extra partition choice is used in the proof.
+The experiment draws a speed from $p$.
+
+Let $A$ be the matrix of expected counts. Direct multiplication
+gives $Az=rz$ and $pA=rp$, and every realized partition
+has the required length. The mean $pz$ is decreasing in $t$.
+Checking both endpoints gives $a<x_1<x_4<b$ throughout.
+By Theorem~\ref{split}, $S_\eta=S_0(\eta)+o(1)$.
+At $t=1/2$ the two moments are $1.00695132\ldots$ and
+$1.02053449\ldots$, compared with $1.00691580\ldots$ and
+$1.02086227\ldots$ for $\nu$. This proves the strict gain
+in Theorem~\ref{four}. It is about $0.00011949$ at $k=2$.
+
+At $t=0.21$ the comparison goes the other way for $k=0$
+and $11/4$, hence also between them by cross multiplication
+and affinity in $k$. Continuity gives exact matching of the
+constant for each $k$ in this range. For $k=2$ a root lies
+between $0.27408908$ and $0.27408910$. The root is fixed
+as precision changes. Section 26 describes verification.
+
+\next{4}{Two ways to reuse a duration}
+\begin{center}
+\includegraphics[width=.94\linewidth]{../figures/sparse_clock.pdf}
+\end{center}
+\noindent
+In panel A each segment has the length of the indexed speed,
+in units of the first lag. The long durations split without
+error. The expected counts of the short durations are exactly
+$r$ times their original probabilities.
+
+In panel B the lengths do not close on a fixed list.
+Only one child in each partition needs a new position. Its
+descendants have geometrically decreasing mass. Truncating
+a branch after order $\dlog$ levels makes the discarded mass
+negligible even on the cubic error scale. The return to anchors
+is a rule for constructing clock probabilities. The hidden
+chain still evolves in physical time with a single generator.
+
+\next{5}{A sharp bound for unequal pieces}
+A \emph{balanced partition} is a joint choice of $X\sim\eta$
+and a list $(x_1,\ldots,x_N)$ in $[a,b]$ satisfying
+\begin{equation}
+ \sum_i x_i=rX,\qquad
+ \E\sum_i g(x_i)=r\E_\eta g(X)
+ \quad\text{for every bounded measurable }g .
+ \label{partition}
+\end{equation}
+Here $3\le N\le5$ by the band bounds. Our constructions
+use only three or four pieces.
+We require a fixed $c$ repeated in a list with positive
+probability. Other pieces may occur only once.
+
+\begin{theorem}\label{split}
+For a fixed law with such a partition,
+$S_\eta=S_0(\eta)+o(1)$. This holds also for countably many
+speeds and under any state cap of at least six. The error
+constant $k$ in \eqref{obs} may be replaced by $k+o(1)$
+with nonnegative tolerances.
+\end{theorem}
+
+\paragraph{Budget.}
+Use scaled units $P_t=\ex^{htQ}$, $s_0=h\sm$,
+$Y_t=f(X^{\rm chain}_{ht})$. Write
+$u_t=\PP(Y_0\ne Y_t)$ and
+$D(v,w)=(u_v+u_w-u_{v+w})/2$.
+By parity $D(v,w)$ is the probability of two adjacent
+flips. For any ordering of the pieces, with
+$S_j=\sum_{i\le j}x_i$, define
+\begin{equation}
+ \LL=\tfrac12(r\E u_X-\E u_{rX})
+ =\E\sum_{j=2}^N D(S_{j-1},x_j)
+ \le(\lambda+o(1))h^3 ,
+ \label{budget}
+\end{equation}
+where $\lambda$ is the denominator in \eqref{formula}.
+The upper bound follows from $R(t)=1-t+t^3/3+O(t^4)$.
+Put two copies of $c$ first whenever available. Then
+$D(c,c)=O(h^3)$.
+
+The six-state fit of~\cite[Lemma 1]{random} gives
+$S_\eta\le S_0(\eta)+o(1)$ even for varying laws on this
+band. Indeed the two extreme errors give the desired normalized
+secant $2h/F_r(\eta,k)+o(h)$ and the first divided value
+$-1+O(h^2)$. Thus for the lower bound take $\sm=O(\dlog)$.
+We will recover the coefficient of \eqref{budget} by comparing
+all pairs, including pairs of different lengths.
+
+\next{6}{Extending an overlap estimate to longer steps}
+Let $\ell_t$ be the stationary path log ratio against reversal
+on $[0,t]$ in scaled units. The positive semidefinite
+self-adjoint substochastic semigroup $H_t$ has generator
+with diagonal $h q_{ii}$ and off-diagonal
+$h\sqrt{q_{ij}q^*_{ij}}$, with adjoint in $\mu$.
+Split $H_t=K_t+V_t$ into the same-sign and cross-sign
+entries. Then $K_t$ is positive semidefinite,
+$v_t=V_t\one$ and
+\[
+ T_t=\mu v_t=\E[\ex^{-\ell_t/2}\ind_{\{Y_0\ne Y_t\}}],
+ \qquad \norm{v_t}^2\le D(t,t).
+\]
+These are geometric path overlaps. The jump expansion gives
+the identity and conditional Cauchy--Schwarz gives the bound
+by multiplying the forward and reverse flip chances.
+The mean killing probability is at most $ts_0/2$ by Jensen.
+Also $u_t=O(h\dlog)$ uniformly on bounded intervals by
+comparison with the symmetrized generator as in
+\cite[Section 9]{random}. Here $\E u_X=h/2+O(h^3)$.
+
+\begin{lemma}\label{rare}
+Put $d_0=\sqrt{D(c,c)}$. For $c\le t\le2c$,
+$0\le g\le1$ and $p=\mu g$,
+\[
+                    \ip g{v_t}\le6d_0 p^{1/4}.
+\]
+For $c\le t\le L$ multiply this bound by $\fl{L/c}$.
+\end{lemma}
+\begin{proof}
+Take $t=c+d$, $0\le d\le c$.
+For one direction of crossing put $x=g\ind_+$, $y=\ind_-$.
+In the product $H_d H_{c-d}H_d$ split each end factor into
+$K_d,V_d$. Terms with $K_d$ at the left cost at most
+$\ip{K_dx}{H_cy}\le\sqrt p\,d_0$.
+Those with $K_d$ at the right cost at most
+$\ip x{H_c K_d y}\le\sqrt p\,d_0$.
+The remaining term is bounded by Cauchy--Schwarz in $H_{c-d}$.
+Its first diagonal form is at most
+$\ip{V_dx}{H_c x}\le\sqrt p\,d_0$ since $V_dx$ is on
+the opposite sign. The other is at most $d_0$.
+Sum both directions. For longer times split into
+$\fl{t/c}$ equal steps and use a union bound on crossings.
+The propagated weight stays between zero and one with
+mean at most $p$.
+\end{proof}
+
+\next{7}{A common small step with protected endpoints}
+By Lemma~\ref{rare}, removing from either end of a crossing
+of length $t\in[c,L]$ a weight of mean $o(1)$ in $[0,1]$
+costs $o(h^{3/2})$ uniformly. We first deduce
+\begin{equation}
+ T_t/t=T_c/c+o(h^{3/2})\qquad(c\le t\le L).
+ \label{linear}
+\end{equation}
+Indeed for fixed positive integer $j$ and $l=\fl{jt/c}$,
+\[
+ jT_t\ge T_{jt}\ge lT_c-o(h^{3/2}).
+\]
+The first inequality uses substochasticity. For the second
+count exactly one crossing among $l$ steps of length $c$
+and none on the remainder. Each candidate loses only a
+weight of mean $O_{j,L}(h\dlog)$ on both sides, by killing
+and sampled flips. Use the same argument with $t,c$
+interchanged, divide by the durations and then let $j$
+increase. The floor error is uniform since
+$T_t=O_L(h^{3/2})$.
+
+\paragraph{A short crossing that can be used twice.}
+Fix an integer $m\ge2$ and put $\delta=c/m$,
+$K=K_\delta$, $V=V_\delta$, $w=K_{c-\delta}\one$,
+$W=\operatorname{diag}(w)$ and $C=WVW$. Then
+\begin{equation}
+ C\one\le v_c,\qquad
+ \ip\one{C\one}\ge T_c/m-o(h^{3/2}).
+ \label{core}
+\end{equation}
+The first bound keeps a crossing on the first small step
+followed by a matching sign after $c-\delta$.
+
+For the second consider the mass
+$\ip\one{K^m V_c K^m\one}=T_c-o(h^{3/2})$.
+The two outside blocks have constant sampled signs, different
+from each other. Index the middle grid from 0 to $m$.
+Some step $j\to j+1$, $0\le j<m$, crosses in the direction
+from the initial sign to the final sign. Its sign at $j$
+agrees with that at $j-m+1$ in the first block. Its sign at
+$j+1$ agrees with that at $j+m$ in the last block.
+Drop all restrictions except this crossing and the two
+agreements. By self-adjointness and substochasticity the
+remaining mass is at most $\ip\one{C\one}$ for this $j$.
+The union bound over $j$ proves \eqref{core}.
+
+\next{8}{Comparing adjacent intervals of any lengths}
+Take two adjacent lengths $x,y$ in a fixed positive compact
+interval. By parity $D(x,y)=D(y,x)$. Averaging paths and
+reversed paths therefore shows that $D(x,y)$ dominates the
+geometric overlap mass of two sampled flips at the join.
+
+On each side start at the join and lay out as many steps of
+length $\delta$ as fit, leaving a remainder at the outer end.
+Require exactly one prescribed crossing on each side and no
+other sampled crossing. Replace each crossing kernel by
+$C\le V$ from \eqref{core}. The mass for these positions
+has the lower bound
+\[
+ \ip g{K^\ell g'},\qquad
+ g=C K^i K_e\one,\qquad g'=C K^{i'} K_{e'}\one,
+\]
+where $\ell$ counts the full steps between crossings,
+$i,i'$ count outer steps and $e,e'$ are remainders.
+Both vectors are bounded by $C\one$. Taking their pointwise
+minimum $G$ gives
+$\mu G\ge\ip\one{C\one}-o(h^{3/2})$ by the small mean
+deficits of the outer blocks and $\norm{C\one}\le d_0$.
+Entrywise positivity and then Cauchy--Schwarz in $K^\ell$
+give
+\[
+ \ip g{K^\ell g'}\ge \ip G{K^\ell G}
+ \ge\ip G{K^\ell\one}^2
+ \ge T_c^2/m^2-o(h^3).
+\]
+The last step uses the same deficit estimate.
+Sum the disjoint choices of positions and send $m$ to infinity
+after $h\to0$. This gives uniformly
+\begin{equation}
+ D(x,y)\ge xy(T_c/c)^2-o(h^3).
+ \label{mixed}
+\end{equation}
+
+Since $rX\ge c$, \eqref{linear} applies at all later times.
+With $U=\E u_{rX}=rh/2+O(h^3)$, Jensen on a flip gives
+$\E T_{rX}\ge U\exp(-rs_0/(2U))$. The expected log ratio
+on no flip is nonnegative by reversal. For the sharp factor
+two, Lemma 2 of~\cite{random} gives
+$\E T_{rX}\ge(1-o(1))2U\ex^{-\sm}$ since Jensen already
+forces $\sm\to\infty$.
+Finally $\E\sum_{i<j}x_ix_j=r(r-1)m_2/2$ by \eqref{partition}.
+Equations~\eqref{mixed} and \eqref{budget} give
+$\lambda h^3\ge r(r-1)m_2h^2\ex^{-2\sm}/2-o(h^3)$,
+proving Theorem~\ref{split}.
+
+\next{9}{Turning a bad sign pattern into a cheap chain}
+For a periodic binary pattern with period $P$, uniformly
+random origin and finitely many jumps, let $C(t)$ denote its
+correlation after translation by $t$. Define the gain
+\begin{equation}
+ G=1-\E C(rX)-r(1-\E C(X)).
+ \label{gain}
+\end{equation}
+If $G>0$, the cost in \eqref{obs} is $\Theta(h)$, uniformly
+along laws converging weakly to this law. Indeed the
+correlation of the translated pattern is continuous.
+The lower bound follows from~\cite[Eq.~(16)]{random} by
+comparison to reversible dynamics and averaging over speeds.
+
+\paragraph{A physical implementation.}
+Sample the pattern on a ring of $l$ sites in scaled time
+with rates $2l/P,l/P$. Its net displacement in units of
+pattern length has mean $t$ and variance $3Pt/l$.
+For $J$ jumps the error in correlation on bounded times
+is $O_P(J/\sqrt l)$, by counting points near boundaries
+and averaging the displacement error. Take a sign-inverted
+copy for balance and reversed copies to make the sign law
+reversible. Denote the resulting ring correlation by $C_l$.
+Choose $l$ to keep at least half the gain. The physical
+rates are accelerated by $1/h$.
+
+\paragraph{Two matching equations.}
+Mix the fast system at mass $h^2 W$ with a symmetric pair
+of physical decay $1+hA-h^2$, resetting from the joint
+stationary law at rate $h^2$. For $q=1,r$ the reading is
+\[
+ Y_q=(1-h^2W)\E\ex^{-(1+hA)qhX}
+     +h^2 W\E[\ex^{-h^3qX} C_l(qX)] .
+\]
+Set $F_q=(Y_q-\E R(qhX))/h^2$. Uniformly for
+$|A|,W=O(1/G)$, $h/G=o(1)$,
+\[
+ F_q=-qA+q^2m_2/2+W(\E C_l(qX)-1)+O(h/G).
+\]
+For $0\le W\le C_1/G$ solve $F_1=0$ uniquely by monotonicity
+in a sufficiently wide interval $|A|\le C_2/G$.
+Then $F_r-rF_1$ changes sign for large fixed $C_1$ by
+\eqref{gain}. The exact simultaneous fit costs at most
+$h W l\log(2)/P$. Resets preserve sign reversibility and
+reduce edge log ratios. The same proof works with a small
+fixed upper bound on $h/G$.
+
+\next{10}{Every later duration must be representable}
+Let $S$ be the support of a clock on the band.
+If there is no positive gain in \eqref{gain}, then
+\begin{equation}
+         rS\ \subset\ \left\{\sum_{j=1}^m z_j:
+             m\ge0,\ z_j\in S\right\}=:\mathcal A .
+ \label{monoid}
+\end{equation}
+Repetitions are allowed. This necessity applies without any
+rational independence hypothesis.
+
+\paragraph{A test using a modified step function.}
+Consider a sign $f_0$ on the line, zero on the far left and
+one on the far right. Let
+\[
+ I(t)=|\{u:f_0(u)=1,\ f_0(u+t)=0\}|
+\]
+denote Lebesgue length. The total length of disagreement
+under a positive shift $t$ is $t+2I(t)$ by integration.
+Use two well-separated copies of the step, the second
+complemented, and repeat periodically with period $P$.
+Convert zero and one to opposite signs. For all shifts
+up to $rb$ the two transition regions do not interact, so
+\begin{equation}
+ G=\frac8P\,\E[I(rX)-rI(X)] .
+ \label{back}
+\end{equation}
+
+Suppose $y\in rS$ does not belong to $\mathcal A$.
+This set is closed since only boundedly many terms occur on
+bounded intervals. Start with $f_0=\ind_{[0,\infty)}$.
+For small $e>0$ turn it off also on
+\[
+ [0,\infty)\cap\big([y+e,y+2e]-\mathcal A\big).
+\]
+This is a finite union of intervals. Indeed the relevant
+translates all have length $e$ in a bounded region before
+intersection. Choose $3e<\dist(y,\mathcal A)$.
+The interval $[e,2e]$ remains on, so $I(y)\ge e$.
+For every $z\in S$ one has $I(z)=0$ since a removed point
+stays removed on subtracting $z$ whenever it stays nonnegative.
+Continuity yields a positive gain, a contradiction.
+
+\paragraph{Consequences.}
+The least speed must admit at most three pieces. Thus
+$\max S/\min S\ge r/3$. The rule on page 3 attains equality.
+For a finite list, choose one representation per row.
+The resulting nonnegative integer matrix has the speed
+vector as a positive eigenvector at $r$. In particular
+$r$ must be an algebraic integer.
+
+\next{11}{Why fewer than four speeds cannot suffice}
+The class of laws on the band with a fixed cap on the number
+of atoms is weakly compact. This includes limits with
+collisions and vanishing weights. A limiting law violating \eqref{monoid} gives a
+uniform $O(h)$ fit along the sequence by page 9. This proves
+the non-algebraic-integer assertion of Theorem~\ref{sparse},
+using the uniform $\Omega(h)$ comparison on page 9.
+
+Now take $r=\rr$. Suppose a sequence with at most three
+speeds retains the benchmark, and pass to a limit with
+distinct speeds $x_1<\dots<x_d$ and positive probabilities
+$p$. The one-speed case is impossible. A representation
+matrix $A$ must have row sums three or four. The first row
+uses three pieces and cannot contain $x_1$ since
+$1+2(4/3)<r$. The last row uses four. Test
+$\det(zI-A)$ for divisibility by $z^2-4z+1$ and retain
+ordered positive eigenvectors of width at most $4/3$.
+Five matrices for $d=2$ give no solution. The 1500 matrices
+for $d=3$ leave exactly
+\[
+ A_i=\begin{pmatrix}0&i&3-i\\2&2-i&i\\1&1&2\end{pmatrix},
+ \qquad i=0,1,2 .
+\]
+Section 26 gives the finite check. With $s=\sqrt3$ write
+$x=u y$, $y_1=1$. The primitive integer relation $\ell y=0$
+and relative speeds are
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$i$ & $y_2$ & $y_3$ & $\ell$\\
+\midrule
+0 & $2s/3$ & $(2+s)/3$ & $(-4,-3,6)$\\
+1 & $3s-4$ & $3-s$ & $(-5,1,3)$\\
+2 & $(10+2s)/11$ & $(2+7s)/11$ & $(6,-7,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Test a periodic semicircle sign at every frequency.
+The distance $d(t)=\dist(t,\ZZ)$ gives one quarter of
+the correlation deficit. The absence of gain requires
+\begin{equation}
+ \sum_j p_j d((A_i v)_j)\le r\sum_j p_j d(v_j)
+ \quad\text{if }\ell v=0\bmod 1 .
+ \label{phase}
+\end{equation}
+Indeed $t x$ modulo one is dense in this subtorus. Its
+integer relations are exactly the multiples of $\ell$.
+Complete the primitive row to a unimodular basis and average
+Fourier characters on the two remaining coordinates.
+
+\next{12}{The probability constraint and a strict gap}
+Use small positive multiples of vectors near $y$ in
+the real plane $\ell v=0$. Both sides of \eqref{phase}
+are then linear, and equality holds in the direction $y$.
+It follows that $p A_i-rp$ is a multiple of $\ell$.
+For $i=0$ use also $v=e_j/|\ell_j|$ for $j=1,3$.
+Every entry of column $j$ is at most $|\ell_j|/2$.
+Hence $(p A_0-rp)_j\le0$ for both columns. The opposite
+signs of $\ell_1,\ell_3$ imply $p A_0=rp$.
+Its normalized positive solution gives
+$x_1=\sqrt3/2<a$, which is excluded.
+
+\paragraph{The remaining two triples.}
+All three matrices have normalized left eigenvector
+$p_*=(2-s,2-s,2s-3)$ at $r$. Their other eigenvalues are
+$2-s$ and $-i$, with $\ell A_i=-i\ell$.
+Writing $m=p_*y$ gives the only possible probabilities
+\[
+ p=\frac{p_*}{um}
+        +\left(1-\frac1{um}\right)\frac{\ell}{\ell\one},
+ \qquad a\le u\le b/y_3 .
+\]
+This follows from normalization and $p x=1$. Even including
+signed solutions in the polynomial test below causes no
+problem. Let $M_j=\sum_l p_l (u y_l)^j$ and use $m_j$
+for the benchmark moments. For $i=1,2$ the polynomial
+\begin{equation}
+ H(u)=m_2\left(\frac{r(r-1)}3 M_3+k\right)
+       -M_2\left(\frac{r(r-1)}3 m_3+k\right)
+ \label{gap}
+\end{equation}
+is strictly positive throughout the interval for
+$0\le k\le11/4$. Its four cubic Bernstein coefficients are
+positive at both endpoints in $k$, as verified on page 26.
+
+For actual probabilities \eqref{gap} means
+$F_r(\eta,k)<F_r(\nu,k)$ at the limit.
+The universal six-state fit of Section 5 along the sequence
+therefore gives a strictly smaller constant. This contradiction
+completes Theorem~\ref{four}. The argument also rules out
+approach to the benchmark along a subsequence. It does not
+claim that every three-speed experiment has bounded cost.
+
+\next{13}{Simultaneous returns at a rational ratio}
+Fix a nonintegral $r=p/q\in(3,4)$ in lowest terms.
+For any law on at most $n$ speeds we show that
+\begin{equation}
+ S_\eta\le h\exp(C_r n)
+ \qquad\text{if } h\exp(C_r n)\le1
+ \label{rat}
+\end{equation}
+for a suitable constant. The challenge is that a speed with a
+large phase error could have arbitrarily small probability.
+
+\paragraph{A prefix of the list.}
+Order the probabilities $p_1\ge\dots\ge p_n>0$,
+with corresponding speeds $x_i$. Set $D=10q$ and
+$\theta=1/(4rD)$. Stop at the first $j$ with
+$\sum_{i>j}p_i\le\theta p_j$. Then
+\[
+ p_j\ge (1+\theta)^{-1}
+           (\theta/(1+\theta))^{j-1}.
+\]
+Indeed at every earlier removal the remaining mass was
+at least $\theta/(1+\theta)$ times the preceding mass.
+We will make the short shifts at all retained speeds free
+of backward changes, while forcing at least one later shift
+to produce such a change on a set of length at least one.
+
+\paragraph{A common phase.}
+Take an integer $L$ with
+$L^{-1}<\min(a/(2\pi D),1/(2qr),a/2)$.
+By the pigeonhole principle applied to $L^j+1$ multiples in
+a $j$-cube divided into $L^j$ boxes, there is an integer
+$1\le v_0\le L^j$ with
+\[
+                 |v_0 x_i-k_i|\le1/L \quad(i\le j)
+\]
+for positive integers $k_i$. Divide $v_0$ and all the $k_i$
+by the largest common power of $q$ dividing those integers.
+The resulting frequency $v$ may be nonintegral. Every early
+phase still lies within $1/L$ of an integer. For at least one
+retained index $i$ the later phase has
+$\dist(rv x_i,\ZZ)\ge1/(2q)$ by coprimality.
+
+If ordinary semicircle signs are used, even tiny early phase
+errors at the heavy atoms can outweigh a late error at a
+light atom. We instead use a step whose boundary oscillates
+in a bounded interval.
+
+\next{14}{Making all the early errors vanish}
+In the construction of Section 10 take
+\[
+ f_0(u)=\ind_{\{u\ge D\sin(2\pi vu+\psi)\}} .
+\]
+It is a step outside $[-D,D]$. For a retained early shift $x_i$
+the displacement of the sine is at most $2\pi D/L<a$.
+Thus $I(x_i)=0$ for every phase $\psi$.
+
+For the selected later shift $y=rx_i$, integrate over an
+independent uniform phase. Interchanging the two integrals
+and changing phase by $2\pi vu$ gives
+\begin{align*}
+ \E_\psi I(y)
+ &=\E_\psi[D\sin(\psi+2\pi vy)-D\sin\psi-y]_+\\
+ &\ge \frac13\big(D|\sin(\pi vy)|-y\big)>1 .
+\end{align*}
+Here the positive part is taken inside the expectation.
+The sinusoidal difference has amplitude $2D|\sin(\pi vy)|$.
+It exceeds half its amplitude on a third of the circle,
+$|\sin(\pi vy)|\ge 1/q$ and $y\le rb<5$.
+Choose a phase realizing $I(y)\ge1$.
+
+For all other early shifts $I\le2D$. The expected difference
+in \eqref{back} is at least
+$p_j-2Dr\theta p_j=p_j/2$.
+The period may be chosen fixed in terms of $r$,
+for instance $P=8(D+6)$. The number of jumps is
+$O_r(1+v)$ since a line intersects the sine only boundedly
+many times per period of that sine. It follows that
+\[
+ G\ge\exp(-C_r' n),\qquad J\le\exp(C_r' n)
+\]
+with constants enlarged for small $n$. A ring with at most
+$\exp(C_r'' n)$ sites suffices on page 9.
+Together with the exact fit there, this proves \eqref{rat}.
+
+\paragraph{Consequence.}
+If $n\le(\dlog)/(2C_r)$, the cost is at most $\sqrt h$.
+Hence any family keeping a positive lower bound needs
+$\Omega_r(\dlog)$ speeds. This proof allows arbitrary real
+speed positions and arbitrary positive weights depending on
+$h$. Rationality is imposed only on the lag ratio.
+
+\next{15}{A stationary process for designing the clock}
+We next construct clocks matching the first three moments
+of $\nu$. This auxiliary process chooses lengths and has no
+role in the hidden Markov dynamics in \eqref{obs}.
+
+For a parent $x$ put $x_0=4a/r$ and
+\[
+ N(x)=\begin{cases}3,&x<x_0,\\4,&x\ge x_0,\end{cases}
+ \qquad y(x)=rx/N(x).
+\]
+Partition $rx$ into $N$ legal children $z_i$.
+Move from $x$ to child $z_i$ with probability $z_i/(rx)$.
+For any stationary law $\pi$ of this transition,
+\begin{equation}
+ \eta(\dd x)=\frac{\pi(\dd x)/x}{\int \pi(\dd u)/u}
+ \label{unweight}
+\end{equation}
+satisfies \eqref{partition}. This follows by testing
+stationarity with $g(x)/x$.
+To prescribe the first three moments it suffices that
+\begin{equation}
+ \int\frac{x^j-m_j}{x}\,\pi(\dd x)=0,\quad j=1,2,3,
+ \label{target}
+\end{equation}
+where $m_j$ are those of $\nu$ and $m_1=1$.
+Finite mixtures of stationary experiments are allowed, using
+the conditional distribution of their partitions given
+the current state.
+
+\paragraph{The equal partition.}
+For children all equal to $y(x)$ the motion is rotation by
+$\log(r/3)$ on the log circle of length $\log(4/3)$.
+The stationary law $x\nu(\dd x)$ is uniform in log coordinates
+and satisfies \eqref{target}.
+If the rotation number is rational, average over a finite
+orbit, using the left endpoint at the seam. Averaging those
+orbit laws over the starting point gives the uniform law.
+By finite-dimensional cubature~\cite{bt} the three expectations
+in \eqref{target} can be reproduced by a finite convex
+combination of orbit laws. This already gives a finite
+balanced clock with repeated pieces.
+
+\paragraph{Irrational rotation.}
+For an irrational rotation the equal partition alone gives
+no finite orbit. We will allow one child to continue at a new
+position. All other children must return to a finite set of
+anchors. We prove that these restrictions still permit
+\eqref{target} exactly with a countably supported law.
+
+\next{16}{One continuing child}
+Divide $[a,b]$ into $m$ cells of size $\Delta=(b-a)/m$.
+The $m+1$ anchors are the endpoints. For $y=y(x)$ write
+$(y-a)/\Delta=j+\theta$ with $j$ integral and
+$0\le\theta<1$. Choose the continuing child to be
+\[
+ R_m(x)=a+\Delta(j+\{N\theta\}).
+\]
+Choose the other $N-1$ anchor indices with sum
+$(N-1)j+\fl{N\theta}$. All such choices are allowed.
+The nearest choice uses indices $j$ and $j+1$, always
+possible since $y<b$ with our seam convention.
+Thus the continuing child is fixed regardless of the
+anchor choice. Its transition probability is at most
+$b/(ra)<1$.
+
+\paragraph{Compactness at fixed mesh.}
+Starting at an anchor, all subsequent states belong to
+$\{R_m^j(x): x\text{ an anchor},\ j\ge0\}$.
+After $l$ consecutive continuing steps the product of
+transition probabilities telescopes to at most $b/(ar^l)$.
+Thus at every time the mass outside the first $l$ levels
+is at most $b/(ar^l)$. The same bound holds for any mixture
+of time marginals. On this countable set, also recording the
+finite action choices, the bound gives tightness in the
+discrete topology. Limits of ordinary time averages therefore
+give stationary state-action probabilities, by telescoping
+each flow balance. For any such probability use its conditional
+actions to define the transition from a given state.
+This argument in particular applies to the nearest choice.
+
+\paragraph{Uniform access to every anchor.}
+For fixed irrational rotation number, any specified anchor
+can be reached in bounded expected time from any point, with
+a bound independent of all sufficiently large $m$.
+To see this, first fix a desired location $z\in[a,b]$.
+There is an open interval of values of $y$ where
+\[
+ (N-2)a < (N-1)y-z < (N-2)b .
+\]
+Indeed near $z$ in the interior both possible counts work,
+and at an endpoint move a short distance inward.
+Shrink the interval so that it avoids the boundaries and
+the value $ra/3$ at which the count switches as a function of
+$y$. The strict slack persists for a neighborhood of targets.
+
+\next{17}{A discounted control argument}
+On a closed subinterval of that open interval with nonempty
+interior, it is possible to include any nearby target anchor
+among the children for all large $m$. The required sum of the
+remaining $N-2$ indices lies strictly between zero and
+$(N-2)m$, since $R_m(x)-y=O(\Delta)$. Every integer sum in
+this range is available.
+
+The irrational rotation reaches the interior of the
+subinterval in a bounded number of steps uniformly in the
+starting point, by density and a finite subcover of the
+circle. Following the nearest choices tracks this motion
+within $O(\Delta)$ in circle distance for that bounded time,
+regardless of the chosen child. Use a smaller interior interval
+to allow this error. At the desired step the target anchor is
+hit with probability at least $a/(rb)$. A finite cover of
+target locations and repeated trials prove the asserted
+uniform expected time bound.
+
+\paragraph{The moment problem.}
+Take the convex hull in $\R^3$ of the vectors on the left
+of \eqref{target} over all meshes and stationary experiments
+from page 16 supported on the anchor orbits.
+We claim that zero is interior. Otherwise separation yields a
+nonzero polynomial $g$ in the span of $x^j-m_j$, $j=1,2,3$,
+such that every such stationary law has nonpositive mean
+reward $G(x)=g(x)/x$.
+
+With discount $0<\gamma<1$, let $V$ be the bounded value
+function for this reward at mesh $m$. In the usual discounted
+control formulation~\cite{put} it solves
+\begin{equation}
+ V(x)=G(x)+\gamma\max\sum_i\frac{z_i}{rx}V(z_i).
+ \label{bellman}
+\end{equation}
+The maximum is over the allowed partitions. Iteration is a
+contraction and choosing a maximizing action at each point
+attains the value. At the anchor $a$,
+$\limsup_{\gamma\uparrow1}(1-\gamma)V(a)\le0$.
+Indeed the normalized discounted occupation probabilities
+are tight by page 16. Their limits as the discount tends to
+one are stationary since the initial term has mass
+$1-\gamma$. The reward is bounded on the countable set,
+so its limiting mean is nonpositive.
+
+\next{18}{Why three exact moments are possible}
+Choose $\gamma_m\uparrow1$ with $(1-\gamma_m)V(a)\le1/m$.
+The functions $V-V(a)$ are uniformly bounded.
+Indeed a policy hitting any target anchor $z$ gives
+$V(x)\ge V(z)-2\|G\|_\infty\E T_z$ by discounting until
+the hitting time. This bounds the span on anchors and
+bounds all values below. The supremum above the largest
+anchor value is at most $2\|G\|_\infty/(1-b/(ra))$ by
+\eqref{bellman}, since only one child may be off the mesh.
+
+Set $H(x)=\liminf_{m\to\infty,\,u\to x}(V(u)-V(a))$,
+a bounded lower semicontinuous function, and $F(x)=xH(x)$.
+Away from $x_0$ and the endpoints, pass to a realizing
+sequence in \eqref{bellman}. For every $v$ with $y\pm v$ interior we obtain
+\begin{equation}
+ F(x)\ge g(x)+
+ \big((N-2)F(y)+F(y-v)+F(y+v)\big)/r .
+ \label{limit}
+\end{equation}
+Indeed the anchor positions can tend to $y-v,y+v$ and
+$N-3$ copies of $y$ by rounding all but one and enforcing
+the sum. The remaining child tends to $y$.
+The normalized constant subtracted in \eqref{bellman}
+has nonpositive upper limit.
+
+At $v=0$ equality holds almost everywhere, by integration
+after division by $x$ against the invariant log-uniform law.
+Hence $2F(y)\ge F(y-v)+F(y+v)$ for almost every interior
+$y$ and all admissible displacements. Integrate against a
+nonnegative smooth compactly supported test and let $v\to0$
+after dividing by $v^2$. Thus $F''\le0$ in distributions,
+and $F$ has a concave representative, for instance by
+mollification on compact subintervals.
+
+For this representative $g(x)=F(x)-NF(rx/N)/r$ on each
+open branch by continuity. Taking the two derivative limits
+at $x_0$ yields
+\[
+ F'_+(x_0)-F'_-(x_0)=F'_+(a)-F'_-(b).
+\]
+The interior derivatives are finite, forcing finite endpoint
+limits. The left side is nonpositive and the right side
+nonnegative. Thus $F$ is affine and $g$ is constant on each
+branch, hence zero by its mean. This contradiction proves
+interiority.
+
+\next{19}{Truncating the design}
+Interiority gives a finite mixture of the stationary
+experiments on page 16 with moment vector zero. Include
+a positive weight on any one nearest-choice stationary
+experiment by compensating with a small displacement in
+the opposite direction inside the convex hull.
+Apply \eqref{unweight} to the mixture. The resulting law
+has the prescribed first three moments and the balanced
+partition property.
+
+The nearest-choice component supplies a repeated length
+with positive probability. Indeed the unweighted law of
+that component alone has $\E N=r$ by \eqref{partition}.
+Thus some four-child partitions must occur. Their three
+nearest anchor children use at most two distinct values.
+Theorem~\ref{split} therefore applies to the mixture.
+
+Keep the first $l$ levels from each anchor in each of the
+finitely many meshes. Their complement has mass $O_r(r^{-l})$
+before and after unweighting. Replace the omitted mass by
+at most four atoms in the band matching its first three
+moments and total mass, by convexity of the moment hull.
+The difference in either averaged residual of \eqref{obs}
+is bounded by four times the omitted mass for every chain.
+With
+\[
+                 l=\lceil4\log(1/h)/\log r\rceil
+\]
+this is $O_r(h^4)$. For the lower bound enlarge the tolerance
+of the countable law by that amount and use
+Theorem~\ref{split}. The universal upper fit depends only
+on the moments to the required order. This proves
+Theorem~\ref{sparse}, including $k=0$.
+The constants in the number of anchors and their spacing
+may depend on $r$. No uniform bound near all ratios is claimed.
+
+\paragraph{A small explicit example at $7/2$.}
+Use seven cells and write $x=a(1+t/21)$, $0\le t\le7$.
+Anchors have integer coordinates. Put
+\[
+ n=\begin{cases}3,&(7/2)(21+t)<84,\\4,&\text{otherwise},\end{cases}
+ \quad u=(7/2)(21+t)-21n,\quad t'=\fl{u/n}+\{u\}.
+\]
+Keep $t'$ as the continuing child. After the first level
+take the nearest $n-1$ anchor coordinates with sum $u-t'$,
+as on page 16. At the first level use the choices on page 20.
+
+\next{20}{Eleven branch weights at ratio $7/2$}
+Put $B=2/7$. A branch $j$ starts at the indicated anchor
+$t_{j0}$ and uses the specified other children at level zero.
+At later levels follow page 19. Write $c_{jid}$ for the
+multiplicity of anchor $i$ among the other children of
+branch $j$ at level $d$. Coincident positions may keep
+different labels until the final distribution is formed.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$j$ & Start & Other children at level zero & Weight at depth 32\\
+\midrule
+1&0&1, 6&.03766808\\
+2&1&5, 5&.23147688\\
+3&2&5, 7&.20882492\\
+4&2&6, 6&.04386686\\
+5&3&0, 0, 0&.00911788\\
+6&4&1, 1, 1&.06857137\\
+7&5&1, 1, 4&.08374088\\
+8&5&2, 2, 2&.20127831\\
+9&6&0, 4, 4&.01249235\\
+10&6&2, 2, 4&.02728712\\
+11&7&1, 5, 5&.07567535\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $D$ levels $0\le d<D$ and solve for $w_j$ with
+\begin{align}
+ \sum_j w_j\left(\ind_{\{t_{j0}=i\}}
+             -\sum_{d<D}B^{d+1}c_{jid}\right)&=0\quad(0\le i<7),
+ \label{anchor}\\
+ \sum_j w_j\frac{1-B}{1-B^D}\sum_{d<D} B^d(1+t_{jd}/21)^l
+ &=M_l\quad(0\le l\le3),\label{moments}
+\end{align}
+where $M=(1,4\log(4/3),4/3,14/9)$.
+The mass of position $(j,d)$ is $w_j B^d(1-B)/(1-B^D)$.
+The four moment equations refer to units of $a$.
+The table is rounded. The equations specify the exact law.
+
+Write $M_D$ for the coefficient matrix, including $D=\infty$.
+For $D\ge32$,
+$\|M_D-M_{32}\|_\infty\le110B^{32}$ by the geometric
+tails and the bound $(4/3)^3$ on relative moments.
+Integer and rational arithmetic give
+$\|M_{32}^{-1}\|_\infty<30000$. Its product with the
+error is below $10^{-9}$. All depth-32 weights lie in
+$(.0091,.24)$, so all solutions exist and have weights
+above $.009$ by the inverse perturbation bound.
+
+\next{21}{What the finite branch list guarantees}
+For $D=\infty$ the first seven anchor balances give the
+eighth by conservation of length. Indeed each continuing
+child is accounted for by the next level, since $rB=1$.
+In the signed measure
+\[
+             r\eta-\E\sum_i\delta_{x_i}
+\]
+only the last anchor can remain, and its first moment is zero.
+The countable law therefore satisfies Theorem~\ref{split}
+with a repeat at $a$ in branch 5. The finite laws converge in
+total variation at rate $O(B^D)$ by the same matrix estimate
+with $D$ in place of 32. Thus $D=\lceil4\log_r(1/h)\rceil$
+works for small $h$ even without special tail atoms.
+
+\paragraph{A finite lower certificate.}
+Take $h=10^{-36}$, $k=2$, $r=7/2$ and $D=265$.
+There are 1064 distinct speeds after merging equal positions.
+At finite $D$ the signed measure above has the last anchor
+and the unmatched continuing children from level $D-1$.
+The latter have total mass $(1-B)B^{D-1}/(1-B^D)$.
+The positive mass at $b$ is no greater by length conservation.
+Thus the error on functions in $[0,1]$ is at most $4B^D$.
+
+The mass at the start of branch 5 exceeds $.006$ and its
+first two pieces may be taken at $a$. Let $z=2rbh$ and
+$e=\ex^z z^4/24$. The cubic expansion and the error just
+proved yield
+\[
+ D(a,a)\le L_*=
+ \frac{r(r^2-1)m_3 h^3/12+(r+1)(2h^3+e)/4+4B^D}{.006}.
+\]
+Here $D(a,a)$ denotes the double-flip probability of page 5.
+By Lemma~\ref{rare}, $T_{rX}\le24\sqrt{L_*}$ since
+$rX/a\le14/3$. The mean late flip probability exceeds
+$U_*=(rh-m_3(rh)^3/3-2h^3-e)/2$.
+Jensen on a late flip gives the finite bound
+\begin{equation}
+ S_\eta\ge \frac{2U_*}{rh}
+            \log\frac{U_*}{24\sqrt{L_*}}>35.408 .
+ \label{finite}
+\end{equation}
+This calculation uses no asymptotic remainder of unknown size.
+
+\next{22}{A grid with the same number of speeds}
+Retain the parameters of page 21. Take $n=1063$ equal
+cells of the continuous band. Given a continuous draw, round
+to the two adjacent endpoints preserving the conditional
+mean. Every one of the $n+1=1064$ positions occurs.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Law & Positions & Bound on the minimum entropy rate\\
+\midrule
+Geometric branches & 1064 & $>35.408$\\
+Equally spaced grid & 1064 & $<2.544\cdot10^{-22}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean, nominal times and tolerances coincide. Each experiment
+uses its own averaged target. These are mathematical precision
+tests. The count of possible durations does not prescribe a
+trajectory length or an accuracy of calibration.
+
+\paragraph{The fast ring.}
+Use semicircle signs, $l=10^9$ sites and scaled clockwise
+and reverse rates $2lv,lv$ with $v=3n/a$.
+The displacement in revolutions at time $t$ has mean $vt$
+and variance $3vt/l$. Its correlation is one minus four
+times the expected distance to the nearest integer.
+At the first reading every mean displacement is an integer.
+At the second it is an integer or a half integer according
+to the parity of the first displacement.
+
+Interior grid probabilities decrease and each probability
+is at most $4/(3n)$ by integration of linear interpolation
+weights against the density. Hence their $\ell^1$ change
+on shifting the whole list by one, extending by zeros, is
+at most $6/n$, including both endpoints.
+The parity imbalance has absolute value at most $6/n$.
+The Lipschitz bound for distance gives
+\[
+ G_l\ge 1-6/n-4\sqrt{3vb/l}(\sqrt r+r)>0.91 .
+\]
+In the matching equations on page 9 take $0\le W\le100$,
+$|A|\le201$. The remainder in each $F_q$ is below
+$10^{-28}$ by the exponential series. Thus $F_1$ has
+opposite signs at the two rate endpoints and $F_r-rF_1$
+changes sign between the mass endpoints. The exact fit
+costs at most $100hvl\log 2<2.544\cdot10^{-22}$.
+
+\next{23}{Holding both numerical readings fixed}
+The previous comparison even survives imposing a common
+pair of exact correlation values. For this section only,
+replace \eqref{obs} by
+\begin{equation}
+       \E_\eta\rho(qhX)=C_q,\qquad
+       C_q=\E_\nu R(qhX),\qquad q=1,r .
+ \label{same}
+\end{equation}
+Retain $r=7/2$, $h=10^{-36}$ and the two 1064-speed laws.
+In this experiment the same two numbers are given to both
+inference problems.
+
+\begin{corollary}
+Both exact data sets are feasible. For \eqref{same} the branch
+infimum is strictly between $35.408$ and $42$. The grid
+infimum is below \mbox{$2.544\cdot10^{-22}$}.
+\end{corollary}
+\begin{proof}
+For the branch lower bound the cubic target moments are
+unchanged. The remainder in Section 21 covers $C_q$, even
+if a tolerance of $2h^3$ is restored around it.
+The grid fit of Section 22 is also unchanged. The target term
+after the linear term is bounded by $(rbh)^3/3+\ex^z z^4/24$
+for either law, $z=2rbh$. Its first moment is still one.
+
+For feasibility of the branch experiment take the six-state
+ring of~\cite[Section 5]{pair} with internal parameter
+$\theta=10^{-3}$ and correlation expansion
+$1-At+gt^2+O(t^3)$, using $A=1+\alpha h^2$, $g=hG$,
+$|\alpha|\le4$ and $1\le G\le2$. The two residuals divided
+by $h^3$ are
+\[
+ -q\alpha+q^2m_2G-q^3m_3/3+e_q,\qquad |e_q|<10^{-8}.
+\]
+Here $m_2,m_3$ agree exactly between $\nu$ and the branch
+law. The verifier bounds the third derivative at zero by
+$4|\ip{fc^*}{Q(fc)}|$, with $c,c^*$ the two crossing rates,
+and bounds the fourth derivative by $\|Q\|_\infty^4$.
+The assignment
+\[
+ G'=\frac{(r+1)m_3}{3m_2}-\frac{e_r-r e_1}{r(r-1)m_2},
+ \qquad \alpha'=m_2G'-m_3/3+e_1
+\]
+is a continuous self-map of the box. A fixed point solves
+\eqref{same}. Throughout the box the exact ring price
+$A\beta(\at\beta+2\at\theta)$ with
+$\beta=\sqrt{1-2(1-\theta)g/A^2}$ is below $42$.
+\end{proof}
+
+\next{24}{Matching the continuous targets exactly}
+The logarithmic upper bound also allows a stronger design
+constraint. For each sufficiently small $h$ the discrete
+law may be chosen so that
+\[
+ \E_\eta X^j=\E_\nu X^j\quad(j=1,2,3),\qquad
+ \E_\eta R(qhX)=\E_\nu R(qhX)\quad(q=1,r)
+\]
+hold exactly. This concerns the general existence proof,
+separate from the specific branch weights on page 20.
+
+\begin{proof}
+Use the argument of Sections 15--18 first for the five
+moments of orders one through five. For an irrational rotation
+the same proof gives interiority in $\R^5$. Indeed the only
+properties needed of a separating polynomial are differentiability,
+zero mean and nontriviality. Choose a finite family of stationary
+experiments whose five vectors have zero in the interior of
+their convex hull, for example by representing small positive
+and negative multiples of the five basis vectors.
+
+Replace the last two monomials by
+\[
+ H_1(x),\qquad \frac{H_r(x)-H_1(x)}{(r-1)h},
+ \qquad
+ H_q(x)=\frac{R(qhx)-1+qhx-(qhx)^3/3}{(qh)^4}.
+\]
+They converge uniformly to $-x^4/6$ and $x^5/30$ respectively.
+Center each at its mean under $\nu$ and divide by $x$ as
+in \eqref{target}. The limiting vectors therefore differ
+only by an invertible diagonal scaling. A fixed ball about
+zero remains in the convex hull for small $h$, by the
+support function characterization of convex sets.
+
+Choose the mixtures for the perturbed tests, again including
+a fixed positive fraction of one nearest-choice experiment.
+The repeat probability stays bounded below, and the finitely
+many meshes give a common tail bound. Sections 5--8 are
+uniform in these laws since the band is fixed and one
+repeat has a uniform positive probability.
+Preserve all five tests in the tail replacement using at
+most six atoms. For rational rotation apply finite orbit
+cubature to the five perturbed tests directly. The orbit
+length is fixed, so an atom of uniformly positive weight
+supplies the repeat, even if its location varies.
+The proof on page 19 now gives the claim.
+\end{proof}
+
+\next{25}{Active speeds on a digital dial}
+Theorems~\ref{four} and~\ref{sparse} count possible clock
+values. They assume these values and the prescribed
+probabilities can be realized. Here is a sufficient condition
+on the pitch when an instrument uses a digital dial.
+
+\begin{corollary}
+Let $\eta_h$ be any of our matching designs or the four-speed
+design of Section 3. Given a draw, round it to one of the two
+adjacent points on a uniform dial covering $[a,b]$, preserving
+its conditional mean. If the pitch $\Delta_h$ satisfies
+\[
+              \Delta_h=o\big(h/\sqrt{\log(1/h)}\big),
+\]
+the rounded law has the same cost up to $o(1)$. At most two
+ticks per original position are active.
+\end{corollary}
+\begin{proof}
+The rounded law has mean one and the same limiting moments.
+Use the universal upper fit in Section 5. For the lower bound
+take a feasible chain with $\sm=O(\log(1/h))$. As on page 6,
+the physical sign mismatch at scaled times in $[a,rb]$ is
+$O(h\log(1/h))$. Lemma 5 of~\cite{random} gives
+\[
+ s^2\abs{\frac{\dd^2}{\dd s^2}\rho(hs)}
+ \le4sh\sm+8(1-\rho(hs)^2)=O(h\log(1/h)).
+\]
+At either reading conditional rounding cancels the linear
+term in Taylor's formula. The change in model and target
+averages is $O(h\log(1/h)\Delta_h^2)=o(h^3)$.
+Use the unrounded lower bounds with this additional error,
+which amounts to $k+o(1)$. The argument applies also to
+the branch truncations by their total variation estimate.
+\end{proof}
+
+\paragraph{Exact list format.}
+The module \texttt{sparse\_clock.py} returns the unrounded
+branch list as rational triples $(z,u,v)$, giving speed
+$az$ and probability $u+v\log(4/3)$. For $T$ dial intervals
+it can instead return $(j,u,v)$ at speed $a(1+j/(3T))$.
+All operations to assign the two neighboring indices and
+merge repeated positions are rational. The default decimal
+preview has a finite precision. The exact list is preferable
+for deep branches.
+
+\next{26}{Verification details}
+\paragraph{The short lists.}
+Run \texttt{python -B verify\_sparse\_clock.py} with
+assertions enabled. The enumeration on page 11 generates
+all nonnegative integer rows summing to three or four.
+It restricts the first and last rows as proved there.
+For size three, with trace $T$, sum of principal two-row
+minors $E$ and determinant $D$, the remainder of the
+characteristic polynomial modulo $z^2-4z+1$ is
+\[
+                    T-4-D+(15-4T+E)z .
+\]
+Test both coefficients by integers. For each surviving
+matrix use the cross product of the first two rows of
+$rI-A$ and divide by the first coordinate. The verifier
+checks that all decisions are separated by interval bounds.
+
+For \eqref{gap}, rescale $[a,b/y_3]$ to $[0,1]$.
+Let $f_0,f_1,f_2,f_3$ be its values at $0,1/3,2/3,1$,
+and put $X=27f_1-8f_0-f_3$, $Y=27f_2-f_0-8f_3$.
+The Bernstein coefficients are
+\[
+                 f_0,\quad (2X-Y)/18,\quad(2Y-X)/18,\quad f_3 .
+\]
+For $i=1,2$ their lower bounds at $k=0$ and $k=11/4$
+are all above $.013$. The script also checks both
+four-speed partitions, the normalizations and the signs
+bracketing a match on page 3.
+
+\paragraph{The branch system.}
+The script constructs the geometric series by fractions,
+inverts the depth-32 matrix exactly and checks the
+perturbation estimate. At depths 32, 64 and 265 it
+merges coincident positions and verifies the first four
+moment equations separately in the rational and logarithmic
+coefficients. A third-degree expansion with fourth-order
+tail bounds checks both finite comparisons using 140
+decimal digits of interval arithmetic.
+
+\paragraph{Additional diagnostics.}
+Floating-point tests on 64 stationary chains check 384
+padded and unequal-length estimates. The four-speed
+construction is also tested at five mixtures and 101
+frequencies per mixture. These tests supplement the proofs.
+The verifier regenerates the plate on page 4.
+
+\next{27}{Scope and questions}
+\paragraph{What changes relative to clock approximation?}
+The paired rule of~\cite{resolution} approximates the full
+law in a Fourier metric and retains the entropy guarantee
+using $O(h^{-4/5})$ speeds. Its optimality statement concerns
+that metric. Here matching three moments and controlling
+two-flip probabilities are sufficient. Four fixed atoms
+stay a positive distance from a continuous distribution
+in that metric. The improvement is possible because
+\eqref{obs} is a narrower objective.
+
+\paragraph{Arithmetic and control.}
+An integer representation matrix is reminiscent of the
+matrices in symbolic dynamics studied by Lind~\cite{lind}.
+The present necessity adds restrictions on its positive
+eigenvector and on clock probabilities. The algebraic-integer condition by itself is insufficient.
+For example, all conjugates must have modulus at most $r$,
+since a positive eigenvector forces spectral radius $r$.
+The discounted argument adapts a standard control formulation
+to the one continuing child constraint. The convex moment
+step uses only finite-dimensional separation and cubature.
+The estimates of entropy and the clock constructions are
+proved here with the companion results cited in the text.
+
+\paragraph{What remains open?}
+Determine the minimum number for irrational ratios outside
+the finite constructions. In particular, the rational proof
+uses the common denominator to locate a late phase.
+It does not cover a general transcendental ratio.
+For the four-speed rule determine the tolerance to errors
+in its speeds and weights. The sufficient pitch on page 25 may be conservative.
+All designs assume known probabilities.
+The number of active speeds, the available dial pitch and
+the number of trajectory samples are separate resources.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{random} Companion paper, \textit{Two autocorrelations
+under a random clock}, Sections 6--15 and 23--27.
+\bibitem{resolution} Companion paper, \textit{How fine must a
+random clock be?}, Sections 2--4 and 17--19.
+\bibitem{pair} Companion paper, \textit{Choosing two lags for a
+binary clock}, Sections 5--6.
+\bibitem{lind} D. A. Lind, The entropies of topological Markov
+shifts and a related class of algebraic integers,
+\href{https://doi.org/10.1017/S0143385700002443}{Ergodic Theory Dynam. Systems 4, 283--300 (1984)}.
+\bibitem{put} M. L. Puterman, \textit{Markov Decision Processes},
+\href{https://doi.org/10.1002/9780470316887}{Wiley, 1994}.
+\bibitem{bt} C. Bayer and J. Teichmann, The proof of Tchakaloff's
+theorem, \href{https://arxiv.org/abs/math/0502473}{arXiv:math/0502473}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

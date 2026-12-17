@@ -1,0 +1,1133 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={How far apart should two measurements be?},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Widely separated autocorrelations}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\dkl}{D_{\rm KL}}
+\newcommand{\Ld}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. The experiment}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge How far apart should two measurements be?\par}
+\vspace{3mm}
+\noindent{\large\itshape Hidden dissipation with an uncertain second observation time\par}
+\vspace{5mm}
+\normalsize
+\noindent
+Allowing two autocorrelation lags to be arbitrarily far apart
+in ratio changes the best guarantee of hidden dissipation.
+We find four regimes for a binary clock and characterize all
+designs that stay within bounded additive error. When timing
+dominates, a widely separated pair can triple the leading
+coefficient available with bounded ratios. The lower bound
+uses a binary search within a hidden trajectory.
+
+\section*{\normalfont\large\scshape 1\quad The experiment}
+Consider a finite irreducible stationary jump process with
+time-independent generator $Q$ acting on column functions,
+invariant law $\mu$ and all microscopic states even under time
+reversal. A deterministic sign $f=\pm1$ has mean zero. Define
+\[
+ R(t)=e^{-t}\cos t,\quad \rho(t)=\ip f{e^{tQ}f},\qquad
+ \sigma=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}} .
+\]
+Use the decay time as time unit and $k_B=1$. Absent flows
+contribute zero. A one-way edge costs infinity. Let $S(x,v;\eps)$
+be the infimum of $\sigma$ under $|\rho-R|\le\eps$ at the two
+times $x,v$. Hidden state counts and rates are unrestricted.
+
+The first lag $x$ is known. The second can be any $v$ in
+$[a,b]=[y-W,y+W]$, where $x<a$. We study
+\begin{equation}
+ \mathcal V(\eps,W)=
+ \sup_{0<x<y-W}\ \inf_{a\le v\le b} S(x,v;\eps).
+ \label{game}
+\end{equation}
+These are simultaneous errors on population values. The model
+may depend on the actual second lag. Section 18 extends the
+experiment to timing errors in both lags and a lower limit on
+how early a reading is possible.
+
+\begin{theorem}\label{main}
+For arbitrary $\eps,W\downarrow0$ the scale $T$ on page 2 gives
+\[
+ \mathcal V(\eps,W)=\tfrac12\log(1/T)+O(1).
+\]
+If $\eps=o(W^{11/3})$, then
+$\mathcal V=\tfrac12\log(3/W)+o(1)$.
+Both results hold also if the entire sign process must have
+time-reversal invariant finite-dimensional distributions.
+\end{theorem}
+
+\next{2}{Four timing regimes}
+Define the increasing function
+\[
+ \Phi(z)=
+ \begin{cases}
+ 0,&z=0,\\
+ z/(1+\log(1/z)),&0<z<1,\\
+ 1,&z\ge1.
+ \end{cases}
+\]
+Our scale $T$ is the smallest $t\ge\max(W,\eps^{1/3})$ satisfying
+\begin{equation}
+ \eps^3\Phi(Wt^2/\eps)\le t^{11}.
+ \label{scale}
+\end{equation}
+The logarithmic slope of $\Phi$ lies between zero and two, so
+the ratio of the left side to the right decreases strictly.
+Let $W_0$ solve $W_0=\eps(1+\log(\eps^{1/3}/W_0))$ in
+$(0,\eps^{1/3})$. The following table applies for small $\eps$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Timing radius & Scale $T$ & A first lag $x_0$\\
+\midrule
+$W\le W_0$ & $\eps^{1/3}$ & $T$\\
+$W_0<W<\eps^{5/11}$ & implicit below & $\eps/T^2$\\
+$\eps^{5/11}\le W\le\eps^{3/11}$ & $\eps^{3/11}$ & $\eps^{5/11}$\\
+$W>\eps^{3/11}$ & $W$ & $W^{5/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In the second row $T$ solves
+\[
+ T^9\bigl(1+\log(\eps/(WT^2))\bigr)=W\eps^2,\qquad WT^2<\eps .
+\]
+These formulas follow by substitution in \eqref{scale}. In every
+row the following pair is optimal up to bounded additive error.
+\begin{equation}
+ x_0=\max\{\eps/T^2,T^{5/3}\},\qquad
+ y_0=x_0\lceil 4T/x_0\rceil .
+ \label{schedule}
+\end{equation}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(406,150)
+\put(46,22){\vector(1,0){331}}
+\put(46,22){\vector(0,1){103}}
+\put(46,140){\makebox(0,0)[l]{\small Limiting $\mathcal V/\log(1/\eps)$ when $W=\eps^\alpha$}}
+\put(387,22){\makebox(0,0){$\alpha$}}
+\put(38,110){\makebox(0,0)[r]{\small$1/6$}}
+\put(38,94){\makebox(0,0)[r]{\small$3/22$}}
+\put(46,10){\makebox(0,0){\small$0$}}
+\put(118,10){\makebox(0,0){\small$3/11$}}
+\put(166,10){\makebox(0,0){\small$5/11$}}
+\put(310,10){\makebox(0,0){\small$1$}}
+\thinlines
+\put(43,110){\line(1,0){6}}\put(43,94){\line(1,0){6}}
+\put(118,19){\line(0,1){6}}\put(166,19){\line(0,1){6}}\put(310,19){\line(0,1){6}}
+\qbezier[70](46,22)(178,66)(310,110)
+\put(227,65){\makebox(0,0)[l]{\small Bounded ratio}}
+\put(141,108){\makebox(0,0){\small Free ratio}}
+\thicklines
+\put(46,22){\line(1,1){72}}
+\put(118,94){\line(1,0){48}}
+\qbezier(166,94)(238,102)(310,110)
+\put(310,110){\line(1,0){53}}
+\put(118,94){\circle*{4}}\put(166,94){\circle*{4}}\put(310,110){\circle*{4}}
+\end{picture}
+\end{center}
+\paragraph{Examples.}
+With $W=\eps^{1/2}$ the second row gives
+$T\asymp\eps^{5/18}(\log(1/\eps))^{-1/9}$. With
+$W=\eps^{2/5}$ the third row gives
+$T=\eps^{3/11}$. In that row increasing the timing radius up to
+$\eps^{3/11}$ changes the guarantee by only a bounded amount.
+The entire interval can include many integer repeats of the
+first lag.
+
+\paragraph{Comparison.}
+Under a fixed compact ratio range inside $(1,\infty)$ containing
+an integer in its interior, the timing-dominated law is
+$\frac16(\log(1/W)+\log\log(1/W))+O(1)$~\cite[Theorem 3]{timing}.
+In the last row here the leading coefficient of $\log(1/W)$
+is $1/2$. No trajectory budget or sampling distribution is
+assumed.
+
+\next{3}{Which schedules attain the guarantee?}
+Write $G(x,y)=\inf_{v\in[a,b]}S(x,v;\eps)$ and put
+\[
+ d=\max_{a\le v\le b}\dist(v/x,\mathbb Z)
+   =\min\{1/2,\dist(y/x,\mathbb Z)+W/x\}.
+\]
+All comparisons in this paper are uniform in the number of
+hidden states. The constants in comparisons of schedules may
+depend on their allowed additive loss.
+
+\begin{theorem}\label{all}
+A sequence of schedules has
+$G(x,y)\ge\frac12\log(1/T)-O(1)$ if and only if, eventually,
+\begin{equation}
+ \boxed{\quad b\asymp T,\qquad a\ge3x/2,\qquad
+       \eps\lesssim xaT,\qquad x^3\Phi(d)\lesssim Ta^4 .\quad}
+ \label{four}
+\end{equation}
+This characterization also holds for reversible sign records.
+\end{theorem}
+
+\paragraph{How to use the conditions.}
+The last two tests restrict $x$ in opposite directions. A very
+short lag makes the value error expensive when estimating the
+initial slope. A longer lag can conceal rotations between the
+observations. The distance $d$ measures the worst position in
+one period of the first lag. If the uncertainty covers a full
+period, the last test simplifies to $x^3\lesssim Ta^4$.
+
+For \eqref{schedule}, $3T\le a<b\le6T$. The value condition
+is immediate. If $x_0=T^{5/3}$, the last test holds even at
+$\Phi=1$. Otherwise $d\le W/x_0$ and \eqref{scale} gives
+$x_0^3\Phi(d)\le T^5$. Thus Theorem~\ref{all} supplies the
+lower bound of Theorem~\ref{main}.
+
+\paragraph{When ratios must diverge.}
+In the middle two rows $p_0=\eps/T^2$ satisfies
+$p_0^3\Phi(W/p_0)=T^5$. The tests give $x\gtrsim p_0$ and
+$x^3\Phi(W/x)\lesssim T^5$. Because $z^3\Phi(W/z)$ grows at
+least linearly, every competitive first lag satisfies
+$x\asymp p_0$ and $y/x\asymp T^3/\eps$.
+In the last row $W=T$, so $b\asymp T$ and $x<b$ give
+$d\gtrsim1$ and $x\lesssim T^{5/3}$. Thus the nominal ratio
+there must grow at least as fast as $T^{-2/3}$.
+
+\paragraph{Road map.}
+Sections 4--6 give competitors and prove necessity. The main
+difficulty is sufficiency when the ratio diverges. On an
+integer grid a lack of two sign changes forces high entropy.
+To extend the test to a noninteger time we compare several
+short rows of phase samples. Their positions are chosen
+mathematically and require no additional observations.
+Sections 7--15 prove the lower bound. Section 16 gives the
+sharp constant for large timing errors and Section 17 checks
+a continuous interval. Sections 18--19 treat uncertainty in
+both lags and a minimum first lag.
+
+\paragraph{Dependence on the companion papers.}
+We use their exact fits for times away from zero, their
+bounded-ratio timing estimate, and the six-state ring. The
+large-ratio argument below includes its own path estimates.
+
+\next{4}{Fitting short times with six states}
+Suppose $0<x<v\to0$. For two desired values $T_s(x),T_s(v)$,
+write $D(t)=(T_s(t)-1)/t$ and
+$g=[x,v]D=(D(v)-D(x))/(v-x)$. We will repeatedly use a local
+fit.
+
+\begin{lemma}\label{fit}
+If $g\to0$, $g\gtrsim v$, $-D(x)=1+o(1)$ and
+$-D(x)\le1+O(v)$, the values are attainable with a reversible
+sign record and $\sigma\le\frac12\log(2/g)+o(1)$.
+\end{lemma}
+\begin{proof}
+Use the six-cycle $+++---$ of~\cite[Sections 5--6]{pair},
+with masses $(1-\theta)/4,\theta/2,(1-\theta)/4$ on each
+sign and $\theta=g^{1/12}$. For initial coefficients
+$1-At+Bt^2$ put $\beta=\sqrt{1-2B(1-\theta)/A^2}$.
+The two stationary flows on each edge are
+$A\beta(1\pm p)/(8p)$, with $p=\beta$ on sign changes and
+$p=\theta$ otherwise. Divide by the departure mass for rates.
+Reflection across the middle sites reverses the current and
+preserves the signs. The entropy is $A\beta(\at\beta+2\at\theta)$.
+
+For $B\in[g/2,2g]$ and $A$ near one, the correlation satisfies
+$(\rho(t)-1)/t=-A+Bt+e(t)$ with $e(0)=0$ and
+$\sup_{[0,v]}|e'|=o(v)$. Indeed for the forward and reverse
+crossing rates $c,c^*$, $Qf=-2fc$ and $Q^*f=-2fc^*$.
+Direct substitution gives the two coefficients.
+In $\rho'''(0)=4\ip{fc^*}{Q(fc)}$ the diagonal has
+$c_i c_i^*=O(B)$, each internal edge touches a zero crossing
+rate, and each crossing term contains an $O(B)$ factor.
+Thus $\sup|\rho'''|=O(B\theta^{-2}+v\theta^{-8})=o(1)$ there
+by the generator norm and contraction. Integrate $\rho'$.
+The map $B'=g-[x,v]e$, $A'=B'x+e(x)-D(x)$ takes the stated
+closed box into itself. At a Brouwer fixed point $B\sim g$,
+$A\le1+O(v)$ and $1-\beta\sim g$, proving the estimate.
+\end{proof}
+
+\paragraph{Value tolerance.}
+At the exact target the secant is $(x+v)/3+O(v^2)$ by Taylor's
+formula. Lowering the first value and raising the second by
+$e\le\eps$ adds $e(x+v)/(xv(v-x))$. If this addition is $H$,
+then $e/x\le Hv$. Thus any addition tending to zero in that
+range is permitted by Lemma~\ref{fit}, even at coalescing times.
+
+\next{5}{A rotation that survives many periods}
+Let $r=v/x>1$, $\delta=\dist(r,\mathbb Z)>0$ and
+$D_\delta=1+\log(1/\delta)$. Work first in units of $x$.
+
+\begin{lemma}\label{rotate}
+There is a balanced reversible sign record on a finite ring
+with correlation $C$, entropy rate $O(r^2 D_\delta)$ in these
+units, and
+\[
+ c\delta \le 1-C(r)-r(1-C(1))\le C_0\delta
+\]
+for absolute positive constants $c,C_0$.
+\end{lemma}
+\begin{proof}
+Use opposite signs on the semicircles of a uniform even ring.
+The rates are $2n\omega,n\omega$ in the two directions, with $n$
+the smallest even integer at least $K r^2D_\delta$ for a large
+constant $K$. The entropy is $n\omega\log 2$. Reflection preserves
+signs and reverses the process. For displacement $Z_s$ in sites,
+\[
+ 1-C(s)=4\E\dist(Z_s/n,\mathbb Z),\quad
+ \E Z_s=n\omega s,\quad \operatorname{Var}(Z_s)=3n\omega s .
+\]
+Indeed the two jump counts are independent Poisson variables,
+and the first identity counts starting sites.
+
+For $\delta\ge1/8$ take $\omega=1$. The desired difference
+is $4\delta+O(r/\sqrt n)$ by the Lipschitz bound.
+For $\delta<1/8$ put $\omega=1+\xi/(16r)$, where $\xi$ is
+the sign of the difference between $r$ and its nearest integer. At the means the
+two distances are $1/(16r)$ and $1/16+\delta$. Each mean lies
+at least this far from the nearest corner of the distance
+function.
+
+To bound the error of affine continuation at a mean, put
+$U_s=Z_s/n-\omega s$. The error in the mean distance is at most
+$2\E(|U_s|-d_s)_+$ for $d_1=1/(16r)$ and $d_r=1/16$.
+For $|\lambda|\le n$ the Poisson formula gives
+$\log \E e^{\lambda U_s}\le C_1s\lambda^2/n$.
+Use both signs with $|\lambda|=nd_s/(2C_1s)$, increasing
+$C_1$ if necessary. The error is bounded by
+\[
+ C_2\frac{s}{nd_s}\exp(-c_1 nd_s^2/s).
+\]
+The sum with weights $r,1$ at $1,r$ is at most
+$C_3 e^{-c_2 K D_\delta}$ and hence at most $\delta/2$
+for large $K$. This proves the claim.
+\end{proof}
+\noindent
+The extra factor $r^2$ pays for resolving a displacement of
+order $1/r$ at the first observation. Sections 11--14 recover the
+same factor without assuming a ring.
+
+\next{6}{Upper bounds for any choice of times}
+Mix the ring of Lemma~\ref{rotate}, sped up by $1/x$ with mass
+$w$, and the slow ring of Lemma~\ref{fit}. Reset to stationarity
+at rate $v^2$. To fit the exact target impose at $t=x,v$
+\[
+ T_s(t)=\frac{e^{v^2t}R(t)-wC(t/x)}{1-w}.
+\]
+The reset makes the process irreducible while adding only
+symmetric flows. The two reflections also preserve the reset.
+The rotation contributes at most $O(wr^2D_\delta/x)$ to
+physical entropy. Before division by $1-w$ it adds
+$w(1-C(r)-r(1-C(1)))/(v(v-x))$ to the secant.
+
+\paragraph{A necessary test.}
+Assume $G(x,y)\ge\tfrac12\log(1/T)-O(1)$. Then $b\to0$ by the
+bounded exact fits of~\cite[Sections 9--11]{pair} for any
+subsequence with second time bounded away from zero. For
+every $v\in[a,b]$,
+\begin{equation}
+ v+\frac{\eps}{x(v-x)}
+   +\frac{x^3\Phi(\dist(v/x,\mathbb Z))}{v^3(v-x)}
+ \lesssim T .
+ \label{test}
+\end{equation}
+Indeed the first term follows from the exact fit on page 4.
+If either other term divided by $T$ diverges on a subsequence,
+choose $H\to0$ much larger than $T$ and much smaller than that
+term. Use the value addition on page 4 or take $w=Hv(v-x)/\delta$.
+In the latter case $wr^2D_\delta/x=o(1)$, the secant is
+comparable to $H$, and $-D(x)=1+o(1)$ with upper bound $1+O(v)$
+since $w=o(x)$. Taylor expansion of the reset factor changes
+the unperturbed secant by $O(v^2)$. Indeed $D(x)$ for the slow part has numerator
+$e^{v^2x}R(x)-1+w(1-C(1))$ and denominator $(1-w)x$.
+The added term is nonnegative and $O(w)=o(x)$.
+Both fits cost at most $\tfrac12\log(1/H)+O(1)$, a
+contradiction.
+
+Choose a time maximizing the distance $d$ within $[a,b]$.
+One can take $v\le a+x$. Thus
+$\eps\lesssim xaT$ and $x^3\Phi(d)\lesssim Ta^4$.
+Moreover $b\gtrsim T$. This is immediate when $T=W$ or
+$T=\eps^{1/3}$. Otherwise put $p=\eps/T^2$.
+Equation~\eqref{scale} is tight, $p^3\Phi(W/p)=T^5$.
+If $b=o(T)$ then $x\gg p$, whereas
+$x^3\Phi(W/x)\lesssim Tb^4$. This is impossible because
+$z^3\Phi(W/z)$ grows at least linearly.
+Here $\Phi(W/x)\lesssim\Phi(d)$ since $d\ge\min(1/2,W/x)$.
+
+\next{7}{Completing necessity and setting up the lower bound}
+If $a=o(T)$, then $W\asymp T$ and $d=1/2$. Hence $x=o(a)$.
+If $a\asymp T$ and $a/x<3/2$, then $x\asymp T$ and
+\eqref{test} at $a$ rules out a limiting ratio strictly
+between one and $3/2$ or equal to $3/2$.
+For $a/x\to1$, write $\delta=a/x-1$.
+The last term of \eqref{test} at $a$ gives
+$1+\log(1/\delta)\gtrsim T^{-2}$.
+Also $d\to0$ since $\Phi(d)\lesssim T^2$.
+Applying the same test at $b$ gives $b/x-1\le e^{-c/T^2}$.
+Then $W=o(T^3)$, so \eqref{scale} forces $T=\eps^{1/3}$:
+otherwise $p=\eps/T^2\le T$ and
+$T^5=p^3\Phi(W/p)\le T^2 W$.
+Now $\eps\lesssim Tx(a-x)$ is impossible.
+This proves the necessity of \eqref{four}.
+
+Furthermore, Lemma~\ref{fit} at $b\asymp T$ gives the required
+upper bound for $\mathcal V$. Formally a sequence beating that
+bound by an unbounded amount would satisfy the necessary tests,
+giving a contradiction.
+
+\paragraph{Arbitrary actual time.}
+Assume \eqref{four}. Pass to any sequence $v\in[a,b]$.
+If $x\asymp v$, the tests give $v\asymp T$ and
+$\Phi(d)=O(T^2)$, whence $d=O(T^2\log(1/T))$.
+Enlarge the tolerance to a constant times $x^3$. The bounded
+integer result of~\cite[Theorem 2]{timing} gives the desired
+lower bound since the nearest integers are bounded and at
+least two. It remains to consider $x=o(v)$.
+
+\paragraph{An auxiliary grid.}
+Use a step $h=x$ unless $x<(Tv^4)^{1/3}$. In that case round
+$(Tv^4)^{1/3}$ up to a multiple of $x$ and use it as $h$.
+Put $r=v/h$, $n=\lfloor r\rfloor$, $M=\log(1/T)$.
+Then $n\to\infty$, $v=O(T)$ and
+\begin{equation}
+ h\gtrsim(Tv^4)^{1/3},\qquad
+ \frac{h}{n^2}\Phi(\dist(r,\mathbb Z))\lesssim Tv^2,
+ \qquad \log(1/h)=O(M+n).
+ \label{grid}
+\end{equation}
+For a rounded step the second claim holds even with $\Phi=1$.
+For $h=x$ and $v=o(T)$ we have $a=o(T)$, $d=1/2$, and
+$x^3\lesssim Ta^4$. Thus $n\gtrsim(Tv)^{-1/3}$ in this case
+as well. These observations prove the last estimate by separating
+$v\asymp T$ and $v=o(T)$.
+
+\next{8}{Entropy on a growing grid}
+Work in units of $h$. Put $P_t=e^{thQ}$, $Y_t=f(X_{ht})$,
+$F(t)=\Prb(Y_t\ne Y_0)$, $u=F(1)$ and $s=h\sigma$.
+Assume $\sigma\le M$. For each integer $k$ let
+\[
+ L_k=(ku-F(k))/2=\E\lfloor D_k/2\rfloor ,
+\]
+where $D_k$ counts unit grid flips. The identity follows from
+parity. The $L_k$ are nondecreasing and superadditive by the
+union bound. In particular $L_2\le L_k/\lfloor k/2\rfloor$.
+
+\paragraph{Grid data.}
+Subadditivity at $h/x$ steps and $\eps\lesssim xvT$ give
+$u\le h/2+O(hvT)$. Also
+\begin{equation}
+ ru-F(r)\le O(Tv^2),\qquad u/h=1/2+o(1/M).
+ \label{data}
+\end{equation}
+The first follows from $F(r)=v/2+O(v^3+\eps)$ and $v=O(T)$.
+For $h=x$ the second follows from the target at $x$. For a
+rounded step $F(t)\lesssim u+s$ on $0\le t\le1$ by comparison
+to equilibrium below. Thus $F(r)\le nu+O(u+s)$ and the result
+follows since $n\asymp(Tv)^{-1/3}\gg M^2$.
+
+\paragraph{Path overlap.}
+Let $\ell_{p,q}$ be the path log density ratio against stationary
+reversal on $[p,q]$, with mean $(q-p)s$. Write $H_t=e^{tD}$
+where $D$ has the diagonal of $hQ$ and off-diagonal rates
+$\sqrt{(hQ)_{ij}(hQ)^*_{ij}}$, adjoint in $\mu$.
+By the jump expansion $\mu_i(H_t)_{ij}$ integrates the geometric
+mean of the forward and reversed densities over paths from
+$i$ to $j$. Thus $H_t$ is self-adjoint, positive semidefinite
+and substochastic. It is dominated entrywise by both the
+semigroup of $(hQ+(hQ)^*)/2$ and $(P_t+P_t^*)/2$.
+Their remaining stationary masses are at most $ts/2$ by
+Jensen. The reversible flip probability is nondecreasing by
+the spectral theorem. Comparison at $t$ and at one proves
+$F(t)\le u+2s$ on $[0,1]$.
+
+\paragraph{The size of the correction.}
+Write $T_1$ for the stationary cross-sign mass of $H_1$.
+For $k\asymp n$, $N=\binom k2$,
+\begin{equation}
+ T_1\le\sqrt{L_k/N}\,(1+o(1)).
+ \label{over}
+\end{equation}
+Keeping the factor $N$ as the grid grows will be important.
+
+\next{9}{The cost of a second flip}
+Let $a_i,b_i$ now denote forward and reverse unit flip
+probabilities from state $i$. The geometric overlap satisfies
+$T_1\le A=\sum\mu_i\sqrt{a_i b_i}$ by rowwise
+Cauchy--Schwarz. The first two steps give $\ip a b=L_2$.
+
+For $1\le j<l\le k$ let $b_i^{(j)}$ be the probability given
+state $i$ at time $j$ that step $j$ is the first flip. Then
+$b^{(j)}\le b$, $\sum\mu_i(b_i-b_i^{(j)})\le L_k$.
+Thus $g=\sqrt{a b^{(j)}}$ satisfies
+$\ip g\one\ge A-\sqrt{uL_k}$ and
+$\|g\|^2_\mu\le L_2$.
+Delete cross-sign entries from $P_1,H_1$ to form $U,K$.
+As in~\cite[Lemma 1]{pair}, the probability $p_{jl}$ of
+first flips at $j,l$ satisfies, for $q=l-j-1$,
+\[
+ p_{jl}=\ip{b^{(j)}}{U^qa}\ge\ip g{K^qg}.
+\]
+Indeed average each term with its transpose, use the geometric
+mean, and sum over intermediate states using
+$(K^q)_{ir}^2\le(U^q)_{ir}((U^*)^q)_{ir}$.
+Both diagonal blocks of $K$ are positive semidefinite
+contractions. Hence $\|(I-K^q)\one\|^2\le q(u+s/2)$ by
+the spectral theorem and the deleted mass.
+Using Cauchy--Schwarz in the form $K^q$ and the smallest
+$p_{jl}$ gives
+\[
+ A\le\sqrt{L_k/N}+\sqrt{uL_k}+\sqrt{L_2 k(u+s/2)} .
+\]
+The last term uses $L_2=O(L_k/k)$. The relative error is
+$O(k\sqrt{hM})=o(1)$ since $k^2 h M=O(v^2 M/h)=O(T^{1/3}M)$.
+This proves \eqref{over}.
+
+\paragraph{Keeping the logarithmic constant.}
+For $B=\log(4Nu^2/L_k)$ tending to infinity, define
+\[
+ J=s-uB+u .
+\]
+Then $J\ge u(1-o(1))$. Moreover, if $B\asymp M$, for every
+fixed $c>0$, writing $\ell=\ell_{0,1}$ and $Y=\{Y_0\ne Y_1\}$,
+\begin{equation}
+ \E[\ell\ind_{Y^c,\,\ell>cM}]+
+ \E[|\ell|\ind_{Y,\,|\ell|>B+cM}]=O_c(J).
+ \label{tails}
+\end{equation}
+In particular on any bounded number of unit intervals and for
+any event $E$, the expectation of their positive log ratios
+restricted to $E$ is $O(M\Prb(E)+J)$.
+
+\next{10}{Excursions between observations}
+To verify the last claims, reverse the paths in pairs.
+Conditional on $|\ell|=z$ and on $Y$ or its complement, the
+mean log ratio is $z\tanh(z/2)$ and the mean of $e^{-\ell/2}$
+is $1/\cosh(z/2)$. Put
+\[
+ q(z)=z\tanh(z/2)-B-2+e^{B/2}/\cosh(z/2).
+\]
+This is bounded below by $-o(1)$ uniformly. Below $B/2$ the
+last term dominates, and above $B/2$ minimize
+$z-B-2+2(1-e^{-B/2})e^{(B-z)/2}-O(B e^{-B/2})$.
+For $z>B+cM$ it is at least a positive multiple of $z$ if
+$B\asymp M$. By \eqref{over},
+\[
+ \E[\ell\ind_{Y^c}]+\E[q(|\ell|)\ind_Y]
+ =s-u(B+2)+e^{B/2}T_1\le J-u+o(u).
+\]
+The first term integrates $z(1-e^{-z})$ on positive ratios,
+giving the assertions. Also $B\le s/u+O(1)$ by Jensen.
+
+\paragraph{A uniform bound for an unobserved excursion.}
+Define $p=\sup_{0\le t\le1}\Prb(Y_0=Y_1\ne Y_t)$.
+Always $p=O(hM)$ by Section 8. We claim that
+\begin{equation}
+ B\asymp M\quad\Longrightarrow\quad p=O(J/M).
+ \label{exc}
+\end{equation}
+Here the small parameter in the exponent is $T$, even when
+$h$ is much smaller. Write $e_\pm$ for the sign indicators.
+Since $T_1\le u e^{-cM}$ for some $c>0$, for $1/2\le t\le1$
+put $A_\pm=\{f=\pm1,\ H_t e_\mp>e^{-cM/2}\}$.
+The cross mass outside these sets is $O(T_1+hM e^{-cM/2})$.
+Indeed on plus sites with $H_{1-t}e_+\ge1/2$ use
+$\ip{H_{1-t}e_+}{H_t e_-}\le T_1$. The other plus sites
+have mass $O(hM)$ by $\ip{e_+}{(I-H_{1-t})e_+}\le s/2+T_1$.
+Apply the same argument to minus sites.
+Between the exceptional sets use Cauchy--Schwarz and
+\[
+ \ip{\ind_{A_\pm}}{H_t\ind_{A_\pm}}
+ \le\ip{\ind_{A_\pm}}{H_{1-t}\ind_{A_\pm}}\le e^{cM/2}T_1 .
+\]
+Consequently the stationary cross mass at any $t\in[1/2,1]$
+is $O(u e^{-cM/2} M)$. On paths with log ratio below $cM/2$
+the overlap weight is at least $e^{-cM/4}$.
+A flip on the longer part of an excursion therefore requires
+log ratio at least $cM/2$ except with probability $o(h/M)$.
+The shorter part has log ratio below $-cM/4$ with probability
+$O(s e^{-cM/4}/M)$ by reversal pairing on that part.
+Use \eqref{tails} on the full interval to get \eqref{exc}.
+
+\next{11}{Locating a change by binary search}
+Take an integer $l$ large, later a small fixed fraction of $n$.
+Put $K$ equal to the largest power of two at most $l/256$,
+$P=\lfloor l/128\rfloor$. For $0<q\le1/2$ write $z=q/K$.
+Row $j$ of our stationary array is
+\[
+      Y_{j+iz}\quad (0\le i\le 2K),\qquad Y_{j+1}.
+\]
+Use the two-sided stationary extension. A coarse row keeps
+offsets $0,q,2q,1$. Call it active if its first three signs
+are nonconstant but the first and last agree. The probability
+is at most $2p$ by Section 10.
+
+\paragraph{A mark determined by time $j+1$.}
+If the last $P$ coarse rows ending with row $j$ are identical
+and active, choose the first half $[0,q]$ or $[q,2q]$ whose
+endpoints differ. Bisect it repeatedly, retaining the half
+with unequal signs at its endpoints. This produces an index
+$i<2K$ with unequal signs at offsets $iz,(i+1)z$.
+Let $C_j=i$, with an extra symbol for no mark.
+Let $p_*$ be the probability of a mark at zero and the event
+\begin{equation}
+ Y_{2+iz}\ne Y_{3+(i+1)z},\qquad
+ Y_{3+(i+1)z}\ne Y_{4+iz}.
+ \label{shift}
+\end{equation}
+It holds whenever rows zero through four are identical and
+row zero is marked. No measurement at any of these phases is
+part of the data.
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Example with $K=4$ &0&1&2&3&4&5&6&7&8\\
+\midrule
+Row 2 &$+$&$+$&$\boxed{+}$&$-$&$-$&$-$&$-$&$+$&$+$\\
+Row 3 &$+$&$+$&$+$&$\boxed{-}$&$-$&$-$&$-$&$+$&$+$\\
+Row 4 &$+$&$+$&$\boxed{+}$&$-$&$-$&$-$&$-$&$+$&$+$\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\small Moving only the middle test by one column reveals two flips.
+\end{center}
+\begin{lemma}\label{row}
+For $c=l+q$ or $c=l+1-q$ we have
+\[
+ |F(c+q)-2F(c)+F(c-q)|\le C(p_*+L_{4l})
+\]
+with an absolute constant.
+\end{lemma}
+\noindent\textit{Proof.} Twice the difference is
+$\E[(Y_0-Y_q)(Y_c-Y_{c+q})]$.
+For the first choice this requires nonconstant triples at rows
+$0,l$. For the second, translate by $q$ and use rows $0,l+1$.
+Write $j'=l$ or $l+1$ for the latter row.
+
+Inspect rows $-l$ through $j'+l$. Except with probability
+$4L_{4l}$ each coarse column changes at most once. At least
+one of the three stretches before, strictly between, or after
+the two special rows then has only nonconstant triples.
+Otherwise select a constant triple in each stretch.
+Successive selected triples must have opposite signs since a
+nonconstant triple intervenes. This would force two changes
+in each of the three columns.
+\next{12}{Why locating the change costs little information}
+\noindent\textit{Proof of Lemma~\ref{row}, continued.}
+At least $l-1$ triples are thus nonconstant. At most one of
+these rows fails the endpoint test, and at most $5P$ rows
+are lost to the initial history or changes of the coarse row.
+Over all fine columns together, the number of changes is at most
+$2K+2+2\sum_i\lfloor D_i/2\rfloor$, where $D_i$ counts changes
+in column $i$ across this window. The sum has expectation at
+most $(2K+2)L_{4l}$. Except with probability $O(L_{4l})$ the
+total changes are at most $l/16$ by Markov's inequality.
+Excluding four rows per change and four at the right edge
+leaves at least $l/2$ marked rows with four identical successors.
+Stationarity and expectation prove the lemma.
+\hfill$\square$
+
+\paragraph{Predicting the index.}
+Let $R_5$ be the entire row at time five.
+Write $\ent$ for Shannon entropy in nats. Then
+\begin{equation}
+ \ent(C_0\mid R_5)\lesssim
+ p\left(1+\frac{\log(e/p)}{l}\right)+L_{4l}.
+ \label{bits}
+\end{equation}
+Terms with $p=0$ are interpreted by continuity.
+
+First send the mark flag. If $R_5$ is active the conditional
+entropy contribution is at most $2p\log 2$. A mark followed
+by an inactive row five has probability $O(p/l)$. Indeed
+the qualifying run of identical active rows must end within
+five rows. Its last $P$ rows are disjoint from those of all
+other such runs, so the stationary frequency of their ends
+is at most $2p/P$. This proves the flag bound by binary entropy.
+
+If marked, reveal the coarse row at cost $O(p)$. Predict each
+subsequent bit of the bisection by inspecting the corresponding
+midpoint in row five using the already revealed prefix. The
+unconditional probability of a mark and a wrong bit at depth
+$j=1,\ldots,\log_2 K$ is at most
+\begin{equation}
+ C\,2^j(p+L_{4l})/l .
+ \label{bitsum}
+\end{equation}
+To see this, count possible errors in $l$ successive rows.
+If any mark occurs, at least $P$ active rows occur in the
+extended window including the initial history, an event of
+probability $O(p)$ by expectation. At depth $j$ there are at
+most $2^{j+1}$ candidate columns. Each change spoils at most
+five comparisons in that column. Count one change only on
+the event of some mark and bound the remaining changes by
+twice the paired counts as above. More explicitly, for $N_i$
+changes in one candidate column and $E$ the event of any mark
+in the window,
+\[
+ \E[N_i\ind_E]\le\Prb(E)+2\E\lfloor N_i/2\rfloor
+ \lesssim p+L_{4l}.
+\]
+Sum over the candidate columns and divide by $l$ to
+get \eqref{bitsum}. The bound uses the prefix of the search.
+Predicting a single index chosen from all the fine columns
+without that prefix can introduce an unnecessary logarithm.
+
+\next{13}{Using the prediction to change the middle time}
+To finish \eqref{bits}, let $p_0$ denote mark probability and
+$e_j$ the probability of a marked error at depth $j$.
+The conditional entropy contribution is at most
+$p_0 H_2(e_j/p_0)\lesssim\sqrt{p_0 e_j}$ by concavity of binary
+entropy $H_2$. Since $p_0\le2p$ and
+$\sum_j\sqrt{2^j/l}=O(1)$, \eqref{bits} follows.
+
+\paragraph{A finite change of speed.}
+We compare \eqref{shift} with the double flip at the same
+offset $iz$ in all three rows. Its reference probability $q_*$
+including the mark is at most $2K L_2=O(L_{4l})$ by taking
+a union over indices. We claim
+\begin{equation}
+ p_*\log(p_*/q_*)-p_*+q_*
+ \lesssim z^2\left(\ent(C_0\mid R_5)+p+
+        \E[\ind_{\rm mark}\ell_{1,5}]\right).
+ \label{move}
+\end{equation}
+
+For clarity we describe the path comparison. Conditional on
+a marked index, keep the law unchanged up to the first
+test at $2+iz$, run the next two units at proportional speeds
+$1+z,1-z$, then continue normally until time five.
+Only the specified marginals need to follow the accelerated
+or delayed law. Retain each tested sign as a label and evolve
+the resulting classes separately.
+
+For one class of mass distribution $\alpha(t)$ evolving in
+actual time, use its prescribed marginal at the rescaled time.
+If the corresponding two flows are $a,b$, multiply their rates
+by $1+\theta(a-b)/(a+b)$ and $1-\theta(a-b)/(a+b)$ for speed
+$1+\theta$. Use one at a zero denominator.
+The net flow is exactly $(1+\theta)(a-b)$, proving the
+marginal equation. By the jump likelihood and
+$(1+d)\log(1+d)-d\le d^2$ for $|d|\le1/2$, the relative
+entropy per unit of reference time is at most
+$\theta^2(a-b)^2/(a+b)$ per edge. In actual time this is at
+most $z^2(a-b)\log(a/b)$.
+As in~\cite[Section 7]{timing}, summing and integrating yields
+$z^2$ times the expected path log ratio plus the drop of
+\[
+ \Ent(\alpha)=\sum_i\alpha_i\log
+       \frac{\alpha_i}{\mu_i\sum_j\alpha_j}.
+\]
+Indeed the terms from differentiating this entropy change the
+stationary flow ratios to the instantaneous ones. Zero initial
+entries are covered by continuity. The same upper estimate
+holds on unchanged parts since their cost is zero.
+
+\next{14}{Interpolation at a noninteger time}
+Each split adds at most $p_0\log2$ in total. At the end
+discarding the tested signs can only decrease the sum of
+entropies. The drop for the marked indices is at most the
+drop including the unmarked class, which evolves normally.
+The original joint law of index and final state is preserved.
+Thus the drop is bounded by
+\[
+ \mi(C_0;X_h)-\mi(C_0;X_{5h})
+ \le \ent(C_0\mid R_5)
+\]
+by the Markov property, where $\mi$ denotes mutual information.
+Indeed the sum of the subdistribution entropies is the mutual
+information with the label. In the original law $C_0$ and $R_5$
+are conditionally independent given $X_{5h}$.
+The path log term is also computed in the original law since
+it is the time integral of the mean stationary log ratio rate
+under the prescribed marginals. Projection onto the marked event
+gives \eqref{move} by the binary relative entropy inequality.
+
+\paragraph{Summing second differences.}
+Write
+\[
+ Z=p(1+l^{-1}\log(e/p))+L_{4l}
+       +\E[\ind_{\rm mark}\ell_{1,5}],
+\]
+using any uniform upper bound for the last term over $q$.
+It is nonnegative by conditioning at time one.
+By \eqref{move} and the elementary entropy variational bound,
+for every $\alpha\ge1$,
+\[
+ p_*\lesssim e^\alpha L_{4l}+\frac{q^2 Z}{l^2\alpha}.
+\]
+Here one uses $\alpha p_*\le p_*\log(p_*/q_*)-p_*+q_*+(e^\alpha-1)q_*$.\par
+Interpolate $F(l+t)$ between the integers, $0\le t\le1$.
+At each stage average the value at the nearer endpoint and
+the value at twice the distance from it. The difference from this
+average is half a second difference as in Lemma~\ref{row}.
+Thus at depth $j$ the weight is $2^{-j-1}$ and the half-step
+is $q_j=\dist(2^jt,\mathbb Z)$. Stop if it vanishes.
+Take $\alpha_j=1+j(\log2)/2$. The first terms sum to $O(L_{4l})$.
+With $\delta=\dist(t,\mathbb Z)$,
+\[
+ \sum_{j\ge0}\frac{2^{-j}q_j^2}{1+j}
+ \lesssim\Phi(\delta)
+\]
+by splitting at $2^j\delta=1$ and using $q_j\le\min(2^j\delta,1)$.
+The residual weight tends to zero since $F$ is bounded.
+Use $F(l)\le lu$ and $F(l+1)\le(l+1)u$.
+Subadditivity after $n-l$ integer steps now gives
+\begin{equation}
+ 2L_{n-l}\le ru-F(r)+C L_{4l}
+             +C\Phi(\dist(r,\mathbb Z))Z/l^2 .
+ \label{inter}
+\end{equation}
+All constants here are absolute. The square of the grid length
+comes from the fine offset $z$ in \eqref{move}.
+
+\next{15}{Closing the lower bound}
+Choose $l=\lfloor\kappa n\rfloor$ for a sufficiently small
+fixed $\kappa>0$ and set $k=n-l$, $L=L_k$. By superadditivity,
+$L_{4l}=O(\kappa L)$, so its contribution in \eqref{inter} can
+be absorbed. The same holds for the $L_{4l}$ term inside $Z$.
+
+\paragraph{First estimate.}
+Use $p\lesssim hM$. Since $q\log(e/q)$ increases for
+$0\le q\le1$ and $\log(1/h)=O(M+n)$, the information term is
+$O_\kappa(hM^2)$. Also
+$\E[\ind_{\rm mark}\ell_{1,5}]\le4s$ by conditioning on the
+state at time one. From \eqref{grid}, \eqref{data} and
+\eqref{inter},
+\[
+ L=O_\kappa(Tv^2 M^2).
+\]
+Consequently $B=\log(4\binom k2 u^2/L)\ge M-2\log M-O_\kappa(1)$.
+Jensen as on page 10 gives $B=O(M)$, justifying the use of
+\eqref{tails} and \eqref{exc}.
+
+\paragraph{Second estimate.}
+Now $p=O(J/M)$ and $J\gtrsim h$. The information term is
+$O_\kappa(J)$ by the same logarithm bound. Equation~\eqref{tails}
+on four blocks gives $\E[\ind_{\rm mark}\ell_{1,5}]=O(J)$
+since the mark probability is at most $2p$.
+In particular \eqref{inter} gives
+\begin{equation}
+ (2-O(\kappa))L
+ \le ru-F(r)+O_\kappa\left(
+ \Phi(\dist(r,\mathbb Z))\,J/n^2\right).
+ \label{last}
+\end{equation}
+Set $z=J/h$. Using \eqref{grid} once more,
+$L\lesssim_\kappa Tv^2(1+z)$, so
+\[
+ \sigma=(u/h)(B-1)+z
+ \ge \tfrac12 M-\tfrac12\log(1+z)+z-O_\kappa(1).
+\]
+Here $u/h=1/2+o(1/M)$ is needed even when $h$ is many orders
+of magnitude below $v$. The right side is at least
+$\tfrac12 M-O_\kappa(1)$. Also $z=O_\kappa(1)$ if
+$\sigma\le M/2+O(1)$.
+
+This proves the lower estimate along every sequence of actual
+times, hence uniformly in the uncertainty interval.
+Together with Sections 3 and 6--7 this proves Theorem~\ref{all}
+and the bounded-error assertion of Theorem~\ref{main}.
+
+\next{16}{The constant when timing dominates}
+We first record a short-time limit that is uniform in the
+fractional part of the ratio.
+\begin{corollary}\label{limit}
+Suppose $v\to0$ and
+\[
+ v^{7/4}\le x=o(v^{5/3}),\qquad \eps=o(xv^2).
+\]
+Then $S(x,v;\eps)=\tfrac12\log(6/v)+o(1)$, also with
+reversible signs.
+\end{corollary}
+\begin{proof}
+Use the exact target in Lemma~\ref{fit} for the upper bound.
+For the lower proof use $T=v$, $h=x$ without rounding.
+We spell out the changes in Section 7. The second estimate
+of \eqref{grid} strengthens to $h/n^2=o(v^3)$, even with
+$\Phi$ removed. Also $\log(1/h)=O(M)$ and
+$n^2 h M=O(v^{1/4}M)=o(1)$, which replace the first estimate
+of \eqref{grid} in the overlap argument. The actual first
+observation gives $u=x/2+O(x^3+\eps)$, and
+\[
+ ru-F(r)=v^3/6+o(v^3).
+\]
+Thus Sections 8--15 apply with these changes. For competitors
+within a bounded additive error of the upper bound, $J=O_\kappa(h)$,
+so \eqref{last} gives
+$L\le v^3(1+O(\kappa)+o(1))/12$.
+Use $s\ge uB-o(u)$ from Section 9 and $k=n-l$ to get
+\[
+ \sigma\ge\tfrac12\log(6/v)-O(\kappa)-o(1).
+\]
+Let $\kappa\downarrow0$ after the small-time limit.
+\end{proof}
+
+\paragraph{Worst time in a wide interval.}
+Let $\eps=o(W^{11/3})$. Every schedule in contention has
+$b\to0$ by Section 6. Since $b>2W$, the exact fit there gives
+$G(x,y)\le\tfrac12\log(3/W)+o(1)$.
+
+Fix $c>0$ and take $a=cW$, $b=(2+c)W$. Choose
+\[
+ x=W^{5/3}\max\{W^{1/24},\sqrt{\eps/W^{11/3}}\}.
+\]
+The conditions of Corollary~\ref{limit} hold for every
+$v$ in this interval, uniformly by subsequences. Thus the
+guarantee is $\tfrac12\log(6/((2+c)W))+o(1)$.
+Let $c\downarrow0$ after taking the limit. This finishes
+Theorem~\ref{main}. The iterated limit establishes the additive
+constant for the supremum.
+
+\paragraph{The other extreme.}
+For $W=o(\eps\log(1/\eps))$ the unrestricted value is
+$\tfrac16\log(1/\eps)+\tfrac12\log(4\cdot 2^{1/3}/5)+o(1)$.
+Use~\cite[Theorem 1]{pair} for the upper bound and
+\cite[Theorem 1]{timing} at $x=(\eps/2)^{1/3}$, $y=4x$ for the
+uniform lower bound.
+
+\next{17}{A check over a continuum of second times}
+Here $a=W/1000$, $b=2W+a$, $\eps=W^8$, $x=W^{9/2}$.
+We enclose the guarantee of this particular schedule. The
+lower endpoint is valid simultaneously for every $v\in[a,b]$.
+The upper endpoint uses one model at $v=b$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$W$ & First lag $x$ & Lower bound on $G$ & Upper bound on $G$\\
+\midrule
+$10^{-12}$ & $10^{-54}$  & 14.364566 & 14.367099\\
+$10^{-18}$ & $10^{-81}$  & 21.272322 & 21.272573\\
+$10^{-24}$ & $10^{-108}$ & 28.180077 & 28.180080\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lower certificate.}
+Assume $\sigma\le50$ and put $c(t)=1-\rho(t)$.
+The reversible comparison on page 8 gives
+$c(t)\le c(x)+100x$ at $0\le t\le x$
+by comparing the stationary masses left after the common
+path overlap. Indeed each remaining mass is at most $t\sigma/2$
+at time $t$, so the correlations differ by at most $t\sigma$.
+For $N=\lfloor v/x\rfloor$ this gives
+\[
+ N c(x)-c(Nx)\le Hv^2,\quad
+ H=b/3+\eps/a^2+\eps/(xa)+(101+\eps/x)x/a^2 .
+\]
+Use $c(x)\le x+\eps$ and
+$c(v)\ge v-v^3/3-\eps$ by Taylor's formula, followed by
+subadditivity. Take $D=2^{50}$, $N'=D\lfloor N/D\rfloor$ and
+$\alpha=1-Dx/a$. Then $N'x\ge\alpha v$.
+The same deficit bound holds at $N'$ by superadditivity.
+Thus $c(N'x)/(N'x)\ge d=1-x^2-\eps/x-bH/\alpha>0$.
+
+For completeness let $\Psi$ invert $s\mapsto\sqrt s\at\sqrt s$
+on $[0,1)$. The binary endpoint inequality~\cite[Section 12]{pair}
+gives at each doubling from $j=N'/D$ to $N'/2$
+\[
+ 2c(jx)-c(2jx)\ge c(jx)^2(1-\Psi(jx\sigma/c(jx)))
+ \ge (jxd)^2(1-\Psi(\sigma/d)).
+\]
+Weight by $N'/(2j)$ and sum over the 50 doublings. Since
+$c(N'x/D)\le(N'/D)c(x)$, we obtain
+\[
+ \sigma\ge d z\at z,\qquad
+ z^2=1-\frac{2H}{\alpha^2 d^2(1-1/D)} .
+\]
+The script checks $0<z<1$ and that this bound is below 50.
+All inequalities preceding the last display apply to every
+$v$ in the interval with the same $H,\alpha,d$. The integer
+$N$ and the block length $N'/D$ can vary, so no grid of test
+times needs to approximate this continuum.
+
+\next{18}{When the first lag also has an error}
+Allow the first time to range over $[x-U,x+U]$ and require
+$x-U>0$, $x-U\ge L$, $x+U<y-W$. The second interval is
+unchanged. Write $\mathcal V_{L,U}$ for the supremum over
+such nominal pairs of the infimum over the rectangle of actual
+times. Here $L,U\ge0$ tend to zero or vanish identically.
+
+\begin{theorem}\label{both}
+For $p(t)=\max\{L,U,\eps/t^2\}$, take the least
+$t\ge\max\{L,U,W,\eps^{1/3}\}$ satisfying
+\begin{equation}
+ p(t)^3\Phi\left(\frac W{p(t)}+\frac{tU}{p(t)^2}\right)
+ \le t^5 .
+ \label{rectangle}
+\end{equation}
+Then $\mathcal V_{L,U}=\frac12\log(1/t)+O(1)$.
+A design attaining this precision is
+$x=2\max\{p(t),t^{5/3}\}$, $y=x\lceil8t/x\rceil$.
+The same conclusions hold for reversible sign records.
+\end{theorem}
+\begin{proof}
+Existence follows by continuity. For any small fixed $t>0$
+the left side eventually tends to zero, so the selected $t$
+also tends to zero. For the displayed design, each actual pair
+$X,v$ satisfies $x/2\le X\le 3x/2$, $7t\le v\le11t$ and
+$\eps\lesssim Xvt$. The distance of $v/X$ to the chosen integer
+is $O(W/x+tU/x^2)$. Hence
+$X^3\Phi(\dist(v/X,\mathbb Z))\lesssim t^5$ by
+\eqref{rectangle} or $x=2t^{5/3}$. Apply the lower proof of
+Sections 7--15 with scale $t$. For $v\asymp t$ it uses only
+these pointwise tests and $v/X$ bounded away from one.
+
+Suppose a sequence beats the stated guarantee by an amount
+$R\to\infty$. Its floor is at least $\tfrac12\log(1/t')$
+for $t'=te^{-R}$. The proof of \eqref{test}, which needs
+only this floor and $t'\to0$, bounds each term by $O(t')=o(t)$
+uniformly over the actual pairs.
+Thus $y=o(t)$, $x=o(t)$ and $\eps=o(xt^2)$, giving
+$p(t)=o(x)$. The ratios over $[x,x+U]\times[y,y+W]$
+fill an interval of length at least
+$(W/x+yU/x^2)/2$. Using the maximum distance there gives
+$x^3\Phi(W/x+yU/x^2)=o(ty^4)$.
+Replacing $y$ by $t$ in the argument costs at most $(t/y)^2$.
+Replacing $x$ by $p(t)$ in the resulting entire expression
+costs only a bounded factor since
+$\Phi(k^2 z)\le k^2(1+2\log k)\Phi(z)$ for $k\ge1$.
+Thus the left side of \eqref{rectangle} is $o(t^5)$, while
+all four lower constraints are $o(t)$. This contradicts
+minimality.
+\end{proof}
+
+\next{19}{Equal timing errors and a minimum lag}
+\paragraph{A common timing radius.}
+Take $U=W$ and $L=0$. Since $p(t)\le t$ on the allowable
+range, $tW/p(t)^2$ dominates $W/p(t)$. Dropping the latter
+changes the scale by at most a constant factor.
+For this reduced test let $\widetilde T$ be the least admissible
+time. Use $W_0$ from Section 2 and select the root satisfying
+$\widetilde T^5W<\eps^2$ in the second row.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Common radius & Scale $\widetilde T$ for bounded additive error\\
+\midrule
+$W\le W_0$ & $\eps^{1/3}$\\
+$W_0<W<\eps^{7/11}$ &
+$\widetilde T^6(1+\log(\eps^2/(\widetilde T^5W)))=\eps W$\\
+$\eps^{7/11}\le W\le\eps^{5/11}$ & $\eps^{3/11}$\\
+$W>\eps^{5/11}$ & $W^{3/5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+To check the reduction, divide $p(t)^3\Phi(tW/p(t)^2)$ by
+$t^5$. In the unsaturated branch $p(t)=\eps/t^2$ and the
+quotient is $\eps W/(t^6(1+\log(\eps^2/(t^5 W))))$.
+Its logarithmic derivative is at most $-1$. Once saturated,
+the quotient decreases as $t^{-11}$ until $p(t)=W$, and
+as $t^{-5}$ thereafter. The dropped term can increase the
+quotient by at most four. This proves the comparison and
+substitution gives the table.
+
+\paragraph{Comparing the leading coefficients.}
+For $W=\eps^\alpha$ in the range $0<\alpha<3/11$ the
+following entries multiply $\log(1/W)$.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Experiment & Leading coefficient\\
+\midrule
+Exact first time, bounded ratio as in Section 2 & $1/6$\\
+Both times uncertain, free ratio & $3/10$\\
+Exact first time, free ratio & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A minimum first lag.}
+When $U=0$ but $L>0$, the scale of Theorem~\ref{both} reduces to
+\[
+ \max\{T,L,(L^3\Phi(W/L))^{1/5}\}.
+\]
+Indeed $p^3\Phi(W/p)$ is increasing in $p$. The maximum
+in $p(t)$ therefore imposes the original test and one extra
+inequality. Even a noise-free clock can face this constraint
+if observations cannot start sufficiently early.
+
+\next{20}{Verification and scope}
+\paragraph{Upper certificates.}
+At the right endpoint use the six-state ring of Section 4 with
+$A=1$ and $\theta=10^{-\lfloor j/4\rfloor}$ for $W=10^{-j}$.
+The script searches numerically for $B$ near $b/3$, using
+antisymmetry under a half turn to reduce the calculation to
+three coordinates. It then treats the resulting decimal as
+specified input, rebuilds the six physical rates in both
+directions, checks stationarity, and evaluates the two
+correlations by interval arithmetic. The degree 72 truncation
+uses tail $e^z z^{73}/73!$, $z\ge t\|Q\|_\infty$.
+No assumption on success of root finding enters the bound.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify\_separation.py} with mpmath and
+assertions enabled. The interval part uses 270 decimal digits.
+It exhausts 131072 fine rows and 424008 triples of one-change
+columns, checks 139545 marked windows and tests 548 examples
+of the four scale regimes. Further checks compare 548 common
+timing radii and 1644 combinations of a minimum lag and unequal
+radii. These checks supplement the proofs.
+
+\paragraph{Other types of time resolution.}
+Stroboscopic reconstruction can use a sampled transition
+matrix~\cite{bauer}. Measurement dead times can change the
+observed statistics themselves~\cite{maier}. Our main experiment uses two scalar population values with
+one exact and one uncertain lag. The infimum over the time interval protects
+against a single unknown time. It would be a different experiment
+to average a correlation over random lags.
+
+\paragraph{Open problems.}
+The additive constants inside the two intermediate regimes are
+unknown. So is the effect of bounding the hidden state count.
+The fast ring of Section 5 is finite for each experiment but
+its size can grow with precision and separation.
+The effect of a finite trajectory budget is a separate
+statistical question. A deterministic lower time limit is
+covered by Theorem~\ref{both}.
+
+{\small\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{pair} Companion paper, \textit{Choosing two lags for a
+binary clock}, Sections 3--6, 9--12.
+\bibitem{timing} Companion paper, \textit{How precisely must two
+lags be aligned?} Sections 4--10 and 15--16.
+\bibitem{bauer} M. T. Bauer, U. Seifert and J. van der Meer,
+Stroboscopic measurements in Markov networks,
+\href{https://arxiv.org/abs/2412.15642}{arXiv:2412.15642}.
+\bibitem{maier} A. M. Maier, E. Kunz and U. Seifert,
+Thermodynamic inference with instruments subject to dead times,
+\href{https://arxiv.org/abs/2612.12007}{arXiv:2612.12007}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

@@ -1,0 +1,1127 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={How many hidden states does a binary clock need?},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace HIDDEN STATES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 15 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathsf T}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\res}{\mathcal R}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH ARTICLE \enspace / \enspace 15 DECEMBER 2026}\par
+\vspace{4mm}
+\noindent{\LARGE\bfseries\color{ink}How many hidden states does a binary clock need?\par}
+\vspace{2mm}
+\noindent{\large\color{sea}Sharp entropy costs for a prescribed damped cosine\par}
+\vspace{4mm}
+\noindent
+A stationary binary signal can have the same autocorrelation in Markov
+networks with very different dissipation. We ask how much entropy a
+network must produce to fit this correlation at a given state count.
+Near the limit of directed motion, a fifth state reduces the leading
+cost by a quarter, but incurs a double logarithm. We determine the
+constant after both divergent terms and show that one state must
+become rare at a prescribed rate. A sixth state removes the double
+logarithm. For a known state cap of four, five or six, we show that
+the minimum numbers of positive short lags needed to force the
+entire correlation are four, five and seven, respectively.
+
+\head{1\quad Model and main theorem}
+Consider a stationary irreducible continuous-time Markov chain with
+finitely many states, time-independent generator $Q$ acting on column
+functions and stationary law $\mu$. All states are even under time
+reversal. A deterministic readout $f=\pm1$ has mean zero. We require
+\begin{equation}
+ \rho(t)=\ip f{e^{tQ} f}_\mu=e^{-t}\cos(kt),\qquad t\ge0,\quad 0<k<1 .
+ \label{target}
+\end{equation}
+Write $S_n(k)$ for the infimum over all such models with at most $n$
+states of the stationary entropy production rate in units of $k_B$,
+\[
+ \sigma=\sum_{i\ne j}P_{ij}\log(P_{ij}/P_{ji}),\qquad P_{ij}=\mu_i q_{ij}.
+\]
+Absent pairs contribute zero and a one-way edge has infinite cost.
+Write $S_\infty$ for the infimum over unrestricted finite size. For a
+decay rate $a>0$ and frequency $ak$, multiply all rates and costs by $a$.
+
+\begin{theorem}\label{main}
+Put $\delta=1-k$, $L=\log(1/\delta)$. As $\delta\downarrow0$,
+\begin{align}
+ S_4(k)&=2k\at k=L+\log 2+o(1),\notag\\
+ S_5(k)&=\tfrac34 L+\tfrac12\log L+\frac{2+\log(27/4)}4+o(1),
+ \label{sharp}\\
+ S_6(k)&=\tfrac12 L+O(1),\qquad S_\infty(k)=\tfrac12 L+O(1).\notag
+\end{align}
+The identity for $S_4$ holds throughout $(0,1)$. For five-state fits
+with $\sigma-S_5(k)=o(1)$, the smallest mass is asymptotic to $1/(2L)$.
+Each other mass tends to $1/4$.
+\end{theorem}
+Corollary~\ref{mass} quantifies the excess cost of imposing a different
+mass, including the constant when the mass is halved or doubled.
+\par
+Only the autocorrelation and marginal are fixed. The sign trajectories
+need not have the same law. The four-state square in Section 3 has reversible sign
+trajectories. Reflection $(f,g)\mapsto(f,-g)$ implements microscopic
+time reversal while preserving the sign. Thus an observation can
+have zero time asymmetry in law while its inferred microscopic cost
+diverges.
+
+\newpage
+\head{2\quad What changes with state count?}
+A sign change accounts for half of the leading four-state cost.
+The other half is paid on transitions which leave the observed sign
+unchanged. With four states each sign has a single internal pair near
+the limit. Adding a third state to one sign changes its cost in two ways.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item One internal transition still carries order-one flux, but its
+reverse can now carry flux of order $v^2$, where $v$ is four times
+the mass of the rare state. Its entropy in units of $1/4$ is at least
+$2\log(2/v)-o(1)$.
+\item Internal flow through the rare state costs at least $vL-o(1)$
+in the same units. Balancing the two terms selects $v\sim2/L$.
+\end{itemize}
+
+With three states of each sign a different possibility opens up.
+Successive visits to the two signs can have correlated lengths even
+at the limiting parameter. We give a six-state network in which
+every internal transition already has a positive reverse at the limit.
+The whole divergence then comes from sign changes.
+
+\paragraph{How much data?}
+Theorem~\ref{sample} proves a finite version. For $.9\le k<1$
+and $0<h\le1/100$, the following exact positive lags force
+\eqref{target} at all times under the indicated cap.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+State cap & Sufficient lags & Leading optimum\\
+\midrule
+4 & $h,2h,3h,4h$ & $L$\\
+5 & $h,2h,3h,4h,5h$ & $3L/4$\\
+6 & $h,2h,3h,4h,5h,6h,\sqrt2 h$ & $L/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The equivalence includes the constant in \eqref{sharp}. These
+\emph{counts} are minimal even if the positive lags may be selected
+anywhere below $\pi/k$. At six states no single uniform grid suffices,
+even with infinitely many samples. The restriction on $h$ is sufficient.
+The result requires exact data.
+Without a state cap any fixed finite list can instead be fitted at
+bounded cost near the limit, even for the joint sign probabilities
+of the square on a finite time set~\cite{hier}.
+
+\paragraph{Relation to other observations.}
+Waiting times can bound hidden costs~\cite{skin}. Correlation times
+can reveal broken detailed balance in diffusions~\cite{dec}.
+For a reversible sensor record even two switching statistics can
+require dissipation~\cite{dob}. Here the visit lengths are latent
+variables in the proof. We never condition the optimization on their
+observed distributions.
+
+\paragraph{Guide to the proof.}
+Section 3 treats the universal bound and the square. Sections 4--5 give
+the constructions. Sections 6--13 prove the five-state lower bound,
+including cases with unbounded rates or invisible eigenvalues.
+Sections 14--17 address sampling independently. Section 18 reports
+checks and open questions.
+
+\newpage
+\head{3\quad Separating the two sources of entropy}
+On each unoriented pair put $c=(P_{ij}+P_{ji})/2$, $j_e=P_{ij}-P_{ji}$
+in a chosen direction and $\eta=|j_e|/(2c)$. Use $\times$ for sign
+changes and $I$ for internal pairs. We may assume finite entropy.
+For sign-change rates $b,b^*$ in forward and reversed time,
+$Qf=-2fb$ and $Q^*f=-2fb^*$. The first two derivatives give
+\begin{equation}
+ J=\sum_\times c=1/4,\qquad 4\EE_\mu bb^*=1-k^2.
+ \label{curv}
+\end{equation}
+Here $J$ is the total flux from either sign to the other.
+Put $e=2\sum_\times |j_e|$. With weights $4c$ on crossings,
+$\sigma_\times$ is the average of $\eta\at\eta$. Thus
+\[
+ \sigma_\times\ge\max\{e\at e,k\at k\}.
+\]
+Indeed the mean of $\sqrt{1-\eta^2}$ is at most
+$2\EE_\mu\sqrt{bb^*}\le\sqrt{1-k^2}$ by grouping directed edges by
+source and using Cauchy--Schwarz. Apply Jensen to the decreasing convex
+function $y\mapsto u\at u$, $u=\sqrt{1-y^2}$, whose second derivative
+is $(u/(1-u^2)-\at u)/u^3$.
+
+\paragraph{Internal transitions.}
+Decompose net currents along their directions into simple cycles by
+successively subtracting the smallest current on a cycle. Drop
+cycles entirely within one sign, leaving divergence-free currents
+$j'_e$ unchanged on crossings, with $|j'_e|\le|j_e|$. On centered
+functions set $g=(1+k^2)(-Q)^{-1}f-f$. By integrating \eqref{target},
+$g\perp f$. Write $\E(g)=-\ip g{Qg}_\mu=\sum c(\Delta g)^2$. Then
+\[
+ \frac{\E(g)+k^2}{2}=\ip g{(Q-Q^*)f/2}_\mu
+ =-\sum_I j'_e f_i\Delta g .
+\]
+The first equality follows by applying $Q$ to $g$. For the second,
+write the middle expression as $\sum j_e\bar g\Delta f$ with endpoint
+averages, replace $j_e$ by $j'_e$ and subtract $\sum j'_e\Delta(fg)=0$.
+Cauchy--Schwarz gives $k^2\le\sum_I(j'_e)^2/c\le 2\sum_I |j'_e|\eta$.
+Thus for $z=2\sum_I |j'_e|$, Jensen gives
+$\sigma_I\ge z\at(k^2/z)\ge k^2$. This proves the unrestricted lower bound.
+
+\paragraph{State caps.}
+Each retained cycle has at least two crossings, so $z\le me$ for
+$m=(n-2)/2$. The function $z\at(k^2/z)$ decreases. For $m\ge1$,
+minimizing $\max\{e\at e,k\at k\}+me\at(k^2/(me))$ gives $e=k$.
+Below $k$ the expression decreases. Above $k$ its derivative is
+$\at e+e/(1-e^2)-m\psi(k^2/(me))>0$ with
+$\psi(x)=x/(1-x^2)-\at x$, since $m\psi(k/m)\le\psi(k)$ by series.
+Thus $S_n\ge k\at k+mk\at(k/m)$. For $n=4$ take the uniform square
+$(f,g)\in\{\pm1\}^2$ with separate flip rates $(1-kfg)/2,(1+kfg)/2$.
+It has $Qf=-f+kg$, $Qg=-kf-g$ and attains the bound.
+
+\newpage
+\head{4\quad Six states with bounded internal cost}
+At $k=1$ take the first three states positive and the last three
+negative. Use
+\begin{equation}
+ Q_0=\begin{pmatrix}
+ -5/2&5/2&0&0&0&0\\
+ 1/2&-27/10&8/5&0&3/10&3/10\\
+ 0&1/10&-4/5&0&1/60&41/60\\
+ 4/3&0&0&-3/2&1/6&0\\
+ 0&0&0&9/4&-7/3&1/12\\
+ 0&0&0&0&7/6&-7/6
+ \end{pmatrix},\qquad
+ \mu=\frac1{16}\begin{pmatrix}2\\2\\4\\3\\2\\3\end{pmatrix}.
+ \label{six}
+\end{equation}
+The subscript zero refers to $\delta=0$. Direct multiplication gives
+$\mu^\T Q_0=0$ and $\ip f{Q_0^j f}_\mu=1,-1,0,2,-4,4$ for
+$j=0,\ldots,5$. The characteristic polynomial is
+$s(s+4)(s^2+2s+2)(s^2+5s+7)$. Cayley--Hamilton now gives
+\eqref{target} at $k=1$ since the target has the same first six
+derivatives including order zero and satisfies the same recurrence.
+For $0<k<1$ take
+\[
+ Q=kQ_0+\delta(\one\mu^\T-I).
+\]
+All off-diagonal rates are positive. On centered vectors the second
+term acts as $-\delta I$, giving \eqref{target} exactly.
+
+\paragraph{Why correlated visits work.}
+At $\delta=0$ every positive visit starts at state one. Write $X,Y$
+for its length and that of the next negative visit. Such pairs are
+independent across returns. Set $F=\EE e^{-sX}$, $G=\EE e^{-sY}$,
+$H=\EE e^{-s(X+Y)}$. For a sign class $C$ with opposite class $D$,
+the exit kernel is $K_C=(sI-Q_{0,CC})^{-1}Q_{0,CD}$. Starting with
+the first row of $K_+$ for $F$, of $K_+(0)K_-$ for $G$, and of
+$K_+K_-$ for $H$, row sums give
+\[
+ F=\frac{3s+8}{D_+},\qquad G=\frac{s+7}{D_-},\qquad
+ H-FG=\frac{6s^2}{D_+D_-},
+\]
+where $D_+=2s^3+12s^2+19s+8$, $D_-=2s^3+10s^2+15s+7$.
+The nonzero covariance term in the transforms allows
+$(1-F)(1-G)/(1-H)=s(s+2)/(s^2+2s+2)$ even though neither visit
+has transform $(1+s)^{-2}$ as on the directed square.
+
+\paragraph{Cost.}
+Only crossings are one-way at the limit. Their total forward flux
+is $1/2$. With $P^0_{ij}=\mu_i(Q_0)_{ij}$, the trial costs
+$L/2+C_6+O(\delta L)$, where
+\[
+ C_6=\sum_{P^0_{ij}>0}P^0_{ij}\log(P^0_{ij}/D_{ij})
+ =2.8046064275\ldots,\qquad
+ D_{ij}=\begin{cases}P^0_{ji}&P^0_{ji}>0,\\ \mu_i\mu_j&P^0_{ji}=0.\end{cases}
+\]
+This proves the six-state and unrestricted assertions. The constant
+bounds the limit superior of the residual from above.
+
+\newpage
+\head{5\quad A five-state construction with a rare exit}
+From now on measure masses and fluxes in units of $J=1/4$,
+writing $m_i=4\mu_i$, $p_{ij}=m_iq_{ij}$. Entropies in these units
+are $\cost=4\sigma$. Use positive states $1,2$ and negative states
+$i,j,l$ in that order. Set
+\[
+ v=2/L,\quad m=1-v/2,\quad \mathbf m=(1,1,m,m,v)^\T,\quad
+ C=1+\delta/3,\quad w=C(v/m-1).
+\]
+Put $u=(A,-A,C,w,-C)^\T$, $g=fu$ pointwise. Then $g$ has mean
+zero on each sign. For the desired relation $Qf=-f+kg$ set
+$b_a=(1-ku_a)/2$. Use only the following crossings,
+\[
+ q_{1l}=v\delta/2,\quad q_{1j}=b_1-q_{1l},\quad q_{2i}=b_2,\quad
+ q_{i2}=b_i,\quad q_{j1}=b_j,\quad q_{l1}=b_l .
+\]
+Choose $A$ so that
+\begin{equation}
+ B(A)=k\left(\sum_a m_a u_a^2-4\right)
+       +2\sum_{a,b:\,f_a\ne f_b}m_a q_{ab}(u_a+u_b)=0 .
+ \label{balance}
+\end{equation}
+The quadratic term cancels, so $A=B(0)/(B(0)-B(1))$.
+At $\delta=0$ the root is one for all small $v$, and at
+$(A,\delta,v)=(1,0,0)$ we have $B_A=4$ and $B_\delta=4/3$, with
+$C=1+\delta/3$ included in the latter derivative. Thus
+$A=1-\delta/3+O(\delta v+\delta^2)$.
+
+\paragraph{Closing the generator.}
+For $(a,b)=(1,2),(2,1),(i,j),(l,j)$ set
+\[
+ q_{ab}=\frac{-kf_a-g_a-\sum_{c:\,f_c\ne f_a}q_{ac}(g_c-g_a)}{g_b-g_a}.
+\]
+This enforces $Qg=-kf-g$ except possibly at $j$. Choose $q_{ji},q_{jl}$
+by balancing incoming and outgoing flows at $i,l$, respectively.
+There are no other edges. Use zero row sums. If the error in $Qg$
+at $j$ is $r$, then $\mathbf m^\T Qg=m_jr$ and
+$\mathbf m^\T Q(fg)=B(A)-m_jr$ by the product rule for jumps. Thus
+$\mathbf m^\T Q$ annihilates $\one,f,g+fg$ and the indicators of $i,l$.
+These span, proving stationarity and $r=0$. This yields \eqref{target}.
+
+\paragraph{Expansion.}
+Substitution gives $q_{12}=1+O(\delta)$,
+$(q_{21},b_1,b_i)/\delta\to(2/3,2/3,1/3)$ and
+\[
+ q_{ij}=\frac{m}{1-v}+O(\delta),\quad
+ p_{ji}=\frac{v^2}{4(1-v)}+O(\delta),\quad
+ q_{lj}\sim\frac{2\delta}{3v},\quad p_{jl}\sim v.
+\]
+All present rates are positive for small $\delta$. The three forward
+crossings $2i,j1,l1$ have total flux $2-O(\delta)$, with the last
+of order $v$. Thus $\cost_\times=2L+\log(9/2)+o(1)$.
+Pairs $12,ij,jl$ contribute $L+\log(3/2),2\log L,2$ respectively,
+each up to $o(1)$. This proves the upper half of \eqref{sharp}.
+
+\newpage
+\head{6\quad The short side of a five-state fit}
+We prove a lower bound along any sequence $\delta\downarrow0$ with
+\begin{equation}
+ \cost\le 3L+2\log L+O(1).
+ \label{budget}
+\end{equation}
+Such sequences suffice by Section 5. A singleton sign class would
+have $b=b^*=1/2$ at mass $1/2$, contradicting \eqref{curv}.
+Section 3 excludes four states. Call the two-state class $A$ and
+the three-state class $B$, changing the sign of $f$ if necessary.
+Write $\cost_A,\cost_B$ for the two internal costs. No bound on rates,
+stationary mass ratios or observable modes is assumed.
+
+For either class $C$ put $T_C=-Q_{CC}$ and $b=T_C\one$ locally.
+The entrance and exit-source distributions are
+$\alpha_a=m_a b_a^*$ and $\beta_a=m_a b_a$ within the class. If
+$G_C=T_C^{-1}$ is the matrix of expected occupation times before exit,
+\begin{equation}
+ m_C^\T=\alpha^\T G_C,\quad G_C b=\one,\quad
+ \sum_{C=A,B}\alpha_C^\T b_C=2\delta-\delta^2 .
+ \label{visit}
+\end{equation}
+A visit starting at stationary entrance thus has mean two and Laplace
+transform $F_C(s)=\alpha^\T(sI+T_C)^{-1}b$. The visits can be dependent.
+
+\paragraph{Two phases.}
+On $A$ label the more frequent entrance first and set
+$\alpha=(1-u,u)$, $\beta=(w,1-w)$. By \eqref{visit} and $m_a\le2$
+we have $u,w=O(\delta)$, first using $1-u\ge1/2$, then $1-w\ge1/2$.
+Write $x=p_{21}$. Balance gives $p_{12}=1-u-w+x$ and
+\[
+ T_A=\begin{pmatrix}
+ (1-u+x)/m_1&-(1-u-w+x)/m_1\\
+ -x/m_2&(1-w+x)/m_2
+ \end{pmatrix},\qquad c=\frac{1}{\det T_A}
+ =\frac{m_1m_2}{(1-u)(1-w)+x}.
+\]
+Put $q=(1-c)_+$. This scalar is distinct from the rates $q_{ab}$.
+Since $m_1+m_2=2$, we have $c=1-q+O(\delta)$.
+The numerator of $F_A$ with denominator normalized at zero is
+$1+\eta s$ for $\eta=c\alpha^\T b=O(\delta)$. The mean fixes the
+linear denominator coefficient at $2+\eta$. Uniformly on $[1,2]$,
+\begin{equation}
+ F_A(s)=(1+2s+(1-q)s^2)^{-1}+O(\delta).
+ \label{short}
+\end{equation}
+When $q=o(1)$ the formula for $c$ implies
+\begin{equation}
+ x+(m_1-1)^2=O(q+\delta),\qquad
+ \cost_A\ge\log(1/(q+\delta))-O(1).
+ \label{shortcost}
+\end{equation}
+The latter uses $(1-u-w)\log((1-u-w+x)/x)$.
+Our first task is to prove $q=O(\delta)$. This will leave only
+$O(\log L)$ of the budget for $B$.
+
+\newpage
+\head{7\quad Keeping invisible poles in the visit transform}
+Observe the chain at an independent exponential time of rate $s\in[1,2]$.
+Let $Y_a$ be the probability of a sign different from its start at $a$,
+and $y_C=\alpha_C^\T Y_C$. Since
+$\rho'(t)=\ip{Q^* f}{e^{tQ}f}_\mu$ and $Q^*f=-2fb^*$,
+\[
+ y_A+y_B=1+s\int_0^\infty e^{-st}\rho'(t)\dd t
+         =\frac{2}{s^2+2s+2}+O(\delta).
+\]
+For the opposite class $D$ let $K_C=(sI+T_C)^{-1}Q_{CD}$. Conditioning
+on exit gives $Y_C=K_C(\one-Y_D)$. Moreover
+$\alpha_C^\T K_C=F_C\alpha_D^\T+O(\delta)$ in total variation.
+Indeed the undiscounted destination from $B$ is vertex one except
+with probability $u$. From $A$ the exit source is vertex two except
+with probability $w$. Given that source the destination is independent
+of time spent before the jump. Discounting cannot increase exceptional
+mass. Thus $y_C=F_C(1-y_D)+O(\delta)$ and
+\[
+ (1-F_AF_B)(y_A+y_B)=F_A+F_B-2F_AF_B+O(\delta).
+\]
+Insert \eqref{short} and clear denominators. The result is
+$D_q F_B=N_q+O(\delta)$ with
+\begin{equation}
+ N_q=2+(1-2q)s,\qquad
+ D_q=(s+1)^2N_q+qs^2(s+2)=(s+1)^2(s+2)-qs[(s+1)^2+1].
+ \label{polys}
+\end{equation}
+
+\paragraph{Normalization.}
+Write $T=T_B$, $a_i=T_{ii}$ on $B$. Retain the full cubic even
+if a pole cancels, setting
+\[
+ d(s)=\det(sI+T)/\det(I+T),\qquad
+ n(s)=\alpha_B^\T\adj(sI+T)b_B/\det(I+T).
+\]
+All coefficients of $d$ are nonnegative since the principal
+submatrices of $T$ also describe killing and have positive determinant.
+Moreover $d(1)=1$. Hence $n=dF_B$
+is bounded on $[1,2]$. Fixed-degree polynomial interpolation gives
+bounded coefficients and, writing $n_i$ for the coefficient of $s^i$,
+\begin{equation}
+ nD_q-dN_q=O(\delta)\ \text{coefficientwise},\qquad
+ n_2=O(\delta),\qquad n(1)\ge e^{-2}.
+ \label{interp}
+\end{equation}
+The last two facts use \eqref{visit} and Jensen, respectively.
+
+\paragraph{The first real pole.}
+Let $\ell$ be the smallest real part of an eigenvalue of $T$.
+It is a positive real eigenvalue by positivity of the killed semigroup.
+For $G=T^{-1}$ we have $G_{ij}\le G_{jj}\le\nu=1/\ell$ by first
+hitting $j$ and the spectral radius. Thus $2=\sum m_i\le3/\ell$
+on $B$. For $0<\ell\le3/2$, \eqref{polys} and \eqref{interp} give
+\begin{equation}
+ 0\le n(-\ell),\qquad [(1-\ell)^2+q]n(-\ell)\le C\delta .
+ \label{weakpole}
+\end{equation}
+The adjugate at $-\ell$ is nonnegative by continuity from the right.
+
+\newpage
+\head{8\quad Two trace identities and a signed test}
+First suppose $q/\delta\to\infty$. By \eqref{weakpole} we have
+$n(-\ell)=o(1)$. Along convergent subsequences the limit of $n$ is
+linear with positive slope and root in $[-3/2,0]$. If $q$ tends to
+a positive value other than $1/2$, the limiting root $-2/(1-2q)$
+of $N_q$ is a root of neither $n$ nor $D_q$, violating \eqref{interp}.
+At $1/2$ the limiting $nD_q$ has degree four, also impossible.
+Thus $q\to0$. Now evaluate at that same root near $-2$.
+There $|D_q|\asymp q^2$, so $q=O(\sqrt\delta)$.
+
+\paragraph{Monic form.}
+Whenever $q=O(\sqrt\delta)$ and $n(-\ell)=o(1)$, the above slope
+bound and \eqref{interp} give $d_3=n_1+O(q+\delta)$ bounded below.
+Divide both polynomials by $d_3$ so that $d$ is monic. On $[1,2]$,
+$D_q/N_q=(s+1)^2+qs^2+O(\delta)$. Comparing leading coefficients
+after interpolation gives $n_1=1-q+O(\delta)$. With $r=n_0/n_1$,
+\begin{align}
+ d(s)&=(s+r)\big[(s+1)^2-q(1+2s)\big]+O(\delta),\notag\\
+ \sum_{i\in B}(a_i-1)^2+2\sum_{i<j\in B}q_{ij}q_{ji}
+ &=\tr((T-I)^2)=(r-1)^2-2q+O(\delta).
+ \label{trace}
+\end{align}
+Here and below polynomial errors hold coefficientwise. Bounded trace
+bounds all rates out of $B$. Define $W_{ij}=\alpha_iq_{ij}b_j$ for
+$i\ne j$ in $B$, with third vertex $l$. The coefficient $n_1$ gives
+\begin{equation}
+ \sum W_{ij}=1+O(q+\delta),\qquad
+ 0\le W_{ij}(a_l-\ell)\le n(-\ell).
+ \label{path}
+\end{equation}
+Indeed terms involving $\alpha_i b_i$ are $O(\delta)$.
+The $ij$ adjugate entry is $q_{ij}(s+a_l)+q_{il}q_{lj}$ and
+$a_l\ge\ell$ by the no-jump survival probability.
+
+\paragraph{An exact identity using the full chain.}
+Set $U=Q_{AB}, V=Q_{BA}$. The stationary probability of two plus
+signs at separation $t$ is $(1+\rho(t))/4$. The reciprocal of
+its Laplace transform is
+\[
+ h(s)=\frac{4s(s^2+2s+1+k^2)}{2s^2+3s+1+k^2}.
+\]
+Thus the rank-one determinant lemma applied to $sI-Q$, subtracting
+$h(s)\one\mu_A^\T$ on the $AA$ block, gives determinant zero.
+Use $M=sI+T_A-h(s)\one\mu_A^\T$, $Y=U\adj(sI+T)V$ and
+$Z=\det\left(\begin{smallmatrix}0&-U\\-V&sI+T\end{smallmatrix}\right)$.
+Expanding the Schur complement gives the rational identity
+\begin{equation}
+ 0=d\det M-M_{22}Y_{11}-M_{11}Y_{22}+M_{12}Y_{21}+M_{21}Y_{12}+Z .
+ \label{signed}
+\end{equation}
+Here $d=\det(sI+T)$ is monic. The formula extends through its zeros.
+
+\newpage
+\head{9\quad Why the short side must pay a full logarithm}
+Continue with $q/\delta\to\infty$. Pass to a subsequence on which
+all $W$ converge. Fix any $ij$ of positive limiting weight.
+Then $m_i,m_j,q_{ij}$ are bounded below, first by
+$m_i a_i\ge\alpha_i$ and then by $m_j a_j\ge m_iq_{ij}$.
+Only $m_l$ can be small. The first row of $U$ is $O(\delta)$ and
+the second column of $V$ is $O(\delta/m_l)$ since total flow into
+vertex two from $B$ is $u$. Each term in $Z$ uses both. Consequently
+\[
+ |Y_{12}|+|Z|\le C\delta^2/m_l
+\]
+for bounded real $s$. At $s=-\ell$, $Y$ is nonnegative and
+$m_A^\T Y\one=n(-\ell)$. Moreover
+\[
+ -h(-\ell)/4=1+\frac{(\ell-1)^2(\ell-2)}{2\ell^2-3\ell+2}+O(\delta)
+ \le 1+O(\delta).
+\]
+In particular $m_1M_{12}\le -(1-u-w+x)+(1+O(\delta))m_1m_2$.
+Using $m_1m_2=(1-q)[(1-u)(1-w)+x]$ in this regime gives
+$M_{12}\le-c_0q$ with $c_0>0$.
+Both diagonal entries of $M$ are bounded below by a positive constant.
+Their common leading term at $k=1$ is
+$(2-\ell)(\ell^2-\ell+1)/(2\ell^2-3\ell+2)$.
+Also $M_{21}$ is bounded. Hence \eqref{signed} bounds
+$Y_{11}+Y_{22}+qY_{21}$ by $C\delta^2/m_l$. Including $Y_{12}$ gives
+\begin{equation}
+ n(-\ell)\le C\delta^2/(qm_l).
+ \label{strongpole}
+\end{equation}
+
+\paragraph{Two controls on the remaining diagonal.}
+By \eqref{path} and the linear approximation to $n$,
+$|r-a_l|\le C(\delta+\delta^2/(qm_l))$.
+Alternatively $\alpha_l,q_{il},q_{jl}=O(m_l)$ by balance.
+Zeroing them in the adjugate formula with all diagonals fixed changes
+$n(-a_l)$ by $O(m_l)$. The new expression vanishes by block
+triangularity. Thus $|r-a_l|\le C(\delta+m_l)$. Combining yields
+$|r-a_l|\le C\delta/\sqrt q$. Subtract $(a_l-1)^2$ in \eqref{trace} to get
+\[
+ q+(a_i-1)^2+(a_j-1)^2+q_{ij}q_{ji}\le C\delta/\sqrt q .
+\]
+Hence $q=O(\delta^{2/3})$ and $q_{ji}=O(\sqrt\delta)$.
+For every positive limiting $W_{ij}$, $p_{ij}\ge W_{ij}/(a_ia_j)$
+and $a_i,a_j\to1$. The opposite weight then tends to zero.
+These weights sum to one in the limit, forcing
+$\cost_B\ge(1/2-o(1))L$. Together with $\cost_A\ge(2/3)L-O(1)$
+and $\cost_\times\ge2L-O(1)$ this contradicts \eqref{budget}.
+We have proved $q=O(\delta)$, hence $\cost_B=O(\log L)$.
+
+\newpage
+\head{10\quad Locating the rare state without a rate bound}
+We must now return to the normalization $d(1)=1$.
+If $|1-\ell|\ge\delta^{1/4}$ along a subsequence, \eqref{weakpole}
+gives $n(-\ell)=O(\sqrt\delta)$. The monic argument of Section 8 again
+applies. For each positive limiting $W_{ij}$, \eqref{path} gives
+$|a_l-r|=O(\sqrt\delta)$, and \eqref{trace} forces $q_{ji}=O(\sqrt\delta)$
+and $a_i,a_j\to1$. This again costs order $L$ on $B$. Thus
+\begin{equation}
+ |\ell-1|<\delta^{1/4},\qquad \nu=1+O(\delta^{1/4}).
+ \label{ell}
+\end{equation}
+Here $d(0)=\prod_\lambda\lambda/(1+\lambda)$ over eigenvalues of $T$
+is bounded below because $\Re\lambda\ge\ell$. By \eqref{interp},
+$d=(1+s)^2n+O(\delta)$. Using $n_0=d(0)$ gives
+\begin{equation}
+ \det(zI-G)=(z-1)^2(z-n_1/n_0)+O(\delta),\qquad
+ m_B^\T G\one=3+O(\delta).
+ \label{green}
+\end{equation}
+For the second relation, $F_B''(0)/2=\alpha^\T G^3 b=m_B^\T G\one$
+and $F_B$ agrees with $(1+s)^{-2}$ to $O(\delta)$ through second
+derivatives at zero.
+
+\paragraph{A path that can be reversed.}
+Since $\sum m_iG_{ii}\le2\nu$, some off-diagonal $m_iG_{ij}$ stays
+bounded below after taking a subsequence. Then $m_i,m_j\gtrsim1$,
+the latter by first hitting $i$ and counting subsequent time at $j$,
+$m_j\ge m_iG_{ij}/G_{ii}$. We claim $G_{ji}\ge L^{-C}$
+for some fixed $C$. Eliminate $l$ by a Schur complement. With
+$D=G_{ii}G_{jj}-G_{ij}G_{ji}>0$,
+\[
+ G_{ij}/D=q_{ij}+q_{il}q_{lj}/a_l,\qquad
+ G_{ji}/D=q_{ji}+q_{jl}q_{li}/a_l .
+\]
+The larger forward term carries at least half the sum, hence is bounded
+below. In the indirect case both $p_{il}$ and $p_{lj}$ are bounded
+below, using $m_l a_l\ge m_iq_{il}$. The same holds for $p_{ij}$
+in the direct case. Every such flux has reverse at least $L^{-C}$
+times itself since $\cost_B=O(\log L)$. The ratio of the two products
+of rates on the indirect path equals the ratio of flux products times
+$m_j/m_i$ for the forward over reverse ratio. This proves the claim
+even for unbounded rates.
+
+\paragraph{A diagonal forced to the spectral radius.}
+Write $d_a=\nu-G_{aa}$. Every principal minor of $\nu I-G$ is
+nonnegative by the spectral radius bound. The sum of its two-row
+principal minors is $O(\delta^{1/4})$ by differentiating \eqref{green}
+at $\nu$. Thus $d_i d_j\ge G_{ij}G_{ji}\ge L^{-C}$, whereas
+expanding the zero determinant gives
+\[
+ d_i d_j d_l\ge d_lG_{ij}G_{ji}+d_iG_{jl}G_{lj}
+ \ge 2d_i d_j d_l-O(\delta^{1/4})(d_i+d_l).
+\]
+Consequently $d_l=O(\delta^{1/5})$.
+
+\newpage
+\head{11\quad The price of two different flow scales}
+Use $\theta=\delta^{1/10}$ below. For $a=i,j$,
+$G_{la}G_{al}\le d_l d_a=O(\delta^{1/5})$.
+By the path argument of Section 10 neither $m_lG_{la}$ nor
+$m_aG_{al}$ can stay bounded below. Hence $v=m_l\to0$.
+Indeed if $v$ stayed positive, $l$ would separate in $G$ with
+$G_{ll}\to1$. All $b$ would be bounded by $G_{aa}b_a\le1$ and
+$G_{aa}\ge m_a$. Then $Gb=\one$ and $m_B^\T=\alpha^\T G$
+would give $b_l\to1$ and $\alpha_l\sim v$, violating \eqref{visit}.
+
+Now $m_i+m_j=2-v$ and $m_a\le G_{aa}\le\nu$ imply
+$m_i,m_j,G_{ii},G_{jj}\to1$. As $G_{ij}$ is bounded below,
+$G_{ji}\to0$ by the principal minors. Thus $G_{ij}\to1$
+by \eqref{green}, and $\det G\to1$. In particular $T$ is bounded.
+The two-row inverse formula and $d_i+d_j\le v+O(\delta^{1/4})$ give
+\begin{equation}
+ q_{ji}\le\frac{G_{ji}}{G_{ii}G_{jj}-G_{ij}G_{ji}}
+ \le(1+o(1))\frac{(v+O(\theta))^2}{4}.
+ \label{back}
+\end{equation}
+Also $a_l=1+O(\delta^{1/5})$. Indeed in $\det G$ all terms other
+than $G_{ll}(G_{ii}G_{jj}-G_{ij}G_{ji})$ involve a two-cycle or a
+three-cycle through $l$, with products $O(\delta^{1/5})$ by the
+expansion of $\det(\nu I-G)$. The two-row formula for $a,l$ yields
+$q_{al}q_{la}=O(\delta^{1/5})$.
+
+\paragraph{The main path.}
+We have $q_{il},q_{jl},\alpha_l=O(v)$ by balance.
+Thus $a_i,a_j,q_{ij}\to1$ by inversion, and
+$\alpha_i,b_j\to1$ by \eqref{path} after restoring monic normalization.
+In particular $\alpha_j,b_i=O(\delta)$ and $p_{ij}=1+O(v+\delta)$
+by balance at $i$. By \eqref{back} the pair $ij$ costs at least
+$2\log(1/(v+\theta))-O(1)$.
+
+\paragraph{Incident pairs.}
+The total internal flow entering and leaving $l$ is
+$2v a_l-\alpha_l-v b_l\ge v a_l-O(\sqrt{v\delta})$,
+since $\alpha_l b_l=O(\delta)$ and both subtracted terms are at most
+$v a_l$. In each pair the smaller flow is $O(\theta)$ by the product
+bound. For the larger flow $P$ the pair cost is at least
+$PL/10-O(1)$, by boundedness of $P\log P$. Hence for some $c_0>0$
+\[
+ 2\log(1/(v+\theta))+c_0vL-O(1)\le\cost_B\le2\log L+O(1).
+\]
+It follows that $v\asymp 1/L$, since $c_0 y-2\log y$ diverges at
+both ends. The cost of $ij$ alone now forces $q_{ji}\gtrsim v^2$.
+Indeed the net flow is $1+O(v)$, so
+$\log(1/p_{ji})\le (2\log L+O(1))/(1+O(v))=2\log L+O(1)$.
+
+\newpage
+\head{12\quad Orientation and the sharp internal cost}
+We have $d_i,d_j\asymp v$ by their sum bound and
+$d_i d_j\ge G_{ij}G_{ji}\gtrsim v^2$. Put
+\[
+ s_0=a_i-1,\qquad t_0=a_j-1,\qquad z=a_l-1 .
+\]
+Then $s_0,t_0\asymp v$ and $z=O(\delta^{1/5})$.
+For the lower estimates use $a_i\ge1/G_{ii}$ and likewise at $j$.
+For the upper estimates use the diagonal inverse formulas with
+$G_{ij}G_{ji}=O(v^2)$ and the cycle products of Section 11.
+
+\paragraph{Choose a time direction.}
+All two- and three-cycle products in $G$ through $l$ are
+$O(\delta^{1/5})$. Since $G_{ij},G_{ji}\gtrsim v^2$, any product
+$G_{al}G_{lb}$ with $a,b\in\{i,j\}$ is $O(\delta^{1/5}/v^2)$.
+The same estimate holds for $q_{al}q_{lb}$ by the two-row formula.
+Some incident flux is of order at least $v$ by Section 11.
+Consequently either all internal rates out of $l$ are $O(\theta)$
+or all internal rates into $l$ are. In the latter case reverse time
+and exchange $i,j$ and $1,2$. This preserves \eqref{target}, all
+costs and diagonals. Reversed rates are $m_bq_{ba}/m_a$ and
+the reversed Green matrix has entries $m_b G_{ba}/m_a$.
+The preceding estimates still hold, absorbing fixed powers of $L$
+in the slack between $\delta^{1/5}$ and $\theta$.
+We may therefore take
+\[
+ b_l=1+O(\theta),\quad \alpha_l=O(\delta),\qquad
+ p_{il}+p_{jl}=v+O(v\theta+\delta).
+\]
+In the reversed labeling the entrance into $A$ and exit from $A$
+exchange roles, so $u,w=O(\delta)$ and $q=O(\delta)$ still hold.
+
+\paragraph{One stronger rate bound.}
+From \eqref{path}, $1+O(\delta)=q_{ij}b_j+q_{il}b_l$.
+Substitute $q_{ij}=a_i-q_{il}-b_i$ and
+$b_j=a_j-q_{ji}-q_{jl}$ to obtain $q_{jl}=s_0+t_0+O(v^2)\gtrsim v$.
+For monic $d$, both $d(-1)$ and $d'(-1)$ are $O(\delta)$ by
+\eqref{interp}. Direct expansion gives
+\begin{align}
+ d(-1)&=z d'(-1)-z^2(s_0+t_0)-(t_0-z)q_{il}q_{li}
+              -(s_0-z)q_{jl}q_{lj}\notag\\
+      &\hspace{13mm}{}-q_{ij}q_{jl}q_{li}-q_{ji}q_{il}q_{lj}.
+ \label{cubic}
+\end{align}
+Every subtracted term is nonnegative. Thus $d(-1)\le o(\delta)$
+and $q_{li},q_{lj}=O(\delta/v^2)$. These reverse flows are at most
+$C\delta/v$. Summing the two pair costs using $P\log P=o(1)$ for
+$P=O(v)$ gives at least $vL-o(1)$. Together with \eqref{back},
+\begin{equation}
+ \cost_B\ge2\log(2/v)+vL-o(1)\ge2\log L+2-o(1).
+ \label{price}
+\end{equation}
+Equality up to $o(1)$ requires $vL\to2$ by strict minimization.
+
+\newpage
+\head{13\quad The three small reverse fluxes}
+Write $g=p_{i2}$, $h_0=p_{1j}$ and recall $x=p_{21}$. All three
+are $O(\delta)$. Equation \eqref{visit} at $1,2,i,j$ gives
+$2(g+h_0)\le2\delta+o(\delta)$ since $u\ge g$, $w\ge h_0$,
+$\alpha_j\ge h_0$, $b_i\ge g/m_i$ and the four masses tend to one.
+
+\paragraph{Where the rare state exits.}
+We first prove $p_{l2}=o(\delta)$. Use \eqref{signed} at $-1$.
+Here $M_{11},M_{22}\to1$, $M_{12}=O(\delta)$ by Section 6,
+$M_{21}\to1$ and $\det M\to1$. Also $Y_{12},Z=O(\delta^2/v)$.
+The matrix $T-I$ tends to one with only entry $ij$ nonzero,
+so its adjugate is $o(1)$. Thus $Y_{11}=o(\delta)$ and $Y_{21}=o(1)$.
+By \eqref{cubic}, $d(-1)\le o(\delta)$, so $Y_{22}\le o(\delta)$.
+In its expansion, terms with the final transition from $i,j$ are
+$o(\delta)$ since those rates into state two are $O(\delta)$.
+For the final transition from $l$, entrance from two into $i$ has
+rate tending to one, and
+$\adj(T-I)_{il}=q_{ij}q_{jl}+t_0q_{il}\gtrsim v$.
+Other entrances have rates $O(\delta)$, with $q_{l2}\le O(\delta/v)$.
+Hence $Y_{22}\ge c_0p_{l2}-o(\delta)$, as required.
+
+\paragraph{A mode invisible in at least one direction.}
+The forward flow $p_{2i}$ tends to one because
+$\alpha_i\to1$ and $w\to0$. The limiting generator is a unit-rate directed cycle $1,2,i,j,1$
+with $l$ feeding one at rate one. Thus its five eigenvalues
+$0,-1\pm\mathrm i,-1,-2$ are simple. For small $\delta$ the visible
+pair is exactly $-1\pm\mathrm i k$ by \eqref{target}.
+Let $R=[(Q+I)^2+k^2 I]f$ and define $R^*$ with $Q^*$.
+The spectral projection $P$ near $-2$ has rank one and
+$\ip f{P f}_\mu=0$, hence either $Pf=0$ or $P^*f=0$.
+As $f$ is centered, either $R$ or $R^*$ is zero or belongs solely
+to the eigenvalue tending to $-1$ in its own time direction.
+Both residuals have zero mass-weighted sum on each sign by
+orthogonality to $\one,f$. For $f$ this follows from
+$\rho''(0)+2\rho'(0)+1+k^2=0$.
+
+In the forward case $R\to0$ on all states, as $l$ duplicates $j$
+in the limit. The eigenvector equation at one gives
+$q_{12}R_2=(a_1+\lambda)R_1+o(\delta)$ with
+$a_1=-Q_{11}\to1$, $\lambda\to-1$. Since $m_1R_1+m_2R_2=0$,
+$R_2=o(\delta)$. In reverse, $R^*$ tends to zero on the four
+active states and is bounded at $l$ since reversed total rates
+are unchanged. The row at two gives $R^*_1=o(\delta)$ by the same
+argument, using $p_{l2}=o(\delta)$.
+
+\newpage
+\head{13.1\quad Closing the lower bound}
+For any vertex $a$ direct application of $Qf=-2fb$ gives
+\begin{equation}
+ \frac{R_a}{2f_a}=(b_a-1)^2-\delta+\tfrac12\delta^2+
+ \sum_{c:\,f_c=f_a}q_{ac}(b_a-b_c)
+ +\sum_{c:\,f_c\ne f_a}q_{ac}b_c .
+ \label{resid}
+\end{equation}
+At two this is at least $-\delta+x+g+o(\delta)$ since
+$b_2-b_1\to1$, $q_{2i}\to1$ and $b_i\ge g/m_i$.
+In the reversed chain at one the analogous bound is
+$-\delta+x+h_0+o(\delta)$, using $q^*_{1j}\to1$ and
+$b_j^*\ge h_0/m_j$. Section 13 therefore yields
+\begin{equation}
+ g+h_0\le\delta+o(\delta),\qquad
+ x+\min(g,h_0)\le\delta+o(\delta),\qquad
+ xgh_0\le(4/27+o(1))\delta^3 .
+ \label{product}
+\end{equation}
+Indeed for $t=\min(g,h_0)/\delta$ the rescaled product is at most
+$t(1-t)^2+o(1)$, maximized at $t=1/3$ on $[0,1/2]$.
+This last constraint uses the full generator, including invisibility
+of a simple mode. Curvature alone would give only the first inequality.
+
+\paragraph{Entropy accounting.}
+The forward flows on $2i,j1,l1$ are respectively $1-O(\delta)$,
+$1-v+O(\delta+v\theta)$ and $v+O(\delta+v\theta)$ by the exit totals.
+Their reverses are $g,h_0,p_{1l}=O(\delta)$.
+The pair $12$ has forward $1+O(\delta)$ and reverse $x$.
+For each pair with forward $P$ and reverse $D$, write its cost as
+\[
+ (P-D)L+(P-D)\log P-(P-D)\log(D/\delta).
+\]
+The four first terms sum to $3L+o(1)$, including $l1$.
+The middle terms sum to $o(1)$. The last terms are bounded below
+by constants, with lower bound $-o(1)$ for $l1$. By \eqref{budget}
+and \eqref{price} they are also bounded above individually. Thus
+$x,g,h_0\asymp\delta$. Dropping other nonnegative pair costs gives
+\[
+ \cost_A+\cost_\times\ge 3L-\log(xgh_0/\delta^3)-o(1)
+ \ge 3L+\log(27/4)-o(1).
+\]
+Add \eqref{price}, divide by four and use Section 5. Since every
+subsequence permits the preceding extractions, this proves
+Theorem~\ref{main}, including the rare mass $v/4\sim1/(2L)$.
+\hfill$\square$
+
+\paragraph{Additional rigidity.}
+For an $o(1)$ excess, \eqref{product} must be saturated, so
+$x/\delta\to2/3$ and the two ordered values of
+$g/\delta,h_0/\delta$ approach $1/3,2/3$. Also $L^2p_{ji}\to1$
+by saturation of \eqref{back} in \eqref{price}. The labeling here
+uses the orientation in Section 12.
+
+\begin{corollary}\label{mass}
+Fix $y>0$. Among five-state fits with smallest stationary mass
+$y/(2L)$ the infimum is
+\[
+ S_5(k)+\tfrac12(y-1-\log y)+o(1).
+\]
+This holds uniformly for $y$ in compact subsets of $(0,\infty)$.
+\end{corollary}
+\begin{proof}
+Take $v=2y/L$ in Section 5. The expansions remain uniform on such
+sets. In units of $1/4$ the $ij$ cost changes by $-2\log y+o(1)$
+and the $jl$ cost becomes $2y+o(1)$. All other costs together
+change by $o(1)$. The trial has exactly the required minimum mass.
+It suffices again to consider \eqref{budget}, where only $l$ can be
+the minimum near the limit. The first inequality of \eqref{price}
+with this $v$ gives the same change in the lower bound, along any
+sequence in the given compact set.
+\end{proof}
+Halving the mass adds $.09657359\ldots$ to the limiting cost
+relative to the optimum, while doubling it adds $.15342640\ldots$.
+
+\newpage
+\head{14\quad How many samples force the whole curve?}
+The next theorem concerns exact autocorrelations. Determining the
+curve is a stronger requirement than bounding its entropy cost.
+In particular the necessity proof below is about curve identification.
+
+\begin{theorem}\label{sample}
+Let $.9\le k<1$ and $0<h\le1/100$. Suppose the marginal is balanced
+and $\rho$ agrees with \eqref{target} at the first $n$ positive
+multiples of $h$ for a model on at most $n$ states, $n=4,5,6$.
+For $n=6$ also require agreement at $\sqrt2 h$.
+Then \eqref{target} holds for all times. Moreover, no choice of fewer
+than four, five or seven positive lags, respectively, all below $\pi/k$,
+can force this conclusion. The latter obstruction holds for every
+$0<k<1$, even with strictly positive rates.
+\end{theorem}
+
+\paragraph{First grid.}
+The centered subspace has dimension at most $n-1$. By the characteristic
+polynomial the difference sequence on the grid satisfies a monic
+recurrence of order at most $n+1$, including two target modes.
+Its first $n+1$ values vanish, counting zero, so it vanishes everywhere.
+
+For any eigenvalue $\lambda$ of a generator of size at most $n$,
+\begin{equation}
+ |\Im\lambda|\le\cot(\pi/n)(-\Re\lambda).
+ \label{sector}
+\end{equation}
+Indeed decompose stationary directed flux into simple cycles. In the
+stationary quadratic form of $Q$ each cycle contributes a positive
+multiple of the form of a cyclic shift minus identity. Its Fourier
+modes have the claimed sector bound separately. Sum and use an
+eigenvector. The bound extends to reducible chains by approximation.
+
+The target sampled modes $e^{(-1\pm\mathrm i k)h}$ therefore have
+unique admissible generator exponents. By independence of distinct
+exponential polynomials on the grid their coefficients must equal
+the target coefficients with no polynomial corrections. This
+independence follows, for instance, by applying powers of the shift
+minus each unwanted root. The remaining continuous function vanishes on
+the grid and is a sum of exponential polynomials of total order at
+most $n-3$, counting degree $d$ as order $d+1$.
+
+\paragraph{What could still be missing?}
+Each distinct exponent in a nonzero residual needs a partner with the
+same sampled exponential. With at most three terms and a real signal,
+this requires a conjugate pair $-a\pm\mathrm i b$, $b\ge\pi/h$.
+Indeed a real exponent alone cannot cancel another real one, and a
+nonreal exponent sharing a sampled root with a real one also shares
+it with its conjugate. If only the pair occurs the residual is a
+multiple of $e^{-at}\sin(bt)$ with $bh$ an integer multiple of $\pi$.
+Thus the four-state case is done. For six states the extra irrational
+sample kills this two-term possibility. Three terms require the real
+exponent $-a$ as well, and leave no further dimension. A polynomial
+factor on a nonreal pair would require order at least four.
+
+It remains to exclude precisely two spectra, with slow eigenvalues
+$0,-1\pm\mathrm i k$ and either two fast modes $-a\pm\mathrm i b$ on
+five states or three fast modes $-a,-a\pm\mathrm i b$ on six states.
+Here $a\ge\pi/(\sqrt3 h)$ by \eqref{sector}.
+
+\newpage
+\head{15\quad Excluding a fast oscillation at step $.01$}
+Let $r=n-3$ in either remaining case. From the diagonal terms of
+$\tr Q^2$ and Cauchy--Schwarz,
+\[
+ ra^2-2b^2+2(1-k^2)\ \ge\ (ra+2)^2/n,
+ \qquad b^2\le 3a^2/4.
+\]
+Indeed $r-r^2/n\le 3/2$. Thus $a>362$ for $r=2$.
+For $r=3$ the pair aliases to the real mode, so $bh$ is a multiple
+of $2\pi$, giving $a>724$.
+
+Among principal blocks $T=(-Q)_{DD}$ of size $r$ there is one with
+\begin{equation}
+ \sqrt2\tr(T^{-1})<.032 .
+ \label{minor}
+\end{equation}
+Average $\tr(T^{-1})$ with weights $\det T$. The average is
+$4e_{r-1}/e_r$, where $e_j$ sums the order-$j$ principal minors of
+$-Q$, since each smaller minor occurs four times. These are the
+elementary symmetric functions of the eigenvalues of $-Q$.
+For $r=2$ use $e_1=2+2a$, $e_2\ge a^2$, giving average at most
+$8.1/a$. For $r=3$ use $e_2=3a^2+b^2+6a+1+k^2$,
+$e_3\ge a(a^2+b^2)$ to get at most $12.1/a$.
+
+\paragraph{A nearly invariant triangle.}
+Take a complex eigenvector $z$ for $\lambda=-1+\mathrm i k$.
+Scale its coordinates in the plane to have diameter one. Their convex
+hull $H$ contains zero by centering, so $|z_i|\le1$.
+Let $C$ be the triangle of the three points outside $D$. Then
+\[
+ z_D=T^{-1}Q_{D,D^c}z_{D^c}-\lambda T^{-1}z_D .
+\]
+The first matrix is row stochastic. Each column $j$ of $T^{-1}$ lies
+between zero and its diagonal entry $g_j$ by the hitting bound.
+Consequently $H$ is contained in $C$ plus the sum of the line segments
+$[0,-\lambda g_j z_j]$ for $j\in D$. Their lengths sum to
+$\varepsilon<.032$ by \eqref{minor}. Thus the longest side $d$ of
+$C$ is at least $1-\varepsilon$.
+
+\paragraph{Summing three directions.}
+List the triangle vertices $w_j$ counterclockwise and put
+$N_j=-\mathrm i(w_{j+1}-w_j)$ cyclically. These outward normals
+sum to zero. The argument also works in the collinear case.
+Write $\xi=e^{\lambda/4}=R+\mathrm i I$. Then $\xi w_j\in H$ by
+stochasticity of $e^{Q/4}$. For any segment $[0,u]$,
+$\sum_j(N_j\cdot u)_+\le d|u|$ since the three projections sum to zero and at most one
+is strictly of the minority sign.
+Using the Euclidean dot product gives, for area $A$,
+\[
+ \varepsilon d\ \ge\ \sum_j N_j\cdot(\xi w_j-w_j)
+  =\frac I2\sum_j|N_j|^2-2(1-R)A .
+\]
+With altitude $y$ over the longest side, $\sum_j|N_j|^2\ge3d^2/2+2y^2$.
+Minimize the quadratic in $y$. Since $I>.173$ and $R>.754$, we get
+$\varepsilon\ge d[3I/4-(1-R)^2/(4I)]>.04d$, a contradiction.
+This proves sufficiency in Theorem~\ref{sample}. \hfill$\square$
+
+\newpage
+\head{16\quad Positive realizations of small perturbations}
+For necessity we allow the sample times to be chosen arbitrarily in
+$0<t<\pi/k$. We will construct another curve passing through every
+specified value. The following realization argument also explains
+the obstruction to using a single uniform grid at six states.
+
+\paragraph{An interior starting point.}
+Take the unit-rate directed square from Section 3 at $k=1$,
+multiply its generator by $k$ and add uniform reset of rate $1-k$.
+The result has strictly positive off-diagonal rates. In the orthonormal
+centered basis $f,g,fg$ it acts by
+\[
+ \begin{pmatrix}-1&-k\\ k&-1\end{pmatrix}
+ \quad\text{on } f,g,\qquad -\eta\quad\text{on }fg,\qquad \eta=1+k .
+\]
+For five or six states split one vertex into two or three copies
+of equal mass and the same sign. Split incoming rates equally and keep
+the old rates out to other vertices. Inside the copies add a balanced
+ring. This preserves stationarity and the action on functions constant
+on copies. If the old total rate out is $d$, a symmetric rate
+$(a-d)/2$ between two copies gives eigenvalue $-a$ on their contrast.
+For three copies choose clockwise and counterclockwise rates
+$(a-d)/3\pm b/\sqrt3$. On the two contrasts this gives a rotation
+block with decay $a$ and frequency $b$ in an oriented orthonormal
+basis. Take $a$ sufficiently large for positivity.
+
+\paragraph{Controlling the coefficients.}
+Vary the slow block to decay $\alpha$ and frequency $\omega$ near
+$1,k$, leaving all other blocks fixed. Call the operator $Q_b$.
+Use the stationary inner product and write $u^*$ for its row functional
+at $u$. Let $h_1=fg$ and use $h_2,h_3$ for the contrasts when
+present. Choose a small fixed $\tau>0$ and set
+\[
+ w=f+\tau h_1+\tau h_2,\qquad
+ l=c f^*+s g^*+\tau^{-1}\sum_j c_j h_j^* ,
+\]
+omitting $h_2$ in $w$ when absent. Require $lw=1$, i.e.\
+$c+c_1+c_2=1$ with absent terms zero.
+Define $R\one=\one$, $Rf=w$ and $Ru=u-w(lu)$ on the other centered
+basis vectors. Then $lR=f^*$ and $R$ is close to identity for
+$\tau$ small and coefficients sufficiently close to $c=1$, all
+others zero. The similar generator $R^{-1}Q_bR$ preserves $\mu$
+and row sums and has positive rates by openness. This holds uniformly
+over any compact $b$ interval with strictly positive initial rates.
+Its sign correlation $l e^{tQ_b}w$ equals
+\begin{equation}
+ e^{-\alpha t}(c\cos\omega t+s\sin\omega t)+c_1e^{-\eta t}
+   + e^{-at}(c_2\cos bt+c_3\sin bt).
+ \label{realize}
+\end{equation}
+Drop the last term at four states. At five set $b=c_3=0$.
+At six, $b=\pi/h$ and small nonzero $c_3$ alone already let a
+different curve agree with the target at \emph{all} multiples of $h$.
+Thus commensurate lags of any finite count cannot give uniqueness
+at this cap, even if the slow frequency is known without aliasing.
+
+\newpage
+\head{17\quad Why the sample counts are necessary}
+On an interval of length less than $\pi/k$, the four functions
+\[
+ e^{-t}\cos kt,\quad e^{-t}\sin kt,\quad
+ te^{-t}\cos kt,\quad te^{-t}\sin kt
+\]
+together with any $m$ distinct real exponentials have nonsingular
+evaluation matrix at any $4+m$ distinct points. To see this, a
+linear combination with $4+m$ zeros can be acted on by one
+first-order factor for each real exponential. Each loses at most
+one zero by Rolle after multiplication by a positive exponential.
+If a trigonometric part remains, the resulting function is nonzero
+and has at least four zeros. Apply $(\partial_t+1)^2+k^2$.
+This loses at most two zeros unless it annihilates the function.
+Indeed after multiplication by $e^t$ the operator reduces to
+$D^2+k^2$, and for a positive solution $u$ of $u''+k^2u=0$ on the
+interval it factors as $u^{-1}D[u^2D(\,\cdot\,/u)]$.
+The output is a damped sinusoid with at least two zeros, impossible
+unless zero. In the latter case the input is already a damped
+sinusoid and cannot have four zeros. Pure real exponentials alone
+satisfy the usual zero count by the same first-order argument.
+
+\paragraph{Four and five states.}
+Use $n-1$ prescribed positive lags and include time zero.
+Temporarily allow all coefficients of \eqref{realize} to vary freely,
+enforcing $lw=1$ by the time-zero equation. At the target, the
+derivatives with respect to $\alpha,\omega,c,s,c_1$ and, for five
+states, $c_2$, are precisely the functions above up to signs,
+with $a\ne\eta$. The $n$ equations in $n+1$ variables have full
+row rank by adding one more sample to the evaluation matrix.
+The implicit function theorem gives a nonconstant local family of
+solutions. Distinct exponents imply that only the original parameters
+give the target at every time.
+
+\paragraph{Six states.}
+Take any six times $0<t_1<\cdots<t_6<\pi/k$. Let $b$ vary from
+$\pi/(2t_1)$ to $3\pi/(2t_1)$. Choose $a$ large, then keep it fixed.
+Use $c_3$ as a free parameter. Solve for $\alpha,\omega,c,s,c_1,c_2$
+at $0,t_2,\ldots,t_6$. At the target the last derivative column tends
+uniformly as $a\to\infty$ to $(1,0,\ldots,0)^\T$. The complementary
+five-by-five minor is invertible by the zero count. Thus the inverse
+Jacobian stays uniformly bounded. For fixed large $a$ the local
+solutions vary continuously over the interval of $b$ by compactness
+and local uniqueness. Their derivatives in $c_3$ at zero are
+$O(e^{-at_2})$. The derivative of the remaining mismatch at $t_1$ is
+\[
+ e^{-at_1}\sin(bt_1)+O(e^{-at_2}).
+\]
+It has opposite signs at the endpoints. For sufficiently small fixed
+$c_3>0$ the mismatch itself therefore changes sign. An intermediate
+$b$ matches all six lags. The nonzero sine term guarantees a different
+curve, realized with strictly positive rates by Section 16.
+Fewer times can always be enlarged to the cases above. \hfill$\square$
+
+\paragraph{Numerical example.}
+Use lags $.25$, $.8$, $1.12$, $1.58$, $2.1$, $2.85$.
+Take $k=.95$, $a=40$, $\tau=10^{-5}$ and $c_3=10^{-10}$. Solving for the remaining parameters
+near $b=4\pi$ gives minimum jump rate $.0040725$ and discrepancy
+about $1.14\times10^{-11}$ at $.025$. The accompanying code checks
+the sampled values to absolute error below $10^{-65}$ using the
+full generator. This example illustrates the exact existence proof.
+
+\newpage
+\head{18\quad Reproduction and scope}
+The table subtracts $3L/4+(\log L)/2$ from the five-state trial
+and $L/2$ from the six-state trial. Only the five-state limiting
+residual has been proved optimal.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$1-k$ & Five, residual & Six, residual & $L^2p_{ji}$ & $x/\delta$\\
+\midrule
+$10^{-2}$    & .84852946 & 2.74148130 & 1.83538393 & .66693128\\
+$10^{-6}$    & .89898698 & 2.80459550 & 1.16933427 & .66666668\\
+$10^{-12}$   & .92379748 & 2.80460643 & 1.07803045 & .66666667\\
+$10^{-30}$   & .94889479 & 2.80460643 & 1.02981623 & .66666667\\
+$10^{-120}$  & .96770290 & 2.80460643 & 1.00729102 & .66666667\\
+$10^{-500}$  & .97443889 & 2.80460643 & 1.00174020 & .66666667\\
+$10^{-1000}$ & .97576150 & 2.80460643 & 1.00086934 & .66666667\\
+Limit & .97738563 & 2.80460643 & 1 & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns refer to the five-state trial, with fluxes in
+units of $1/4$. Run \texttt{python -B verify\_clock.py} with
+\texttt{mpmath} installed. The script rounds $v=2/L$ to a 65-digit
+rational for the table. It constructs rates by fractions, checks
+the generator identities, and evaluates logarithms at high precision.
+It also checks the characteristic polynomial and visit transforms in
+Section 4 by exact interpolation and tests the determinant expansions
+in Sections 8 and 12. A separate high-precision construction checks six
+nonuniform samples and the intervening discrepancy in Section 17.
+Numerical tests do not establish optimality.
+
+\paragraph{Open issues.}
+The six-state residual has lower limit at least
+$(\log 2)/2+\log 3$ by Section 3. For unrestricted size the analogous
+bound is $(\log 2)/2+1$. Both upper limits are at most $C_6$.
+Whether either residual converges or additional states improve it
+is open. So are the general five-state optimum at fixed $k$ and
+the noise sensitivity of Theorem~\ref{sample}.
+
+\paragraph{Relation to the working notes.}
+Section 3 specializes the argument of~\cite{curve}. Sections 6--8
+retain the visit analysis of~\cite{hier}. The signed determinant test leads to the sharp remainder,
+the limiting masses and the reverse flux ratios. The six-state
+construction and the triangle argument replace earlier sufficient
+constructions and sample counts. No proof of either theorem here
+requires the companion notes.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{skin} D. J. Skinner and J. Dunkel,
+Estimating entropy production from waiting time distributions,
+\href{https://doi.org/10.1103/PhysRevLett.127.198101}{Phys.\ Rev.\ Lett.\ 127, 198101 (2021)}.
+\bibitem{dec} A. Dechant, J. Garnier-Brun and S. Sasa,
+Thermodynamic bounds on correlation times,
+\href{https://arxiv.org/abs/2303.13038}{arXiv:2303.13038}.
+\bibitem{dob} A. V. Dobrynin and A. Stroujkova,
+When time-reversible sensor records require hidden dissipation,
+\href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
+\bibitem{curve} Companion note, The cost of a binary autocorrelation
+with four hidden states, \texttt{paper/curve.tex}.
+\bibitem{hier} Companion note, The entropy price of a damped cosine,
+\texttt{paper/hierarchy.tex}, Sections 6--10 and 17--19.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

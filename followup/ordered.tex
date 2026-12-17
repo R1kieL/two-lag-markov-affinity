@@ -1,0 +1,1268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Obstructions to sharp response in Markov networks of unbounded size}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Markov networks \enspace / \enspace Unbounded cycle lengths}
+\fancyhead[R]{\footnotesize\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\head}[2]{\section*{#1\quad #2}}
+\newcommand{\next}[2]{\newpage\head{#1}{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\sg}{\varsigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\scshape Stochastic thermodynamics \hfill 16 December 2026}\par
+\vspace{2mm}\hrule height .45pt\vspace{7mm}
+\noindent{\LARGE Obstructions to sharp response in Markov\\[2pt]
+networks of unbounded size\par}
+\vspace{4mm}
+\noindent
+Can larger Markov networks approach the optimal sectorial response at
+unequal decay rates? We prove strict separation for layers in series
+with arbitrary links, and for every topology with a uniform spectral
+gap and a bounded fourth moment of the readout. We also quantify how
+the energy must spread over cycles, allowing arbitrary overlaps.
+Finitely many readout levels impose a further penalty, even for
+arbitrarily rare levels. The completely unrestricted optimum remains open.
+
+\head{1}{Statement for Markov networks}
+Take a finite connected undirected graph with positive vertex masses
+$\mu$, conductances $c_{uv}=c_{vu}>0$ on its edges and a
+divergence-free current $j_{uv}=-j_{vu}$. Set $\eta_{uv}=j_{uv}/c_{uv}$.
+Require the budget
+\begin{equation}
+          \left|\sum_{uv\in C}\eta_{uv}\right|\le\pi
+          \quad\text{on every oriented simple cycle }C.
+          \label{budget}
+\end{equation}
+The sum uses signs even on edges traversed against their current.
+Define $H$ and $B$ by
+\[
+ (Hx)_u=\mu_u^{-1}\sum_v c_{uv}(x_u-x_v),\qquad
+ (Bx)_u=\mu_u^{-1}\sum_v j_{uv}x_v .
+\]
+Use the real $\mu$ inner product. For $a>0$, $Hf=af$, $\norm f=1$ put
+\[
+ \R f=\int_0^1 e^{-(1-t)H}B e^{-tH} f\dd t,\qquad
+ m(a,x)=\sqrt{ax}\int_0^1 e^{-(1-t)x-ta}\dd t,\quad
+ M(a)=\max_{x>0}m(a,x).
+\]
+The response bound is $\norm{\R f}\le M(a)$~\cite{pref}.
+The main separation assumes $a\ne1$.
+
+\paragraph{Order assumption.}
+Decompose $j$ into positive currents around simple directed cycles.
+Use biconnected blocks of the support graph, with bridges as individual
+blocks. In each block require the cycles of the decomposition to be
+vertex-disjoint and indexed by the nodes of a tree with at most $L$
+leaves. If index $D$ separates indices $C,E$ in this tree, every path
+from $C$ to $E$ in the block must meet a vertex of $D$. Use $L\ge2$,
+also allowing an empty list or a single cycle.
+\begin{theorem}\label{main}
+Under the order assumption there exists $c(a)>0$ such that
+\[
+ \boxed{\quad \delta:=1-\norm{\R f}^2/M(a)^2\ \ge\
+                    {c(a)}/{(1+L)^4}.\quad}
+\]
+The constant is independent of all graph sizes, masses and conductances.
+\end{theorem}
+In particular a linear stack uses $L=2$. Each layer may have its
+own length, orientation and kinetic parameters. Arbitrary reversible
+chords and links between consecutive layers are allowed.
+
+\next{2}{The consequence for two measured correlations}
+Consider a stationary irreducible finite-state Markov jump process with
+constant rates and time-reversal-even states. Let $f$ be a real instantaneous
+readout, centered and normalized to unit variance. For lag $h>0$ write
+\[
+ r=\rho(h),\qquad d=r^2-\rho(2h),\qquad a=-\log r .
+\]
+Fix $0<r<1$ with $r\ne1/e$. The quantity minimized is the maximum
+absolute simple-cycle affinity, where a directed cycle has affinity
+$\sum_{uv\in C}\log(q_{uv}/q_{vu})$. The network and readout may vary.
+For a physical chain apply the order assumption to the stationary
+edge currents $\mu_u q_{uv}-\mu_v q_{vu}$.
+
+\begin{corollary}\label{physical}
+For the order assumption on each block let $F_L(r,d)$ denote the
+infimum of that cost subject to the two exact data. As $d\downarrow0$,
+\[
+ F_L(r,d)=C_L(r)\sqrt d+O_{r,L}(d^{3/2}),\qquad
+ C_L(r)\ge \frac{2\pi}{M(a)}
+ \left(1-\frac{c(a)}{(1+L)^4}\right)^{-1/2}.
+\]
+This includes linear stacks with no uniform bound on the layer count.
+\end{corollary}
+\begin{proof}
+Use the equilibrium reduction of~\cite[Sections 2--4]{pref}.
+Its log-mean parametrization preserves the support and multiplies
+the stationary current by a common positive factor. In the reverse
+direction the fluxes are $c_{uv}\chi(t\eta_{uv})+t j_{uv}$,
+where $\chi(z)=z\coth z$, $\chi(0)=1$. Their affinity budget is
+$2\pi t$. The clock adjustment preserves the order assumption.
+The pendant completion adds zero-current bridges only.
+Thus the proof of the expansion there applies to the restricted
+supremum of $\norm{\R f}$, with coefficient $2\pi$ divided by this
+supremum. A single triangle gives positive gain. Apply
+Theorem~\ref{main}, reducing $c(a)$ if needed.
+\end{proof}
+
+\paragraph{Why the restriction matters.}
+A variational formula is available for the unrestricted coefficient. Its equality with
+$2\pi/M(a)$ away from $a=1$ remains undecided. The strict inequalities
+for fixed cycle caps in~\cite[Section 17]{pref} rely on longest cycles.
+Here even the shortest driven cycle can grow without limit.
+The balanced-link and rotational hypotheses in Sections 10--12 of
+that paper are also unnecessary on an ordered stack.
+
+\paragraph{Proof outline.}
+Sections 3--5 apply to arbitrary networks. Near saturation, almost all
+energy lies on cycles whose two coordinates approximate circles.
+A bounded scalar test detects an imbalance on each circle. In a
+general network nearby vertices can prevent different choices of
+the test. Sections 6--7 show that two distant obstructions coming
+through the same disjoint circle force agreement of its geometry.
+Sections 8--9 count the obstructions and finish the proof.
+Sections 10--12 allow overlaps and test the need for isolation.
+No power of a size parameter is claimed optimal.
+
+\paragraph{An independent route.}
+For general topology, turn to Section 13. The fourth-moment proof
+uses the harmonic estimates in Sections 3--4, then changes the
+conductances and restores flow balance by a potential. Section 18
+returns directly to the given physical readout. Section 19
+quantifies the necessary low-frequency coupling if the gap collapses.
+For the distribution of the input and the explicit level bound see
+Sections 20--21.
+
+\next{3}{A nearly optimal pair of coordinates}
+The following reduction fixes the normalization. We include the
+estimates because no lower bound on the masses is assumed.
+Set $\E(X,Y)=\ip{HX}{Y}$ and write $\E(X)=\E(X,X)$.
+On the mean-zero space put $J=H^{-1/2}BH^{-1/2}$.
+Then $\norm J\le1$ by the microscopic cycle bound~\cite{oik}
+in the equilibrium limit~\cite[Section 2]{pref}. Alternatively the
+periodic calculation below gives the same norm estimate by applying
+it to arbitrary unit-energy coordinates.
+We have $\R f=m(a,H)Jf$ by spectral decomposition.
+
+The unique maximizer $b=b_*(a)$ differs from $a$ and is nondegenerate
+by~\cite[Section 4]{pref}. In particular $1-m(a,x)^2/M(a)^2$
+dominates a positive multiple of $(x-b)^2$ on $[b/2,2b]$ and has
+a strictly positive lower bound off this interval. For sufficiently
+small $\delta$ let $g$ be the normalized projection of $Jf$ onto this
+band. Set
+\[
+ X=H^{-1/2} f,\quad Y=H^{-1/2} g,\quad Z=(X,Y),\quad A=\max(a,b).
+\]
+The squared norm discarded is $O_a(\delta)$. Thus
+\begin{equation}
+ \E(X)=\E(Y)=1,\quad HX=aX,\quad \norm{(H-b)Y}=O_a(\sqrt\delta),
+ \quad 1-\ip Y{BX}=O_a(\delta).
+ \label{pair}
+\end{equation}
+For every real scalar field $|\phi|\le1$ this gives
+\begin{equation}
+ T(\phi)=b\E(X,Y\phi)-a\E(Y,X\phi)
+        =-a\ip{(H-b)Y}{X\phi}=O_a(\sqrt\delta).
+ \label{test}
+\end{equation}
+
+\paragraph{Allocation.}
+Choose any positive cycle decomposition. A directed cycle $i$ of
+current $p_i$ has $\theta_e=|\eta_e|$ on its edges and
+$L_i=\sum_{e\in i}\theta_e\le\pi$. Allocate conductance $p_i/\theta_e$
+to this occurrence. These allocations exhaust the conductance on
+each current edge. Retain the zero-current edges separately.
+Parameterize the circle of time $\mathbb R/\mathbb Z$ by successive
+intervals $\ell_e=\theta_e/L_i$, with linear interpolation of $Z$.
+Let $w_i$ be half the allocated energy in the two coordinates and
+let $w_0$ be the analogous weight of all zero-current edges.
+For a nonconstant cycle define $q_i$ by
+\[
+ w_i=\frac{p_i}{2L_i}\int_0^1 |Z'|^2\dd t,\qquad
+ w_i(1-q_i)=2p_i\int_0^1 X'Y\dd t .
+\]
+The second identity uses the trapezoidal integral on each edge and
+telescoping. Summing it gives $\ip Y{BX}$. Periodic Wirtinger and
+Cauchy--Schwarz bound $1-q_i$ in absolute value by $L_i/\pi$.
+Consequently
+\begin{equation}
+ w_0+\sum_i w_i=1,\qquad w_0+\sum_i w_i q_i=O_a(\delta).
+ \label{weights}
+\end{equation}
+Nonconstant cycles are called good if $q_i\le\epsilon^2$, where
+$\epsilon>0$ is sufficiently small. The weight outside them is
+$O_a(\delta/\epsilon^2)$. Constant cycles still enter the paths
+and metric below.
+
+\next{4}{Circles, angular tests and path lengths}
+On each good cycle put $W_i=\int_0^1 Z\dd t$ and
+$R_i^2=w_i L_i/(2\pi^2 p_i)$. For a clockwise unit circle
+$u_i(t)$ with suitable phase we have
+\begin{equation}
+ \pi-L_i\le\pi q_i,\qquad
+ Z=W_i+R_i(u_i+e_i),\qquad
+ \norm{e_i}_{H^1}+\norm{e_i}_\infty\le C\sqrt{q_i}.
+ \label{circle}
+\end{equation}
+Indeed identify the plane with $\mathbb C$ and expand in
+$\exp(-2\pi i n t)$. The ratio of signed coupling to energy for
+mode $n\ne0$ is $L_i/(\pi n)$. Hence at most $2q_i$ of the derivative
+energy lies outside $n=1$. The normalized first coefficient has
+modulus $1+O(q_i)$. This proves~\eqref{circle}.
+On an edge interval of length $\ell$, the best constant approximation
+to $u_i'$ in squared integral costs
+$4\pi^2\ell(1-(\sin(\pi\ell)/(\pi\ell))^2)\ge c\ell^3$.
+Since $Z'$ is constant there,
+\begin{equation}
+                         \sum_{e\in i}\ell_e^3\le Cq_i .
+                         \label{mesh}
+\end{equation}
+
+Let $S_i=|W_i|+R_i$, $h_i=R_i/S_i$, and
+$z_i(t)=W_i+R_i u_i(t)$. Use the normalized function
+\begin{equation}
+ P_i(t)=\frac{b u_{ix}(t)z_{iy}(t)-a u_{iy}(t)z_{ix}(t)}
+                 {A S_i}.
+ \label{load}
+\end{equation}
+This is a zero-mean sum of first and second harmonics with $|P_i|\le1$.
+Its squared integral is
+\[
+ \frac{b^2W_{iy}^2+a^2W_{ix}^2}{2 A^2 S_i^2}
+           +\frac{(b-a)^2 h_i^2}{8 A^2}\ge c_a>0 .
+\]
+Both signs therefore occupy a fixed amount of time above a fixed
+threshold. More precisely, for some $\tau=\tau(a)>0$ both sets
+$\{\sg P_i\ge\tau\}$, $\sg=\pm1$, have mass at least $\tau$ under
+the vertex weights $\omega_i$ that assign half of each $\ell_e$ to
+each endpoint. This follows from $\int(P_i)_+=\int(P_i)_-\ge c_a/2$,
+bounded derivatives and~\eqref{mesh} for small $\epsilon$.
+
+\paragraph{A path length that charges phase.}
+For a current edge let $D_e$ be the least actual $Z$-diameter of a
+cycle of the decomposition using it. Set $D_e=0$ otherwise. For
+$e=uv$ let
+\[
+ l_e=|Z_v-Z_u|+\theta_e D_e,\qquad
+ d_e=\min\left(1,\frac{l_e}{\max(|Z_v|,|Z_u|)}\right).
+\]
+Use $d_e=0$ when $l_e=0$ and $d_e=1$ at a zero denominator with
+positive numerator. In each block let $d_G$ be shortest-path distance
+with lengths $d_e$, allowing zero distances.
+Since $\operatorname{diam}(Z|_i)^2\le\int |Z'|^2$,
+\begin{equation}
+ \sum_e c_e\theta_e^2 D_e^2
+ \le\sum_i p_i L_i\operatorname{diam}(Z|_i)^2\le2\pi^2,\qquad
+ \sum_e c_e l_e^2\le4+4\pi^2 .
+ \label{length}
+\end{equation}
+
+\next{5}{A necessary condition for arbitrary networks}
+Root the block-cut tree. In each block mark its parent cut vertex
+$o$ as entry, choosing any entry in the root block. Choose a sign
+$\sg=\pm1$ per block as specified below. For $0<\rho<1/8$ call an
+occurrence $v$ on a good cycle $i$ exposed if $\sg P_i(v)\ge\tau$
+and the following conditions hold in its block:
+\begin{itemize}
+\item $d_G(v,o)\ge\rho h_i$.
+\item Every occurrence $w$ on a good cycle $j$ with
+$d_G(v,w)<\rho h_i$ satisfies $\sg P_j(w)>0$ and $h_j\ge h_i/2$.
+\end{itemize}
+Different occurrences may refer to the same graph vertex.
+For $Q=\sum_{i\ {\rm good}} w_i\omega_i(\text{exposed})$ we have
+\begin{theorem}\label{expose}
+For the recursively chosen signs below,
+\[
+          Q\le C_a\rho^{-1}(\sqrt\delta+\delta/\epsilon^2).
+\]
+In a single block one may use either sign and omit the entry condition.
+No order or disjointness assumption is required.
+\end{theorem}
+\begin{proof}
+Inherit the scalar value $v_0$ at the entry, starting at zero.
+Take $\sg=+1$ if $v_0\le0$ and $-1$ otherwise. Set
+$\phi=v_0+\sg\psi$ with $\psi$ the minimum of the following functions
+of a vertex $x$:
+\[
+ \frac12,\qquad \frac{d_G(x,o)}{\rho},\qquad
+ U_j(w)+\frac{d_G(x,w)}{\rho}\quad\text{over all good occurrences},
+\quad
+ U_j(w)=
+ \begin{cases}
+ h_j,&\sg P_j(w)>0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Omit the entry term for the single-block variant. This rule preserves
+the inherited value, gives $|\phi|\le1$ and is consistent at cut
+vertices. On a good cycle $0\le\psi\le h_i$, $\sg P_i\psi\ge0$,
+and $\psi\ge h_i/2$ at exposed vertices.
+The minimum is $1/\rho$-Lipschitz in $d_G$, so
+$|\Delta(Z\psi)|\le (1+\rho^{-1})l_e$.
+On an individual cycle the allocated energy of $Z\psi$ is
+$O(w_i/\rho^2)$ by the individual estimate in~\eqref{length}.
+On zero-current edges $l_e=|\Delta Z|$.
+
+For the allocated form $T_i$ of~\eqref{test} we claim
+\begin{equation}
+ \frac{T_i(\sg\psi)}{w_i}
+ =\frac{2A}{h_i}\sum_{v\in i}\omega_i(v)\sg P_i(v)\psi(v)
+        +O_a(\sqrt{q_i}/\rho).
+ \label{quadrature}
+\end{equation}
+Interpolate $Z\psi$ linearly from its vertex values. Its derivative
+has $L^2$ norm $O(R_i/\rho)$. Replace $Z'$ in the first argument
+of the energy by $R_i u_i'$ using~\eqref{circle}, then integrate
+by parts using $-u_i''=4\pi^2 u_i$. Replacing the resulting integral
+by the vertex sum costs $O_a(\sqrt{q_i}/\rho)$ after normalization,
+as detailed on the next page.
+
+\next{6}{Energy errors and a comparison of two paths}
+For clarity, on each interval replace the smooth factor $u_i$ by its
+linear interpolant. This costs $O(\ell_e^3 R_i)$ in the integral
+since $|Z\psi|\le 2R_i$. For two linear factors the trapezoid error
+is bounded by $C\ell_e^2|\Delta(Z\psi)|$. Summing gives an error
+bounded by
+\[
+ C R_i\sum_e\ell_e^3+
+ C\left(\sum_e\ell_e^5\right)^{1/2}
+       \left(\sum_e|\Delta(Z\psi)|^2/\ell_e\right)^{1/2}
+ \le C R_i\sqrt{q_i}/\rho .
+\]
+At vertices $Z$ may now be replaced by $z_i$ by~\eqref{circle}.
+The prefactor $4\pi^2p_i R_i/(L_i w_i)=2/R_i$
+gives~\eqref{quadrature}. The constant baseline contributes
+$O_a(\sqrt{q_i})$ per unit weight by orthogonality of the two harmonic
+derivatives. On all remaining edges and allocations the total absolute
+cost is $O_a(\delta/(\rho\epsilon^2))$ by Cauchy--Schwarz and the
+individual energy estimates. Now sum~\eqref{quadrature}, use
+$\sum w_i\sqrt{q_i}=O_a(\sqrt\delta)$ and apply~\eqref{test}.
+This proves Theorem~\ref{expose}.
+\end{proof}
+
+\paragraph{When two paths can be compared.}
+Let $C,D$ be vertex-disjoint good cycles and let $P_1,P_2$ be
+vertex-disjoint paths from $x_1,x_2$ on $C$ to $y_1,y_2$ on $D$,
+internally avoiding both cycles. Let $t_C$ be the sum of $\theta$
+on the positive arc $x_1\to x_2$ and $t_D$ the analogous sum on
+$y_1\to y_2$. Write $g_k=\sum_{P_k}\eta$ in the indicated direction.
+The two arcs and both paths form a simple cycle for each choice of arcs.
+Their largest and smallest possible signed sums give
+\begin{equation}
+ L_D-\pi\ \le\ g_1-g_2+t_D-t_C\ \le\ \pi-L_C .
+ \label{two}
+\end{equation}
+Indeed, from $x_1$ follow $P_1$, the positive arc on $D$, the
+reverse of $P_2$ and the positive return arc on $C$.
+That sum is $g_1-g_2+t_D+L_C-t_C$. Switching both arcs subtracts
+$L_C+L_D$.
+
+\paragraph{From normalized to raw length.}
+For a path starting on $C$ of $d_G$-length less than $\rho h_C$,
+let $M_P=\max_{v\in P}|Z_v|$. Since each $d_e<1$,
+\[
+       \sum_P l_e\le M_P\rho h_C,\qquad
+       M_P\le 2S_C+M_P\rho h_C .
+\]
+Hence $\sum_P l_e\le 3\rho R_C$. This does not control
+$\sum_P\theta_e$ when a path uses many small-diameter cycles.
+The following argument deals with precisely that possibility.
+
+\next{7}{Two contacts force agreement}
+\begin{lemma}\label{contact}
+Call a cycle isolated in the decomposition if it shares no vertex
+with any other cycle of that decomposition in the block.
+Fix $\beta>0$. Suppose $C,D$ are distinct good cycles, both
+isolated in the decomposition, in one block with
+\begin{equation}
+ |W_D-W_C|+|R_D-R_C|\ge\beta R_C .
+ \label{far}
+\end{equation}
+The positions on $C$ of vertices within $d_G$-distance $\rho h_C$
+of $D$ lie in a time arc of length at most
+$C_\beta(\epsilon+\sqrt\rho)$.
+\end{lemma}
+\begin{proof}
+If the estimate fails, take a sequence with two such positions of
+chord distance $\lambda$ on the unit circle $u_C$, where
+$\epsilon+\sqrt\rho=o(\lambda)$. This suffices since the circular
+distance is bounded by a constant times chord distance, and any
+set lies in a two-sided interval about one of its points.
+Take corresponding paths to $D$ and trim to the last exit from
+$C$ and first subsequent arrival at $D$. The original starting
+positions change by $o(\lambda)$ in phase. By Section 6 the raw lengths
+are at most $3\rho R_C$. In $Z$ the starting points have separation
+$(1+o(1))\lambda R_C$. Thus the two paths lie in disjoint balls.
+In particular $R_D\ge c\lambda R_C$ by~\eqref{circle}.
+
+\paragraph{One-sided rerouting.}
+To make the gain of one path bounded above by $o(\lambda)$,
+replace each original positive step on an edge with
+$D_e\le\sqrt\rho R_C$ by the reverse of the complementary
+positive arc on a minimizing cycle in the definition of $D_e$.
+Every replacement step has negative gain.
+All the remaining positive steps together cost at most
+$3\sqrt\rho=o(\lambda)$ by the raw length bound.
+The entire walk stays within $(3\rho+\sqrt\rho)R_C$
+of its original start in $Z$. The bound on positive steps survives
+loop erasure. Since $C,D$ are isolated in the decomposition,
+a replacing cycle meets neither of them. Indeed it contains an
+edge of an internally avoiding path, and cannot be $C$ or $D$.
+Thus both endpoints stay fixed. All replacements stay in the block.
+For the opposite bound replace negative steps by positive ones
+on the corresponding complementary arcs. This controls the negative
+part. No simultaneous two-sided bound on a single path is needed.
+
+
+\paragraph{Comparing phases.}
+Use the first choice on path 1 and the second on path 2. Then
+$g_1-g_2\le6\sqrt\rho$. Reverse the choices to obtain a second pair
+with $g_1-g_2\ge-6\sqrt\rho$. The balls are disjoint for either
+experiment. Both pairs have the same four endpoints. Thus~\eqref{two}
+implies $|t_D-t_C|\le 6\sqrt\rho+\pi\epsilon^2=o(\lambda)$.
+In particular the directed differences $2\pi t_C/L_C,2\pi t_D/L_D$
+of the endpoint angles agree to $o(\lambda)$, even for arbitrarily
+large $R_D/R_C$.
+
+In complex notation let $v_C,v_D$ be the unit profile vectors at the
+first endpoints and write $s_i=\exp(-2\pi i t_i/L_i)-1$, $i=C,D$.
+Then $|s_C|\sim\lambda$, $s_D=s_C+o(\lambda)$, and the two
+actual chord vectors give
+\[
+ |R_C v_C s_C-R_D v_D s_D|
+       \le O(\epsilon)(R_C+R_D)+6\rho R_C .
+\]
+Divide by $|s_C|$. Taking moduli first gives $R_D/R_C\to1$, then
+$v_C-v_D\to0$. Comparing the first endpoints now gives
+$|W_C-W_D|=o(R_C)$, a contradiction.
+\end{proof}
+
+\next{8}{Counting the possible obstructions}
+Call a good cycle $D$ far from $C$ if~\eqref{far} holds.
+For fixed $\tau$ of Section 4 there is a fixed $\beta=\beta(a)>0$
+so small that a vertex $v$ on $C$ satisfying $\sg P_C(v)\ge\tau$
+can only be obstructed by a far cycle or the entry.
+Indeed if $D$ is not far and $d_G(v,w)<\rho h_C$ for $w$ on $D$,
+then
+\[
+ R_D/R_C=1+O(\beta),\quad S_D/S_C=1+O(\beta),\quad
+ |u_D(w)-u_C(v)|=O(\beta+\rho+\epsilon).
+\]
+Use~\eqref{circle} and the raw length comparison. Hence
+$h_D\ge h_C/2$ and $\sg P_D(w)>0$ for small enough
+$\epsilon,\rho$. This includes the case $D=C$.
+
+\begin{lemma}\label{cover}
+Assume the order hypothesis of Theorem~\ref{main}.
+For each good cycle $C$ there are at most $L$ far good cycles
+such that every path from $C$ to a far good cycle meets one
+of them.
+\end{lemma}
+\begin{proof}
+Root the index tree at $C$. Select on every root-to-leaf path the
+first far good cycle, if one exists. The selected cycles include
+at most one per leaf. The assertion follows from the separation
+condition, also when the selected cycle is the destination.
+\end{proof}
+
+By Lemma~\ref{contact}, the vertices on $C$ that are within
+$\rho h_C$ of any far good cycle are contained in at most $L$
+time arcs, each of length $O_a(\epsilon+\sqrt\rho)$. An obstructing
+path to the block entry contributes at most one further such arc.
+Indeed the corresponding $Z$ values on $C$ are within $3\rho R_C$
+of the entry, so~\eqref{circle} bounds their angular spread.
+For any $k$ arcs of total length $s$, their union has vertex mass
+under $\omega_C$ at most
+\begin{equation}
+                   s+C k^{2/3}q_C^{1/3}.
+                   \label{arc}
+\end{equation}
+Only intervals crossing the arc boundaries can add mass beyond
+their lengths. There are at most $2k$ such intervals after merging,
+so use H\"older and~\eqref{mesh}. The same estimate includes
+isolated boundary points by taking limits.
+
+\paragraph{Proof of Theorem~\ref{main}.}
+Take $k=1+L$ and set
+\[
+                  \epsilon=\frac{\kappa}{k},\qquad
+                  \rho=\frac{\kappa^2}{k^2}
+\]
+with a sufficiently small fixed $\kappa=\kappa(a)>0$.
+The lost mass on each good cycle is at most
+$C_a(\kappa+\kappa^{2/3})\le\tau/2$. Thus $Q$ of Theorem~\ref{expose}
+is at least $\tfrac12\tau(1-C_a\delta k^2/\kappa^2)$.
+In particular
+\[
+             1\le C'_a\big(k^2\sqrt\delta+k^4\delta\big).
+\]
+This gives the result, also for larger $\delta$ on reducing
+$c(a)$.\hfill$\square$
+
+\next{9}{What an unrestricted sequence would have to do}
+The argument also gives a local necessary condition. Use the same
+$\beta,\kappa,\epsilon,\rho$ as in Section 8, with any integer $k\ge1$
+and no order assumption. For a good cycle $C$, call a list admissible
+if every path in the block from $C$ to a far good cycle encounters
+at least one member. A member can be a single vertex or a far good
+cycle $D$ for which Lemma~\ref{contact} applies to $C,D$.
+A path may start or end on a member. A common vertex counts as a
+path of zero length.
+
+\begin{corollary}\label{general}
+In any current-aligned decomposition the total weight of good cycles
+having an admissible list of length less than $k$ is at most
+$C_a k^2\sqrt\delta$.
+\end{corollary}
+\begin{proof}
+One vertex obstructs at most one short arc by the entry argument
+in Section 8. A listed cycle has the same property by
+Lemma~\ref{contact}. Including the entry, there are at most $k$ arcs.
+Each cycle in question therefore contributes at least $\tau w_i/2$
+to $Q$. Apply Theorem~\ref{expose} when $k^2\sqrt\delta\le1$.
+Otherwise the assertion follows from total weight one.
+\end{proof}
+
+Thus for any fixed list size the weight goes to zero along a
+saturating sequence. Moreover the single-block conclusion of
+Theorem~\ref{expose} applies with either sign. A proposed construction
+must obstruct both signs, even with paths that are short for the
+phase-sensitive lengths of Section 4.
+
+\paragraph{Where the argument stops.}
+A large number of branches can put the first far cycles at many
+different positions. Overlapping cycles introduce a second difficulty.
+A reverse detour may then reenter a terminal cycle and change
+an endpoint. Taking phase differences modulo a full turn before
+subtracting the two one-sided inequalities would lose information.
+Lemma~\ref{contact} keeps the endpoints fixed. Section 12 shows
+what can go wrong otherwise. Neither the lemma nor the order hypothesis is asserted for
+all graphs. An unbounded list size alone gives no construction
+attaining the scalar bound.
+
+
+\next{10}{How many cycles have to carry energy?}
+Here is a quantitative restriction that permits arbitrary overlaps.
+Keep the coordinates and weights of Section 3. For each block select
+at most $m$ cycles of its decomposition and let $T_m$ be the weight
+outside all selections, including the zero-current edges. The letters
+$T_m$ here denote a number, unrelated to the scalar test $T(\phi)$.
+
+\begin{theorem}\label{tail}
+There is $c_*(a)>0$ such that for all sufficiently small $\delta$
+and every $m\ge1$,
+\begin{equation}
+                   m^6\delta+m^2 T_m\ge c_*(a).
+                   \label{tailbound}
+\end{equation}
+In particular networks with a decomposition into at most $m$ cycles
+per block have $\delta\ge c'(a)m^{-6}$. No vertex-disjointness,
+order or bound on reversible links is needed.
+\end{theorem}
+
+\paragraph{A geometric observation.}
+Suppose $D$ is far from $C$ in~\eqref{far} and
+$R_D\le B_0 R_C$ with $B_0$ fixed. The times on $C$ with a vertex
+within distance $\rho h_C$ of a vertex of $D$ lie in at most two
+arcs of length $O_{\beta,B_0}(\sqrt{\epsilon+\rho})$.
+This holds even for common vertices. Indeed, scale $C$ to the
+unit circle centered at zero and denote the other ideal center
+and radius by $w,s$. At such times
+\[
+                 \big|\,|u_C(t)-w|-s\,\big|
+                       \le C_{B_0}(\epsilon+\rho).
+\]
+The far condition gives $|w|+|s-1|\ge\beta$, hence $|w|\ge\beta/3$
+for small errors at a contact. Squaring shows that the cosine of
+the angle to $w$ lies in an interval of length
+$O_{\beta,B_0}(\epsilon+\rho)$. The inverse cosine on each
+half-circle is uniformly H\"older of exponent $1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{tail}]
+In the minimum of Section 5 use only the selected good cycles,
+and for a small fixed $\alpha>0$ change the obstacles to
+\[
+ U_j(w)=
+ \begin{cases}
+    h_j,&\sg P_j(w)\ge0,\\
+    h_j\min(1,\alpha/|P_j(w)|),&\sg P_j(w)<0.
+ \end{cases}
+\]
+Consequently $\sg P_j\psi/h_j\ge-\alpha$ on every selected good cycle.
+We may ignore arbitrarily large circles in the next step, precisely
+because slightly adverse terms are now allowed.
+
+Let $\sg P_C(v)\ge\tau$ on a selected good cycle. To force
+$\psi(v)<h_C/4$, an obstacle other than the entry must come
+from a vertex $w$ at distance less than $\rho h_C$ with
+$U_D(w)<h_C/4$. Section 8 implies that $D$ must be far from $C$.
+We show that its radius is at most $B_0(\alpha)R_C$.
+
+\next{11}{Ignoring large circles without losing the estimate}
+At the putative obstruction, $|Z_w|\le3 S_C$ and
+$|z_D(w)-Z_w|\le C\epsilon R_D$. Hence
+\begin{align*}
+ h_C/h_D&=h_C S_D/R_D
+             \le 3 R_C/R_D+(2+C\epsilon)h_C,\\
+ h_C |P_D(w)|/h_D&\le 3 R_C/R_D+C\epsilon h_C .
+\end{align*}
+Here $S_D\le |z_D(w)|+2R_D$ and $|P_D(w)|\le |z_D(w)|/S_D$.
+Consequently $U_D(w)<h_C/4$ requires either $h_C/h_D>4$ or
+$h_C |P_D(w)|/h_D>4\alpha$. Both fail for $\epsilon$ small
+and $R_D>B_0R_C$ with $B_0=10/\alpha$, $0<\alpha<1$.
+
+For a selected good cycle $C$ the regions where $\sg P_C\ge\tau$
+but $\psi<h_C/4$ therefore occupy at most $2m+1$ arcs of length
+$O_a(\sqrt{\epsilon+\rho})$, with constants now allowed to depend
+on $\alpha$. This includes the entry. By~\eqref{arc}, with
+$\epsilon=\rho=\kappa_0/m^2$ and $\kappa_0$ small enough,
+their total mass is at most $\tau/2$. Thus
+\[
+ \sum_{v\in C}\omega_C(v)\sg P_C(v)\psi(v)/h_C
+                  \ge \tau^2/8-\alpha .
+\]
+Choose $\alpha=\tau^2/16$ before fixing $\kappa_0$.
+The weight outside the selected good cycles is at most
+$T_m+C_a\delta/\epsilon^2$. Its contribution is bounded by a
+constant times this weight divided by $\rho$, by the same
+individual energy estimates as in Section 5. Summing
+\eqref{quadrature} and applying~\eqref{test} now gives
+\[
+           1\le C_a(m^2\sqrt\delta+m^6\delta+m^2 T_m).
+\]
+Since $m^2\sqrt\delta\le\sqrt{m^6\delta}$, this proves
+\eqref{tailbound}. When all cycles are selected, $T_m=w_0=O_a(\delta)$
+by~\eqref{weights}. The remaining range of $\delta$ is immediate.
+\end{proof}
+
+\paragraph{Interpretation.}
+Even if all but a small fraction of the energy lies on a few
+overlapping circuits, their lengths and numbers of junctions can be
+arbitrarily large. The estimate addresses their weight directly.
+For example, along a saturating sequence, select the $m$ heaviest
+cycles in each block with $m^6\delta\to0$. At least
+$c_*(a)/(2m^2)$ of the total weight must remain outside those
+lists eventually. Conversely, many low-energy cycles by themselves
+do not establish saturation. The argument of Corollary~\ref{physical}
+also applies under a fixed bound on the number of cycles needed for
+the decomposition in each block, since the leaf construction adds
+no current.
+
+\next{12}{A failure of contact rigidity with shared vertices}
+An example explains why Lemma~\ref{contact} cannot simply be used
+on all cycles. Work with $n\ge4$ and two positive cycles of gain
+$\pi$ each. Their common vertices have complex positions
+$x_j=\exp(-2\pi i j/n)$ for $0\le j<n$.
+Cycle $C$ visits these in order with equal time steps.
+Cycle $D$ starts at $x_0$, takes a long path to $x_{n-1}$ in time
+$1-1/n$, then follows $x_{n-1},x_{n-2},\ldots,x_0$ in the remaining
+time with equal time per step. Subdivide each return step in two
+at its midpoint, using new vertices. The long path has $n$ equal
+steps and new interior vertices.
+The cycles are edge-disjoint. On every edge use current one and
+conductance $1/(\pi\ell_e)$, where $\ell_e$ is its time step.
+
+\paragraph{Checking every cycle.}
+The graph is a ring of pairs of oppositely directed paths. Every
+simple cycle either uses a single pair or takes one path from each
+pair all the way around. For a single pair the gain is
+$\pi/n+\pi/[n(n-1)]$ or $\pi/n+\pi(1-1/n)=\pi$ up to sign.
+For a full turn the sum lies between the all-$D$ and all-$C$
+choices, namely $-\pi$ and $\pi$. Thus~\eqref{budget} holds.
+
+\paragraph{Two nearly circular profiles.}
+Put the long path at the vertices of the clockwise regular polygon
+$x_0+n(\exp(-2\pi i k/n)-1)$, $0\le k\le n$, changing only
+its last endpoint to $x_{n-1}$. For $C$ the linear interpolation
+converges in $H^1$ to the unit circle. For $D$ subtract $x_0-n$
+and divide by $n$. Its long part converges to the same circle
+in $H^1$ on the expanding time interval, since the clock factor
+tends to one and the normalized endpoint change is $O(n^{-2})$.
+The normalized return velocities are bounded over time $1/n$.
+Thus $q_C,q_D\to0$ and $R_D/R_C\sim n$, yet every vertex
+of $C$ lies on $D$ at zero path distance. This disproves the
+contact conclusion without isolation. These profiles test the
+geometric step only. They need not satisfy the unequal-rate
+equations~\eqref{pair}.
+
+
+\next{13}{Arbitrary topology with two uniform bounds}
+There is a second obstruction, independent of any ordering of the
+cycles. Normalize the masses to a probability distribution.
+Write $\lambda_1(H)$ for the smallest positive eigenvalue.
+
+\begin{theorem}\label{mix}
+Fix $a>0$, $a\ne1$, $g>0$ and $K<\infty$.
+Under~\eqref{budget} and $Hf=af$, $\norm f=1$, assume
+\[
+              \lambda_1(H)\ge g,\qquad \mathbb E_\mu f^4\le K .
+\]
+Then $\norm{\R f}\le(1-c(a,g,K)) M(a)$ for some positive constant
+independent of size, topology, maximum jump rate and smallest mass.
+There is no assumption on a second readout.
+\end{theorem}
+
+\begin{corollary}\label{physicalmix}
+In the physical problem of Section 2 use a standardized readout $f$,
+a stationary generator $Q$ and
+$H_{\rm s}=-h(Q+Q^*)/2$ in the stationary inner product.
+Fix $0<r<1$, $r\ne1/e$. Under $\lambda_1(H_{\rm s})\ge g>0$
+and $\mathbb E f^4\le K<\infty$, the infimum of maximum affinity obeys
+\[
+     \liminf_{d\downarrow0}
+     \frac{\inf\mathcal F_{\max}}{\sqrt d}
+                  > \frac{2\pi}{M(-\log r)} .
+\]
+The infimum over an empty set is understood as infinity.
+\end{corollary}
+
+\paragraph{Proof strategy.}
+If the scalar bound is approached, the two coordinates of Section 3
+must satisfy the conditions below for distinct positive $a,b$.
+We rule out any such sequence. The key step changes all conductances
+by a function of the two coordinates. A potential correction restores
+flow balance without changing a single cycle sum. The resulting
+fourth-order inequality forces the centers of the energetic circles
+to vanish in a weighted sense. Two mixed moments then force $a=b$.
+A truncation argument makes this calculation valid for unbounded
+readouts. Section 18 gives the physical reduction.
+
+\begin{lemma}\label{no}
+Suppose~\eqref{budget} holds, $\lambda_1(H)\ge g>0$ and $a,b>0$ are
+fixed. If coordinates along a sequence satisfy
+\begin{equation}
+\begin{gathered}
+ \E(X),\E(Y)\longrightarrow1,\qquad
+ \ip Y{BX}\longrightarrow1,\qquad \sup\mathbb E X^4<\infty,\\
+ \norm{HX-aX}+\norm{HY-bY}\longrightarrow0 ,
+ \label{conditions}
+\end{gathered}
+\end{equation}
+then $a=b$.
+\end{lemma}
+The two norms $\norm X,\norm Y$ are bounded by~\eqref{conditions}
+since $a\norm X^2=\E(X)+o(\norm X)$ and likewise for $Y$.
+In the setting of Theorem~\ref{mix}, $X=f/\sqrt a$ and
+Section 3 gives all these conditions if $\delta\to0$.
+Consequently the lemma proves Theorem~\ref{mix}.
+
+\next{14}{Controlling the unobserved coordinate}
+\begin{proof}[Proof of Lemma~\ref{no}]
+All constants can depend on $a,b,g$ and the fourth-moment bound.
+For a coordinate $U$ and $t>0$ put
+\[
+ D_U(t)=\sum_{|U_i|\ge t}\mu_i U_i^2,\qquad
+ A_U(t)=\sum_{\max(|U_i|,|U_j|)\ge t} c_{ij}(U_i-U_j)^2 ,
+\]
+where the second sum uses unordered edges once. We first work at
+fixed thresholds and let $o(1)$ refer to the sequence index.
+Testing the approximate eigenvalue equation against
+$U-\operatorname{clip}(U,[-t/2,t/2])$ gives
+\begin{equation}
+                    A_U(t)\le C D_U(t/2)+o(1).
+                    \label{high}
+\end{equation}
+On counted edges the truncated excess changes by at least a quarter
+of the original absolute increment, with the same sign. Conversely,
+the excess has the sign of $U$ and magnitude at least $|U|/2$
+when $|U|\ge t$. Its increments vanish on edges with both endpoints
+below $t/2$ in magnitude and are bounded by $|\Delta U|$ everywhere.
+The same identity thus gives $D_U(t)\le C A_U(t/2)+o(1)$.
+
+Use Sections 3--4 on $Z=(X,Y)$. The total weight now tends to one and
+$w_0+\sum w_i q_i\to0$. Thus all but $o(1)$ of the energy is on
+circles satisfying~\eqref{circle} with errors uniformly tending to
+zero. On each such circle the two energies are comparable. The
+maximum of $|X|$ is comparable to $|W_{ix}|+R_i$. Moreover a fixed
+fraction of its $X$ energy occurs on edges with
+$\max(|X_u|,|X_v|)\ge \max_{v\in i}|X_v|/4$, where the maximum
+is on this circle. Indeed, on a subarc the cosine in the direction
+of the offset lies between $1/2$ and $3/4$ and its derivative is
+bounded away from zero. Apply~\eqref{circle} and~\eqref{mesh}.
+
+Write $D=D_Y$ and choose a small fixed $\eta>0$ in this paragraph,
+unrelated to the edge values $\eta_{uv}$. Good cycles with maximum
+$|X|\ge\eta t$ have total weight at most
+$C D_X(\eta t/8)+o(1)$ by~\eqref{high}. On every other good
+cycle the diameter of $Y$ is at most $C\eta t$. If it contributes
+to $A_Y(t/2)$ then all its vertices have $|Y|\ge t/4$.
+Set
+\[
+ U=\operatorname{clip}(X,[-\eta t,\eta t]),\qquad
+ \chi=\min(1,(8|Y|/t-1)_+).
+\]
+There $U\chi=X$. Comparing the two allocated energies gives
+\begin{equation}
+         D(t)\le C D_X(\eta t/8)+C\E(U\chi)+o(1).
+         \label{tailY}
+\end{equation}
+The constants multiplying the energy terms are independent of
+sufficiently small $\eta$.
+
+\next{15}{A truncation with a rate}
+For any real fields $U,v$ the exact product identity is
+\begin{equation}
+ \E(Uv)=\ip{HU}{Uv^2}+
+            \sum_{ij} c_{ij}U_iU_j(v_i-v_j)^2 .
+ \label{product}
+\end{equation}
+Here and below an edge sum is over unordered edges, with an arbitrary
+fixed orientation for differences. In~\eqref{product} take $v=\chi$.
+Replacing $HU$ by $HX$ in the first term costs at most
+\[
+  \sqrt{A_X(\eta t)}
+       \big(\sqrt{\E(U\chi)}+\eta t\sqrt{\E(\chi)}\big),
+\]
+by the product rule for differences. Also
+\[
+ \ip{HX}{U\chi^2}\le
+ a(\eta t)^2\mathbb E\chi^2+aD_X(\eta t)+o(1),\qquad
+ t^2(\mathbb E\chi^2+\E(\chi))\le C D(t/16)+o(1)
+\]
+by~\eqref{high} and the cutoff slope. Absorb half of $\E(U\chi)$
+by Young's inequality. Equation~\eqref{tailY} yields, with absolute
+scale factors and constants independent of $\eta$,
+\begin{equation}
+ D(t)\le C D_X(\eta t/8)+C\eta^2 D(t/16)+o(1).
+ \label{iterate}
+\end{equation}
+
+Fix $\eta$ so small that $256C\eta^2<1/2$. Pass to a subsequence
+on which all tails at the countably many thresholds used below
+have limits, denoted by overlines. The fourth-moment bound and
+a geometric sum give
+$\sum_{l\ge0}4^l\overline D_X(c2^l)<\infty$ for each required
+fixed $c>0$. Indeed the same sums before taking limits are bounded
+by $C_c\mathbb E X^4$. Multiply~\eqref{iterate} by $4^l$ at $t=2^l$,
+take limits first and sum up to a finite index. Absorbing the shifted
+sum gives $\sum_{l\ge0}4^l\overline D(2^l)<\infty$.
+
+Choose dyadic $M\to\infty$ sufficiently slowly on the subsequence.
+For both $V=X,Y$ we can require
+\[
+ \begin{gathered}
+ D_V(M)+A_V(M)=o(M^{-2}),\qquad
+ \mathbb E\min(|V|,M)^4=O(1),\\
+ \norm{HX-aX}+\norm{HY-bY}=o(M^{-1}),\qquad
+ \E(X)+\E(Y)-2\ip Y{BX}=o(M^{-2}).
+ \end{gathered}
+\]
+Indeed use~\eqref{high} at fixed dyadic thresholds and the bound
+$1+4\sum_{0\le l\le\log_2M}4^l D_V(2^l)$ on the clipped fourth
+moment. All requirements at a fixed $M$ involve finite lists.
+This argument allows the original fourth moment of $Y$ to diverge.
+
+\next{16}{A conductance change preserving every cycle sum}
+Write $X_M,Y_M$ for clipping at $\pm M$. Replace $X,Y$ by
+\[
+ U=(1+a)(I+H)^{-1} X_M,\qquad V=(1+b)(I+H)^{-1}Y_M .
+\]
+The resolvent is a probability average of Markov propagators.
+Thus $U,V,HU,HV$ have bounded fourth norms and sup norms $O(M)$.
+The replacements cost $o(M^{-1})$ in both $L^2$ and energy norm,
+by applying $(I+H)^{-1}$ to $(1+a)(X_M-X)-(H-a)X$ and its
+counterpart. Also $\norm{HU-aU}+\norm{HV-bV}=o(M^{-1})$.
+
+The quadratic form $\E(U)+\E(V)-2\ip V{BU}$ is nonnegative by
+the sector bound. The triangle inequality for its square root gives
+$\E(U)+\E(V)-2\ip V{BU}=o(M^{-2})$.
+Cauchy--Schwarz for its polarized form gives
+\begin{equation}
+       \norm{BU-HV}_{-1}+\norm{BV+HU}_{-1}=o(M^{-1}),
+       \quad \norm h_{-1}=\sup_{\E(v)\le1}|\ip h v|
+       \label{hminus}
+\end{equation}
+on centered sources. Reapply the circle allocation to $(U,V)$.
+Now $w_0+\sum_i w_i q_i=o(M^{-2})$. Equation~\eqref{mesh} gives
+$\sum_e c_e\theta_e^2 |\Delta (U,V)|^2=o(M^{-2})$:
+on good cycles the bound follows by summing
+$\ell_e^2|\Delta Z|^2\le C R_i^2(\ell_e^4+
+\ell_e^3\int_e |e_i'|^2)$ with the allocation factor
+$p_i/(L_i\ell_e)$. On the remaining cycles use $\theta_e\le\pi$.
+Here $Z$ and all circle data refer to the replacements.
+
+Put $F=aU^2+bV^2$ and $S=U^2+V^2$. We claim $\norm{BF}_{-1}=o(1)$.
+Indeed $B(U^2)-2U BU$ pairs against $v$ as a sum of
+$j_{ij}(\Delta U)^2(v_i-v_j)$, hence has norm at most
+$2\norm U_\infty(\sum c\theta^2|\Delta U|^2)^{1/2}=o(1)$.
+For centered $v$ with $\E(v)\le1$, $\norm v\le g^{-1/2}$.
+By~\eqref{product}, $\E(Uv)+\E(Vv)=O_g(M^2)$.
+Thus~\eqref{hminus} permits replacing $BU,BV$ by $bV,-aU$
+in the two product terms at cost $o(1)$, using also the $L^2$
+residuals. The products cancel.
+
+\paragraph{Correction.}
+Put $s=M^{-2}$ and $\bar F_{ij}=(F_i+F_j)/2$.
+Change the conductances to $c'_e=(1+s\bar F_e)c_e$.
+The tentative current $c'_e\eta_e$ has divergence $s\mu_i(BF)_i/2$.
+Solve $H'p=sBF/2$ with $H'$ from $c'$. Adding $p_j-p_i$ to
+$\eta_{ij}$ restores balance and preserves every cycle sum.
+Also $\E'(p)=o(s^2)$ by duality and $c'\ge c$.
+
+\next{17}{The fourth-order obstruction}
+Since $s=M^{-2}$, $c'\le C c$. The product identity gives
+\begin{equation}
+ \sum_e c_e\bar S_e|\Delta Z|^2+\tfrac12\E(S)
+                 =\ip{HU}{SU}+\ip{HV}{SV}=O(1)
+ \label{quartic}
+\end{equation}
+by the fourth norms. The determinant
+$V_i U_j-U_i V_j$ has square at most $\bar S_e|\Delta Z|^2$.
+Hence the correction to the coupling is $o(s)$ by Cauchy--Schwarz.
+Apply the sector bound to the corrected network on $U,V$,
+subtract the original defect $o(s)$ and divide by $s$ to obtain
+\[
+        2\sum_e j_{ij}\bar F_e(V_i U_j-U_i V_j)
+             \le \sum_e c_e\bar F_e|\Delta Z|^2+o(1).
+\]
+The left side is $\ip{BU}{FV}-\ip{BV}{FU}$.
+By~\eqref{quartic}, $\E(FU)+\E(FV)=O(M^2)$ using the edge product
+rule. Thus~\eqref{hminus} replaces this side by
+$\ip{HV}{FV}+\ip{HU}{FU}+o(1)$.
+Expanding the latter yields
+\begin{equation}
+                                \E(F,S)\le o(1).
+                                \label{fourth}
+\end{equation}
+
+\paragraph{Evaluating the fourth-order forms.}
+Take cycles of $q_i$ below a sufficiently small fixed threshold.
+On each such cycle, inserting the ideal profile $W_i+R_i u_i$ in
+a pairing $\E_i(P(Z),Q(Z))$ of homogeneous polynomials of total
+degree four costs $O(w_i S_i^2\sqrt{q_i})$. Here both degrees are
+positive and $S_i=|W_i|+R_i$, distinct from the field $S$.
+Indeed the linear interpolant of a degree $k$ polynomial differs
+from its ideal smooth profile in derivative norm by at most
+$C S_i^{k-1}R_i\sqrt{q_i}$. Use~\eqref{circle}, the product rule,
+contraction of linear interpolation in derivative norm, and
+$\sum\ell_e^3\le Cq_i$ for the smooth interpolation error.
+For $\E_i(U,SU)+\E_i(V,SV)$ the ideal integral is at least
+$2w_i(|W_i|^2+R_i^2)$. Absorb the error to get
+$\sum_{\rm good} w_i S_i^2=O(1)$.
+Since $S_i\le C M$ there, the summed errors are $o(1)$ by
+Cauchy--Schwarz. All other edges and allocations cost
+$O(M^2)(w_0+\sum_{\rm bad}w_i)=o(1)$.
+
+Inserting the ideal circles gives
+$\E(F,S)=4\sum_{\rm good}w_i(aW_{ix}^2+bW_{iy}^2)+o(1)$
+by orthogonality of the harmonics. Thus~\eqref{fourth} forces
+$\sum_{\rm good} w_i |W_i|^2\to0$.
+
+\next{18}{Why the rates coincide}
+Let $D=\sum_{\rm good}w_i R_i^2/4$. We may now set all good
+centers equal to zero in the fourth-order calculations, up to $o(1)$.
+The omitted quadratic terms in the centers vanish by the last
+conclusion. Terms linear in the centers vanish by half-turn symmetry.
+The same circle calculation gives
+\begin{align*}
+ a\,\mathbb E U^4&=\E(U,U^3)+o(1)=3D+o(1),\\
+ a\,\mathbb E U^2V^2&=\E(U,UV^2)+o(1)=D+o(1),\\
+ b\,\mathbb E U^2V^2&=\E(V,VU^2)+o(1)=D+o(1).
+\end{align*}
+Indeed the averages of $\sin^2 t\cos^2 t$ and $\sin^4 t$
+are $1/8$ and $3/8$. For a centered circle each of the two
+coordinate energies is $w_i$. Replacing $HU,HV$ by $aU,bV$
+costs $o(1)$ since cubic terms have $L^2$ norm $O(M)$.
+Finally $\mathbb E U^2\to1/a$, so $\liminf D>0$.
+The last two equalities force $a=b$.
+\end{proof}
+
+\paragraph{Proof of Corollary~\ref{physicalmix}.}
+Otherwise the universal lower bound of~\cite{pref} gives a sequence
+with $t=\mathcal F_{\max}/(2\pi)\to0$ and $d/t^2\to M(a)^2$.
+Rescale the lag to one. Use the log-mean $H$ and circulation $B$
+of Section 2. Since $|\eta|\le\pi$ on every edge,
+$H\le H_{\rm s}\le(1+O(t^2))H$ in form order. Hence $H$ has gap
+at least $g/2$. The uniform expansion in~\cite[Sections 2--3]{pref}
+gives $\norm{(e^{-H}-r)f}=O(t)$ and
+$d/t^2\le\norm{\R f}^2+O(t^2)$ with the response integral of
+Section 1 for arbitrary input.
+
+The spectral mass of $f$ concentrates at $a$. Thus
+$\R f=m(a,H)Jf+o(1)$. Indeed in the integral with
+$B=H^{1/2}JH^{1/2}$ one may replace $H^{1/2}e^{-uH}f$
+by $\sqrt a\,e^{-ua}f$ at every fixed $0<u<1$ with vanishing
+norm error. A bound proportional to $[u(1-u)]^{-1/2}$ permits
+integration. Consequently the projection defining $Y$ in
+Section 3 still works. Take
+\[
+                       X=e^{-H}f/(r\sqrt a).
+\]
+Then $\norm{H^{1/2}X-f}\to0$ and $\norm{HX-aX}\to0$
+by spectral concentration and boundedness of the multipliers.
+Also $\mathbb E X^4\le K/(r^4 a^2)$ by stationarity and Jensen.
+These coordinates satisfy~\eqref{conditions}, a contradiction.
+\hfill$\square$
+
+\next{19}{A slow mode must couple to two specific sources}
+The gap condition in Section 13 can be refined. Merely adding
+an invisible slow variable cannot produce the coupling below.
+Use $H^{-1/2}$ on the centered space and let $\Pi_\lambda$ project
+onto rates in $(0,\lambda]$.
+
+\begin{theorem}\label{active}
+Suppose~\eqref{conditions} holds with $a\ne b$, retaining
+\eqref{budget} and the moment bound but dropping the spectral gap
+assumption. On a subsequence take the regularized coordinates of
+Sections 15--16 and set
+\[
+    P=H^{-1/2}BF,\qquad Q=H^{-1/2}G,\qquad
+    G=V\,HU-U\,HV .
+\]
+These are bounded in norm. For every fixed $\lambda>0$,
+\begin{equation}
+ \limsup\ip{\Pi_\lambda P}{\Pi_\lambda Q}
+              \le -\frac{2|a-b|}{3\max(a,b)} .
+ \label{slow}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The regularization,~\eqref{hminus},~\eqref{quartic} and the estimates
+for polynomial pairings use no gap. Both sources are centered.
+The bound on $P$ follows from the sector inequality and
+$\E(F)=O(1)$ by~\eqref{quartic}. For $Q$ use
+\[
+ \ip vG=\sum_{ij} c_{ij}(v_j-v_i)(V_i U_j-U_i V_j)
+\]
+and the same determinant estimate. For fixed $\lambda>0$,
+$\norm{(I-\Pi_\lambda)P}=o(1)$ since the proof for $BF$ in
+Section 16 uses only $\norm v\le\lambda^{-1/2}$ on the
+tested spectral subspace.
+
+Repeat the correction with $s$ of either sign satisfying
+$|s|M^2\to0$ and $\E(U)+\E(V)-2\ip V{BU}=o(|s|)$.
+This is possible by Section 16. Then $c'/c=1+o(1)$ uniformly
+and $\norm{H^{1/2}p}=O(|s|)$. Subtracting the two Poisson equations
+with operators $H'$ and $H$ gives
+\[
+      \norm{H^{1/2}p-(s/2)P}=o(|s|).
+\]
+Indeed the form difference is bounded by
+$\sup|s\bar F_e|$ times the two energy norms. Thus the correction
+to twice the coupling is $s\ip P Q+o(|s|)$.
+Using both signs in Section 17 yields
+\[
+             \tfrac12\E(F,S)+\ip P Q=o(1).
+\]
+Set $C_x=\sum_{\rm good}w_i W_{ix}^2$ and likewise $C_y$.
+Before setting any centers to zero, the fourth-order calculation gives
+\[
+ a\,\mathbb E U^4/3=C_x+D+o(1)=b\,\mathbb E U^2V^2+o(1),
+ \qquad a\,\mathbb E U^2V^2=C_y+D+o(1).
+\]
+Hence $\liminf|C_x-C_y|\ge|b-a|/(3ab)$ by Jensen.
+Now $\E(F,S)=4(aC_x+bC_y)+o(1)$, which proves~\eqref{slow}.
+\end{proof}
+
+\next{20}{A rotation test needing neither uniform bound}
+This section permits $a=b=1$ as well. Normalize $\mu$ to probability.
+Use Section 3 and set $x=\sqrt a X=f$, $y=\sqrt b Y$. Define
+$D(z)=1-m(a,z)^2/M(a)^2$, $I=[b/2,2b]$ and
+\[
+ \nu^2=\inf_{z>0,\ z\notin I}D(z),\quad
+ \omega^2=\inf_{z\in I}\frac{zD(z)}{(z-b)^2},\quad
+ K_a=\frac{(4\pi+3)A/\nu+2\sqrt{3a}/\omega}{\sqrt{ab}} .
+\]
+Use the continuous quotient at $b$. Both infima are positive by the
+strict nondegenerate maximum. Recall $A=\max(a,b)$.
+
+\begin{theorem}\label{rotate}
+For $\delta<\nu^2/2$, write $w=x\cos t+y\sin t$.
+If $p'(0)=0$ and $p'$ is 1-Lipschitz, then
+\begin{equation}
+ \left|\frac{d}{dt}\mathbb E p(w)\right|\le K_a\sqrt\delta .
+ \label{angles}
+\end{equation}
+Under~\eqref{conditions}, even without the fourth-moment hypothesis,
+every weak limit of the joint law of $(x,y)$ is rotationally invariant.
+\end{theorem}
+\begin{proof}
+Let $q=\|\mathbf1_I(H)Jf\|$. Then $\ip Y{BX}=q$,
+$1-q\le1-q^2\le\delta/\nu^2$ and
+$\norm{(H-b)Y}\le\sqrt\delta/(q\omega)$.
+By polarization as in~\eqref{hminus}, both
+$BX-HY$ and $BY+HX$ have dual energy norm at most
+$\sqrt{2(1-q)}$. Thus with $v=p'(w)$,
+\[
+ |\ip v{Bw-\sqrt{ab}\,w'}|
+ \le 3 A\sqrt{1-q}+2\sqrt{3a\delta}/\omega ,
+\]
+using $\E(v)\le\E(w)\le2A$ and $\norm v\le\norm w\le\sqrt3$.
+
+Here is an explicit mesh bound. On a cycle with $q_i\le1/4$
+normalize the derivative to unit $L^2$ norm. The first harmonic
+has squared norm at least $1-2q_i$, and the remaining derivative
+has squared norm at most $2q_i$. Since
+$1-(\sin(\pi l)/(\pi l))^2\ge 2l^2/3$ for $0\le l\le1$
+(integrate $1-\cos t\ge2t^2/\pi^2$), Section 4 gives
+$\sum\ell_e^3\le6q_i$.
+The derivative energy weighted by $\ell_e^2$ is therefore at most
+$2\sum\ell_e^3+4q_i\le16q_i$. This last bound is automatic for
+$q_i>1/4$. Summing yields
+$\sum c_e\theta_e^2|\Delta w|^2\le32\pi^2 A(1-q)$.
+By flow balance subtract $2\Delta p(w)$ from each
+$(v_i+v_j)\Delta w$ in the edge sum for $\ip v{Bw}$.
+The trapezoid remainder is at most $|\Delta w|^2/2$ by integrating
+$|2t-1|$ on $[0,1]$. Cauchy--Schwarz gives
+$|\ip v{Bw}|\le4\pi A\sqrt{1-q}$. This proves~\eqref{angles}.
+
+For the weak-limit assertion the same proof has errors $o(1)$ using
+only~\eqref{conditions}, with $1-q$ replaced in the energy estimates
+by $(\E(X)+\E(Y))/2-\ip Y{BX}$. Use sine and cosine test functions
+after subtracting the linear term at zero and rescaling. The means
+tend to zero. Thus the limiting characteristic function is radial.
+\end{proof}
+
+\next{21}{A price for finitely many readout levels}
+Let $m$ be a positive integer, and put
+\[
+        c_a^{\rm lev}=\min\{\nu^2/2,\ (6\pi^2 K_a)^{-2}\}.
+\]
+\begin{corollary}\label{levels}
+For any unit input eigenmode taking at most $m$ distinct values,
+\[
+                  \delta\ge c_a^{\rm lev}/(m+1)^4 .
+\]
+For physical readouts with at most $m$ values and any fixed
+$0<r<1$, with $a=-\log r$,
+\begin{equation}
+ \liminf_{d\downarrow0}
+ \frac{\inf\mathcal F_{\max}}{\sqrt d}
+ \ \ge\ \frac{2\pi}{M(a)}
+ \left(1-\frac{c_a^{\rm lev}}{(m+1)^4}\right)^{-1/2}.
+ \label{levelprice}
+\end{equation}
+Both bounds allow the readout values and their probabilities to vary.
+There is no mixing or moment assumption.
+\end{corollary}
+\begin{proof}
+Adjoin zero to the readout values to form a set $S$, $|S|\le m+1$.
+On a gap $(l,u)$ between consecutive points put
+\[
+               p(z)=\frac{(z-l)^2(u-z)^2}{2(u-l)^2}.
+\]
+Use zero on $S$ and half the squared distance on the exterior.
+Then $p'$ is continuous, vanishes on $S$ and is 1-Lipschitz
+by twice differentiating each piece. Also
+$p(z)\ge\operatorname{dist}(z,S)^2/8$.
+Conditionally on $x,y$, a uniform angle gives $w$ the arcsine law
+on $[-R,R]$ with $R^2=x^2+y^2$. Its density for $R>0$ is at least
+$1/(\pi R)$. On an interval of length $l$ the integral of squared
+distance to a single point is at least $l^3/12$. Sum over nearest-point
+cells and use convexity. Thus
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}\mathbb E p(w)\dd t
+ \ \ge\ \frac{\mathbb E R^2}{12\pi(m+1)^2}
+ \ \ge\ \frac1{12\pi(m+1)^2}.
+\]
+At angle zero the value is zero. The mean angular distance from
+zero is $\pi/2$. Apply~\eqref{angles}, or the trivial alternative
+$\delta\ge\nu^2/2$.
+
+For~\eqref{levelprice} use Section 18 along any sequence with a
+finite limiting price ratio. Pass to a limit of
+$\delta'=1-\norm{m(a,H)Jf}^2/M(a)^2$. The preceding estimates
+hold with $\delta'$ and additive $o(1)$ if the limit is below
+$\nu^2/2$. Indeed $\norm{H^{1/2}X-f}=o(1)$, $\norm{x-f}=o(1)$,
+$\norm{HX-aX}=o(1)$ and $Y$ uses the same band projection as
+above. The angle-zero expectation is at most
+$\norm{x-f}^2/2$ even for changing $S$. Thus the limit of $\delta'$
+satisfies the same lower bound. Use $d/t^2\le M(a)^2(1-\delta')+o(1)$
+with $t=\mathcal F_{\max}/(2\pi)$.
+\end{proof}
+
+\paragraph{When the eigenmode itself has $m$ levels.}
+Here the order improves to $\delta\ge c_a/m^2$. On every sufficiently
+good cycle the range of $X$ exceeds $R_i$. Traversing from the minimum
+to the maximum crosses each gap between successive levels, so convexity
+gives $\sum|\Delta X|^3\ge R_i^3/(m-1)^2$. Conversely
+\eqref{circle}--\eqref{mesh} bound this sum by $C R_i^3 q_i$ since
+$\sum|\Delta e_i|^3\le\norm{e_i'}_2^3$. Sum by~\eqref{weights}
+and use $1-\ip Y{BX}\le\delta/\nu^2$. At $a=1$ an even ring of
+size $2m-2$ with cosine input gives matching order as $m\to\infty$.
+The smoothing in Section 18 need not preserve these levels.
+
+\next{22}{Implications and checks}
+At $r=1/e$ the two preferred decay rates coincide and regular rings
+already approach the scalar bound. For fixed $0<r<1$ with $r\ne1/e$,
+the following conditions are necessary along a sequence for which
+$\mathcal F_{\max}/\sqrt d\to2\pi/M(-\log r)$ as $d\downarrow0$.
+\begin{itemize}
+\item If the standardized fourth moments stay bounded, the symmetric
+spectral gaps in lag units must tend to zero.
+\item If those gaps stay bounded below, the standardized fourth
+moments must tend to infinity.
+\item Without either bound, a fixed number of layers in series,
+or even an unbounded number with a fixed bound on the number
+of leaves in the index tree, is excluded by Section 2.
+\end{itemize}
+The first two statements follow by passing to a subsequence
+in Corollary~\ref{physicalmix}. The gap here is a property of the
+symmetric part of the hidden generator. A measured decay rate
+alone does not certify it. Even a reversible, almost disconnected
+factor invisible to the readout may introduce a very slow mode.
+Theorem~\ref{active} is more specific. Its two sources depend on the
+log-mean network and the regularized coordinates. For any fixed $\lambda>0$ their inner product
+in~\eqref{slow} equals
+\[
+ \int_0^\infty\ip{\Pi_\lambda BF}{e^{-tH}\Pi_\lambda G}\dd t .
+\]
+For an independent reversible factor, both sources stay in the
+original subspace and new factor modes contribute zero.
+
+\paragraph{Marginal restrictions.}
+For all $a>0$, including $a=1$, the number of readout levels must
+diverge by~\eqref{levelprice}. A fixed readout law must be a mixture
+of centered arcsine laws, allowing an atom at radius zero. Indeed,
+Section 18 gives $x-f\to0$ in $L^2$ and Section 20 gives rotational
+invariance along a weakly converging subsequence. With bounded fourth
+moments, any limiting first marginal still has variance one and hence
+fourth moment at least $3/2$, by Jensen applied to the squared radius.
+Equality forces a single radius $\sqrt2$.
+
+\paragraph{The remaining question.}
+Neither allowing rare states nor permitting slow modes provides
+a construction. The proof uses the gap for the centered tests of
+Section 16 and the fourth moment for the truncations of Section 15.
+A resolution for all finite networks would need to remove those
+dependencies or find a family exploiting them. The shared-vertex
+example of Section 12 defeats one geometric shortcut, while it
+makes no assertion about the existence of the required eigenmodes.
+
+\paragraph{Finite checks.}
+The accompanying script \texttt{check\_ordered.py} exercises
+unequal path budgets, the overlapping construction, the test
+functions and the response on irregular stacks. It also checks the
+conductance change, its correction and the fourth-order identities.
+These finite checks do not prove a limiting estimate or evaluate the
+positive separation constants.
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{pref}
+\emph{The cost of a small autocorrelation gap in Markov networks},
+companion working paper, 16 December 2026,
+\texttt{paper/prefactor.tex}, Sections 2--4, 6--7, 10--13 and 17--27.
+\bibitem{oik}
+N. Ohga, S. Ito and A. Kolchinsky,
+Thermodynamic bound on the asymmetry of cross-correlations,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett.
+\textbf{131}, 077101 (2023)}, Eq.~(3).
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper for
+independent review. No external peer review is claimed.}
+\end{document}

@@ -1,0 +1,1881 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Hidden dissipation and state count from two binary correlations},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace BINARY READOUTS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 15 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\cost}{\Sigma_*}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH NOTE \enspace / \enspace 15 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Hidden dissipation and state count\\[2pt]from two binary correlations\par}
+\vspace{3mm}
+\noindent
+We derive the leading entropy production required by two balanced binary
+autocorrelations when the first approaches one. The relative error is uniform
+even as consecutive flips become arbitrarily unlikely. We also find the sharp
+asymptotic boundary imposed by a fixed number of microscopic states. The
+constructions have time-reversible observation laws. The lower bounds use
+information loss under sampling and a comparison of transition probabilities
+obtained by shortening walks. For four states the exact boundary holds up to
+a flip probability of one percent. At a fixed small flip probability we also
+identify both cost minimizers close to the state boundary. For three states
+we solve the inverse problem by a scalar optimization at arbitrary lags.
+A four-state replacement can preserve every balanced binary autocorrelation
+of the driven triangles considered here while cutting dissipation by over $43\%$.
+
+\head{1\quad Two measurements of a sign}
+Let a stationary, irreducible finite-state jump process have constant rates
+$q_{ij}$ and stationary probabilities $\mu_i$. All states are even under time
+reversal. Take a readout $f_i\in\{-1,1\}$ with mean zero. At sampling interval
+$h$ set $P=e^{hQ}$ and define
+\[
+ r=\ip f{Pf}_\mu,\qquad s=\ip f{P^2 f}_\mu,\qquad
+ d=r^2-s>0,\qquad y=\sqrt d.
+\]
+Use $h$ as the time unit. Write $\Sigma$ for entropy production per interval
+in units of $k_B$, and $\Sigma_*(r,d)$ for its infimum with both data exact.
+No upper bound is imposed on rates, state count or affinity.
+Let $u$ denote the probability of a change of sign over one interval and
+$B$ the probability of changes over \emph{both} consecutive intervals.
+Direct expansion of the two change indicators gives
+\begin{equation}
+ u=\frac{1-r}{2},\qquad
+ B=\frac{1-2r+s}{4}=u^2-\frac d4,\qquad
+ z=\frac{y}{2u},\qquad c=\frac{B}{u^2}=1-z^2 .
+ \label{eq:data}
+\end{equation}
+Thus $0<z,c<1$. Multiple microscopic jumps may occur within either interval.
+
+\begin{theorem}\label{thm:edge}
+Uniformly over $0<z<1$ as $u\downarrow0$,
+\begin{equation}
+ \boxed{\displaystyle
+ \Sigma_*(1-2u,4u^2z^2)=2u z\at z\,\big(1+O(\sqrt u)\big).}
+ \label{eq:cost}
+\end{equation}
+The same estimate holds if the complete stationary readout process is required
+to be time reversible. All pairs in this range are attainable for small $u$.
+\end{theorem}
+
+In particular the cost is asymptotic to $d/(1-r)$ if $z\to0$, and to
+$u\log(4/c)$ if $c\to0$. The second regime can require increasingly many
+hidden states. At a cap of $2m$ states the smallest possible $c$ is
+asymptotic to $m^m(2^{m+1}-2)u^{m-1}/(m+1)!$ for $m\ge2$.
+Theorem~\ref{thm:size} also covers odd caps. Sections 11--17 identify the
+extremizing network at a fixed cap and the cost of approaching its boundary.
+
+\paragraph{A distinction between two resources.}
+More microscopic states can reduce entropy production even when the sign
+law is reversible and only two correlations are specified. Section 11 gives
+a family for which allowing seven states instead of six reduces the
+leading cost by $60\%$. This comparison holds at the same two data and
+the same sampling interval. It is an asymptotic statement about a specific
+family, without an inference of the actual number of states in a given device.
+
+\newpage
+\head{2\quad The sharp one-step entropy bound}
+Let $\phi(t)=t\at t$ for $0\le t<1$ and put
+\begin{equation}
+ A_\pm=1\pm r,\qquad
+ L(r,d)=\sum_{\sigma=\pm1} A_\sigma\phi(y/A_\sigma).
+ \label{eq:floor}
+\end{equation}
+Positivity of $P$ gives $y<1-|r|$ by applying \eqref{eq:data} to the
+two changes and also to the two nonchanges.
+
+\begin{theorem}\label{thm:step}
+The entropy production per step of any stationary Markov chain with these
+binary data is at least $L(r,d)$. A four-state discrete chain attains it.
+For a continuous-time realization, $\Sigma\ge L(r,d)$ and Section 3 gives
+a strict improvement uniform over hidden dimension.
+\end{theorem}
+\begin{proof}
+Let $p_{ij}=\mu_i P_{ij}$, $m_{ij}=(p_{ij}+p_{ji})/2$ and
+$\xi_{ij}=(p_{ij}-p_{ji})/(2m_{ij})$ on positive entries of $m$.
+If the relative entropy of $p$ and $p^\mathsf T$ is infinite, there is
+nothing to prove. Otherwise it equals $2\EE_m\phi(\xi)$, using the even
+extension of $\phi$. In continuous time this relative entropy is at most
+$\Sigma$ by retaining only the endpoints in the path relative entropy~\cite{rp}.
+Write $S=(P+P^*)/2$, $W=(P-P^*)/2$ in the stationary inner product and
+\[
+ U_i=f_i(Sf)_i,\quad V_i=f_i(Wf)_i,\quad
+ a_i^\sigma=1+\sigma U_i,\quad t_i^\sigma=\sigma V_i/a_i^\sigma,\quad
+ H_i^\sigma=\sqrt{(a_i^\sigma)^2-V_i^2}.
+\]
+Take $t_i^\sigma=0$ on zero-weight terms. Under $m$ condition on $i$
+and $\sigma=f_i f_j$. Their joint weight is $\mu_i a_i^\sigma/2$,
+and the conditional mean of $\xi$ is $t_i^\sigma$.
+One has $\EE_\mu U=r$ and $\EE_\mu(U^2-V^2)=s$ by adjointness.
+Thus $\EE_\mu[(H^\sigma)^2]=A_\sigma^2-d=:h_\sigma^2$, where the expectation
+is of the square.
+
+The function $F(x)=\phi(\sqrt{1-x^2})$ is decreasing and convex on $(0,1]$.
+Indeed $F'(1)=-2$ and $F''(x)=(v/(1-v^2)-\at v)/v^3\ge0$ for
+$v=\sqrt{1-x^2}$. Two applications of Jensen give
+\[
+ 2\EE_m\phi(\xi)\ge\sum_\sigma\EE_\mu a^\sigma\phi(t^\sigma)
+ \ge\sum_\sigma A_\sigma F(\EE_\mu H^\sigma/A_\sigma)
+ \ge\sum_\sigma A_\sigma F(h_\sigma/A_\sigma)=L .
+\]
+The last step uses Cauchy--Schwarz. For equality take uniform states
+$(f,g)\in\{\pm1\}^2$ and switch only $f$ with probability
+$(1-r+yfg)/2$, otherwise switch only $g$. Then $Pf=rf-yg$,
+$Pg=yf-rg$, and all displayed inequalities are equalities.
+\end{proof}
+The extremizer has period two. Its construction explains why equality in
+the one-step problem need not settle the continuous-time question.
+In particular $fg$ changes sign on every step. We next turn the obstruction
+to such a perfect alternation in continuous time into an entropy bound.
+
+\newpage
+\head{3\quad A price for continuous time}
+Set $b_r=2/(1-r^2)$ and $K_y=4+8/y$.
+Every finite continuous-time realization satisfies
+\begin{align}
+ \Sigma&\ge L(r,d)+\frac{d}{2K_y^2}\,e^{-\Sigma/2},\label{eq:strict}\\
+ \Sigma&\ge(b_r+\tau_r)d,\qquad
+ 8\tau_r+\sqrt{3\tau_r(b_r+\tau_r)/2}=1,\quad \tau_r>0.
+ \label{eq:slope}
+\end{align}
+The first right side is decreasing in $\Sigma$, giving a computable strict
+improvement at each fixed pair. The second retains an improvement at first
+order as $d\to0$ with fixed $r$.
+
+\paragraph{Proof.}
+Write $E=\Sigma-L$, $R=\Sigma-b_r d$. The proof of
+Theorem~\ref{thm:step}, with $\phi''\ge2$ and $-F'\ge2$, gives
+\begin{equation}
+ 2\EE_m(\xi-t_i^\sigma)^2+
+ \sum_{\sigma}\frac{\norm{H^\sigma-h_\sigma}_2^2}{h_\sigma}\le E .
+ \label{eq:slack}
+\end{equation}
+Indeed $\norm{H-h}_2^2=2h(h-\EE_\mu H)$ for $h^2=\EE_\mu H^2$.
+Taking the difference of the two squares $(H^\sigma)^2-h_\sigma^2$
+gives $4(U-r)$. Their sum gives $2(U^2-r^2-V^2+d)$.
+Using $H^\sigma+h_\sigma\le4$ and $\sum h_\sigma\le2$ gives
+$\norm{U-r}_2\le\sqrt{2E}$ and $\norm{V^2-d}_2\le8\sqrt E$.
+Now $\sigma V_i=a_i^\sigma t_i^\sigma$. Cauchy--Schwarz in
+\eqref{eq:slack} yields
+\[
+ \norm{\sigma V_i-A_\sigma\xi}_{L^2(m)}
+ \le 2\norm{\xi-t_i^\sigma}_{L^2(m)}+\norm{U-r}_2\le2\sqrt E .
+\]
+Antisymmetry under interchange of $i,j$ gives
+$\norm{V_i+V_j}_{L^2(m)}\le4\sqrt E$.
+For $\ell=\operatorname{sign}V$ with either sign at zero,
+$y\norm{\ell_i+\ell_j}_{L^2(m)}\le 2K_y\sqrt E$.
+
+Apply the endpoint argument at half a lag, marking its variables with primes.
+For any $v$,
+$-\ip v{Pv}\le\norm{W'v}_2^2\le\EE_{m'}[(\xi')^2 v_j^2]$
+by Jensen. For $\ell$, use $2\phi(x)\ge-\log(1-x^2)$ to get
+$1+\ip\ell{P\ell}\ge e^{-\Sigma/2}$, proving \eqref{eq:strict}.
+Also $\phi(x)\ge 2(1-\sqrt{1-x^2})+x^4/12$ by the power series.
+In Section 2 the first term gives at least $b_r d$ and the quartic adds
+at least $\EE_\mu V^4/6$ since $\sum_\sigma (a_i^\sigma)^{-3}\ge2$.
+Thus $\EE_\mu V^4\le6R$. Using $\EE_{m'}(\xi')^2\le\Sigma/4$ gives
+\[
+ d\le\norm V_2^2\le\tfrac12\EE_m(V_i+V_j)^2+\sqrt{6R\Sigma/4}
+ \le8R+\sqrt{3R\Sigma/2},
+\]
+which proves \eqref{eq:slope}. \hfill$\square$
+
+\paragraph{Using the two corrections.}
+The script \texttt{binary\_bound.py} takes the larger of the two lower
+bounds. For a simultaneous rectangle of valid data use the smallest $|r|$
+and largest $s$ to compute a conservative positive gap, if any.
+Indeed $L$ increases in $y$ and in $|r|$ at fixed $y$ by convexity of
+$x\mapsto\at(y/x)$ for $x>y$. The right side of \eqref{eq:strict}
+at fixed $\Sigma$ also increases. Finally $b_r+\tau_r$ increases with
+$b_r$, as seen by substituting $\tau_r=(b_r+\tau_r)-b_r$ in
+\eqref{eq:slope}. No confidence level is assigned to the input rectangle.
+
+\newpage
+\head{4\quad Uniform matching when flips are rare}
+We prove Theorem~\ref{thm:edge} in two ranges. For $r=1-2u$ the first
+summand associated with sign changes in \eqref{eq:floor} is
+$2u\phi(z)$. This already gives the required uniform lower bound.
+We construct upper bounds with \emph{exact} $r,s$.
+
+\paragraph{The square for $0<z\le1/2$.}
+Let $\varepsilon=2u$, $y=\varepsilon z$, and choose the matrix on two
+orthogonal signs to be
+\[
+ T=\begin{pmatrix}1-\varepsilon&y\\-y&1-\sqrt\varepsilon\end{pmatrix},
+ \qquad
+ \log T=\begin{pmatrix}-a&\omega\\-\omega&-b\end{pmatrix}.
+\]
+For small $\varepsilon$ the real logarithm series gives
+\[
+ a=\varepsilon+O(\varepsilon^2),\quad
+ b=\sqrt\varepsilon+O(\varepsilon),\quad
+ \omega=y(1+O(\sqrt\varepsilon)).
+\]
+Indeed every off-diagonal product has a factor $y$, and a return to the
+first coordinate through the second has two. All estimates are uniform
+even as $z$ tends to zero. On the uniform square $(f,g)\in\{\pm1\}^2$
+use rates $(a+\omega fg)/2$ for switching $f$ alone and
+$(b-\omega fg)/2$ for switching $g$ alone. They are positive for small $u$.
+The generator on the basis $(f,g)$ is exactly $\log T$, so the first sign
+has both prescribed moments. The cost is
+\begin{equation}
+ \Sigma=\omega[\at(\omega/a)+\at(\omega/b)]
+ =\varepsilon\phi(z)(1+O(\sqrt\varepsilon)).
+ \label{eq:square}
+\end{equation}
+The map $(f,g)\mapsto(f,-g)$ preserves the probe and conjugates the generator
+to its stationary reverse. The entire readout law is time reversible.
+
+\paragraph{Why a different construction is useful near $z=1$.}
+For larger $z$ the target probability $B=u^2(1-z^2)$ of two consecutive
+changes can be arbitrarily small, even at a fixed small $u$.
+A ring with a positive and a negative half can realize such a target.
+A second crossing in the opposite direction requires a rare reverse jump.
+A second crossing in the same direction requires completing a path of
+internal stages. We choose the number of stages so that this second
+mechanism costs very little entropy and has little effect on $B$.
+
+The next two sections use $1/2\le z<1$. All $O(\cdot)$ constants there are
+absolute, independent of $c=1-z^2$ and the number of stages. For each
+single pair the network remains finite.
+
+\newpage
+\head{5\quad A ring with internal stages}
+Put $t=\sqrt u$ and $n=4+\lceil\log_2(1/c)\rceil$.
+Take $2n$ vertices in a ring, with the first $n$ assigned $+1$ and the
+remaining $n$ assigned $-1$. Call the two sign-changing edges gates.
+Each of their four endpoints has mass $m_0=(1-100t)/4$.
+The $2(n-2)$ other states share the remaining mass $100t$ equally.
+Assume $t$ sufficiently small throughout.
+
+Let $J$ be the net clockwise current on each edge. Assign forward and
+backward stationary fluxes
+\begin{equation}
+  J\,\frac{1+\beta_e}{2\beta_e},\qquad
+  J\,\frac{1-\beta_e}{2\beta_e},\qquad
+  \beta_e=\begin{cases}\beta&\text{at gates},\\t&\text{elsewhere},\end{cases}
+ \label{eq:flux}
+\end{equation}
+where $1/4\le\beta<1$. Dividing each flux by its source mass gives the
+rates. The prescribed law is stationary by current conservation. Reflection
+about the two half-ring midpoints reverses all currents and preserves the
+readout. Write $F_+,F_-$ for the two gate fluxes.
+
+\paragraph{Fixing the first correlation.}
+For $0<J\le u$ the rate of any sign change is bounded by $C J$ in every
+state. The expected number of crossings in one unit of time is $2J/\beta$.
+The probability $U(J,\beta)$ of an odd count therefore satisfies
+\begin{equation}
+ U=2J/\beta+O(J^2),\qquad
+ \partial_J U=2/\beta+O(J).
+ \label{eq:tune}
+\end{equation}
+For the derivative, run the chain of unit current for time $J$.
+Differentiating the odd-count probability gives the expected sign-change
+intensity multiplied inside the expectation by the parity sign.
+The intensity is uniformly bounded, its stationary expectation is $2/\beta$,
+and parity is negative with probability $O(J)$. Thus $U=u$ selects a unique
+continuous solution $J(\beta)$ in $[u/16,u]$, with
+$J(\beta)=u\beta/2+O(u^2)$.
+
+\paragraph{A fast traversal is unlikely.}
+The exit rate at each gate endpoint is $O(t)$ and that at an interior
+vertex is $2(n-2)J/(100t^2)\le n/50$.
+For small $t$ the latter bound $n/50$ applies everywhere.
+After a gate crossing, the probability of reaching the other gate through
+the same half in time at most two is at most
+\begin{equation}
+ C t\,2^{-(n-2)} . \label{eq:traverse}
+\end{equation}
+Indeed, the first jump from the endpoint costs probability $O(t)$, and at
+least $n-2$ further jumps are needed. Uniformization and the exponential
+Markov bound give
+$\Pr\{\operatorname{Pois}(n/25)\ge n-2\}\le
+(en/(25(n-2)))^{n-2}\le2^{-(n-2)}$.
+
+\newpage
+\head{6\quad Tuning two consecutive changes}
+Let $B(\beta)$ be the resulting probability of two consecutive observed
+changes. For an upper estimate use the last gate crossing of the first
+interval and the first crossing of the second. This pair is consecutive
+among gate crossings. For a lower estimate retain just trajectories with
+exactly two jumps, one in each interval, crossing the same gate in opposite
+directions.
+
+For an opposite-direction pair the two gates and the two possible orders
+give upper bound $4F_+F_-/m_0$. Indeed integrate over one time in each
+interval. The stationary density of the first jump is the corresponding
+flux and the intensity of its reverse is at most the reverse flux divided
+by $m_0$. For the selected lower estimate the same integral includes holding
+factors at gate endpoints, bounded below by $\exp(-Ct)$. A consecutive
+same-direction pair contributes at most $C J^2 t\,2^{-(n-2)}$ in total,
+by \eqref{eq:traverse} and the rate bound on a second crossing.
+Consequently, uniformly in $\beta$,
+\begin{equation}
+ \frac{B(\beta)}{u^2}=(1-\beta^2)(1+O(t))+O(tc).
+ \label{eq:second}
+\end{equation}
+Here $4F_+F_-/m_0=J^2(1-\beta^2)/(\beta^2m_0)$, and
+$2^{-(n-2)}\le c$.
+
+Select trial biases by $1-\beta^2=c(1\pm Kt)$ with a sufficiently large
+absolute $K$. Both are in the allowed interval for small $t$ since
+$c\le3/4$. The two values in \eqref{eq:second} bracket $c$, so continuity
+gives an exact match with
+\[
+ 1-\beta^2=c(1+O(t)),\qquad
+ \beta=z+O(tc),\qquad \at\beta=\at z+O(t).
+\]
+Summing the edge costs in \eqref{eq:flux} gives
+\[
+ \Sigma=4J\big(\at\beta+(n-1)\at t\big)
+       =2u z\at z\,(1+O(t)).
+\]
+The last comparison uses $n=O(1+\log(1/c))=O(\at z)$ in this range.
+Together with the square this proves Theorem~\ref{thm:edge}. \hfill$\square$
+
+\paragraph{Consequences.}
+The estimate permits $c$ to vanish faster than any power of $u$.
+For example, if $c=\exp(-a/u)$ for a fixed $a>0$, then the
+minimum cost as an infimum tends to $a$ even though both measured
+correlations tend to one. If $c=\exp(-1/u^2)$, the infimum diverges.
+The statement concerns exact probabilities. Resolving such small values
+of $B$ in a finite record is a separate statistical question.
+
+\newpage
+\head{7\quad The minimum number of hidden states}
+We count all microscopic states including the ones that emit the same sign.
+For $n\ge4$ let $c_n(u)$ be the infimum of $B/u^2$ at fixed $u$ among
+models with at most $n$ states, allowing any finite rates. Put
+\[
+ m=\lfloor n/2\rfloor,\qquad
+ A_m=\int_0^1\int_0^1\frac{(x+y)^{m-1}}{(m-1)!}\dd x\dd y
+     =\frac{2^{m+1}-2}{(m+1)!}.
+\]
+\begin{theorem}\label{thm:size}
+As $u\downarrow0$,
+\begin{equation}
+ \boxed{\displaystyle
+ c_n(u)\sim C_n u^{m-1},\qquad
+ C_{2m}=m^m A_m,\qquad C_{2m+1}=\tfrac12 m^m A_m .}
+ \label{eq:size}
+\end{equation}
+For a target $c\to0$ with $\liminf c/u^{m-1}>C_n$, exact matching is
+possible under this cap for all sufficiently small $u$. The entropy cost
+can simultaneously be made asymptotic to $u\log(4/c)$. Both assertions
+allow the additional requirement of a reversible readout law.
+\end{theorem}
+
+In particular, if $c=u^\alpha$ with fixed noninteger $\alpha>0$, the least
+number of microscopic states is eventually $2(\lceil\alpha\rceil+1)$.
+At a fixed integer power the constant in \eqref{eq:size} matters.
+At the critical coefficient $C_n$, Sections 11--17 give a sharper test
+and compute the extra cost of nearly attaining the state limit.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../figures/binary_clock.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} In a ring read out by two contiguous
+sign classes, a forward return requires passing through a whole class.
+An extra state lengthens one path. Only the shorter path then contributes
+at leading order. The displayed examples allow positive reverse rates.}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+State cap $n$ &4&5&6&7&8&9&10\\
+\midrule
+Exponent $m-1$ &1&1&2&2&3&3&4\\
+Leading constant $C_n$ &4&2&15.75&7.875&64&32&$19375/72$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\head{8\quad Shortening walks without changing their ends}
+The proof requires a comparison uniform over rate scales. We give a
+combinatorial argument. No bound on the number of jumps in one observation
+interval is assumed.
+
+\begin{lemma}\label{lem:walk}
+For fixed $n$ and integer $k\ge1$ there is $a_{n,k}>0$ such that on
+every continuous-time chain with at most $n$ states,
+\[
+ P_t(i,j)\ge a_{n,k} P_{kt}(i,j),\qquad t>0 .
+\]
+\end{lemma}
+\begin{proof}
+For $n\ge2$ take $D=\operatorname{lcm}(1,\ldots,n)$ and $M=2nD$.
+Use the single step $T=P_{t/M}$. For $k\ge2$ choose an $i$-to-$j$
+walk of length $kM$ with product of entries of $T$ at least
+$n^{-kM}P_{kt}(i,j)$. Decompose the multiset of its directed edges into
+a simple path and simple cycles, counting loops and allowing an empty path.
+Retain the path and at most $n-1$ cycles connecting it to every visited
+vertex in the underlying undirected graph. This is possible by adding a
+cycle meeting the vertices already reached and introducing at least one
+new vertex, until all are reached.
+
+Group the remaining cycles of each length $l$ into bundles of $D/l$
+cycles. At most $nD$ edges remain unbundled and the retained part has
+at most $n^2$ edges. Therefore at least $(k-1)M$ edges are in complete
+bundles. Remove exactly $(k-1)M$ of them in whole bundles.
+All directed degree differences are unchanged and the remaining edges
+are weakly connected. An Euler trail gives a walk with the same endpoints
+of length $M$. Its product is no smaller, since all deleted factors
+were at most one. This proves the lemma with $a_{n,k}=n^{-kM}$.
+\end{proof}
+
+\paragraph{Forcing a long path.}
+Assume $B=O(u^{m+1})$ along a sequence. Pass to a subsequence with fixed
+state count and signs. Write $p_{ij}=\mu_iP_{ij}$ and take limits of
+$p_{ij}/u$ in the extended nonnegative reals. Call an edge substantial
+if its limit is positive. In either class $A$ with complement $D_0$,
+consider a path
+\[
+ i_0\in D_0,\quad i_1,\ldots,i_l\in A,\quad i_{l+1}\in D_0
+\]
+of substantial edges. By Lemma~\ref{lem:walk} with $k=l$,
+\begin{equation}
+ B\ge\mu_{i_0}P(i_0,i_l)P(i_l,i_{l+1})
+ \ge a_{n,l}\frac{\prod_{a=0}^l p_{i_a i_{a+1}}}
+                   {\prod_{a=1}^l\mu_{i_a}} .
+ \label{eq:path}
+\end{equation}
+Thus $l\ge m$. If $l=m$, every internal mass stays bounded below.
+
+\newpage
+\head{9\quad Recovering the sharp path volume}
+The stationary one-step fluxes form a circulation. Decomposing into at
+most $n^2$ simple cycles, one cycle with a sign change must have weight
+at least $u/n^3$, since at most $n$ changes occur per cycle.
+Passing to a subsequence gives a substantial path through each sign class.
+By \eqref{eq:path} both classes have at least $m$ vertices.
+Consider one of size exactly $m$, ordered $1,\ldots,m$ along such a path.
+Every substantial entrance goes to 1, every substantial exit leaves $m$
+and no substantial forward edge skips a vertex. Otherwise \eqref{eq:path}
+applies to a shorter path. The total entrance and exit fluxes are each $u/2$. Each consecutive forward edge has flux
+$O(u)$ by \eqref{eq:path}, since every other factor is at least a constant
+times $u$. Stationarity across each prefix cut thus bounds all backward
+fluxes by $O(u)$. Hence $P_{ii}=1-O(u)$ for $i\in A$.
+
+\paragraph{Refining the observation grid.}
+Fix a prime $K>n$ and take $S=P_{h/K}$ in physical units, so $S^K=P$.
+Then $S_{ii}\to1$ on $A$. Indeed in any matrix limit a state returning
+surely at step $K$ has a closed class of period dividing $K$. Its period
+is at most $n$, so it is one. Equivalently, the supports reached from
+that state at times $0,\ldots,K-1$ either are disjoint or yield a shorter
+sure return by the Markov property. The least sure return divides $K$,
+hence is one.
+It follows by holding at the source or destination for $K-1$ steps that
+$S_{ii}=1-O_K(u)$ on $A$, and that every $o(u)$ edge flux incident to $A$
+remains $o_K(u)$. The total entrance flux of $S$ is at least $u/(2K)$
+by the union bound. Stationarity on the prefix cuts gives
+\[
+ S_{i,i+1}\ge \big(u/(2K)-o_K(u)\big)/\mu_i,\qquad 1\le i<m .
+\]
+
+\paragraph{First entrance and last exit.}
+For $0\le j<K$ put
+\[
+ a_j=\mu_{D_0}^{\mathsf T}S_{D_0D_0}^{\,j}S_{D_0,1},\qquad
+ b_j=S_{m,D_0}S_{D_0D_0}^{\,j}{\bf1}.
+\]
+Both sequences decrease weakly by stationarity and substochasticity.
+Also $\sum a_j\ge u/2-o_K(u)$, since every observed entrance has a first
+grid entrance and entrances elsewhere have negligible flux. Similarly
+$\mu_m\sum b_j\ge u/2-o_K(u)$ by last grid exits.
+With $j$ initial and $k$ final steps outside, use just the direct internal
+path with all other steps holding. These disjoint events contribute at least
+\[
+ (1-O_K(u))\prod_{i<m}S_{i,i+1}
+ \sum_{j,k=0}^{K-1}a_j b_k \binom{2K-2-j-k}{m-1}
+\]
+to the observed pattern $D_0,A,D_0$. The binomial coefficient counts placements
+of the internal transitions, with the middle observation in $A$.
+
+\newpage
+\head{10\quad Completing the state count}
+The binomial coefficient decreases in both indices. Replacing the weights
+$a_j,b_k$ by their respective means can only reduce the sum by the
+rearrangement inequality. Since $\prod_{i=1}^m\mu_i\le(1/(2m))^m$
+by balance of the signs, the contribution divided by $u^{m+1}$ has
+liminf at least
+\[
+ \frac{m^m}{2}\cdot
+ \frac{1}{K^{m+1}}\sum_{j,k=0}^{K-1}\binom{2K-2-j-k}{m-1}.
+\]
+Let $K\to\infty$ through primes. The sum with its scaling is a Riemann
+sum tending to $A_m$. There are two classes of size $m$ for a cap of
+$2m$ and at least one for a cap of $2m+1$. This gives the lower
+coefficient in \eqref{eq:size}.
+
+\paragraph{Matching with a ring.}
+Use two contiguous sign classes of sizes $m$ and $n-m$, each of mass
+$1/2$ spread uniformly within it. Use gate fluxes $J/(1-\ell)$ forward
+and $J\ell/(1-\ell)$ backward. On each internal edge use the same formulas
+with $\ell$ replaced by $\eta$. For $0\le\ell,\eta\le1/2$,
+choose $J$ to match $u$ as in \eqref{eq:tune}.
+All rates are $O_n(u)$ and $J=(u/2)(1-\ell)/(1+\ell)+O_n(u^2)$.
+For $\ell\to0$ the expansion is
+\begin{equation}
+ \frac{B}{u^2}
+ = n\ell(1+O_n(u+\ell))+
+ \frac{C_n u^{m-1}}{(1-\eta)^{m-1}}\big(1+O_n(u+\ell)\big).
+ \label{eq:capring}
+\end{equation}
+Indeed the two-jump reverse crossings contribute
+$F_+F_-\sum 1/\mu_i$ over the four gate endpoints, up to holding
+factors $1+O_n(u)$. The sum of reciprocals is $4n$.
+All other paths involving a backward gate jump cost $O_n(u^3\ell)$.
+With only forward gate crossings the shortest contributing path through a
+class of size $m$ has $m+1$ jumps. Its flux times rate product is
+$J^{m+1}(2m)^m/[(1-\ell)^2(1-\eta)^{m-1}]$.
+The ordered time volume is $A_m$. Longer paths contribute $O_n(u^{m+2})$
+by uniformization. This proves \eqref{eq:capring}.
+
+Taking $\ell=o(u^{m-1})$ and $\eta=o(1)$ positive gives the claimed
+infimum asymptotic. For the strict target in Theorem~\ref{thm:size},
+take fixed $\eta>0$ small enough that $C_n/(1-\eta)^{m-1}$ is below the
+target liminf. Vary $\ell$ between two fixed positive multiples of $c$
+bracketing the target by \eqref{eq:capring}. The cost is
+$J[2\log(1/\ell)+(n-2)\log(1/\eta)]\sim u\log(4/c)$.
+Reflection within each class preserves the signs and reverses the chain.
+\hfill$\square$
+
+\newpage
+\head{11\quad Exact extremizer at a fixed state cap}
+The leading coefficient can be sharpened to an exact optimization statement
+for sufficiently small $u$ at each fixed cap $n\ge4$. Put
+$m=\lfloor n/2\rfloor$, $l=n-m$, $e=l-m$. Consider the directed
+$n$-ring with consecutive sign groups $A,D_0$ of sizes $m,l$.
+Within each group use equal stationary masses summing to $1/2$.
+The net current $J$ is the same on every edge. The jump rates are
+$2mJ$ and $2lJ$ on the respective groups. Choose the small solution
+for $J$ giving flip probability $u$, and denote the resulting value of
+$B/u^2$ by $c_n^\circ(u)$.
+
+\begin{theorem}\label{thm:exact}
+For fixed $n$ and all sufficiently small positive $u$,
+$c_n(u)=c_n^\circ(u)$. Allowing one-way rates, the directed ring just
+described is the unique minimizer up to relabeling and the choice of sign.
+With finite entropy this value is an unattained infimum. Moreover
+\begin{align}
+ c_n(u)&=C_n u^{m-1}\big(1-\kappa_n u+O_n(u^2)\big),\label{eq:secondorder}\\
+ \kappa_{2m}&=m^2 A_{m+1}/A_m,\qquad
+ \kappa_{2m+1}=\left(m^2-\frac{(m+1)^{m+1}}{m^m}\right) A_{m+1}/A_m .
+ \notag
+\end{align}
+\end{theorem}
+
+Let $\Sigma_{*,n}$ be the entropy infimum with at most $n$ states.
+Write $U_0=\log(1/u)$, $V_0=\log(1/\delta)$ in the next theorem.
+\begin{theorem}\label{thm:price}
+If $u\downarrow0$ and $c=c_n(u)(1+\delta)$ with $\delta\downarrow0$
+strictly positive, then
+\begin{equation}
+ \boxed{\displaystyle
+ \Sigma_{*,n}\ \sim\
+ u\left[(m-1)U_0+\frac{m+1}{2}V_0+
+                  \frac{l-1}{2}(V_0-eU_0)_+\right].}
+ \label{eq:price}
+\end{equation}
+The same equivalent holds with a time-reversible sign law required.
+\end{theorem}
+
+\paragraph{One additional state can change the leading entropy.}
+At $c=(63/4)u^2$ the six-state threshold has
+$\kappa_6=27/7>0$, so that $\delta\sim(27/7)u$.
+The six-state cost is asymptotic to $5u\log(1/u)$. With seven states,
+Theorem~\ref{thm:size} gives $2u\log(1/u)$.
+Thus the seventh state reduces the optimum by a factor tending to $5/2$,
+with exactly the same two correlations. The $O_n$ constants and the
+onset in Theorem~\ref{thm:exact} remain uncalibrated in general. See
+Section 18 for an explicit four-state result.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$u$ & Six-state trial & Seven-state trial\\
+\midrule
+$10^{-5}$ & 5.006249 & 2.650210\\
+$10^{-12}$ & 5.002605 & 2.270923\\
+$10^{-24}$ & 5.001302 & 2.135461\\
+Limit & 5 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Costs of two feasible rings divided by $u\log(1/u)$.
+The internal reverse-to-forward flux ratios are $u/3$ and $0.05$,
+respectively. The two gate ratios and the two clock speeds are fitted
+separately to the common target. The displayed finite costs are upper
+bounds up to rounding. The optimality statements concern the leading terms.}
+
+\newpage
+\head{12\quad Uniform refinement of the path bound}
+We strengthen Section 9 along sequences with $B=O(u^{m+1})$. Constants
+may depend on the subsequence and the fixed cap. Use its ordering on a
+class $A$ of size $m$, and let $B_A$ denote the probability of the pattern
+$D_0,A,D_0$, with $B_{D_0}=B-B_A$. An entrance not to 1, an exit not
+from $m$, or an internal forward jump skipping a vertex will be called
+a shortcut for $A$. Each such one-step flux is $O(u^2)$ by \eqref{eq:path}
+since completing its shorter path uses at most $m-1$ other substantial edges. We seek a refinement with relative error $O(u)$.
+
+Use unit time $h=1$ and $P_t=\exp(tQ)$ in these sections.
+For each $i\in A$, let $q_i(t)=1-P_t(i,i)$. Then
+\begin{equation}
+ \sup_{0\le t\le1}q_i(t)=O(u).
+ \label{eq:hold}
+\end{equation}
+Indeed for $G=-Q$ and $\mathcal E(v)=\ip v{Gv}_\mu$ on real vectors,
+$|\ip v{Gw}_\mu|\le C_n'\sqrt{\mathcal E(v)\mathcal E(w)}$.
+To see this, decompose the stationary directed rate fluxes into simple
+cycles including two-cycles. On each subtract the mean from $v$ and use
+Cauchy--Schwarz on $\sum_i v_i(w_i-w_{i+1})$. The squared deviations
+from the mean are bounded in sum by $n^2\sum_i(v_i-v_{i+1})^2$.
+The energy is half the flux-weighted sum of squared differences.
+For $v={\bf1}_i$, integrate
+$\ip{P_{s/2}^*v}{GP_{s/2}v}_\mu$ from zero to $t$.
+Each integrated energy is at most
+$\norm v^2-\norm{P_1v}^2\le 2\mu_i q_i(1)$ or its adjoint counterpart,
+by differentiating squared norms. This proves \eqref{eq:hold}.
+
+Whenever $s,t\in[0,1]$, the stationary probability of the successive classes
+$A,D_0,A$ at gaps $s,t$ is at most $C B_{D_0}$. In fact each term with
+endpoints $i,j\in A$ is at most the corresponding unit-lag term divided by
+$P_{1-s}(i,i)P_{1-t}(j,j)$, by inserting holds.
+In $q_i(2t)$ the return via another state of $A$ costs
+$O(u)q_i(t)$ by \eqref{eq:hold}. Return via $D_0$ costs
+$O(B_{D_0})$ since $\mu_i$ stays positive. Thus
+\[
+ q_i(2t)\ge(2-O(u))q_i(t)-O(B_{D_0})\qquad (2t\le1).
+\]
+Take a power of two $K$ in $[1/u,2/u)$ and put $S=P_{1/K}$.
+Iteration gives $1-S_{ii}=O(u/K+B_{D_0})=O(u/K)$ since
+$(1+O(u))^{\log_2 K}$ stays bounded. Grid holds for $K$ steps at any
+such vertex thus cost only a factor $1-O(u)$.
+
+\newpage
+\head{13\quad Isolating the shorter class}
+Write $F_{ij}=K\mu_i S_{ij}$ for off-diagonal grid flux per unit time.
+Internal shortcuts for $A$ still have total $F$-flux $O(u^2)$ by
+placing a single transition among $K-1$ grid holds at the two endpoints.
+For an exit to $D_0$, consider the disjoint events consisting of initial
+holds at $i$, a first exit at the chosen step, and endpoint in $D_0$.
+By Section 12 the lost probability ending back in $A$ after that step
+is at most $C B_{D_0}$ for each position. Hence
+\[
+ (1-O(u))F_{i,D_0}\le \mu_i P_1(i,D_0)+O(K B_{D_0}).
+\]
+The reverse chain gives the entrance version. This proves the same
+$O(u^2)$ bound for all grid shortcuts since $K B_{D_0}=O(u^m)$.
+
+Total grid entrance and exit fluxes are each at least $u/2$ by the union
+bound. If $R_i$ is the grid flux of internal backward jumps crossing
+the cut after $i$ in $A$, stationary cut balance gives
+$F_{i,i+1}\ge u/2-O(u^2)+R_i$.
+In Section 9 the two sums of weights are at least $u/2-O(u^2)$
+after including the factor $\mu_m$ for exits. The grid sum equals
+$\binom{2K}{m+1}-2\binom{K}{m+1}$, so its scaled value is
+$A_m+O(1/K)$. We obtain
+\begin{equation}
+ B_A\ge \frac{m^m A_m}{2}\,u^{m+1}(1-O(u))
+ \prod_{i<m}(1+2R_i/u).
+ \label{eq:refine}
+\end{equation}
+We may retain the additional factor $(2m)^{-m}/\prod_{i\in A}\mu_i\ge1$.
+
+\paragraph{Reduction to bounded rescaled rates.}
+Suppose the cost in the state-count problem is within relative $O(u)$
+of the leading value $C_n u^{m-1}$. All classes of size $m$ have limiting
+uniform masses and negligible rescaled backward flux. For an odd cap there
+must be a class of size $m+1$, with $B_{D_0}=O(u^{m+2})$ by
+\eqref{eq:refine}. Applying Section 8 to that class with this improved
+exponent forces a substantial path through all $m+1$ vertices. Every
+mass in the larger class therefore stays bounded below as well.
+As in Section 9 all off-diagonal unit-lag fluxes are $O(u)$, with all
+shortcuts on either class $O(u^2)$. Thus $P_1=I+O(u)$ entrywise, and
+$-\operatorname{tr} Q=-\log\det P_1=O(u)$.
+All jump rates are $O(u)$, so $P_1=I+Q+O(u^2)$ uniformly along the
+subsequence. Both classes are now ordered. This reduction applies to
+any potential improvement on the directed ring because its relative
+error is $O(u)$ by the direct calculation in Sections 15--16.
+
+\newpage
+\head{14\quad Removing shortcuts at fixed flip probability}
+Use the ordering in each class. Call the consecutive internal edges and
+the two transitions from a last vertex to the opposite first vertex
+canonical. Write $J$ for the total stationary rate flux from either class
+to the other. Parameterize each noncanonical directed rate flux by $J x_e$.
+Every $x_e$ is nonnegative. For a class $G$ of size $k$ let $s_G$ be
+the sum of its shortcut parameters, and $b_G$ the sum of its internal
+backward parameters. An edge may contribute to both $s_A$ and $s_{D_0}$.
+All parameters stay bounded by Section 13, with $s_G=O(u)$.
+Canonical fluxes are determined by the cuts. In units of $J$, the
+forward internal flux after vertex $i$ is
+\[
+ 1+\sum_{\text{back across }i}x_e-
+ \sum_{\text{forward skips across }i}x_e-
+ \sum_{\text{late entrances after }i}x_e-
+ \sum_{\text{early exits through }i}x_e ,
+\]
+where the last sum is over exits from the prefix. The canonical gate
+fluxes follow by subtraction from one. These formulas also give positive
+canonical fluxes while reducing any shortcuts to zero.
+
+The flip probability is $2J+O(J^2)$, with an analytic expansion in the
+masses, parameters and $J$ near zero current. Thus the small solution
+$J=u/2+O(u^2)$ is analytic there with uniform derivative bounds on the
+compact parameter sets under consideration. In what follows $J$ is always
+retuned. Define a direct passage through $G$ by these events over two
+intervals. Exactly two gate jumps occur, one in each interval. The first
+enters the first vertex of $G$, the second leaves its last vertex, and
+the entire intervening path follows the consecutive forward edges once.
+Within the opposite class all internal paths before and after are allowed.
+Its probability divided by $u^{k+1}$ is analytic at zero with leading term
+\begin{equation}
+ \frac{A_k}{2^{k+1}\prod_{i\in G}\mu_i}\,
+ (\text{entrance flux to 1})\,
+ (\text{exit flux from }k)\!
+ \prod_{i<k}(\text{forward flux after }i),
+ \label{eq:direct}
+\end{equation}
+with fluxes in units of $J$. This follows by integrating the ordered
+jump densities, or by expanding the two killed transition matrices outside
+$G$ and the holding factors inside. Only shortcuts and backward edges
+for $G$ enter this leading term. All remainders here and in Section 15
+are uniform with two parameter derivatives, by analyticity away from
+zero masses.
+
+A shortcut for $G$ also supplies a separate passage of at most $k$ jumps
+by completing that edge with the direct path. Its probability is at least
+$C u^k x_e$ for a fixed $C>0$, since all other factors are bounded below
+after dividing rates by $u$. A reversed canonical gate gives a two-jump
+passage of probability at least $C u^2 x_e$.
+There are only boundedly many edges, so these lower bounds may be summed
+at the expense of a fixed factor, even if events overlap.
+
+\newpage
+\head{15\quad The unique directed optimum}
+Divide all probabilities of consecutive changes by $u^{m+1}$.
+Let $s=s_A+s_{D_0}$ and let $g$ be the sum of the two reversed canonical
+gate parameters. Reducing all shortcuts to zero changes the two direct
+passages by at most
+\[
+ C\big(s_A+u^e s_{D_0}+u s\big)
+\]
+by \eqref{eq:direct}. For the remaining paths one needs to control only
+those still present at zero shortcuts. They have at least $m+2$ jumps
+since at zero shortcuts the shortest passage in each class is direct.
+Their total change is $O(us)$, by the convergent jump-count expansion
+with uniformly bounded rates divided by $u$. Explicitly, the terms
+of jump count $j$ and their first parameter derivatives are bounded
+before scaling by $C^j(1+j)u^j/j!$. The separate shortcut passages in
+Section 14 vanish at zero shortcuts and contribute at least a positive
+constant times
+\[
+ u^{-1}s_A+u^{e-1}s_{D_0}+u^{1-m}g .
+\]
+This dominates the possible loss for small $u$.
+
+At zero shortcuts the derivative of the scaled probability in any internal
+backward parameter of a size-$m$ class is bounded below by a positive
+constant by \eqref{eq:direct}. For a larger class the derivative is bounded
+below by a positive constant times $u$. To verify the latter claim,
+the size-$m$ contribution through relative order $u$ is independent of
+the larger class. First, $u=2J+O(J^3)$ because two gates require at
+least three jumps. Second, the factors before entry and after exit in
+a direct passage equal their unrestricted stationary factors times
+$1+O(J^2)$. In the reverse dynamics at the entering source, or the forward
+dynamics at the exit destination, crossing another gate requires at least
+two jumps. Finally a backward jump between the two gates adds at least two
+internal steps. The only relative first-order correction is therefore
+from holding times inside the smaller class.
+
+At the directed ring with variable masses the sign law depends within
+each class only on the unordered masses. Each full visit is a sum of
+independent exponential times. For a stationary start inside a class,
+the Laplace transform of the remaining time, weighted by its class mass,
+is $J(1-\prod_{i\in G}(1+t\mu_i/J)^{-1})/t$ by telescoping at parameter
+$t>0$. For an even cap the leading objective is a positive multiple of
+the sum of reciprocal mass products. For an odd cap the larger class
+enters first at relative order $u$ by the preceding argument.
+On each class simplex the reciprocal product has positive definite
+Hessian. Thus the full Hessian is positive definite for small $u$ on
+any compact mass region bounded away from zero, using a convex such
+region containing the uniform masses. In the odd case the diagonal
+blocks have lower bounds of order one and $u$, and the cross block is
+$O(u)$. Symmetry gives the unique minimum at uniform masses in each
+class. This proves the exact assertion by contradiction along any
+sequence of competing networks, using the compact reduction in Section 13.
+
+\newpage
+\head{16\quad The correction and the price of approaching it}
+For the uniform directed ring the direct passage through a class of
+size $k$ has leading probability $(k^k/2)A_k u^{k+1}$.
+The relative first correction is
+$-k^2(A_{k+1}/A_k)u$ since the holding factor over the time $x+y$
+between the two gates is $\exp(-2kJ(x+y))$, and the weighted mean
+of $x+y$ is $kA_{k+1}/A_k$. All other effects are of relative order
+$O(u^2)$ by Section 15. Adding the two classes gives
+\eqref{eq:secondorder}. Positive reverse rates can be sent to zero while
+retuning $J$. This completes Theorem~\ref{thm:exact}. \hfill$\square$
+
+\paragraph{Lower cost when $\delta=O(u)$.}
+Along any such sequence the preceding reduction applies. The strict
+comparisons in Sections 14--15 show
+\[
+ b_A=O(\delta),\qquad b_{D_0}=O(\delta/u^e),\qquad
+ g=O(u^{m-1}\delta).
+\]
+Each canonical gate carries forward flux $(1+o(1))u/2$.
+The canonical internal forward fluxes are at least $(1-o(1))u/2$.
+A directed edge with forward flux at least this large and reverse flux
+$O(u x)$ for $x\to0$ costs at least
+$(1-o(1))(u/2)\log(1/x)$. Sum over the two gates and the
+$m-1,l-1$ internal edges, dropping bounded logarithms.
+This proves the lower side of \eqref{eq:price} in this case, including
+sequences with $\delta/u$ bounded away from zero where the larger-class
+internal term for odd $n$ is negligible.
+
+\paragraph{Lower cost when $\delta/u\to\infty$.}
+We can use Section 13 on each class of size $m$ without controlling
+any rare masses in the larger class. The baseline contributions of
+\eqref{eq:refine} account for the target up to $O(u^{m+1}\delta)$,
+so $R_i=O(u\delta)$ and, for odd $n$,
+$B_{D_0}=O(u^{m+1}\delta)$. For even $n$ all masses are bounded
+below already by Section 8. All rates are $O(u)$ by Section 13's
+determinant argument, so Sections 14--15 apply directly and give the
+same lower bound as above.
+
+For odd $n$ consider the path events from Section 9 with the grid of
+Section 12. In addition to the direct paths counted there, take
+paths entering vertex 1 and staying there until exiting from 1.
+They are disjoint from the direct paths since $m\ge2$.
+Their probability is at least
+\[
+ (1-O(u))\Big(\sum_j a_j\Big)\sum_{k=0}^{K-1}
+ S_{1,D_0} S_{D_0D_0}^{\,k}{\bf1}.
+\]
+Thus the last sum is $O(u^m\delta)$. The symmetric statement holds
+at vertex $m$ in reverse time.
+
+\newpage
+\head{17\quad Matching the entropy cost near the boundary}
+To turn the last sum of Section 16 into a flux estimate, paths entering
+$D_0$ and returning to $A$ within the grid must be counted carefully.
+For a fixed step count $k$, the probability of a start at 1, an immediate
+grid exit to $D_0$ and an endpoint in $A$ after $k$ additional steps
+is at most $C B_{D_0}$ by Section 12. If the path returned earlier and
+ended outside, condition on its first return. By \eqref{eq:hold} the
+conditional probability of ending in $A$ after a return is $1-O(u)$.
+Consequently
+\[
+ F_{1,D_0}\le \mu_1\sum_{k=0}^{K-1}S_{1,D_0}S_{D_0D_0}^{\,k}{\bf1}
+             +O(K B_{D_0})=O(u^m\delta).
+\]
+Likewise $F_{D_0,m}=O(u^m\delta)$. For these two collections of grid
+edges the opposite fluxes are at least $u/2-O(u^2)$ by Section 13.
+Apply the log-sum inequality separately to each collection in each
+direction. Their combined entropy cost per unit time is at least
+$(1-o(1))u[(m-1)U_0+V_0]$.
+The $m-1$ internal forward edges of $A$ contribute at least
+$(1-o(1))(m-1)u V_0/2$, since their backward grid fluxes are
+$O(u\delta)$. These costs lower-bound the required entropy in the
+sense that $\Sigma$ dominates their sum by path data processing over
+each grid step. This gives the odd case of \eqref{eq:price}, since
+$(V_0-U_0)_+=0$ here. The two lower arguments cover all subsequences.
+
+\paragraph{Upper cost for every positive slack.}
+On the uniform-mass ring of Section 10 choose reverse-to-forward ratios
+\[
+ \eta_A=t\delta,\qquad
+ \eta_{D_0}=t\min(\delta/u^e,1),\qquad
+ \ell=v\,u^{m-1}\delta
+\]
+on the respective internal paths and the gates.
+Take $t>0$ small and fixed. At $\ell=0$ the relative increase above
+$c_n^\circ(u)$ is at most $C(\eta_A+u^e\eta_{D_0})$ by the derivative
+estimates of Section 15. Choose $t$ so this is at most $\delta/2$.
+Adding $\ell$ increases the relative objective by an amount between
+two positive constants times $u^{1-m}\ell$.
+The lower estimate follows from the two-jump comparison of Section 15.
+For the upper estimate, every new pair needs at least two jumps,
+so the unscaled change is $O(J^2\ell)$ by analyticity at fixed $u$
+with $J$ retuned. These estimates are uniform also for arbitrarily small
+$\delta$. Continuity gives the exact target for $v$ between fixed positive
+constants. The entropy equals
+\[
+ J\left[2\log(1/\ell)+(m-1)\log(1/\eta_A)
+                  +(l-1)\log(1/\eta_{D_0})\right].
+\]
+Since $J\sim u/2$, this proves \eqref{eq:price} with a reversible
+readout. \hfill$\square$
+
+\newpage
+\head{18\quad A finite interval with an exact state boundary}
+We now give explicit ranges. All bounds in Sections 18--23 use just the
+two original observations. Time is in units of $h$. In particular, matrices
+at half a lag will be used in the proof without requesting more data.
+
+\begin{theorem}\label{thm:four}
+For $0<u\le 1/100$, choose $a$ by $e^{-a}\cos a=1-2u$ on $(0,\pi/4)$.
+With at most four microscopic states the minimum satisfies
+\begin{equation}
+ \boxed{\displaystyle B_4^\circ(u)=u^2c_4(u)
+ =\frac{1-2e^{-a}\cos a+e^{-2a}\cos(2a)}4 <4u^3.}
+ \label{eq:four}
+\end{equation}
+Only the uniformly occupied directed square of rate $a$ and consecutive
+signs attains it, up to labeling. Every $B_4^\circ(u)<B<u^2$ is attainable
+with four states, finite entropy and a reversible sign law.
+\end{theorem}
+
+In Sections 18--23 let $B_A$ be the contribution to $B$ with middle sign
+class $A$. Put $\omega=2B/u^2$, $T=1.05\omega$ and $H=(1-2\omega)^2$.
+Decimal constants in the proofs are exact.
+\begin{theorem}\label{thm:five}
+For at most five states, $0<u\le .04$ and $0<\omega\le .08$,
+each class $A$ consisting of two states satisfies
+\begin{equation}
+ \boxed{\displaystyle B_A\ge u^3\,G(\omega,u),\qquad
+ G(\omega,u)=\frac{4H}{1+H}(1-T/2)
+                          (1-T-\omega u/H^2).}
+ \label{eq:five}
+\end{equation}
+A singleton class would contribute $u^2/2$ by stationarity, so at least
+one two-state class is necessary in this range. With four states the
+bound applies twice. In particular $G\to2$ as $\omega\to0$, uniformly in
+the indicated $u$ range.
+\end{theorem}
+
+\paragraph{A first check on the square.}
+On the directed ring $\rho(t)=e^{-at}\cos(at)$ by the first Fourier mode.
+Put $C=\cos a$, $S=\sin a$. Then $B_4^\circ=u^2-e^{-2a}S^2/4$ for this
+trial. The inequality $u-e^{-a}S/2<2u^2$ reduces to
+$S-C+e^{-a}C^2>0$. The expression vanishes at zero and has positive
+derivative since $e^a(C+S)>(1+S)(C+S)\ge C^2+2CS$.
+This gives the strict inequality in \eqref{eq:four}.
+For any larger $B<u^2$, put $b=\arctan(\sqrt d/r)$ and
+$\alpha=-\log\sqrt{r^2+d}$. Then $0<b<a$ and $e^{-b}\cos b>r$,
+so $\alpha>b$. Rates $(\alpha\pm b)/2$ in the two directions yield
+$\rho(t)=e^{-\alpha t}\cos(bt)$ as required. Reflection within each sign
+interchanges them. We still have to prove optimality against arbitrary
+four-state dynamics, including unbounded rates.
+
+\newpage
+\head{19\quad What a square root forces}
+Work in the range of Theorem~\ref{thm:five}. Set $P_t=e^{tQ}$, $P=P_1$,
+$S=P_{1/2}$ and $M=u/2$. Stationary flux for a kernel $R$ means
+$\mu_i R_{ij}$, summed over the indicated sets. Let $A=\{a,b\}$ and
+$D=A^c$, using letters for vertices locally. Write $MW,MV$ for the
+$P$-fluxes $a\to D,D\to b$. Label the states so $W+V\le1$.
+The other two fluxes are $M(1-W),M(1-V)$. Thus
+\begin{equation}
+ B_A=M^2\left(\frac{(1-V)W}{\mu_a}+\frac{(1-W)V}{\mu_b}\right).
+ \label{eq:pairflux}
+\end{equation}
+As $\mu_i\le1/2$, $W+V-2WV\le\omega$. Both are below $1/2$,
+so each is at most $\omega$, and $W+V\le1-\sqrt{1-2\omega}\le T$.
+
+For $S$ write $F$ for the flux in either direction between signs,
+$\alpha,\beta$ for the fluxes $a\to D,D\to b$, $x,z$ for $a\to b,b\to a$,
+and $l_i=S_{ii}$. We will use
+\[
+ M/2\le F\le M/.83,\qquad \max(l_a,l_b)\ge .39 .
+\]
+For these bounds the symmetric part $L$ of $S$ satisfies $L\ge-.17I$.
+Indeed the companion skew estimate~\cite{gap} gives
+$\|(P_{1/4}-P_{1/4}^*)/2\|^2\le e^{-2\theta\cot\theta}\sin^2\theta<.17$
+at $\theta=3\pi/10$. The sector bound follows also for one-way rates by
+decomposing stationary flux into simple cycles. On a cycle of length
+$k\le5$ the Fourier modes give sector constant $\cot(\pi/k)$.
+Squaring $P_{1/4}$ gives the assertion for $L$.
+Hence $M\ge\ip{{\bf1}_A}{(I-L^2){\bf1}_A}_\mu\ge .83F$.
+On the two-state subspace the normalized constant has Rayleigh quotient
+$1-2F$ for $L$. Taking the trace gives $l_a+l_b\ge 1-2F-.17$.
+The other bound on $F$ is the union bound.
+
+Reversing time and interchanging $a,b$ if necessary, assume $l_b\ge.39$.
+Stationarity and $P=S^2$ imply
+\begin{align}
+ x&=z+F-\alpha-\beta,\qquad M(1-W)\le 2(F-\alpha)+z\le2(x+\beta),
+ \notag\\
+ MW&\ge l_a\alpha+x(F-\alpha)/\mu_b,\qquad
+ MV\ge l_b\beta+x(F-\beta)/\mu_a . \label{eq:halfflux}
+\end{align}
+For the upper estimate split $b\to D$ by the intermediate state.
+The lower estimates keep just the intermediate states in $A$.
+
+\newpage
+\head{20\quad Uniform holds and a finite five-state test}
+By \eqref{eq:halfflux}, $\beta/M\le .08/.39$ and
+$x/M\ge .46-.08/.39>.254$. Hence
+\[
+ 1-l_a=\frac{x+\alpha}{\mu_a}\le
+ (1+F/x)\frac{MV}{F-\beta}
+ \le (1+.5/.254)\frac{.08}{.5-.08/.39}<.81 .
+\]
+Here the upper expression with $\alpha$ replaced by $F$ decreases in $F$
+for fixed $x,\beta$. As $\mu_a\ge M(1-V)\ge .92M$,
+\[
+ 1-l_a\le \frac{V}{.5-.08/l_b}+\frac{W}{.92 l_a}
+\]
+whenever the denominators are positive. Using $W+V\le .084$ first
+gives $l_a>.5$. The exchanged inequality gives $l_b>.75$, and then
+$l_a>.75$. In particular $\alpha+\beta\le MT/.75$.
+
+Combining \eqref{eq:pairflux} and \eqref{eq:halfflux} gives
+\[
+ \frac{x(2F-\alpha-\beta)}{M\mu_a\mu_b}\le
+ \frac{W}{\mu_a}+\frac{V}{\mu_b}\le\frac{2\omega}{1-\omega}.
+\]
+For $i=a,b$, use $x\ge M(.5-T/.75)$ and $\mu_i\le1/2$ to get
+\begin{equation}
+ 1-l_i\le\left(1+\frac T{.375-T}\right)
+       \frac{\omega}{(1-\omega)(1-T/.75)}<1.6\omega .
+ \label{eq:uniformhold}
+\end{equation}
+Consequently $P_t(i,i)\ge H$ on $[0,1]$. Write $q(t)=1-P_t(i,i)$.
+For each $t\in[0,1/2]$, both
+$q(t)(1-q(1/2-t))$ and $q(1/2-t)(1-q(t))$ are at most $1-l_i$.
+If their maximum argument $\max(q(t),q(1/2-t))$ crossed $2\omega$,
+one product would be at least $2\omega(1-2\omega)>1.6\omega$.
+At $t=0$ both arguments are below $2\omega$. Two holds now give $H$.
+
+\paragraph{Last exit.}
+Let $p(t)=\mu_a P_t(a,b)$. Splitting the unit interval at $t$, paths
+through $D$ contribute at most $B/H^2$ to $p(1)$ by inserting endpoint
+holds to make both gaps one. Cut balance at $a$ therefore gives
+\[
+ p(t)+p(1-t)\ge p(1)-B/H^2\ge M(1-T-\omega u/H^2)=:K .
+\]
+For $t\ge1/2$, $p(t)\ge H p(1-t)$ by holding. Under any nonnegative
+nondecreasing weight the average of $p$ is thus at least $KH/(1+H)$,
+by pairing $t$ with $1-t$.
+
+\newpage
+\head{21\quad From sampled flux to bounded jump rates}
+For $i=a,b$ define $L_i(t)=\sum_{j\in D} q_{ij}
+(e^{(1-t)Q_{DD}}{\bf1})_j$ and $R_i=\mu_i\int_0^1 L_i(t)\dd t$.
+These nondecreasing weights specify a last jump to $D$, with no
+subsequent return. Hence $R_a+R_b\ge M$. Starting at $a$ and integrating
+over the last exit gives
+\[
+ MW\ge H R_a+\frac{KH}{(1+H)\mu_b}R_b .
+\]
+Since $W<H$, this implies $W\ge KH/((1+H)\mu_b)$. Reverse time and
+exchange the labels to get $V\ge KH/((1+H)\mu_a)$. Substitution in
+\eqref{eq:pairflux} with $\mu_a\mu_b\le1/16$ proves
+Theorem~\ref{thm:five}. \hfill$\square$
+
+\paragraph{Four-state competitors.}
+Now let $u\le .01$ and $B\le4u^3$, so $\omega\le.08$.
+Both signs require exactly two states. In \eqref{eq:halfflux} one can
+retain also the half-lag paths that hold at an endpoint in $D$.
+Thus $\alpha+\beta\le MT/1.5$ in each class, since all diagonals exceed
+$.75$. Replacing $.75$ by $1.5$ and $.375$ by $.75$ in
+\eqref{eq:uniformhold} yields $1-l_i<.105$.
+The maximum row-sum norm of $I-S$ is below $.21$.
+Then $\det S\ge .79^4$, so $\sum_i(-q_{ii})=-2\log\det S<2$.
+Every eigenvalue of $Q/2$ has imaginary part of magnitude less than $\pi$
+by the row discs. The principal logarithm series for $S$ therefore gives
+\[
+ \lambda:=\max_i(-q_{ii})=\|\log S\|_\infty\le-\log(.79)<.24 .
+\]
+
+For the generator write $J,A_0,B_0,X,Z$ in place of the half-step fluxes
+$F,\alpha,\beta,x,z$, now using stationary rates. In particular $J\ge M$.
+Paths of exactly one or two jumps give
+\[
+ MW\ge e^{-.24}\left(A_0+\frac{X(J-A_0)}{2\mu_b}\right),\qquad
+ MV\ge e^{-.24}\left(B_0+\frac{X(J-B_0)}{2\mu_a}\right).
+\]
+Write $E=e^{.24}$ and $h_0=.084E$. Then $A_0+B_0\le h_0J$.
+As $X=J+Z-A_0-B_0$, the same addition after division by $\mu_a,\mu_b$
+as on page 20 gives, for both vertices,
+\[
+ \frac{J+Z}{\mu_i}\le
+ \frac{.08E}{.92(1-h_0/2)(1-h_0)}<.14,\qquad
+ \frac{A_0/\mu_a}{(J-A_0)/\mu_b}\le
+ \frac{.08E}{.92(1-h_0)}<.13 .
+\]
+The latter bound holds for reverse dynamics with exchanged labels as well.
+
+\newpage
+\head{22\quad Comparing both observations at the same current}
+Order the four vertices $a,b,c,d$ cyclically, with $A=\{a,b\}$.
+At fixed masses and $J$, reduce any noncanonical gate flux to zero,
+replacing it by equal flux along the intervening forward edges.
+This keeps all fluxes nonnegative and preserves the total gate flux.
+Then remove $Z$ in each class by subtracting it from both internal
+directions. Along this deformation all exit rates are below $.14$ and
+the ratio of the smaller to the larger gate rate in each class is below
+$.13$ in either dynamics. Indeed the previous bounds use $J+Z$ as the
+maximum incident outgoing flux, while $A_0,B_0,Z$ only decrease.
+
+Put $U(t)=\Pr(f(X_t)\ne f(X_0))$. We shall show that each removal
+strictly increases $U(1)$ and strictly decreases $U(1)-U(2)/2$.
+Consider the forward difference
+$D(t)=P_t(b,A^c)-P_t(a,A^c)$, or its counterpart on the other class or
+in the reversed chain with the order reversed. Each starts at zero.
+Every difference $G(t)$ of probabilities of the \emph{same} sign,
+starting respectively inside and outside that sign, satisfies
+$G(t)\ge 1-.28t$ and $|G'(t)|\le.28$ by the backward equation.
+Writing $q$ for the larger gate rate, that equation gives on $[0,2]$
+\[
+ q(.87-.28t)\le D'(t)+(q_{ab}+q_{ba})D(t)\le q .
+\]
+Thus $0<D(t)\le qt$ for $t>0$. Integrating from $t$ to $2t$ shows,
+for $0<t\le1$,
+\[
+ \frac{D(2t)}{D(t)}\ge (1-.28t)(1.87-.42t)>1,\qquad
+ \frac{G(2t)}{G(t)}\ge 1-\frac{.28}{.72}t .
+\]
+In particular $D(2t)G(2-2t)>D(t)G(1-t)$ for $0<t\le1$.
+The product of the three lower factors is log concave and exceeds one
+at both endpoints.
+
+For clarity, differentiate in the direction of \emph{adding} a shortcut.
+A bypass $i\to k$ replacing $i\to j\to k$ gives the derivative of
+$U(t)=(1-\ip f{P_t f}_\mu)/2$ as
+\[
+ -\frac12\int_0^t
+ [(P_{t-v}^*f)_i-(P_{t-v}^*f)_j]\,
+ [(P_v f)_k-(P_v f)_j]\dd v .
+\]
+This is Duhamel's formula for a stationary flux perturbation.
+Skipping the last vertex of a class gives $-2\int D^*(t-v)G(v)\dd v$,
+and skipping the first gives $-2\int G^*(t-v)D(v)\dd v$.
+A reversed gate skips both vertices, so telescope through one intermediate
+bypass. Adding equal flux to the two internal directions gives
+$-2\int D^*(t-v)D(v)\dd v$. These identities follow by taking $f=1$ on
+$A$ and $-1$ elsewhere. In all cases doubling $t$ from one to two more
+than doubles the absolute derivative by the preceding estimates.
+
+\newpage
+\head{23\quad Why equal masses win}
+The remaining chain is a directed square. At fixed $J$ let
+$p_A=\mu_a\mu_b$ and $p_D=\mu_c\mu_d$. For Laplace variable $s>0$ put
+\[
+ R_A=(1+s\mu_a/J)(1+s\mu_b/J)=1+s/(2J)+s^2p_A/J^2
+\]
+and define $R_D$ likewise. Then
+\begin{align}
+ \widehat U(s)&=\frac{2J}{s^2}
+           \frac{(R_A-1)(R_D-1)}{R_A R_D-1},\qquad
+ \widehat g(s)=\frac{R_D-1}{R_A R_D-1},\quad
+ g(t)=\frac{\dd}{\dd t}P_t(a,D).
+ \label{eq:renew}
+\end{align}
+Indeed, a full visit to $A$ has transform $1/R_A$. Starting from $a$,
+sum over complete circuits before occupying $D$ and multiply by $s$ for
+the derivative. For a stationary start in $A$, the residual waiting time
+weighted by its class mass has transform $J(1-1/R_A)/s$ by Section 15.
+Use it in place of the first visit and add the swapped contribution.
+
+Differentiating \eqref{eq:renew} gives
+\[
+ \partial_{p_A}\widehat U(s)=\frac2J\widehat g(s)^2,\qquad
+ \partial_{p_A} U(t)=\frac2J\int_0^t g(t-v)g(v)\dd v .
+\]
+Here $g(t)=J D(t)/\mu_a$ by the backward equation. Equalizing the masses
+in $A$ increases their product and preserves the rate bound because
+the smaller mass increases. By page 22 the derivative of $U(1)$ is
+positive and the derivative of $U(1)-U(2)/2$ is strictly negative.
+The same applies to $D$. The formula extends to equal masses by
+continuity, or by analyticity in the squared mass imbalance.
+
+The uniform directed square at unchanged $J$ therefore gives at least the
+prescribed $u$ and at most the original $B$. Both increase strictly in its
+common rate $4J$ on $(0,.14]$. For $B$ this follows by differentiating
+\eqref{eq:four} and using that $e^{-t}(\cos t+\sin t)$ decreases there.
+Reducing the rate to match $u$ proves \eqref{eq:four} with the claimed
+uniqueness. \hfill$\square$
+
+\paragraph{Local consequences.}
+The comparisons were strict at the directed optimizer also at the level
+of derivatives. For fixed $u$, the derivative of $B$ in every noncanonical
+flux is positive there after retuning $J$, since the untuned perturbation
+raises $B$ and lowers $U(1)$. The mass Hessian on the two class simplices
+is positive definite, since each product is $1/16$ minus the squared
+imbalance from $1/4$. Finally all competitors with $B\le4u^3$ at fixed
+$u>0$ have masses bounded below by $.92M$ and rates bounded above by
+$.14$. Each forward internal and canonical gate flux is at least
+$(1-h_0)J$. Compactness therefore holds even in a limit with one-way edges.
+
+\newpage
+\head{24\quad The optimal cost at a fixed clock}
+Fix the state cap and the flip probability. We now let only $B$ approach
+its minimum. Define $\mathcal F$ as the largest absolute simple-cycle
+affinity, using the sum of $\log(q_{ij}/q_{ji})$ around a cycle, and
+$\mathcal F_{*,n}$ as its infimum over the fitting models. An irreversible
+edge gives infinite cost in an irreducible model. The cycle sum is unchanged
+on replacing rates by stationary fluxes.
+
+Let $J_0$ be the current of the optimum directed ring at this $u$.
+Use the coordinates of Section 14, now measuring the noncanonical
+stationary rate fluxes in absolute units $y_e=Jx_e$ and retuning $J$ to
+keep $u$ fixed. Write
+\[
+ \epsilon=B-u^2 c_n(u),\qquad
+ g_e=\left.\partial_{y_e} B\right|_{\rm directed},\qquad
+ g_{\rm gm}=\left(\prod_{e\in R} g_e\right)^{1/n},
+\]
+where $R$ consists of the $n$ edges reversing a canonical edge.
+Only these reverse edges appear in the geometric mean.
+
+\begin{theorem}\label{thm:fixedcost}
+For each $n\ge4$, fix a sufficiently small $u>0$. For $n=4$ any
+$0<u\le .01$ works. As $\epsilon\downarrow0$,
+\begin{align}
+ \mathcal F_{*,n}&=n\log\frac{nJ_0 g_{\rm gm}}{\epsilon}+o(1),
+ &\Sigma_{*,n}&=nJ_0\log\frac{nJ_0 g_{\rm gm}}{\epsilon}+o(1).
+ \label{eq:fixedprice}
+\end{align}
+For all sufficiently small positive $\epsilon$ at this fixed $u$, each
+minimum is attained by a unique bidirectional ring up to labeling and
+choice of sign. Each has a reversible sign law. For both optimizations
+\begin{equation}
+ \frac{g_e y_e}{\epsilon}\longrightarrow\frac1n
+                 \qquad(e\in R).
+ \label{eq:allocation}
+\end{equation}
+For four states the two exact optimizers are distinct by Section 27.
+No uniform threshold for $\epsilon$ is asserted.
+\end{theorem}
+
+\paragraph{Localization.}
+For four states Section 23 gives compactness and uniqueness in the
+one-way closure. For general fixed $n$, Sections 12--13 give compactness
+in the ordered coordinates for all sufficiently small $u$ under
+$B\le (1+u)u^2c_n^\circ(u)$. Indeed if no common positive lower bound on
+the masses or the rescaled canonical fluxes, or no finite upper bound on
+the rates divided by $u$, were available as $u\to0$, a violating sequence
+would contradict their subsequence reduction. Here the canonical gate
+fluxes are $J-O(u^2)$ and the internal forward fluxes at least that large.
+Every fixed-$u$ limit in this compact region therefore still contains a
+spanning directed ring. Uniqueness forces convergence to the directed
+optimum as $\epsilon\to0$ at that fixed $u$.
+
+\newpage
+\head{25\quad The minimizer has no chords}
+Use local linear coordinates $v$ for mass displacements within the two
+class simplices. Retuning $J$ is analytic since $\partial_J U(1)>0$
+at the directed optimum. All $g_e$ are strictly positive, including for
+chords, and the mass Hessian $H_0$ of the retuned $B$ is positive definite.
+For four states this is Section 23. For other fixed caps take $u$ sufficiently
+small and use the strict lower estimates of Sections 14--15 along each
+coordinate axis. Switching from $x_e$ to $y_e$ divides the derivatives
+at the optimum by $J_0$. Taylor expansion gives
+\[
+ \epsilon=\sum_e g_e y_e+\tfrac12 v^\mathsf T H_0 v+
+             O(\|y\|^2+\|y\|\|v\|+\|v\|^3).
+\]
+Thus $w_e=y_e/\epsilon$ and $z=v/\sqrt\epsilon$ are bounded. With these
+substitutions, the exact constraint divided by $\epsilon$ extends
+analytically to $\sqrt\epsilon=0$, where it becomes
+\begin{equation}
+ \sum_e g_e w_e+\tfrac12 z^\mathsf T H_0 z=1,\qquad w\ge0.
+ \label{eq:budget}
+\end{equation}
+
+For a reverse edge $e\in R$ write $j_e$ for its opposite forward flux.
+It equals $J_0+O(\sqrt\epsilon)$. Relax the two objectives to
+\[
+ \sum_{e\in R}\log\frac{j_e}{\epsilon w_e},\qquad
+ \sum_{e\in R}(j_e-\epsilon w_e)\log\frac{j_e}{\epsilon w_e}.
+\]
+The first uses only the forward spanning cycle. The second drops
+nonnegative costs on chords. Both are exact on the bidirectional ring.
+For entropy divide by $J_0$, and from either objective subtract
+$n\log(1/\epsilon)$. The common limiting objective is
+$\sum_{e\in R}\log(J_0/w_e)$.
+The trial $z=0$, $w_e=1/(ng_e)$ on $R$, zero on chords, can be made
+exact by adjusting one reverse coordinate by $O(\sqrt\epsilon)$.
+Hence any minimizing sequence for either relaxation stays away from
+zero in every reverse coordinate. Indeed all $w_e$ are bounded above,
+the logarithms have positive coefficients tending to one, and the
+coefficient error on $\log(1/\epsilon)$ is $O(\sqrt\epsilon\log(1/\epsilon))$.
+
+The relaxed minima exist by compactness. On the resulting compact sets
+the convergence is in $C^2$ in $(w,z)$, directly by analyticity.
+The limiting minimum under \eqref{eq:budget} is unique by the
+arithmetic--geometric mean inequality. It is the trial just displayed.
+It follows that all relaxed minimizers converge to this point, giving
+\eqref{eq:fixedprice} for the relaxations. At fixed positive $\epsilon$
+we still need to exclude small but nonzero chords.
+
+\newpage
+\head{26\quad Exact topology and explicit four-state weights}
+Near the limit solve the constraint for one reverse coordinate by the
+implicit function theorem. The limiting derivative of the reduced objective
+in each chord coordinate is $ng_e>0$. Thus for sufficiently small slack
+every chord vanishes at the relaxed minimum. On the remaining coordinates
+the limiting constrained Hessian is positive definite. In fact the
+multiplier of \eqref{eq:budget} in the Lagrangian is $n$, giving the
+positive blocks $\operatorname{diag}(1/w_e^2)$ and $nH_0$ before restricting
+to the tangent space. The reduced objective is strictly convex on a small
+convex neighborhood for both problems by $C^2$ convergence. This proves
+uniqueness there, and localization excludes other minima.
+
+Both relaxations are therefore attained without loss. Reverse the optimum
+in time and reflect the order within each sign class. In the same
+ordered coordinates this is another optimum, so uniqueness identifies it
+with the original one. Reflection fixes the readout. This proves the
+reversibility assertion and completes Theorem~\ref{thm:fixedcost}.
+\hfill$\square$
+
+\paragraph{The weights on a square.}
+Here $J_0=a/4$. Symmetry gives two equal internal weights $g_i$ and
+two equal gate weights $g_g$. With $S=\sin a$, $C=\cos a$ they are
+\begin{equation}
+ g_i=\frac{e^{-2a}S}{C+S}\left(1-\frac{S(C-S)}a\right),\qquad
+ g_g=\frac{e^{-2a}S}{C+S}\left(1+\frac{S(C-S)}a\right).
+ \label{eq:weights}
+\end{equation}
+For $f=(1,1,-1,-1)$ we have
+$P_t f=e^{-at}(\cos(at)f+\sin(at)(1,-1,-1,1))$.
+Reverse time negates the sine. In the bypass integrals of Section 22
+the negative derivatives of $U(t)$ at fixed $J$ therefore equal
+\[
+ H_i(t)=e^{-at}\left(\frac{\sin(at)}a-t\cos(at)\right),\qquad
+ H_g(t)=2te^{-at}\sin(at)-H_i(t).
+\]
+The first integrates twice the product of the sines, and the gate
+uses two bypasses. Retuning gives
+$g_e=H_e(2)/2-e^{-a}(\cos(2a)+\sin(2a))H_e(1)/(C+S)$,
+which simplifies to \eqref{eq:weights}.
+
+For a fixed $u$, \eqref{eq:allocation} allocates equal first-order
+increases of $B$ to the four reverse edges. The reverse fluxes themselves
+differ by a factor tending to $g_g/g_i$ between internal edges and gates.
+This factor is asymptotic to $2/a$ as $a\downarrow0$.
+A square with the same reverse flux on every edge has a limiting excess
+affinity of $4\log((g_i+g_g)/(2\sqrt{g_i g_g}))>0$ by Taylor expansion.
+Its excess entropy tends to $J_0$ times that constant. The order of
+limits matters here. The simultaneous limit in Section 11 has a
+different error statement.
+
+\newpage
+\head{27\quad The two optimal squares are different}
+For four states we can resolve the difference between the minimizers in
+Theorem~\ref{thm:fixedcost}. The following comparison holds at fixed
+$0<u\le.01$ as before. Half-turn symmetry, and reflection combined with
+time reversal, force all masses to be $1/4$. Indeed both operations preserve
+the ordered optimization problem, after a sign change for the half-turn.
+Uniqueness fixes the two optimizers under these operations. Write $x$ for
+each internal reverse flux and $y$ for each gate reverse flux, using local
+notation. Let $j=J-2y$ denote the net current. In the basis
+$f=(1,1,-1,-1)$, $g=(1,-1,-1,1)$ the backward generator acts by
+\[
+ Q_{\rm plane}=4\begin{pmatrix}-(j+2y)&-j\\j&-(j+2x)\end{pmatrix}.
+\]
+The upper left entry of its exponential at time $t$ is $\rho(t)$.
+The two costs on this family are exactly
+\[
+ \mathcal F=2\log\frac{(j+x)(j+y)}{xy},\qquad
+ \Sigma=j\mathcal F .
+\]
+
+Use $p=2g_i x/\epsilon$ to describe the fitted curve near $p=1/2$.
+Put $D_J=2e^{-a}(C+S)$, the derivative of $U(1)$ in $J$ at the directed
+optimum, and write
+\[
+ L=\frac{H_i(1)}{D_J g_i}+\frac{1-H_g(1)/D_J}{g_g}>0 .
+\]
+Indeed $H_i(1)>0$ and $H_g(1)<2a<D_J$. Let $p_{\mathcal F},p_\Sigma$
+be the coordinates of the two minimizers. Then
+\begin{equation}
+ \boxed{\displaystyle
+ p_{\mathcal F}-p_\Sigma\ \sim\
+ \frac{L}{4J_0}\,\epsilon\log(1/\epsilon).}
+ \label{eq:split}
+\end{equation}
+In particular the entropy minimizer puts strictly less reverse flux
+on internal edges for sufficiently small positive slack.
+
+\paragraph{Proof.}
+Solving the two data constraints gives
+$y=\epsilon(1-p)/(2g_g)+O(\epsilon^2)$ and
+$J=J_0+2(H_i(1)x+H_g(1)y)/D_J+O(\epsilon^2)$ by page 26.
+The remainders are analytic with two $p$ derivatives near $1/2$, so
+$j'=\epsilon L+O(\epsilon^2)$. After removal of a $p$-independent
+constant, $\mathcal F$ tends in $C^2$ to $-2\log(p(1-p))$ with second
+derivative 16 at $1/2$. At the entropy optimum
+$\mathcal F'=-j'\mathcal F/j$, whereas at the affinity optimum
+$\mathcal F'=0$. The mean value theorem and \eqref{eq:fixedprice}
+give \eqref{eq:split}. \hfill$\square$
+
+At $u=.01$ one obtains $g_g/g_i\simeq97.6841$. The penalty of equal
+reverse fluxes tends to about $6.43163$ units of affinity. The two
+optimized costs share an allocation at leading order even though their
+exact optimizing rates separate on the smaller scale in \eqref{eq:split}.
+
+\newpage
+\head{28\quad Certifying a minimum from finite data}
+The following inputs have the same first correlation $r=.98$.
+Each line gives the smallest compatible number of states. The upper
+certificate has finite entropy and a reversible sign law. The answers
+hold also with simultaneous absolute errors at most $10^{-7}$ on
+\emph{both} numbers, even if the two errors are dependent.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$ & $B$ at center & $c$ at center & Minimum states\\
+\midrule
+$.9602800$ & $70\cdot10^{-6}$ & $.700$ & 3\\
+$.9600200$ & $5\cdot10^{-6}$ & $.050$ & 4\\
+$.9600120$ & $3\cdot10^{-6}$ & $.030$ & 5\\
+$.9600048$ & $1.2\cdot10^{-6}$ & $.012$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a wider tolerance, $r=.93$ and $s=.860147$, each with absolute
+error at most $.000015$, still require and admit six states.
+
+\paragraph{Exclusion.}
+Two states obey detailed balance, contradicting $d>0$. A singleton
+class contributes $u^2/2$ to $B$, with positive remainder. Section 29
+also gives an exact exclusion when $s<s_3^\circ(u)$.
+Use Theorem~\ref{thm:four} within its range and Theorem~\ref{thm:five}
+when applicable. In the latter, use the largest possible $B,\omega,u$
+in comparing $B$ to $u_{\min}^3 G(\omega_{\max},u_{\max})$,
+doubling this floor to test four states. Here $G$ decreases in both
+variables and $B/u^2=1/u+(s-1)/(4u^2)$ increases in $s,u$ throughout
+the tested rectangles, since $B<u^2<u/2$.
+
+\paragraph{Construction.}
+For $3\le n\le6$ use the two contiguous classes of sizes
+$m=\lfloor n/2\rfloor,l=n-m$ and the uniform masses within each.
+Take clockwise flux $1-p$ and reverse flux $p$ on every edge.
+For $p\in[0,1/2]$ write $U_p(t)$ for the flip probability at time $t$.
+The mean crossing intensity is two and the maximum at most $2l$.
+Differentiating the odd-count probability as on page 5 yields
+$2\ge U_p'(t)\ge2-4lU_p(t)\ge2-8lt$.
+Thus for $u\le .04$ there is a unique solution of $U_p(t)=u$ on
+$[0,u]$, continuous in $p$. The second correlation at $p=0$ is
+$s_n^\circ(u)=1-2U_0(2t)$, decreasing in $u$. At $p=1/2$ the chain
+is reversible. Every $s_n^\circ(u)<s<r^2$ is realized by continuity.
+
+\paragraph{Arithmetic.}
+The script \texttt{state\_bound.py} uses the lower endpoint of the $u$
+interval for construction and its upper endpoint for the four-state
+exclusion. For $p=0$ it encloses $U_0(t)$ by rational matrix powers to
+degree 32 with error at most $(4lt)^{33}/33!$ by the integral remainder,
+$\|Q\|_\infty\le4l$ and stochastic contraction. Bisection uses
+$U'_0>1$ on $[0,u]$ when the midpoint test overlaps the target.
+No comparison relies on rounded display digits. The output concerns
+the smallest compatible model and gives no upper bound on the actual
+device size.
+
+\newpage
+\head{29\quad Three states at arbitrary sampling intervals}
+Sections 29--33 also allow unequal sign frequencies. Let $p\in(0,1)$
+be the stationary probability of the sign emitted by a single state.
+Use its centered, variance-one indicator as $f$. If the singleton is
+unknown, test both choices $p$ and $1-p$ and take the better feasible
+value for each objective. The analysis uses $r,s,d$ as in Section 1,
+with $d>0$. The formula for $B$ on page 1 requires balanced signs.
+
+Let $r+i\sqrt d=\exp(-L+i\theta)$ with $0<\theta<\pi$ and $L>0$.
+A nonpositive $L$ is impossible by strict contraction on centered functions. For each real $b$
+such that $1-b\sin(2t)>0$ throughout $[0,\theta]$, define
+\[
+ I(b)=\int_0^\theta\frac{\dd t}{1-b\sin(2t)},\qquad
+ D(b)=\int_0^\theta\frac{2b\sin^2 t}{1-b\sin(2t)}\dd t
+     =bI(b)+\tfrac12\log(1-b\sin(2\theta)).
+\]
+Set
+\begin{equation}
+ M(b)=\max\left\{\frac1{\sqrt p},\frac{2(\sqrt p-b)}{1-p}\right\},
+ \qquad \Lambda(b)=M(b)I(b)+D(b).
+ \label{eq:radial}
+\end{equation}
+For each $b$ with $L\ge\Lambda(b)$ put
+\[
+ k=\frac{I(b)}{L-D(b)},\quad q=\frac{k}{\sqrt p},\quad
+ \tau=1+2bk,\quad a=\frac{I(b)}{k},\qquad
+ F(b)=4\at q+2\at\frac{2pq}{\tau-p}.
+\]
+Give $\at 1$ value $+\infty$.
+
+\begin{theorem}\label{thm:tri}
+A three-state fit exists exactly when $L\ge\min_b\Lambda(b)$. Finite cost
+requires and suffices for strict inequality. In that case the two minima are
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal F_{*,3}=\min_b F(b),\qquad
+ \Sigma_{*,3}=\min_b \sqrt p(1-p)I(b)F(b),}
+ \label{eq:trimincost}
+\end{equation}
+with the above feasibility restrictions. Each minimum can be realized
+with equal masses on the two states of the repeated sign and a reversible
+signal law. If $p\ge1/3$ or $r\ge0$, the unique minimizer of $\Lambda$ is
+\[
+ b_0=(3p-1)/(2\sqrt p).
+\]
+The state boundary in these cases is the directed triangle with equal
+masses within the repeated sign, sampled on its first passage to $\theta$.
+\end{theorem}
+For balanced signs this gives the entire radial boundary including
+negative $r$. In particular the directed trial $s_3^\circ(u)$ from
+Section 28 is exact in its positive-$r$ range. No restriction to small
+$u$ enters this theorem.
+
+\newpage
+\head{30\quad Reducing a triangle without changing the correlation}
+Write the masses as $p,(1-p)z,(1-p)(1-z)$ on states $0,1,2$.
+Let $J$ denote the total stationary flux leaving 0. In units of $J$,
+write $A,1-A$ for $0\to1,0\to2$, and $E,1-E$ for $1\to0,2\to0$.
+Let the $2\to1$ flux in these units be $Z$. Stationarity fixes
+$1\to2$ at $A-E+Z$. The centered plane has an orthonormal basis
+consisting of $f$ and the normalized contrast between states 1 and 2.
+In this basis $Q$ has first diagonal entry $-a$, $a=J/(p(1-p))$.
+Its off-diagonal product is
+\[
+ a^2 p\,\frac{(A-z)(E-z)}{z(1-z)} .
+\]
+This follows by applying $Q$ and $Q^*$ to $f$. The off-diagonal entries
+of $e^Q$ are those of $Q$ times the same real scalar by Cayley--Hamilton.
+Their product is $-d$, so we can label the two states with $E<z<A$.
+
+Put $v=(A-z)/z$, $w=(z-E)/(1-z)$, $q=\sqrt{vw}\le1$ and
+$k=\sqrt p\,q$. By taking the trace, the second diagonal entry is
+$-a\tau$ with
+\[
+ \tau=p\left(1+v+w+\frac Z{z(1-z)}\right)\ge p(1+2q).
+\]
+After diagonal similarity the plane matrix divided by $a$ is
+\begin{equation}
+ \begin{pmatrix}-1&-k\\ k&-\tau\end{pmatrix}.
+ \label{eq:triplane}
+\end{equation}
+This similarity preserves its upper left propagator entry at every time.
+Conversely every such triple $a,q,\tau$ with $a>0$, $0<q\le1$ and
+$\tau\ge p(1+2q)$ has a representative with
+\[
+ z=1/2,\qquad v=w=q,\qquad Z=(\tau/p-1-2q)/4 .
+\]
+Exchanging states 1 and 2 reverses this chain and preserves its signal.
+
+\paragraph{Keeping the same plane while reducing both costs.}
+We show that this representative minimizes \emph{both} costs at fixed
+$a,q,\tau$. Suppose first that all six rates are positive. Put
+$x=\log(v/q)$, $y=x+\log(z/(1-z))$, $h=(x+y)/2$, $t=(x-y)/2$.
+Then $A-E=q\cosh h/\cosh t$. For
+$T_c(x,y)=\log[(1+c\cosh x)/(1-c\cosh y)]$ one finds
+\begin{align}
+ \mathcal F&=T_{2q/(1+q^2)}(x,y)+T_{2pq/(\tau-p)}(y,x),
+ &\Sigma&=J(A-E)\mathcal F . \label{eq:triangleflux}
+\end{align}
+Indeed the two log ratios are those of $A(1-E)$ to $(1-A)E$ and
+$A-E+Z$ to $Z$, respectively.
+
+\newpage
+\head{31\quad Two squares and the first angular passage}
+Each term in \eqref{eq:triangleflux} is at least $T_c(0,0)=2\at c$.
+For the current factor we use the identity
+\[
+ \frac{\cosh h}{\cosh t}\,\partial_c T_c(x,y)-\frac{2}{1-c^2}
+ =
+ \frac{2(\sinh h-c\sinh t)^2}
+ {(1-c^2)(1+c\cosh x)(1-c\cosh y)} .
+\]
+Integrate from zero to $c$ and exchange $x,y$ for the other term.
+Since $2\at(2q/(1+q^2))=4\at q$, the two costs are minimized by
+$x=y=0$ and equal $F(b)$ and $JqF(b)$, respectively, where
+$b=(\tau-1)/(2k)$. Equality at finite cost forces $x=y=0$.
+One-way edges have infinite cost. On the boundary $q=1$ or
+$\tau=p(1+2q)$, a finite-cost realization of that plane is impossible.
+
+\paragraph{Unwrapping the angle.}
+Starting from $(1,0)$, run \eqref{eq:triplane} for time $a$.
+Its first coordinate is $r$, and its second is $\pm\sqrt d$ since
+the exponential has opposite off-diagonal entries. Write the evolving
+point as $e^{-\ell}(\cos\phi,\sin\phi)$. Direct differentiation gives
+\[
+ \dot\phi=k(1-b\sin(2\phi)),\qquad
+ \dot\ell=1+2bk\sin^2\phi=\cos^2\phi+\tau\sin^2\phi>0.
+\]
+The angle starts increasing and cannot cross an equilibrium of its
+autonomous equation. Its first possible target is $\theta$, all others
+being larger. The travel time is $I(b)/k$ and radial loss is $I(b)/k+D(b)$
+at that first angle. The two plane constraints say exactly $1/k\ge M(b)$.
+
+If a later angle gave the data, return to the first target at the same
+$b$. The loss there was strictly smaller than $L$. Decrease $k$ to
+$I(b)/(L-D(b))$ to match $L$. Both $q$ and
+$2pq/(\tau-p)=2\sqrt p\,k/(1-p+2bk)$ strictly decrease, and the
+feasibility constraints persist. This reduces the finite affinity.
+For the entropy use $Jq=\sqrt p(1-p)\int\dd\phi/(1-b\sin(2\phi))$ over
+the actual angle range, which decreases as well. This proves the reduction
+to \eqref{eq:trimincost} without an assumption on the number of turns.
+
+\paragraph{Attainment.}
+The integrand of $\Lambda$ is at least $pM/(1-b\sin(2t))$ by the
+admissible value of $\tau$ at $k=1/M$. At any finite endpoint of the
+$b$ domain the denominator has a zero and $I$ diverges.
+For $b\to-\infty$ when allowed, $M$ grows linearly and integration
+near zero using $\sin(2t)\le2t$ again gives divergence of $\Lambda$.
+Thus the sublevels are compact. Both costs diverge at $L=\Lambda(b)$.
+
+\newpage
+\head{32\quad A sharp boundary and an exact-law comparison}
+The two branches of $M$ meet at $b_0$. Below that point the derivative
+in $b$ of the integrand of $\Lambda$ is
+\[
+ -\frac{2(\cos t-\sqrt p\sin t)^2}{(1-p)(1-b\sin(2t))^2}.
+\]
+Above $b_0$ it is
+\[
+ \frac{2\sin^2t+\sin(2t)/\sqrt p}{(1-b\sin(2t))^2}.
+\]
+The first integrates to a strictly negative number. The second integrates
+to a strictly positive number if $\theta\le\pi/2$. For $p\ge1/3$ and
+$b>b_0$ one has $b>0$, so the integrated term with numerator $\sin(2t)$
+is bounded below by $\int_0^\theta\sin(2t)\dd t=\sin^2\theta$.
+In both cases $b_0$ belongs to the domain, and at its minimum $q=1$,
+$\tau=3p$. These constraints force $A=1,E=0,z=1/2,Z=0$.
+For positive $r$, increasing the angle along this boundary strictly
+decreases the first coordinate until it reaches zero. This proves the
+fixed-$r$ assertion of Section 29 and finishes Theorem~\ref{thm:tri}.
+\hfill$\square$
+
+\paragraph{When the complete stationary binary law is prescribed.}
+On a three-state chain, at known singleton probability $p$, the complete
+normalized autocorrelation determines the sign law. Indeed
+$P_t(0,0)=p+(1-p)\rho(t)$ and the singleton exit rate is
+$\lambda=-P'_0(0,0)$. Writing $W$ for the duration away from 0, the
+renewal identity for the Laplace transform is
+\[
+ \widehat P_{00}(s)=(s+\lambda-\lambda\,\mathbb E e^{-sW})^{-1}.
+\]
+This determines both alternating waiting-time laws, independent from
+visit to visit by regeneration. Moreover the first three derivatives of
+$\rho$ at zero from the right are $-a$, $a^2(1-k^2)$ and
+$a^3[-1+(2+\tau)k^2]$. Thus for $k>0$ they already fix the plane.
+Sections 30--31 give both exact-law minima under this state cap by
+setting $z=1/2$ and $v=w=q$. An exponential duration for both signs
+would give a two-state Markov signal and preclude $d>0$.
+
+For example take the binary law $P_\eta$ in Aznagulov~\cite{azna},
+Proposition 11 and Section 9, $0<\eta<1$. Its displayed three-state
+realization is the uniformly occupied triangle of rates $1,\eta$,
+observing a singleton against the other pair. The latter duration is
+nonexponential. Here $p=1/3$, $q=(1-\eta)/(1+\eta)$, $\tau=1$ and
+$J=(1+\eta)/3$. Under the three-state cap its exact-law minima are
+\[
+ \mathcal F_{*,3}^{\rm law}=3\log(1/\eta),\qquad
+ \Sigma_{*,3}^{\rm law}=(1-\eta)\log(1/\eta)
+\]
+per unit time for entropy. The cited paper gives cheaper higher-state
+entropy realizations at $\eta=1/20$. Our comparison concerns the optimum
+within three states. With just two correlations one must instead optimize
+over the admissible planes in \eqref{eq:trimincost}.
+
+\newpage
+\head{33\quad Uniqueness and certified three-state costs}
+For $r\ge0$, both minimizations in \eqref{eq:trimincost} have a useful
+convexity property. Assume $L>\Lambda(b_0)$ and keep $p$ fixed.
+
+\begin{theorem}\label{thm:triuni}
+On the finite-cost interval both objectives are strictly log convex in $b$.
+Each has a unique minimum and $b_\Sigma<b_{\mathcal F}$.
+\end{theorem}
+\begin{proof}
+The two derivative signs on page 32 give a single open interval.
+Write $x=(L-D)/I=1/k$, $s_t=\sin(2t)$ and take probability density
+$1/(I(1-bs_t))$ on $[0,\theta]$. With
+$A=s_t/(1-bs_t)$, $B=2\sin^2t/(1-bs_t)$, differentiating $xI+D=L$
+twice gives
+\[
+ x'=-\mathbb E(xA+B),\qquad
+ x''=-2\operatorname{Cov}(A,xA+B).
+\]
+To see strict positivity of the covariance, condition on $s_t=s$.
+If only the lower angle occurs, the conditional mean of $xA+B$ is
+$(xs+1-\sqrt{1-s^2})/(1-bs)$. Its derivative has numerator
+$x+b+(s-b)/\sqrt{1-s^2}$ over $(1-bs)^2$. This numerator starts
+at $x>0$ and increases since $1-bs>0$. When both angles occur, the
+Jacobian magnitudes agree, and the mean becomes $(xs+1)/(1-bs)$.
+The possible change as $s$ increases is upward, and $x+b>0$ since
+$\tau>0$. Thus this conditional mean and $A$ increase strictly together.
+This proves $x''<0$.
+
+Now $F=4\at(1/(\sqrt p\,x))+2\at(2\sqrt p/((1-p)x+2b))$.
+The power series expresses it as a positive sum of inverse powers
+of positive strictly concave functions. Each is strictly log convex.
+H\"older's inequality passes log convexity to their sum, with strictness
+from any term. The same argument gives log convexity of $I$ by integration.
+Since $I'>0$, the entropy derivative at the affinity minimum is positive.
+Both costs diverge at the interval endpoints, proving the assertion.
+\end{proof}
+
+For balanced signs at $r=.5$, $s=.24$, interval arithmetic gives
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Objective & Minimum lies in & Minimizing $b$ lies in\\
+\midrule
+$\mathcal F$ & $(3.2156455339,3.2156455340)$ & $(.7394341290,.7394341291)$\\
+$\Sigma$ & $(.2526381829,.2526381830)$ & $(.4032740306,.4032740307)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{triangle\_cost.py} integrates $I$ by substituting
+$\tan t$, brackets the derivative zero, and uses a supporting tangent
+and a feasible endpoint to enclose each minimum. All comparisons use
+outward intervals. The procedure can leave near-boundary cases unresolved.
+
+\newpage
+\head{34\quad One more state preserves every autocorrelation}
+\begin{theorem}\label{thm:upgrade}
+Let a balanced binary three-state model have finite entropy production
+and $d>0$ at some lag. There is a four-state model with the same
+one-time distribution and \emph{the same autocorrelation at every lag},
+a reversible signal law, and
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal F_4<\frac{9}{8\sqrt2}\mathcal F_3,\qquad
+ \Sigma_4<\frac9{16}\Sigma_3 .}
+ \label{eq:upgrade}
+\end{equation}
+The four-state replacement also has finite costs for a one-way input.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:triplane} at $p=1/2$. On the uniform square
+$(f,g)\in\{\pm1\}^2$ switch $f$ alone at rate $a(1-kfg)/2$ and $g$
+alone at rate $a(\tau+kfg)/2$. These rates are positive since
+$k\le1/\sqrt2$ and $\tau\ge1/2+\sqrt2\,k$. The total incoming and
+outgoing rates coincide. The generator on $(f,g)$ is precisely
+$a$ times \eqref{eq:triplane}. Reflection $g\mapsto-g$ preserves $f$
+and reverses the stationary dynamics. The net current on each edge is
+$ak/4$, giving
+\[
+ \mathcal F_4=4(\at k+\at(k/\tau)),\qquad
+ \Sigma_4=ak\mathcal F_4/4 .
+\]
+By Section 31 the three-state costs are at least
+$F=4\at(\sqrt2\,k)+2\at(\sqrt2\,k/(\tau-1/2))$
+and $a\sqrt2\,kF/4$, respectively.
+Compare the power series of $\mathcal F_4$ and $F$. At odd order $m$
+the coefficient ratio is
+\[
+ 2^{-m/2}\frac{1+\tau^{-m}}{1+(\tau-1/2)^{-m}/2}.
+\]
+For $m=1$ this equals
+$(1+1/(2\tau)-1/(2\tau^2))/\sqrt2\le9/(8\sqrt2)$.
+For $m\ge3$ it is at most $2^{1-m/2}\le1/\sqrt2$.
+As $k>0$, the comparison is strict, proving both assertions.
+\end{proof}
+The two factors are approached by this construction as $k\to0$ at
+$\tau=2$ with symmetric triangles. We do not claim optimality over
+four-state replacements. The square is invariant under exchanging
+both signs. The triangle has an exponential dwell for its singleton
+and a different dwell law for the other sign. The full trajectory laws
+are therefore distinguishable even with identical autocorrelations.
+
+\paragraph{If only the two numbers on page 33 are retained.}
+A different square with common clockwise and reverse rates
+$(\alpha\pm\beta)/2$, $\alpha=-\log(.26)/2$, $\beta=\arctan(.2)$,
+gives $\rho(t)=e^{-\alpha t}\cos(\beta t)$.
+Its simultaneous costs are $8\at(\beta/\alpha)<2.415400$ and
+$2\beta\at(\beta/\alpha)<.119198$. These feasible costs improve on
+the two separate three-state optima by over $24\%$ and $52\%$.
+
+\newpage
+\head{35\quad Examples and scope}
+\paragraph{Reading a state threshold.}
+Suppose $c=u^{5/2}$. Even a seven-state model would require
+$c\ge(7.875-o(1))u^2$, which eventually fails. Eight states are sufficient
+because $c/u^3\to\infty$. The leading entropy cost is
+$\tfrac52 u\log(1/u)$. At $c=10u^2$ the number instead stabilizes at
+seven. Six would require a coefficient at least $15.75$ while seven
+allow any coefficient strictly above $7.875$. These are statements about
+families as $u$ tends to zero. For fixed data see the separate tests on page 28.
+
+For a conservative finite-data exclusion, the cycle chosen in Section 9
+has a sign class of size at most $m$ and each path edge carries at least
+$u/n^3$. Equations \eqref{eq:path} and the walk lemma therefore imply
+$B\ge n^{-mM}(u/n^3)^{m+1}$ with $M$ from Section 8.
+This explicit constant is very small. The power of $u$ is sharp.
+With two or three states one sign is a singleton of mass $1/2$.
+Its two incident change probabilities both equal $u$, so $B\ge u^2/2$.
+
+\paragraph{Which trajectory carries the entropy?}
+The hidden chain has entropy production per interval
+$\Sigma=h\sum_{i\ne j}\mu_i q_{ij}\log(\mu_i q_{ij}/(\mu_j q_{ji}))$.
+A one-way edge gives infinite cost, and zero forward flux contributes
+zero. This quantity is the relative entropy between stationary forward and
+reversed microscopic paths, by cancellation of holding factors.
+Only the hidden states are used in the endpoint relative entropy.
+For each upper construction a permutation fixes the signs and interchanges
+the forward and reversed models. Consequently even the joint sign law
+at arbitrarily many observation times agrees with its time reverse.
+
+\paragraph{Context and checks.}
+For path comparisons see~\cite{rp,rms}. Related binary inference using
+switching or waiting statistics appears in~\cite{ds,amann}. The convexity argument in Section 2 is related
+to symmetric divergence comparisons~\cite{sason}.
+The equal-rate paths are related to Erlang waiting times. Aldous and
+Shepp~\cite{erlang} minimize variability of phase-type absorption times.
+O'Cinneide~\cite{major} treats convex order for fixed order and mean.
+Here a sign change in a sampling interval measures an odd crossing count,
+so complete holding times are not observed.
+The accompanying code \texttt{verify\_binary\_clock.py} checks the entropy
+inequalities, sign-preserving symmetries, clock tuning and state-count constants.
+The script \texttt{verify\_frontier.py} computes the first two coefficients
+by rational matrix powers and fits the examples in Section 11 at 110-digit
+working precision, using sums of nonnegative path probabilities for $B$.
+The script \texttt{verify\_state\_bound.py} checks the finite thresholds,
+perturbation derivatives and arithmetic in Sections 18--28. See \texttt{verify\_triangle.py} for Sections 29--34.
+The examples use population quantities. No finite-sample coverage is asserted.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{rp} E. Rold\'an and J. M. R. Parrondo, Entropy production and Kullback--Leibler
+divergence between stationary trajectories of discrete systems,
+\href{https://arxiv.org/abs/1201.5613}{arXiv:1201.5613}.
+\bibitem{rms} P. Raux, A. M. Maier and U. Seifert, Lower bounds on entropy production
+from dynamical correlation functions, \href{https://arxiv.org/abs/2608.03619}{arXiv:2608.03619}.
+\bibitem{ds} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require
+hidden dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
+\bibitem{sason} I. Sason, Tight bounds for symmetric divergence measures and a refined
+bound for lossless source coding, \href{https://arxiv.org/abs/1403.7164}{arXiv:1403.7164}.
+\bibitem{erlang} D. Aldous and L. Shepp, The least variable phase type distribution
+is Erlang, \href{https://doi.org/10.1080/15326348708807067}{Stochastic Models
+\textbf{3}, 467--473 (1987)}.
+\bibitem{major} C. A. O'Cinneide, Phase-type distributions and majorization,
+\href{https://doi.org/10.1214/aoap/1177005935}{Ann. Appl. Probab.
+\textbf{1}, 219--227 (1991)}.
+\bibitem{gap} Companion working paper, Sharp finite-time asymmetry and the cost of an autocorrelation gap,
+Theorem 2, \texttt{paper/sharp\_gap.tex} in this project.
+\bibitem{amann} C. P. Amann, T. Schmiedl and U. Seifert,
+Can one identify non-equilibrium in a three-state system by analyzing
+two-state trajectories? \href{https://arxiv.org/abs/1001.0528}{arXiv:1001.0528}.
+\bibitem{azna} M. Aznagulov, Thermodynamic realizability of hidden Markov
+processes, \href{https://arxiv.org/abs/2609.14623v2}{arXiv:2609.14623v2}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

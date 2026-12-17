@@ -1,0 +1,1106 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,color,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={How fine must a random clock be?},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape How fine must a random clock be?}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\|#1\|_\mu}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ph}[1]{\dist(#1,\ZZ)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Sref}{S_{\rm band}}
+\newcommand{\dlt}{\delta}
+\newcommand{\sm}{\sigma}
+\newcommand{\kmin}{\kappa_-}
+\newcommand{\kmax}{\kappa_+}
+\newcommand{\lag}{\mathcal L}
+\newcommand{\Cost}{\mathcal K}
+\newcommand{\lam}{\lambda}
+\newcommand{\Sun}{S_{\rm grid}}
+\newcommand{\Spair}{S_{\rm pair}}
+\newcommand{\ex}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. How fine must a random clock be?}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge How fine must a random clock be?\par}
+\vspace{3mm}
+\noindent{\large\itshape Two autocorrelations with finitely many clock settings\par}
+\vspace{5mm}
+\normalsize
+\noindent
+The placement of clock settings changes what two averages
+can reveal about microscopic dissipation. We resolve the
+cost of equal spacing up to a bounded additive error and
+give an explicit range where even this error vanishes.
+A deterministic choice of two speeds in each cell recovers
+the continuous cost using $O(h^{-4/5})$ settings. Equal
+spacing needs order $h^{-1}$. The proof separates the
+entropy needed for a change of sign from the entropy
+available for rapid motion between sample times.
+
+\section*{\normalfont\large\scshape 1\quad The experiment}
+Let $Q$ generate a finite irreducible stationary Markov jump
+process with law $\mu$. The rates are constant, microscopic
+states are even under time reversal and $f$ is a deterministic
+sign of mean zero. Put
+\[
+ \rho(t)=\ip f{\ex^{tQ}f},\quad R(t)=\ex^{-t}\cos t,\quad
+ \sm=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}} .
+\]
+Use decay-time units and $k_B=1$. Omit terms of zero forward
+flow. A one-way edge costs infinity.
+
+Fix $3<r<4$ and $k>0$. A known multiplier $X$ independent of
+the process changes nominal time $t$ to $Xt$. For its law $\eta$
+write $S_\eta$ for the infimum of $\sm$ under
+\begin{equation}
+ \abs{\E_\eta[\rho(htX)-R(htX)]}\le k h^3,\qquad t=1,r .
+ \label{data}
+\end{equation}
+Only two population means are retained. Each clock has its
+own averaged target. The same chain and sign fit both means.
+There is no common bound on the number of states or the
+rates. All conclusions still hold if the entire stationary
+sign process must be reversible. Our asymptotics are for
+$h\downarrow0$.
+
+\next{2}{Two scales for an equally spaced clock}
+The reference multiplier has law
+\[
+ \nu(\dd x)=4a\,x^{-2}\ind_{[a,b]}(x)\dd x,\qquad
+ a=\frac1{4\log(4/3)},\qquad b=4a/3 .
+\]
+It has mean one, $m_2=4a^2/3$ and $m_3=14a^3/9$.
+With $K=r(r-1)m_2/2$ and
+$\lam=r(r^2-1)m_3/12+(r+1)k/4$, the continuous answer is
+\begin{equation}
+ \Sref=S_\nu=S_0+o(1),\qquad
+ S_0=\tfrac12\log\frac{K}{\lam h} .
+ \label{reference}
+\end{equation}
+This is Theorem 5 of~\cite{random}. Divide $[a,b]$ into $n$
+equal cells. Round to either endpoint of the current cell
+with probabilities preserving the conditional mean of each draw.
+The resulting $n+1$ speeds give cost $\Sun$.
+
+\begin{theorem}\label{grid}
+Set $A=hn^2$, $M=\log(1/h)$. Uniformly in $n\ge1$,
+\begin{equation}
+ \Sun\asymp\log(1+\min(A,1/h)).
+ \label{global}
+\end{equation}
+If $A\to\infty$, then
+\begin{equation}
+ \Sun=\tfrac12\min(M,\log A)+O(1).
+ \label{bounded}
+\end{equation}
+More precisely put $c=nh$ and
+\[
+ \Phi(t)=
+ \begin{cases}
+  0,&0\le t\le1,\\
+  (\log t-1+1/t)/2,&t>1 .
+ \end{cases}
+\]
+With the positive constants $c_-,c_+$ of Section 4,
+\begin{equation}
+ \Phi((c_-/c)^2)-o(1)
+ \le \Sref-\Sun
+ \le \Phi((c_+/c)^2)+o(1).
+ \label{loss}
+\end{equation}
+\end{theorem}
+
+\noindent
+The first scale $n\asymp h^{-1/2}$ separates a vanishing
+guarantee from a diverging one, with a finite positive order
+on that scale. The second scale $n\asymp h^{-1}$ is where
+the additive loss becomes bounded. Any sequence with
+$\liminf nh\ge c_+$ recovers \eqref{reference} through the
+constant. For $\limsup nh<c_-$ a strictly positive loss
+persists. The exact boundary between these two claims is open.
+
+This removes the possible double logarithm and the extra
+$\sqrt M$ in the sufficient resolution of~\cite[Theorem 6]{random}.
+
+\next{3}{Fewer settings by varying their positions}
+For a mean-one clock $\eta$ supported in $[a,b]$ write
+\begin{equation}
+ \dlt=d_2(\eta,\nu)
+ =\sup_{\omega\ne0}
+ \frac{\abs{\widehat\eta(\omega)-\widehat\nu(\omega)}}{\omega^2},
+ \qquad \widehat\eta(\omega)=\int \ex^{i\omega x}\eta(\dd x).
+ \label{metric}
+\end{equation}
+This Fourier metric is used in kinetic theory~\cite{gtw}.
+Its role here comes from the second derivative of a
+correlation expressed as an inner product of two velocities.
+
+\begin{theorem}\label{transport}
+If $\dlt=o(h)$, with clocks allowed to vary with $h$, then
+\begin{equation}
+ -o(1)\le \Sref-S_\eta
+ \le \Phi\left(\frac{(r+2)\dlt}{2a^2\lam h^2}\right)+o(1).
+ \label{fourier}
+\end{equation}
+\end{theorem}
+
+\paragraph{A rule with two speeds per cell.}
+Divide the band into $m$ equal cells. In cell $j=0,\ldots,m-1$
+let $l_j$ be the left endpoint and $y_j$ the conditional
+mean under $\nu$. Write $\{t\}$ for fractional part. Use
+\begin{equation}
+ s_j=\left\{\frac{2j^2+1}{4m}\right\},\qquad
+ x_j^\pm=y_j\pm(y_j-l_j)(2s_j-1).
+ \label{nodes}
+\end{equation}
+Give each speed half the cell probability. The decreasing density
+puts $y_j$ to the left of the midpoint. All $2m$ speeds are
+distinct and strictly inside their cells. Their number counts
+available durations per setting. It is independent of the
+number of recorded averages, which stays at two.
+
+\begin{theorem}\label{paired}
+The law in \eqref{nodes} has $\dlt\le7a^2/(9m^{5/2})$.
+The best possible order of $d_2$ for any mean-one law on at most
+$N$ points in the band is $N^{-5/2}$.
+Consequently $\Spair=\Sref+o(1)$ whenever
+\[
+ \liminf m h^{4/5}\ \ge\
+ \left(\frac{7(r+2)}{18\lam}\right)^{2/5}.
+\]
+\end{theorem}
+\noindent
+The optimal exponent for the Fourier metric need not be
+necessary for entropy inference. The theorem supplies a
+sufficient resolution for the latter. At the same order
+of the number of settings, equal spacing retains only
+$60\%$ of the logarithmic term by \eqref{bounded}.
+
+\next{4}{The size of the critical window}
+Write $d=\E_\nu\sqrt X=8\sqrt a(1-\sqrt3/2)$.
+For irrational $r$, or reduced rational $r$ of even
+denominator, put $\tau=1$. For odd reduced denominator $q$
+put $\tau=1-q^{-2}$. Define
+\begin{equation}
+ \kmin=\frac{a^2\pi\tau^3}{3888r^2d^2},\qquad
+ \kmax=\frac{r+2}{36\pi^2},\qquad
+ c_\pm=\sqrt{\kappa_\pm/(2\lam)} .
+ \label{constants}
+\end{equation}
+\begin{center}
+ \includegraphics[width=.87\linewidth]{../figures/clock_mesh.pdf}
+\end{center}
+\noindent
+Panel A shows the positions of 24 speeds in each design.
+Their probabilities vary. Panel B shows the two bounds in
+\eqref{loss} for $r=2+\sqrt3$, $k=2$. In this example
+\[
+ c_-=0.00092076\ldots,\quad c_+=0.03530738\ldots,\quad
+ S_0=M/2-0.11575933\ldots .
+\]
+At $nh\to10^{-4}$ the limiting loss is bracketed between
+$1.7259$ and $5.3667$ in the sense of lower and upper limits.
+At $nh\to0.04$ it vanishes. Sections 20--21 give a separate
+comparison at fixed finite precision.
+
+\next{5}{The continuous comparison}
+Use the first lag as time unit. Put $L=hQ$, $s=h\sm$,
+$P_t=\ex^{tL}$ and $Y_t=f(X_{ht}^{\rm chain})$. Define
+\[
+ u_t=\PP(Y_t\ne Y_0)=(1-\rho(ht))/2,\qquad
+ L_j(t)=(ju_t-u_{jt})/2 .
+\]
+Each $L_j(t)$ is the expected integer part of half the number
+of flips on the $j$ sampled steps. In particular
+$L_2(t)$ is the probability of two consecutive flips.
+
+\paragraph{Continuous budget.}
+Use $X\sim\nu$ in the following definitions even when \eqref{data}
+is imposed at $\eta$. Set
+\[
+ U=\E_\nu u_X,\qquad \lag=(rU-\E_\nu u_{rX})/2 .
+\]
+Let $N=3$ if $rX<4a$ and $N=4$ otherwise, and let $D=rX/N$.
+Then
+\begin{equation}
+ \E[NF(D)]=r\E_\nu F(X),\quad
+ \lag=\E L_N(D),\quad \E\binom N2 D^2=K .
+ \label{budget}
+\end{equation}
+Indeed multiplying $\nu$ by $x$ gives uniform measure in
+$\log x$, and $X\mapsto D$ is addition of $\log(r/3)$
+modulo $\log(4/3)$ on this interval. Use $F(x)/x$ under
+that measure. In particular $\E_\nu L_2(X)\le4\lag/r$.
+
+Replace $\nu$ by $\eta$ in the definitions of $U,\lag$ to
+obtain $U_\eta,\lag_\eta$. At $\dlt\to0$ the moments of
+$\eta$ converge to those of $\nu$ by compactness and uniqueness
+of characteristic functions. Taylor expansion in \eqref{data}
+gives
+\begin{equation}
+ U_\eta=h/2+O(h^3),\qquad
+ \lag_\eta\le(\lam+o(1))h^3 .
+ \label{measured}
+\end{equation}
+Equality in the second bound through order $h^3$ uses errors
+$-kh^3,+kh^3$ in the two correlations.
+
+\paragraph{Upper fits used below.}
+Lemma 1 of~\cite{random} fits the two values of a correlation
+by a six-state ring. If the desired averaged flip values are
+$U',V'$, put $g=2(rU'-V')/(r(r-1)m_{2,\eta}h^2)$.
+For $U'=h/2+O(h^2)$ and $g\gtrsim h$, $g\to0$, the cost is
+at most $\frac12\log(2/g)+o(1)$.
+Thus $S_\eta\le S_0+o(1)$ whenever $\dlt\to0$.
+
+\next{6}{Two estimates for motion in real time}
+For the lower bounds take finite cost. The adjoint $L^*$ is
+in the stationary law. Write $\ell_t$ for the log ratio of
+the stationary path law to its reverse on $[0,t]$. Its mean
+is $ts$. The overlap operator $H_t$ has generator with diagonal
+$L_{ii}$ and off-diagonal $\sqrt{L_{ij}L^*_{ij}}$.
+Reversal preserves escape rates. Expanding over jumps shows
+that $\mu_i H_t(i,j)$ is the geometric overlap of forward
+and reverse paths between the indicated endpoints.
+
+Both $(P_t+P_t^*)/2$ and the semigroup $R_t$ generated by
+$(L+L^*)/2$ dominate $H_t$ entrywise. The latter assertion
+follows by comparison of their generators. The two differences
+each have stationary mass at most $ts/2$, since
+$\ip{\one}{H_t\one}=\E\ex^{-\ell_t/2}\ge\ex^{-ts/2}$.
+In particular the reversible flip probability $u_t^R$ satisfies
+\[
+ |u_t-u_t^R|\le ts/2,\qquad
+ \norm{(P_t-R_t)f}^2\le4ts .
+\]
+For the norm bound, the path entropy against $R$ is at most
+$ts/2$ by convexity of relative entropy in the second argument
+applied to the outgoing rate vectors at each state. Escape
+rates agree. Conditional Pinsker at each initial state and
+averaging even give $ts$ on the right.
+
+\paragraph{Rough velocities.}
+For any $|v|\le1$ we use
+\begin{equation}
+ t^2\norm{LP_t v}^2\le 2(ts+\norm v^2-\norm{P_tv}^2).
+ \label{rough}
+\end{equation}
+The proof of~\cite[Lemma 5]{random} uses initial densities
+$1\pm v/2$ for $L^*$. In the centered case the average
+entropy drop is $\E_\mu[J(v/2)-J(P_tv/2)]$ with
+$J''(x)=1/(1-x^2)$, $J(0)=J'(0)=0$. This is at most
+$\norm v^2-\norm{P_tv}^2$ by conditional Jensen and
+$J''\le4/3$ on the relevant interval. The same calculation
+works for finite masses. Indeed the endpoint estimate on page 8 applied to both
+masses bounds the squared derivative by averaging and
+Cauchy--Schwarz, using that their mean is $\mu$.
+
+For $v=f$, $1-\norm{P_t f}^2\le4u_t$.
+The reversible $u_t^R$ is nondecreasing. Thus \eqref{measured}
+at speeds at least $a$ and subadditivity give
+$u_t=O(h+s)$ on every bounded interval. These bounds also
+hold in reverse time.
+
+\next{7}{From a clock error to a correlation error}
+Put $\zeta=\eta-\nu$ and
+$W(x)=\int (x-y)_+\zeta(\dd y)$.
+It vanishes outside $[a,b]$ by equality of mass and mean.
+Twice integrating by parts yields
+\begin{equation}
+ \int F\,\dd\zeta=\int_a^b W(x)F''(x)\dd x,\qquad
+ \sup_\omega|\widehat W(\omega)|=\dlt .
+ \label{peano}
+\end{equation}
+The Fourier identity follows also at zero by continuity.
+
+\begin{lemma}\label{transfer}
+Let $q>0$ and $t=qa/2$. Then
+\[
+ \left|\int\rho(hqx)\zeta(\dd x)\right|
+ \le q^2\dlt\,\norm{L^*P_t^* f}\,\norm{LP_t f}.
+\]
+The estimate holds with $W$ replaced by any integrable
+weight on $[a,b]$ in the second derivative integral and
+$\dlt$ by the supremum of its Fourier transform.
+\end{lemma}
+\begin{proof}
+The second derivative is
+$q^2\ip{L^*P_t^* f}{P_{q(x-a)}LP_t f}$.
+For any vectors $g,v$, the pairing $\ip g{P_yv}$ at
+$y\ge0$ is the stationary mean of $g$ at one time times
+$v$ at time $y$ later. On a long interval integrate this
+product over the initial time and against the weight in $x$.
+Extend both time series by zero outside the interval.
+The Fourier multiplier of the time convolution has modulus
+at most $\sup|\widehat W|$ by translation and change of scale.
+Plancherel and Cauchy--Schwarz bound the expected integral,
+divided by interval length, by this number times
+$\norm g\norm v$. The discarded proportion at each shift is
+at most $q(b-a)$ divided by interval length. Let that length
+tend to infinity and apply \eqref{peano}.
+\end{proof}
+
+\noindent
+For the two readings, \eqref{rough} gives the preliminary
+error $O(\dlt(h+s))$. In particular, when $\dlt=o(h)$ put
+\begin{equation}
+ B=\min(\log(1/h),\log(h/\dlt))
+ \label{B}
+\end{equation}
+with $\log(h/0)=+\infty$. We may suppose $\sm\le B/2+O(1)$
+when proving \eqref{fourier}. The claimed lower bound on
+$S_\eta$ differs from $B/2$ by $O(1)$, so any violation
+would satisfy this upper estimate.
+
+\next{8}{A local velocity inequality}
+Let $\alpha$ be a positive finite mass, $\alpha_v=\alpha P_v$,
+and $\Ent(\alpha)=\sum_i\alpha_i\log(\alpha_i/\mu_i)$.
+Define
+\[
+ \Cost_\alpha(t)=\E_\alpha\ell_t+
+        \Ent(\alpha)-\Ent(\alpha_t),\qquad
+ V_i=P_t(f^2)(i)-(P_tf(i))^2 .
+\]
+Here $\ell_t$ always uses stationary flow ratios. With
+opposite flows $a_{ij}=\alpha_v(i)L_{ij}$ and $a_{ji}$,
+$\Cost_\alpha$ is the integral of $\sum_{i<j}
+(a_{ij}-a_{ji})\log(a_{ij}/a_{ji})$.
+This follows by differentiating $\Ent$.
+
+\begin{lemma}\label{local}
+For any nonempty set $D$ of initial states,
+\begin{equation}
+ t\left(\sum_{i\in D}\alpha_i(LP_tf(i))^2\right)^{1/2}
+ \le \sqrt{\alpha V}+\sqrt{\tfrac12\Cost_\alpha(t)\sup_D V}.
+ \label{localvel}
+\end{equation}
+Also $2t^2\sum_i (\alpha_t'(i))^2/\alpha_t(i)\le\Cost_\alpha(t)$.
+\end{lemma}
+\begin{proof}
+Test against $g$ supported on $D$ with $\alpha g^2=1$.
+Put $G_i=\E_\alpha[g(X_0)\mid X_v=i]$, $F=P_{t-v}f$,
+using scaled times. For one edge write $p=a_{ij}$, $q=a_{ji}$,
+$\nabla F=F_j-F_i$. The tested derivative multiplied by $t$ is
+the time integral of $\sum_{i<j}(pG_i-qG_j)\nabla F$,
+since the integrand equals $\alpha(g P_v L P_{t-v}f)$.
+Use
+\[
+ pG_i-qG_j=\frac{2pq}{p+q}(G_i-G_j)
+             +(p-q)\frac{pG_i+qG_j}{p+q}.
+\]
+Here $(\alpha_v G)'=(\alpha_v G)L$ for the signed mass
+with entries $\alpha_v(i)G_i$, while $F'=-LF$. Hence, writing
+products of state functions pointwise,
+\[
+ -\partial_v(\alpha_v G^2)=\sum_{i<j}(p+q)(G_i-G_j)^2,\qquad
+ \partial_v(\alpha_v F^2)=\sum_{i<j}(p+q)(\nabla F)^2 .
+\]
+The first integrates to at most one, the second to $\alpha V$.
+Since $2pq/(p+q)\le p+q$, Cauchy--Schwarz bounds the
+first term by $\sqrt{\alpha V}$.
+
+For the second use $\int\sum(p-q)^2/(p+q)\le\Cost_\alpha/2$.
+The other squared factor is at most
+$\int\sum(pG_i^2+qG_j^2)(\nabla F)^2
+\le\alpha(g^2 V)\le\sup_D V$ by conditional Jensen and
+the same variance identity started with $\alpha g^2$.
+Finally test $t\alpha_t'$ against an arbitrary terminal vector.
+The same argument has $G=1$ and terminal variance bounded
+by its second moment. Duality proves the last claim.
+\end{proof}
+
+\next{9}{The entropy committed to observed flips}
+In Sections 9--13 assume $\dlt=o(h)$ and
+$\sm\le B/2+O(1)$, with $B$ from \eqref{B}. Thus $B\to\infty$.
+Sections 5--7 give
+\[
+ U=h/2+O(h^3+hB\dlt),\quad
+ 0<\lag=O(h^3+hB\dlt)=O(h^2 B\ex^{-B}).
+\]
+Strict positivity follows by irreducibility. Define
+\[
+ T_t=\E[\ex^{-\ell_t/2}\ind_{\{Y_0\ne Y_t\}}],\qquad
+ v_t(i)=\sum_{j:f(j)\ne f(i)}H_t(i,j).
+\]
+Then $T_t=\mu v_t$. Squaring $v_t$ pointwise gives at most
+the product of the forward and reverse flip chances.
+Its mean is therefore bounded by $L_2(t)$.
+
+\paragraph{A sharp overlap estimate.}
+We need the constant in
+\begin{equation}
+ \E_\nu T_X\le(1+o(1))\sqrt{\lag/K}.
+ \label{over}
+\end{equation}
+For clarity we spell out the use of~\cite[Sections 8--10]{random}.
+For any prescribed two positions among $j=3,4$ steps
+of length $t$, the probability $P$ of exactly those two
+flips satisfies $T_t\le\sqrt P+
+O(\sqrt{L_j(t)}\sqrt{u_t+ts})$. Sum over disjoint events
+at $(N,D)$ from \eqref{budget}, using $T_D^2\le L_N(D)$.
+This gives $\lag\ge\E[\binom N2 T_D^2]-o(\lag)$.
+
+The slopes $T_X/(X\sqrt{\lag})$ differ in $L^1$ from some
+bounded constant $c_h$ by $o(1)$. Indeed for two lengths
+$x,y\in[a,b]$ and fixed integer $j$, the transfer inequality
+of~\cite[Eq.~(11)]{random} gives
+\[
+ jT_y\ge\fl{jy/x}T_x-O_j(\sqrt{L_2(x)}\sqrt{hB}).
+\]
+Compare independent draws in both orders, divide by
+$j y\sqrt{\lag}$ and use $\E_\nu L_2(X)=O(\lag)$.
+First let $h$ go to zero and then $j$ to infinity.
+This argument works even for $\lag<h^3$.
+By \eqref{budget} the same approximation holds for $D$.
+Expand the nonnegative square about $c_h D$ with weight
+$\binom N2$ to get $1\ge K c_h^2-o(1)$.
+Since $\E_\nu X=1$, this proves \eqref{over}.
+
+\next{10}{What remains after paying for a flip}
+Write $Y=\{Y_0\ne Y_X\}$ for a step $X\sim\nu$ independent
+of the chain, and put $v=|\ell_X|$. Let
+\[
+ \beta=\log(4KU^2/\lag),\qquad
+ q(v)=v\tanh(v/2)-\beta-2+\frac{\ex^{\beta/2}}{\cosh(v/2)}.
+\]
+Then $B-O(\log B)\le\beta\le B+O(1)$.
+For the upper bound Jensen on a flip gives
+$U\exp(-s/(2U))\le\E_\nu T_X$, since the mean log ratio
+on the complement is nonnegative. Use \eqref{over}.
+
+Pair paths with their reversals, retaining the step length.
+Conditionally on $v$ and the flip indicator the means of
+$\ell_X$ and $\ex^{-\ell_X/2}$ are $v\tanh(v/2)$ and
+$1/\cosh(v/2)$. Thus with
+$H=\E[\ell_X\ind_{Y^c}]\ge0$,
+\[
+ H+\E[q(v)\ind_Y]
+ =s-(\beta+2)U+\ex^{\beta/2}\E_\nu T_X
+ \le s-\beta U+o(h).
+\]
+The function $q$ is bounded below by $-o(1)$ uniformly.
+Below $\beta/2$ its exponential term dominates. Above that
+point use $v\tanh(v/2)\ge v-O(\beta\ex^{-\beta/2})$
+and minimize $v-\beta-2+2(1-\ex^{-\beta/2})\ex^{(\beta-v)/2}$.
+Consequently one can choose a positive remainder $J$ such that
+\begin{equation}
+ J=s-\beta U+o(h),\qquad
+ J\ge H+\E[q(v)_+\ind_Y]+h B^{-1/4}.
+ \label{excess}
+\end{equation}
+In particular $J=O(h\log B)$ and
+$\sm=\beta/2+J/h+o(1)$.
+All these estimates hold for the reversed chain with the same $J$.
+
+\paragraph{Starting on a small set.}
+Let $0\le W\le1$ be a function of the initial state with
+$p=\mu W\le h B^6$. By Cauchy--Schwarz,
+\begin{equation}
+ \E[W\ind_Y\ind_{\{\ell_X\le 2\beta-\sqrt\beta\}}]
+ \le \ex^{\beta-\sqrt\beta/2}\sqrt{p\,\E_\nu L_2(X)} .
+ \label{small}
+\end{equation}
+This is $o(hB^{-j})$ for each fixed $j$, since
+$\lag=4KU^2\ex^{-\beta}$ and $h\ex^\beta=O(1)$.
+On the remaining positive tail $q(v)\ge(1/2-o(1))v$.
+
+\next{11}{Rare initial states at other times}
+Use $W,p$ from page 10. Uniformly in $0<t\le ja$, for
+fixed positive integer $j$, we claim
+\begin{align}
+ \E[W\ell_t]&\le j\big((2+o(1))J+\sqrt{pJ}\big),
+                  \label{charged}\\
+ \E[W\ind_{\{Y_0\ne Y_t\}}]&=O_j(J/B).
+                  \label{rare}
+\end{align}
+
+\paragraph{Log ratios.}
+For $t=X$ the contribution on a flip is bounded by
+$(2+o(1))\E[q(v)_+\ind_Y]+o(J)$ by \eqref{small}.
+On no flip it is at most $H+\sqrt{pH}$, since
+$\E[\ell_X^2\ind_{\{\ell_X<0\}}\ind_{Y^c}]\le H$ by reversal
+and $v\ex^{-v}\le1-\ex^{-v}$.
+The mean log ratio from any starting state is nondecreasing
+in duration by the path chain rule. Extend a step of length
+at most $a$ to $X$ and average. Iterate for longer steps,
+propagating the starting sublaw $\mu W$, whose density remains
+bounded by one and whose mass stays $p$. This proves
+\eqref{charged}.
+
+\paragraph{Excursions.}
+To get \eqref{rare}, choose a fixed length $d\in[a,b]$ for
+each model with $L_2(d)=O(\lag)$ and both conditional
+contributions to \eqref{excess} bounded by $O(J)$.
+Such a $d$ exists by averaging their nonnegative normalized
+sum. The same split as in \eqref{small} gives a marked flip
+probability $O(J/B)$ at $d$. Indeed on $\ell_d>2\beta-\sqrt\beta$
+the positive part of $q$ is bounded below by a constant
+times $B$.
+
+For $0<t<d$ a flip missed at $d$ requires an excursion
+$Y_0=Y_d\ne Y_t$. Here are details of its uniform bound.
+For $d/2\le v\le d$ put $e_\pm=\ind_{\{f=\pm1\}}$ and
+$A_\pm=\{f=\pm1,\ H_v e_\mp>\ex^{-\beta/4}\}$.
+On plus sites with $H_{d-v}e_+\ge1/2$ the cross mass is
+at most $2T_d$ by the semigroup property.
+The other plus sites have mass $O(hB)$ since killing and
+flips together cost at most $(d-v)s/2+u_{d-v}$.
+The same holds on minus sites. Thus outside the two
+exceptional sets the cross mass is
+$O(T_d+hB\ex^{-\beta/4})$.
+The next page bounds the mass between them.
+
+\next{12}{Concentration of velocity}
+The self-adjoint operators $H_t$ decrease in quadratic form
+by the spectral theorem. For $A=A_+$,
+\[
+ \ip{\ind_A}{H_v\ind_A}
+ \le\ip{\ind_A}{H_{d-v}\ind_A}
+ \le\ex^{\beta/4}\ip{H_ve_-}{H_{d-v}e_+}
+ \le\ex^{\beta/4}T_d .
+\]
+Use the other sign and Cauchy--Schwarz between the sets.
+Since $T_d\le\sqrt{L_2(d)}$, this proves
+$T_v=O(hB\ex^{-\beta/4})$.
+An excursion requires a flip on the longer part, with log
+ratio at least $\beta/4$ except with probability
+$\ex^{\beta/8}T_v$. On the shorter part, reversal bounds
+the chance of a log ratio below $-\beta/8$ by
+$O(ds\ex^{-\beta/8}/\beta)$. On the remaining paths there
+is no final flip and the log ratio is at least $\beta/8$,
+of probability $O(J/B)$ by the no-flip bound at $d$.
+This proves \eqref{rare} up to $a$ and then by splitting.
+
+\paragraph{Velocity estimate.}
+For fixed $0<t\le ja$ write $b_i=\PP_i(Y_0\ne Y_t)$.
+We show
+\begin{equation}
+ t^2\norm{LP_t f}^2\le(j+o(1))J .
+ \label{speed}
+\end{equation}
+On $b_i\le B^{-2}$ use the endpoint bound of
+Lemma~\ref{local} with generator $L^*$ and initial masses
+$\mu(1\pm(1-B^{-2})f)/2$. The terminal densities are
+$(1\pm(1-B^{-2})P_t f)/2$. At each such site the smaller
+one is at most $2B^{-2}$. Each integrated entropy is
+$O(hB\log B)$, since the path term is at most $ts$ and
+the entropy drop is at most $O(u_t\log B)$ by the mean
+value theorem and $\mu|f-P_t f|=2u_t$.
+Thus this part contributes $O(h\log B/B)=o(J)$.
+
+The set $D_0=\{b_i>B^{-2}\}$ has mass $O(hB^3)$ by the
+rough flip bound. Therefore
+$\sum_{D_0}\mu_i b_i=O(J/B)$ by \eqref{rare}.
+We split the remaining states once more to use the
+variance factor in \eqref{localvel}.
+
+\next{13}{From local velocity to a sharp error bound}
+For $D\subset D_0$ use the mass
+$\alpha_i=\mu_i(\ind_D(i)+B^{-3})$.
+Let $p=\mu(D)$. Its entropy drop is at most
+$p\log(1+B^3)$ by comparison with the constant density of
+the same mass. Also $V_i=4b_i(1-b_i)$, so
+$\alpha V=O(J/B+h/B^2)=o(J)$.
+The path term in $\Cost_\alpha$ is bounded by
+\eqref{charged} plus $B^{-3}ts$.
+
+On $D=\{b_i>B^{-1/2}\}$ we have $p=O(J/\sqrt B)$.
+It follows that $\Cost_\alpha\le(2j+o(1))J$.
+Since $V_i\le1$, Lemma~\ref{local} gives the bound in
+\eqref{speed} for this part. For $B^{-2}<b_i\le B^{-1/2}$
+use dyadic groups $z/2<b_i\le z$ with truncated end groups.
+Then $p=O(J/(Bz))$, $\sup_D V\le4z$.
+By \eqref{localvel} the squared contribution of a group is
+at most a constant times
+\[
+ J/B+h/B^2+zJ+J\sqrt{z/B}+J\log(B)/B .
+\]
+Summing over $O(\log B)$ groups gives $o(J)$. This proves
+\eqref{speed} in both time directions.
+Moreover, outside $\{b_i>B^{-1/2}\}$ the velocity has
+norm $o(\sqrt J)$, and the set itself has mass $o(J)$.
+
+\paragraph{The measured budget revisited.}
+In Lemma~\ref{transfer} take $q=1,r$ and $t=qa/2$.
+Equation~\eqref{speed} applies with $j=1,2$ respectively.
+Since $u_t=(1-\rho(ht))/2$ and $\lag$ uses half the
+weighted difference of two flip probabilities,
+\begin{equation}
+ \lag\le(\lam+o(1))h^3+
+    \left(\frac{r+2}{a^2}+o(1)\right)\dlt J .
+ \label{refined}
+\end{equation}
+Write $z=J/h$. Equations~\eqref{excess} and
+$\beta=\log(4KU^2/\lag)$ give
+\[
+ \sm\ge S_0+z-\tfrac12\log\left(1+
+      \frac{(r+2)\dlt}{a^2\lam h^2}z\right)-o(1).
+\]
+Relative errors in both positive terms inside the logarithm
+cost $o(1)$ uniformly in $z$. Minimizing over $z\ge0$
+gives \eqref{fourier}. Indeed the minimum of
+$z-\frac12\log(1+2tz)$ is $-\Phi(t)$, achieved at zero
+for $t\le1$ and at $(1-1/t)/2$ otherwise. This proves
+Theorem~\ref{transport}.
+
+\next{14}{The equally spaced grid at high resolution}
+Let $\Delta=a/(3n)$ and $w(x)=4a/x^2$ on $[a,b]$.
+The grid rounding in Section 2 has a nonnegative kernel
+$W$ in \eqref{peano}. At $x$ inside a cell only the draws
+in that cell contribute, since the hinge is affine elsewhere.
+Integrating first for a constant density gives, uniformly,
+\[
+ W(x)=\Delta^2w(x)\,g\big(\{(x-a)/\Delta\}\big)+O(\Delta^3),
+ \qquad g(v)=v(1-v)/2 .
+\]
+The remainder uses the bounded derivative of $w$. In
+particular $\dlt=\widehat W(0)\sim\Delta^2/12$ and
+$B=\min(M,\log A)+O(1)$ for $A\to\infty$.
+We may restrict to $\sm\le B/2+O(1)$ as on page 7.
+
+\paragraph{Removing the mean.}
+For $F(x)=\rho(hqx)$, $q=1,r$, we claim
+$\int_a^b w F''=o(J)$. In the representation from
+Lemma~\ref{transfer} the first velocity is concentrated
+on a set of mass $o(J)$ by page 13 applied in reverse.
+The second vector after integration is
+\[
+ \int_a^b w(x)P_{q(x-a)}LP_{qa/2} f\,\dd x .
+\]
+It has norm $O(\sqrt J)$ by \eqref{speed}. Its entries are
+bounded uniformly by integration by parts, since
+$P_{q(x-a)}LP_{qa/2}f=q^{-1}\partial_x P_{q(x-a)+qa/2}f$.
+Pair on the small set and its complement separately to prove
+the claim.
+
+The periodic function $g-1/12$ has Fourier coefficients
+$-1/(4\pi^2 j^2)$ at nonzero integers $j$.
+Consequently the supremum of the Fourier transform of
+$W-\Delta^2w/12$, with $w$ zero off the band, is at most
+$\Delta^2(1/(4\pi^2)+o(1))$. Indeed the nearest translated
+copy of $\widehat w$ is bounded by one. All others vanish
+uniformly by Fourier decay and absolute summability.
+
+Use this bound in place of $\dlt$ in \eqref{refined},
+by the mean removal above. The coefficient of $J/n^2$ is
+$\kmax+o(1)$. Minimization as on page 13 proves the right
+side of \eqref{loss}.
+
+\next{15}{The lower bound at low resolution}
+We prove $\sm\gtrsim hn^2$ for feasible chains with
+$\sm\le1$ when $n$ is sufficiently large. Now the first
+comparison on page 7 gives $U\asymp h$. By Jensen on a
+random flip, $\E_\nu T_X\ge U\exp(-s/(2U))\gtrsim h$.
+Thus $\lag\gtrsim h^2$ by \eqref{budget} and
+$T_X^2\le L_2(X)$.
+
+\paragraph{A bound in terms of the two-flip probability.}
+Choose $d\in[a,b]$ with $L_2(d)=O(\lag)$.
+At each state let $a_i,b_i$ be the forward and reverse
+flip probabilities for this step.
+Then $\mu(ab)=L_2(d)$ and $\mu((a-b)^2)\le ds/2$
+by conditional Pinsker. Hence
+\[
+ \norm{(I-P_d)f}^2=4\mu(a^2)\le4\mu(a^2+b^2)=O(\lag+s).
+\]
+Comparison with $R_d$ on page 6 and the spectral theorem
+give $\norm{(I-R_v)f}^2=O(\lag+s)$ for all bounded $v\ge0$,
+since $1-\ex^{-v x}\le\max(1,v/d)(1-\ex^{-dx})$ for $x\ge0$.
+Compare back to obtain the same estimate for $P_v$ and $P_v^*$.
+
+For fixed $t>0$ use
+\[
+ tLP_t f=P_{2t}f-P_t f+\int_0^t LP_t(I-P_v)f\,\dd v .
+\]
+Apply \eqref{rough} to $(I-P_v)f/2$. Both forward and reverse
+squared velocities at $t$ are therefore $O(\lag+s)$.
+Using Lemma~\ref{transfer} with $\dlt=O(1/n^2)$ gives
+\[
+ h^2\lesssim\lag\le O(h^3)+O((\lag+s)/n^2).
+\]
+Absorb the $\lag/n^2$ term. This proves the claim.
+
+For bounded $n$ the reversible comparison at the two means
+gives $\sm\gtrsim h$. Indeed averaged reversible correlations
+satisfy $\bar\rho_R(rh)\ge\bar\rho_R(h)^r$ by spectral
+mixing, whereas the target misses this by
+$r(r-1)h^2/2+O(h^3)$. The correlations change by at most
+$rs$ at the later reading, and $s$ at the first.
+Together with the upper bounds on page 16 this covers
+all bounded values of $A$.
+
+\next{16}{An entropy saving on the grid}
+In scaled time use a uniform ring of $l=2n^2$ sites for large
+$n$, with semicircle signs. Give it forward and backward rates
+$D l^2\pm vl/2$ where $v=3n/a$ and
+$D=\pi\tau^2/(144r^2d^2)$ with $d,\tau$ from Section 4.
+Its displacement in revolutions has mean $vt$ and variance
+$2Dt$. Its entropy rate is $(1+o(1))v^2/D$ by the log ratio
+of the rates. Write $C(t)$ for its sign correlation.
+At grid speeds $x_j=a j/(3n)$, $3n\le j\le4n$, the early
+mean displacement is integer. Counting starting sites gives
+$1-C(t)=4\E\dist(Z_t,\ZZ)$ for displacement $Z_t$.
+The centered displacement converges to a normal of variance
+$2Dt$ by expansion of its Poisson characteristic function,
+uniformly on the band, with bounded second moments. Thus
+$1-\E_\eta C(X)\le8d\sqrt{D/\pi}+o(1)$.
+
+At the later reading $\limsup\E_\eta C(rX)\le1-\tau$.
+Indeed $1-4\dist(x,\ZZ)$ has absolutely summable cosine
+coefficients $8/(\pi^2 j^2)$ at positive odd $j$ only.
+Each fixed mode has the Gaussian damping
+$\ex^{-4\pi^2 j^2DrX}$ up to $o(1)$. A nonintegral $jr$
+gives a vanishing average by summation by parts against
+the grid weights of total variation $O(1/n)$.
+The surviving coefficients sum to $1-\tau$. Hence
+\[
+ G=1-\E_\eta C(rX)-r(1-\E_\eta C(X))
+ \ge \tau/3-o(1).
+\]
+
+For $A\to\infty$, spend $z\in[0,1/2]$ on this component,
+giving it mass $w=zhD/v^2$. Apply the fit on page 5 to the
+remaining mass, subtracting the ring and dividing by $1-w$.
+A reset from stationarity at physical rate $h^3$ ensures
+irreducibility. Absorb its factor into the fit
+as in~\cite[Section 18]{random}. The first flip value is
+$h/2+O(h^2)$. The required slow budget is
+$(\lam+o(1))h^3+w(G+o(1))/4$, giving cost at most
+\[
+ S_0+z-\tfrac12\log(1+\kmin z/(\lam n^2h^2))+o(1).
+\]
+Minimization gives the left side of \eqref{loss}.
+For bounded $A$, the symmetric pair and fast ring fit of
+\cite[Theorem 6]{random} gives $O(A)$ uniformly. This
+completes Theorem~\ref{grid}. Reflection preserves the ring
+signs under reversal. Stationary resets preserve reversibility
+of a mixture of reversible sign processes.
+
+\next{17}{A deterministic rule for the cell positions}
+We prove the upper estimate in Theorem~\ref{paired}. We include
+the exponential sum argument to track an explicit constant.
+Use $\Delta=a/(3m)$, $\xi=\omega\Delta$, cell midpoints
+$c_j$ and cell probabilities $p_j$. In coordinates
+$u=(x-c_j)/\Delta$, the conditional density differs from one
+by at most $(1+1/(3m))^2-1\le1/m$, by the endpoint ratio.
+Its mean has magnitude at most $1/(4m)$.
+
+Define $F(v)=\cos(\xi(v-1/2))$ on $[0,1]$, extended
+periodically. The characteristic function difference for
+the paired rule equals
+\begin{equation}
+ \sum_{j=0}^{m-1}p_j\ex^{i\omega c_j}
+ \left(F(s_j)-\int_0^1 F(v)\dd v\right)+E,\qquad
+ |E|\le 3\xi^2/(8m).
+ \label{phase}
+\end{equation}
+Indeed the affine part of $\ex^{i\xi u}$ integrates exactly
+in each cell, both for the true rule and the uniform cell
+with nodes $\pm(s_j-1/2)$. The remaining function has
+modulus at most $\xi^2/8$ and derivative at most $\xi^2/2$.
+The normalized nodes move by at most $1/(2m)$ and the
+density by at most $1/m$. This proves the error bound.
+
+\paragraph{Quadratic phases.}
+For integer $k\ge1$ and any real $\theta$, every prefix
+of $j=0,\dots,m-1$ satisfies
+\begin{equation}
+ \left|\sum_j \ex^{2\pi i(kj^2/(2m)+\theta j)}\right|
+ \le15\sqrt{km}.
+ \label{vdC}
+\end{equation}
+This is the quadratic case of the second derivative
+method~\cite[Theorem 2.2]{vdc}. For $k>m/16$ use the
+trivial bound. Otherwise consecutive phase differences in
+turns increase by $k/m$. With $z=\sqrt{k/m}$ remove indices
+at distance less than $z$ from an integer in this difference.
+At most $(k+2)(2z m/k+1)\le9\sqrt{km}$ indices are removed.
+The remaining at most $k+2$ runs each cost at most $2/z$
+by telescoping with the reciprocal
+$(\ex^{2\pi i v}-1)^{-1}$ at the consecutive differences $v$.
+Its endpoint moduli are at most $1/(4z)$ and its total
+variation within a run at most $\cot(\pi z)$. This proves
+\eqref{vdC}, also for negative modes by conjugation.
+
+\next{18}{The sharp Fourier approximation order}
+The weights decrease and $p_0\le4/(3m)$. Summation by parts
+in \eqref{vdC} bounds each nonconstant mode of the weighted
+sum in \eqref{phase} by $20\sqrt{|k|/m}$, including the
+linear twist $\omega c_j$. Two integrations by parts show
+$|\widehat F_k|\le2\xi^2/(4\pi^2 k^2)$, accounting for the
+jump of the first derivative at the seam.
+Since $\sum_{k\ge1} k^{-3/2}<3$,
+\[
+ \dlt\le\left(\frac{60}{\pi^2}+\frac38\right)
+           \frac{\Delta^2}{\sqrt m}
+        <\frac{7a^2}{9m^{5/2}} .
+\]
+Apply Theorem~\ref{transport} to get the sufficient resolution
+on page 3.
+
+\paragraph{A lower bound for all atomic rules.}
+Let $\eta$ have $N$ atoms of masses $p_i$. For $T>0$ put
+$w_T(\omega)=(1-|\omega|/T)_+$. Its Fourier transform is
+nonnegative and equals $T$ at zero, by the convolution of
+two interval indicators. Retaining diagonal terms gives
+\[
+ \int_\R w_T|\widehat\eta|^2\dd\omega
+ \ge T\sum_i p_i^2\ge T/N .
+\]
+By Plancherel $\int|\widehat\nu|^2=2\pi\int_a^b (4a/x^2)^2\dd x$
+is a fixed positive constant $H$.
+Take $T=4HN$ and apply the reverse triangle inequality
+in weighted $L^2$. Then
+\[
+ H\le \int w_T|\widehat\eta-\widehat\nu|^2
+         \le \dlt^2\int_{-T}^T\omega^4\dd\omega
+         =2\dlt^2 T^5/5.
+\]
+This proves the lower order and completes Theorem~\ref{paired}.
+
+\paragraph{Sampling without a table.}
+Put $t=3m+j$. The cell probability is $12m/(t(t+1))$
+and $y_j=\Delta t(t+1)\log(1+1/t)$.
+Propose $j$ uniformly and accept with probability
+$9m^2/(t(t+1))$. Acceptance has mean $3/4$. After acceptance
+choose either speed with a fair bit. The integer tests sample
+exact weights. The finite representation of the resulting
+real speed is a separate source of timing error.
+
+\next{19}{The number of settings and the pitch of the dial}
+A device may offer a fine dial but allow only a short list of
+active settings. Place $T+1$ available ticks uniformly on
+$[a,b]$. Given a speed in \eqref{nodes}, stochastically round
+to its adjacent ticks with conditional mean unchanged.
+Denote the resulting cost by $S_{m,T}$.
+
+\begin{corollary}\label{ticks}
+At most $4m$ ticks are active and $S_{m,T}=\Sref+o(1)$ if
+\begin{equation}
+ \limsup_{h\downarrow0}
+ \frac{r+2}{2\lam h^2}
+ \left(\frac7{9m^{5/2}}+\frac1{72T^2}\right)\le1 .
+ \label{digital}
+\end{equation}
+For $r=2+\sqrt3$ and $k=2$ one may take
+$m=\lceil h^{-4/5}\rceil$, $T=\lceil 1/(10h)\rceil$.
+\end{corollary}
+\begin{proof}
+The conditional variance of rounding is at most
+$(a/(3T))^2/4$. Apply Taylor's inequality to the complex
+exponential, cancel the linear term conditionally and use
+the triangle inequality in \eqref{metric}. The added distance is
+at most $a^2/(72T^2)$. Invoke Theorems~\ref{transport}
+and~\ref{paired}. Each initial position uses at most two ticks.
+\end{proof}
+
+\paragraph{Joint optimum in the Fourier metric.}
+Among mean-one laws using at most $N$ of these ticks, the
+least $d_2$ has order
+\[
+                  \max(N^{-5/2},T^{-2}),\qquad 4\le N\le T+1.
+\]
+Indeed choose $m=\fl{N/4}$ above. The lower bound in $N$
+is on page 18. At frequency $6\pi T/a$ every tick has phase
+one while $\widehat\nu$ tends to zero. This gives the other
+lower bound for large $T$, and the continuous density gives
+strict modulus below one at each of the remaining frequencies.
+The statement concerns approximation of the clock law.
+
+\paragraph{Sampling a tick without rounding a logarithm.}
+For the chosen cell and side use $t=3m+j$ and let
+$u$ be either $2s_j$ or $2(1-s_j)$ with equal probability.
+In units of dial pitch the position is
+\[
+ Z=\frac{T}{m}(j+uF_t),\qquad
+ F_t=t(t+1)\log(1+1/t)-t
+    =\sum_{k=0}^\infty\frac{(-1/t)^k}{(k+1)(k+2)}.
+\]
+The expansion follows by integrating
+$(1-v)/(1+v/t)$ on $[0,1]$. With an independent uniform
+$V$ on $[0,1]$, the output is $\fl{Z+V}$.
+Use consecutive partial sums to bracket $F_t$ and successive
+random bits to bracket $V$. The bounds determine a unique
+floor almost surely, since the intervals shrink to a point
+and the sum has no atoms. All comparisons are rational.
+This samples the mathematical tick index exactly with ideal
+random bits. It assumes the physical tick positions themselves
+are correctly calibrated.
+
+\next{20}{An explicit finite separation}
+Take $r=2+\sqrt3$, $k=2$, $h=10^{-36}$ and
+$m=10^{31}$, $n=2m-1$. Both clocks have exactly $2m$
+possible multipliers. The following inequalities refer to
+\eqref{data} at these finite parameters.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Design & Verified bound on the infimum\\
+\midrule
+Equal grid of Section 2 & $\Sun<38.977$\\
+Paired speeds of Section 3 & $\Spair>40.773$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The size makes these analytic test cases. Neither the
+multipliers nor the hidden states need to be enumerated.
+The paired case uses the exact positions before the additional
+rounding on page 19.
+
+\paragraph{Lower certificate.}
+Assume $\sm\le42$. The target gives $U_\eta<h$ for the
+paired law. Page 6 gives $u_a^R\le h+s/2$.
+For $q=1,r$ and $t=qa/2$ it follows that
+$u_t\le2h+(1+t/2)s$ by monotonicity and subadditivity.
+The error in replacing the model reading by its continuous
+average is at most
+\[
+ e_q=\frac{8\dlt_*}{a^2}\big(t s_*+4(2h+(1+t/2)s_*)\big),
+ \quad s_*=42h,\quad \dlt_*=\frac{7a^2}{9m^{5/2}}
+\]
+by \eqref{rough} and Lemma~\ref{transfer}. The two errors
+are below $0.004541h^3$ and $0.007484h^3$.
+Retain the paired target and enlarge its tolerances by
+these amounts. Its third moment is within $3b^2 a/(3m)$
+of $m_3$ by the cell coupling. For a reading $q$ the
+degree-three Taylor tail is bounded by $\ex^z z^4/24$ with
+$z=2qhb$. These estimates give $\lag<6.477h^3$.
+
+By \eqref{budget}, $L_N(D)\ge\fl{N/2}T_D^2$ and
+$\E N=r$. Thus $(\E_\nu T_X)^2\le(12-r)\lag/r^2$
+by Cauchy--Schwarz. Lemma 2 of~\cite{random} yields
+\[
+ \sm\ge (2U/h)\,z\operatorname{artanh}z,\qquad
+ z=\sqrt{1-(12-r)\lag/(r^2 U^2)}.
+\]
+Using the lower endpoint for $U$ and upper endpoint for
+$\lag$ proves the stated lower certificate.
+
+\next{21}{An explicit finite competitor}
+Use the ring of Section 16 with $D=1/3000$, $l=2n^2$ and
+$v=3n/a$, mass $w=Dh/(2v^2)$, and physical speedup $1/h$.
+Its contribution is below $0.500001$ by the exact log ratio.
+Write $d_j=\dist(rj,\ZZ)$.
+Then $d_j+d_{j+2}\ge2r-7$. The interior grid weights
+decrease and every weight is at most $4/(3n)$ by integrating
+linear interpolation weights. Extended by zeros, their
+$\ell^1$ change under one shift is at most $6/n$, including
+endpoint weights. Hence $4\E d_j\ge2(2r-7)-12/n$.
+The variance bound $2Dt$ and the Lipschitz constant four give
+\[
+ 2\ge G\ge 2(2r-7)-12/n-4\sqrt{2Db}(\sqrt r+r)>0.2985.
+\]
+
+\paragraph{Matching both readings.}
+Let $Y_q$ be the averaged target at $qh$ and
+$C_q=\E_\eta C(qX)$ for $q=1,r$. Choose the slow ring
+of~\cite[Section 5]{pair} with expansion $1-At+gt^2$ and
+internal parameter $\theta=10^{-3}$. Write $m'_2$ for
+the grid second moment. Set
+\begin{align*}
+ g&=\frac{r(1-Y_1)-(1-Y_r)+wG}{(1-w)r(r-1)m'_2h^2},\\
+ A&=gm'_2h+\frac{1-Y_1-w(1-C_1)}{(1-w)h}.
+\end{align*}
+These choices match both averages through the quadratic
+slow approximation. The intervals
+$m'_j\in[a^j,b^j]$ for $j=2,3$, $0\le1-C_1\le2$
+and the target remainder on page 20 suffice.
+
+For the six-state generator $Q_s$, write $c_i,c_i^*$ for
+the forward and reverse crossing rates. We evaluate the
+third derivative at zero as $4\ip{fc^*}{Q_s(fc)}$.
+With $t=brh$ the error from higher terms and the final
+stationary reset at rate $h^3$ is at most
+\[
+ |\rho_s'''(0)|t^3/6+\|Q_s\|_\infty^4 t^4/24+h^3t<10^{-8}h^3.
+\]
+The exact slow cost is $A\beta(\operatorname{artanh}\beta+
+2\operatorname{artanh}\theta)$ where
+$\beta=\sqrt{1-2g(1-\theta)/A^2}$.
+The reset reduces edge log ratios. The weighted sum
+proves the upper certificate.
+
+\next{22}{Checks and remaining questions}
+\paragraph{Reproduction.}
+From the repository root run the following command with
+assertions enabled, then compile this source with Tectonic.
+\begin{center}
+\texttt{python -B verify\_clock\_resolution.py}
+\end{center}
+\noindent
+The script regenerates the monochrome plate, encloses the
+critical scales and checks Sections 20--21 with 140 decimal
+digits of interval arithmetic. The large examples are bounded
+symbolically before numerical evaluation.
+Independent floating-point tests examine the two local
+inequalities, both time directions, the quadratic phase sums
+and samples of the Fourier error. These diagnostics cannot
+certify a supremum over all frequencies.
+
+\paragraph{Implementation.}
+The module \texttt{clock\_nodes.py} provides the two positions
+and their exact rational probabilities in one specified cell.
+For instance \texttt{python -B clock\_nodes.py 12 --index 1}
+gives speeds $0.89464947\ldots$ and $0.91558360\ldots$,
+each of mass $36/703$. Use \texttt{--ticks 1000} in place
+of the index option to sample on a dial of 1000 cells.
+
+\paragraph{Open questions.}
+The positive and zero loss regions of \eqref{loss} leave an
+interval for the limiting value of $nh$. We have not proved
+that the loss has a limit at each point of this interval.
+For entropy alone, the companion \emph{How many speeds does
+a random clock need?} settles the count at $2+\sqrt3$
+for $0\le k\le11/4$ and its order for rational ratios in
+$(3,4)$. The two measurements here are
+population means. Trajectory length, dependence of the draws
+and physical calibration errors require separate analysis.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{random} Companion paper, \textit{Two autocorrelations
+under a random clock}, Sections 5--10, 13, 18 and 23--27.
+\bibitem{pair} Companion paper, \textit{Choosing two lags for a
+binary clock}, Sections 5--6.
+\bibitem{gtw} G. Gabetta, G. Toscani and B. Wennberg,
+Metrics for probability distributions and the trend to equilibrium
+for solutions of the Boltzmann equation,
+\href{https://doi.org/10.1007/BF02179298}{J. Stat. Phys. 81, 901--934 (1995)}.
+\bibitem{vdc} S. W. Graham and G. Kolesnik,
+\textit{Van der Corput's Method of Exponential Sums},
+\href{https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf}{Cambridge University Press, Theorem 2.2}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

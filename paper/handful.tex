@@ -1,0 +1,921 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={Choosing two lags for a binary clock},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Choosing two lags for a binary clock}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. The design problem}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge Choosing two lags for a binary clock\par}
+\vspace{3mm}
+\noindent{\large\itshape Why the second reading belongs at four times the first\par}
+\vspace{5mm}
+\normalsize
+\noindent
+A stationary binary signal has the same autocorrelation in both directions of
+time. How much dissipation must any hidden Markov model pay to
+reproduce two values of that function? For a damped cosine we find
+the best pair of times through the constant term. The distinction
+between an integer and a noninteger ratio survives even when the
+entire sign record is reversible.
+
+\section*{\normalfont\large\scshape 1\quad The design problem}
+Let $Q$ act on column functions of a finite, irreducible,
+time-homogeneous jump process in its stationary law $\mu$.
+All microscopic states are even under time reversal. A deterministic
+$f=\pm1$ has mean zero. In units of one decay time and $k_B=1$, set
+\[
+ \rho(t)=\ip f{e^{tQ}f},\qquad
+ \sigma=\sum_{i\ne j} w_{ij}\log\frac{w_{ij}}{w_{ji}},
+ \qquad w_{ij}=\mu_i q_{ij}.
+\]
+Zero terms vanish and a one-way edge costs infinity. For $0<x<y$,
+let $S(x,y;\eps)$ be the infimum of $\sigma$ subject to
+\[
+ |\rho(t)-R(t)|\le\eps\quad(t=x,y),\qquad R(t)=e^{-t}\cos t .
+\]
+The number of states and all rates may vary. Write
+$E=\log(1/\eps)$ and $\tau=\eps^{1/3}$. We consider deterministic
+errors on population values.
+
+\begin{theorem}\label{main}
+For every fixed $0<b\le\infty$, as $\eps\downarrow0$,
+\begin{equation}
+ \sup_{0<x<y\le b} S(x,y;\eps)
+   =\frac E6+\frac12\log\frac{4\cdot 2^{1/3}}5+o(1).
+ \label{best}
+\end{equation}
+The pair $x=(\eps/2)^{1/3}$, $y=4x$ attains this expansion.
+Every pair within $o(1)$ of the optimum satisfies
+$x/\tau\to 2^{-1/3}$ and $|y-4x|=O(\eps E)$.
+The conclusions also hold if the observed sign process must have
+time-reversal invariant finite-dimensional distributions.
+\end{theorem}
+\noindent
+The proof uses only two observations. Intermediate times in the
+argument are unobserved. No bound on the hidden activity is assumed.
+
+\next{2}{Why the ratio matters}
+Write $r=y/x$. A smooth fit suggests a continuous optimization.
+For $r$ fixed and $x=\alpha\tau$ consider
+\begin{equation}
+ G(x,y)=\frac{x+y}{3}+\frac{\eps(x+y)}{xy(y-x)},\qquad
+ \frac G\tau=(r+1)\left(\frac{\alpha}{3}
+          +\frac1{r(r-1)\alpha^2}\right).
+ \label{G}
+\end{equation}
+The two terms give the leading slope of $(R(t)-1)/t$ between
+the two times and the largest increase due to the error bars. Minimizing
+first over $\alpha$ and then over real $r$ gives $2+\sqrt3$.
+That ratio has a very different cost.
+
+\begin{theorem}\label{local}
+Let $x\to0$, allowing any $\eps\ge0$. For a fixed integer $m\ge2$,
+\begin{equation}
+ S(x,mx;\eps)=z\at z+o(1),\qquad
+ z=\sqrt{(1-2G(x,mx))_+}.
+ \label{integer}
+\end{equation}
+In particular the answer is $\tfrac12\log(2/G)+o(1)$ if
+$\eps=o(x^2)$. This holds under every state cap of at least six.
+If instead $r=y/x\to r_0>1$ with $r_0$ finite and nonintegral,
+then without a state cap
+\begin{equation}
+ S(x,y;\eps)\asymp_{r_0}
+ \frac{[(R(x)-\eps)_+^r-R(y)-\eps]_+}{x}.
+ \label{nonint}
+\end{equation}
+The two inequalities in \eqref{nonint} include zero at the threshold.
+In particular $S=\Theta_{r_0}(x)$ for $\eps=o(x^2)$.
+Both statements allow a reversible sign record.
+\end{theorem}
+\noindent
+Optimizing the first time at each integer ratio gives the following limits.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$m$ & Best $x/\tau$ & $S-E/6$ in the limit & Mechanism\\
+\midrule
+2 & 1.442250 & $-0.039261$ & one pair of steps\\
+3 & 1.000000 & $0$ & three pairs of steps\\
+4 & 0.793701 & $+0.003953$ & six pairs of steps\\
+5 & 0.669433 & $-0.002070$ & ten pairs of steps\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+At an integer ratio, an unusually low chance of seeing two flips
+forces a mismatch between forward and backward motion. Section 4
+sums disjoint events, retaining the exact factor $\binom m2$.
+A six-state ring matches the resulting bound through the constant
+term. At a noninteger ratio a rare, fast rotation can return close
+to its starting point at the first time and change the sign at the
+second. Section 7 makes this into an exact fit.
+
+\paragraph{Reading the result.}
+The optimized gain over doubling the lag is about $0.043214$ in
+entropy rate. The larger effect is the loss of the entire logarithm
+at a fixed noninteger ratio. Section 12 gives relative accuracy even for a vanishing cost at
+powers of two. Section 13 gives finite-error bounds.
+
+\next{3}{Path overlap and two entropy tests}
+Assume finite entropy and write $Q^*$ for the adjoint in $\mu$.
+The escape rates are unchanged. For paths up to time $t$, the log
+density ratio of the forward and reversed stationary laws is the
+sum of $\log(w_{ij}/w_{ji})$ over jumps, of mean $t\sigma$.
+Retaining only the endpoints cannot increase relative entropy,
+by the log-sum inequality~\cite{rp}.
+
+\paragraph{An overlap operator with nonnegative spectrum.}
+Put $B=(Q+Q^*)/2$. Let $D$ have diagonal $q_{ii}$ and off-diagonal
+entries $\sqrt{q_{ij}q^*_{ij}}$. Write $H_t=e^{tD}$ and $P_t=e^{tQ}$.
+On a fixed path the geometric mean of the two densities uses the
+same holding factors and the rates in $D$. Integrating over jump
+times and intermediate states gives $\mu_i(H_t)_{ij}$ at endpoints
+$i,j$. Thus
+\begin{equation}
+ H_t\le e^{tB},\quad (H_t)_{ij}\le
+       \sqrt{(P_t)_{ij}(P_t^*)_{ij}},\quad
+ \ip{\one}{H_t\one}\ge e^{-t\sigma/2}.
+ \label{overlap}
+\end{equation}
+The first inequality is entrywise by arithmetic and geometric
+means, the second is Cauchy--Schwarz, and the last is Jensen
+applied to the exponential of minus half the log density ratio.
+In particular $H_t$ is substochastic. It is a positive semidefinite
+contraction in $\mu$ by self-adjointness and exponentiation.
+
+\paragraph{Comparison to equilibrium.}
+Both $e^{tB}$ and $(P_t+P_t^*)/2$ dominate $H_t$ entrywise. Their
+remaining stationary masses are each at most $t\sigma/2$, so
+$|\rho(t)-\ip f{e^{tB}f}|\le t\sigma$. The reversible correlation
+is a probability mixture of decaying exponentials by the spectral
+theorem. Jensen at $r=y/x$ and the $r$-Lipschitz bound for
+$z\mapsto(z_+)^r$ on $[-1,1]$ give
+\begin{equation}
+ \sigma\ge\frac{[(R(x)-\eps)_+^r-R(y)-\eps]_+}{2rx}.
+ \label{weak}
+\end{equation}
+For $r\to r_0>1$ finite and $\eps=o(x^2)$ this is
+$(r_0-1)x/4+o(x)$.
+
+\paragraph{Exactly when equilibrium suffices.}
+For $x$ small and $r$ in a compact subset of $(1,\infty)$,
+let $\eps_*$ be the unique small nonnegative solution of
+\[
+ (R(x)-\eps_*)^r=R(y)+\eps_*,\qquad
+ \eps_*=\frac{r(r-1)}{2(r+1)}x^2+O(x^3).
+\]
+Existence and the expansion follow by monotonicity and Taylor's
+formula. A symmetric two-state chain with correlation
+$(R(x)-\eps_*)^{t/x}$ fits at every $\eps\ge\eps_*$.
+Equation~\eqref{weak} excludes zero cost below it.
+
+\paragraph{An endpoint test.}
+At step $x$ put $P=P_x$, $u=(1-\rho(x))/2$. Let $a_i,b_i$ be
+the chances of changing sign from $i$ under $P,P^*$, respectively,
+and $A=\sum_i\mu_i\sqrt{a_i b_i}\le u$. Then
+\begin{equation}
+ x\sigma\ge 2u\,\phi(A/u),\qquad
+ \phi(v)=z\at z,\quad z=\sqrt{1-v^2}.
+ \label{entropy}
+\end{equation}
+Indeed, for an unordered opposite-sign pair let $p=\mu_iP_{ij}$,
+$q=\mu_jP_{ji}$. Its contribution is
+$2(p+q)\phi(2\sqrt{pq}/(p+q))$. The arguments have weighted
+mean at most $A/u$ by rowwise Cauchy--Schwarz.
+Now $\phi$ is decreasing and convex, since
+$\phi''(v)=(z/(1-z^2)-\at z)/z^3\ge0$. This proves \eqref{entropy}.
+
+\next{4}{The first two flips}
+In $m$ consecutive steps of length $x$ let $N$ count sign changes
+between sampled endpoints, irrespective of jumps within a step.
+Set $v=(1-\rho(mx))/2$. Stationarity and parity give
+\[
+ L=\frac{mu-v}{2}=\E\lfloor N/2\rfloor,\qquad
+ \sum_i\mu_i a_i b_i\le\Pr(N\ge2)\le L.
+\]
+The sum is the probability that the first two steps both flip, by
+conditional independence at their common endpoint.
+
+\begin{lemma}\label{pairs}
+For $m\ge2$ the overlap in \eqref{entropy} satisfies
+\begin{equation}
+ A\le\sqrt{L/\tbinom m2}+\sqrt{uL}
+      +\sqrt{L(m-2)(u+x\sigma/2)}.
+ \label{pair}
+\end{equation}
+For $m=2$ one can simply use $A\le\sqrt L$.
+\end{lemma}
+\begin{proof}
+Delete entries between unlike signs in $P$ and $H_x$ to obtain
+$U$ and $K$. Both diagonal blocks of $K$ are positive semidefinite
+contractions. By \eqref{overlap} the deleted stationary mass in
+$H_x$ is at most $u$. Consequently
+\[
+ \|(I-K^k)\one\|_\mu^2\le k\ip{\one}{(I-K)\one}
+       \le k(u+x\sigma/2).
+\]
+For $j<l$ let $b_i^{(j)}$ be the probability, given the state $i$
+at the end of step $j$, that $j$ is the first flip. Then
+$0\le b^{(j)}\le b$ and $\sum_i\mu_i(b_i-b_i^{(j)})\le L$,
+since a preceding flip would make at least two.
+Put $g_i=\sqrt{a_i b_i^{(j)}}$. We have $\|g\|_\mu^2\le L$ and
+$\ip g\one\ge A-\sqrt{uL}$ by Cauchy--Schwarz.
+
+For $k=l-j-1$ the probability of first flips at $j,l$ satisfies
+\[
+ p_{jl}=\ip{b^{(j)}}{U^k a}\ge\ip g{K^k g}.
+\]
+Indeed $(K^k)_{in}\le\sqrt{(U^k)_{in}((U^*)^k)_{in}}$ by summing
+over paths with Cauchy--Schwarz. Average the $i,n$ and $n,i$ terms
+in the probability and use their geometric mean.
+Cauchy--Schwarz in the form $K^k$ now gives
+\[
+ A-\sqrt{uL}\le\ip g\one
+ \le\sqrt{p_{jl}}+\sqrt{Lk(u+x\sigma/2)} .
+\]
+These events are disjoint. Their probabilities sum to at most $L$,
+so some $p_{jl}\le L/\binom m2$. This proves \eqref{pair}.
+\end{proof}
+\noindent
+For \eqref{integer} it suffices to treat $\eps=O(x^2)$ and
+$\sigma\le\log(1/x)$, since $G\gtrsim x$. We have $u=x/2+O(x^2)$
+and $4L\le(m^3-m)x^3/3+(m+1)\eps+O(x^4)$. Hence
+\[
+ \frac{A^2}{u^2}\le
+ \frac{L}{\binom m2 u^2}(1+O(\sqrt{x|\log x|}))
+ \le 2G(1+o(1)).
+\]
+Clip the upper bound at one. Continuity of $\phi$ on $(0,1]$ and
+$\phi(v)=\log(2/v)+o(1)$ at zero give the lower bound in
+\eqref{integer} from \eqref{entropy}. The prefactor error is
+$O(x|\log x|)$ at this clipped argument.
+
+\next{5}{A six-state ring with adjustable curvature}
+Label the sites clockwise $0,\ldots,5$ with signs $+++---$.
+On each arc of one sign assign masses
+\[
+ \frac{1-\theta}{4},\quad \frac\theta2,\quad
+ \frac{1-\theta}{4},\qquad 0<\theta<1.
+\]
+To prescribe initial slope $-a$ and second derivative $2g$, take
+\[
+ \beta=\sqrt{1-2(1-\theta)g/a^2},\qquad J=a\beta/4 .
+\]
+Each edge has clockwise and reverse stationary flows
+\begin{equation}
+ w^+=\frac{J(1+b)}{2b},\qquad w^-=\frac{J(1-b)}{2b},
+ \qquad b=\begin{cases}
+ \beta&\text{across signs},\\
+ \theta&\text{within a sign}.
+ \end{cases}
+ \label{ring}
+\end{equation}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,87)
+\thicklines
+\put(44,68){\vector(1,0){59}}\put(126,68){\vector(1,0){59}}
+\put(185,18){\vector(-1,0){59}}\put(103,18){\vector(-1,0){59}}
+\put(196,57){\vector(0,-1){28}}\put(33,29){\vector(0,1){28}}
+\put(33,68){\circle{20}}\put(115,68){\circle{20}}\put(196,68){\circle{20}}
+\put(33,18){\circle{20}}\put(115,18){\circle{20}}\put(196,18){\circle{20}}
+\put(33,68){\makebox(0,0){$+$}}\put(115,68){\makebox(0,0){$+$}}
+\put(196,68){\makebox(0,0){$+$}}
+\put(33,18){\makebox(0,0){$-$}}\put(115,18){\makebox(0,0){$-$}}
+\put(196,18){\makebox(0,0){$-$}}
+\put(74,57){\makebox(0,0){\small$\theta$}}\put(155,57){\makebox(0,0){\small$\theta$}}
+\put(74,29){\makebox(0,0){\small$\theta$}}\put(155,29){\makebox(0,0){\small$\theta$}}
+\put(21,43){\makebox(0,0){\small$\beta$}}\put(208,43){\makebox(0,0){\small$\beta$}}
+\put(234,43){\makebox(0,0)[l]{\parbox{154pt}{\small Arrows show net current.
+Each edge carries flow both ways. Reflection about the middle sites
+preserves the signs.}}}
+\end{picture}
+\end{center}
+\noindent
+Divide by the departure mass to obtain rates. We use $a>0$,
+$0<\beta<1$. The common net current proves stationarity. Reflection
+$i\mapsto 2-i\bmod 6$ preserves signs and masses and reverses all
+currents. Thus the sign record is reversible at every order. The
+entropy rate is
+\begin{equation}
+ \sigma=a\beta(\at\beta+2\at\theta).
+ \label{price}
+\end{equation}
+
+\paragraph{The first three derivatives.}
+Write $c_i,c_i^*$ for the total rates of crossing to the other
+sign in each direction of time. Since $Qf=-2fc$ and
+$Q^*f=-2fc^*$, pointwise products understood,
+\[
+ -\rho'(0)=2\sum_i\mu_i c_i=a,\qquad
+ \rho''(0)=4\sum_i\mu_i c_i c_i^*
+       =\frac{a^2(1-\beta^2)}{1-\theta}=2g .
+\]
+For $1/2\le a\le3/2$ and small $g,\theta$, crossing rates are
+bounded and $\|Q\|_\infty=O(\theta^{-2})$. We claim
+\[
+ |\rho'''(0)|=4|\ip{fc^*}{Q(fc)}|=O(g\theta^{-2}).
+\]
+The diagonal terms use $c_i c_i^*=O(g)$. An internal edge has a
+middle endpoint with both rates zero. On a crossing edge one of
+$c_i^*,q_{ij},c_j$ is $O(g)$, proving the claim. The fourth
+derivative for all $t\ge0$ is $O(\theta^{-8})$ by contraction.
+
+\paragraph{Uniform consequence.}
+Take $\ell=\max(y,\sqrt\tau)$ and $\theta=\ell^{1/12}$.
+As $y,\eps\to0$, for $0<g\le C\ell$ we have
+$\sup_{[0,y]}|\rho'''|=O(\ell\theta^{-2}+y\theta^{-8})=o(1)$.
+The estimate also holds for any larger $\ell\to0$.
+This will allow a fit even when $y-x$ is arbitrarily small.
+
+\next{6}{Fitting two short times}
+Write $[x,y]F=(F(y)-F(x))/(y-x)$ and $F_T(t)=(T(t)-1)/t$.
+By Section 5,
+\begin{equation}
+ F_\rho(t)=-a+gt+e(t),\qquad e(0)=0,\qquad
+ \sup_{[0,y]}|e'|=o(y).
+ \label{remainder}
+\end{equation}
+Indeed $F_\rho(t)=\int_0^1\rho'(st)\dd s$.
+All estimates are uniform over the indicated parameters.
+
+\begin{lemma}\label{fit}
+If $y,\eps\to0$ with $0<x<y$, there is an admissible
+six-state ring with
+\begin{equation}
+ \sigma=\tfrac12\log(2/\bar G)+o(1),\qquad
+ \bar G=\frac{x+y}3+\min\left\{\frac{\eps(x+y)}{xy(y-x)},\sqrt\tau\right\}.
+ \label{clip}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call the minimum in \eqref{clip} $d$. Set
+$e_0=dxy(y-x)/(x+y)\le\eps$ and choose the target values
+$T(x)=R(x)-e_0$, $T(y)=R(y)+e_0$.
+Since $e_0/x\le dy$ and $F_R(t)=-1+t^2/3+O(t^3)$ with a
+differentiable Taylor remainder,
+\[
+ g_0=[x,y]F_T=\bar G+O(y^2),\qquad
+ F_T(x)=-1+O(\ell y).
+\]
+In particular $g_0\gtrsim y$ and $g_0=O(\ell)$.
+Map the rectangle $|a-1|\le C\ell y$, $g_0/2\le g\le2g_0$
+to new parameters by
+\begin{equation}
+ g'=g_0-[x,y]e,\qquad a'=g'x+e(x)-F_T(x).
+ \label{brouwer}
+\end{equation}
+For large fixed $C$ this map is continuous into the same rectangle
+by \eqref{remainder}. Brouwer's theorem gives a fixed point, hence
+both target values hold exactly and $g/\bar G\to1$.
+
+In \eqref{ring}, $1-\beta\sim g$. Since
+$\bar G\gtrsim\max(y,\tau)\gtrsim\ell^2$ by \eqref{G}
+(or by $G\ge y/3+\eps/y^2$), the error from replacing $a\beta$
+by one in \eqref{price} is $O(\ell|\log\ell|)=o(1)$.
+This proves \eqref{clip}.
+\end{proof}
+\noindent
+\textit{Completing the integer law.}
+If $G\to0$, take $d$ without truncation and enlarge $\ell$ to
+$\max(y,\sqrt\tau,G)$. The proof is unchanged and yields
+$\tfrac12\log(2/G)+o(1)$, including exact data.
+
+If $G\to\gamma\in(0,1/2)$, again use the full displacement.
+Take $\theta=y^{1/12}$, $|a-1|\le Cy$ and $g$ in a small fixed
+closed neighborhood of $\gamma$ inside $(0,1/2)$. Here $\beta$
+stays away from both endpoints. The derivative estimates in
+Section 5 give
+$\sup|e'|=O(y\theta^{-2}+y^2\theta^{-8})=o(1)$.
+Thus \eqref{brouwer} maps this box into itself, with $g\to\gamma$
+at a fixed point. Equation~\eqref{price} gives \eqref{integer}.
+
+Finally if $\liminf G\ge1/2$, decrease the tolerance to make
+$G=1/2-\delta$ for any fixed small $\delta>0$. By monotonicity
+and then $\delta\downarrow0$, the limiting cost is zero.
+Taking subsequences covers all remaining cases.
+
+\next{7}{How a noninteger ratio defeats the test}
+Consider an even ring of $n$ sites, uniform stationary law,
+opposite signs on the two semicircles. In scaled time take
+clockwise and reverse rates $2n\lambda,n\lambda$.
+The displacement $Z_s$ is a difference of independent Poisson
+counts, of mean $n\lambda s$ and variance $3n\lambda s$.
+Write $C(s)$ for the sign correlation. Counting the starting sites
+whose sign changes gives
+\begin{equation}
+ 1-C(s)=4\E\,\dist(Z_s/n,\mathbb Z),\qquad
+ B_r=1-C(r)-r(1-C(1)).
+ \label{rotate}
+\end{equation}
+At $\lambda=1$, $B_{r_0}\to4\dist(r_0,\mathbb Z)>0$ for
+noninteger $r_0$. Fix one sufficiently large $n$. The inequality
+persists near $r_0$.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,90)
+\put(24,22){\vector(1,0){353}}
+\put(24,22){\vector(0,1){64}}
+\multiput(24,22)(84,0){4}{\line(1,1){42}}
+\multiput(66,64)(84,0){4}{\line(1,-1){42}}
+\put(108,22){\circle*{4}}\put(360,22){\circle*{4}}
+\put(337.49,44.51){\circle*{4}}
+\put(337.49,44.51){\line(1,1){23}}
+\put(362,78){\makebox(0,0){\small$2+\sqrt3$}}
+\put(14,64){\makebox(0,0){\small$2$}}
+\put(24,11){\makebox(0,0){\small$0$}}
+\put(108,11){\makebox(0,0){\small$1$}}
+\put(192,11){\makebox(0,0){\small$2$}}
+\put(276,11){\makebox(0,0){\small$3$}}
+\put(360,11){\makebox(0,0){\small$4$}}
+\put(386,22){\makebox(0,0){\small$s$}}
+\put(39,81){\makebox(0,0)[l]{\small Limiting $1-C(s)$ for $\lambda=1$}}
+\end{picture}
+\end{center}
+
+\paragraph{Mixing without losing irreducibility.}
+Give this ring mass $w$ and accelerate its rates by $1/x$.
+Give a second balanced process of correlation $T$ the other mass.
+At independent Poisson times of rate $x^2$ reset the state from
+the joint stationary distribution. Conditioning on the absence of
+a reset yields
+\begin{equation}
+ \rho(t)=e^{-x^2t}\{(1-w)T(t)+wC(t/x)\},\qquad
+ \sigma\le (1-w)\sigma_T+w n\lambda(\log2)/x.
+ \label{mix}
+\end{equation}
+Indeed the added flows are symmetric, so the current on each
+edge is unchanged and each log ratio decreases in magnitude.
+Reflection through the semicircle midpoints reverses the ring
+and preserves its signs. If the second signal is reversible,
+so is the mixture, by independence of the stationary segments
+between Poisson times.
+
+\paragraph{Fit all tolerances below $\eps_*$.}
+Put $q=R(x)-\eps$. Choose a symmetric pair with
+$T(x)=(qe^{x^3}-wC(1))/(1-w)$, so $\rho(x)=q$.
+For $0\le w\le Kx^2$ with any fixed $K$, $T(x)=1-x+O(x^2)$,
+hence a positive rate exists. At the second time,
+\[
+ \rho(y)=e^{-rx^3}\left\{(1-w)^{1-r}
+       (qe^{x^3}-w C(1))^r+w C(r)\right\}.
+\]
+It starts at $q^r$ and its derivative in $w$ tends uniformly to
+$-B_{r_0}<0$. The gap $D_0=q^r-R(y)-\eps$ is positive and
+$O(x^2)$. For large fixed $K$, continuity gives
+$\rho(y)=R(y)+\eps$ at $w=O(D_0)$, for cost $O(D_0/x)$.
+Section 3 covers larger errors and the lower bound. This finishes
+Theorem~\ref{local}. The required number of states may depend on
+$r_0$.
+
+\next{8}{How accurately must the times line up?}
+Suppose $x\asymp\tau$, $r=y/x\to m$ for an integer $m\ge2$. Put
+$\eta=|r-m|$. The following two bounds leave only logarithmic
+factors between the timing scales.
+
+\begin{lemma}\label{time}
+If $\eta=o(x^2/\sqrt E)$, \eqref{integer} holds with $y$ in
+place of $mx$. If $\eta/(x^2 E)\to\infty$, then
+$S(x,y;\eps)-E/6\to-\infty$, even for a reversible readout.
+\end{lemma}
+
+\paragraph{Stability.}
+With $V=(1-\rho(t)^2)/2$ we have
+\begin{equation}
+ t|\rho'(t)|\le V+\sqrt{t\sigma V}.
+ \label{derivative}
+\end{equation}
+Indeed integrate $\ip u{Qv}$ for $u=P_s^*f$, $v=P_{t-s}f$ over
+$0\le s\le t$. The integral of each Dirichlet energy
+$\mathcal D(u)=-\ip u{Bu}$ and $\mathcal D(v)$ is at most $V$ by
+differentiating squared norms and projecting onto $f$.
+The symmetric part contributes at most $V$ by Cauchy--Schwarz.
+The skew pairing is
+$\sum_{i<j}(w_{ij}-w_{ji})(u_i+u_j)(v_j-v_i)/2$ by stationarity.
+Its magnitude is at most $\sqrt{\sigma\mathcal D(v)}$ since
+$|u_i|\le1$ and $\sum_{i<j}(w_{ij}-w_{ji})^2/(w_{ij}+w_{ji})\le
+\sigma/2$, omitting absent edges. This proves \eqref{derivative}.
+For $\sigma\le E$, starting at $y$ we have $V=O(x)$ throughout
+the interval to $mx$ by \eqref{derivative} and continuity
+(the change up to a first doubling of $1-\rho$ is
+$O(\eta x\sqrt E)=o(x^3)$). Thus the effective error at $mx$ is
+$\eps+o(x^3)$. Apply Section 4 and Lemma~\ref{fit}.
+
+\paragraph{Loss under larger shifts.}
+In \eqref{rotate} put $d=1/(4m)$ and
+$\lambda=1+d\,\operatorname{sgn}(r-m)$. At $s=1,r$ the means
+$\lambda s$ stay a fixed distance from all corners of the
+distance function. Hence $B_r=4\eta+O(e^{-c n})$. Indeed the
+two distances at the means are $d,rd+\eta$ and the affine
+formulas apply except on exponentially small Poisson tails.
+For clarity, the centered moment generating function at small
+fixed $\pm z$ is at most $\exp(Cnz^2)$, giving those tails by
+Markov's inequality and the expectation errors by Cauchy--Schwarz.
+
+Take $n$ even of order $E$ with a large enough coefficient, so
+$B_r\sim4\eta$. Put $H=\min\{(\eta/(x^2 E))^{1/2},x^{-1/2}\}$
+and $w=x^3 H/\eta$. Then $H\to\infty$, $Ew/x=o(1)$.
+The ring costs $o(1)$ in \eqref{mix}. We finish the fit on the next page.
+
+\next{9}{Fitting readings away from zero}
+To finish Lemma~\ref{time}, solve \eqref{mix} for the required
+two values $T(sx)=(e^{s x^3}R(sx)-w C(s))/(1-w)$. Then
+\[
+ [x,y]F_T=\frac{(x+y)/3+O(x^2)+wB_r/(r(r-1)x^2)}{1-w}
+       \asymp xH,\quad
+ |F_T(x)+1|=O(x^2+w/x).
+\]
+Use \eqref{brouwer} with $\ell=\max(y,\sqrt\tau,xH)$ and the
+wider box $|a-1|\le C(x^2H+w/x)$. Again $g\sim[x,y]F_T$ and
+$E|a-1|=o(1)$. In \eqref{price} one may replace $a\beta$ by
+one to $o(1)$ in cost since $g|\log g|\to0$.
+This yields $\sigma\le E/6-\tfrac12\log H+O(1)$, as claimed.
+
+\begin{lemma}\label{away}
+A fixed finite number of distinct positive times in a bounded
+interval can be fitted exactly at bounded cost if at most one time
+approaches zero and the others stay bounded away from zero.
+The observed sign can be reversible.
+\end{lemma}
+\noindent\textit{Proof.} Pass to limiting times. Use stationary alternating signs with
+independent successive holding times of common density $p$ and
+mean $M$. The sign law is reversible by the uniform location of
+the origin in its length-biased interval and the independent
+visits on either side. Write hats for Laplace transforms. Starting
+at a switch the expected sign relative to the initial one has
+transform $(1-\hat p)/(s(1+\hat p))$ by conditioning on the
+first visit. At stationarity the residual density has transform
+$(1-\hat p)/(Ms)$. Conditioning on that first residual gives
+\[
+ \widehat\rho=\frac1s-\frac{2(1-\hat p)}{Ms^2(1+\hat p)} .
+\]
+At $\hat p=(s+1)^{-2}$, $M=2$, this recovers $R$.
+
+Put $z=2/(s+2)$. The base visit is a mixture of Erlang laws of
+rate two and lengths $j\ge2$ with weights $(j-1)2^{-j}$, by
+expanding $z^2/(2-z)^2$. Finitely many weights can be varied
+smoothly inside a finite Markov model. Indeed leave the tail
+after length $N$ unchanged. It is the waiting time for a second
+success in rate-two fair trials conditioned on fewer than two
+successes in the first $N$ trials. Use $N$ exponential stages
+of rate two followed by one or two of rate one according to
+the conditional success count. Select independent branches on
+entry to each sign. All retained branches have positive weights.
+The resulting doubled chain is finite and irreducible.
+
+
+\next{10}{Independent directions and long times}
+\noindent\textit{Proof of Lemma~\ref{away}, continued.}
+Vary $\hat p$ along $z^j(1-z)^2$, $j\ge2$, preserving mass and mean.
+The corresponding derivative $W_j$ of $\rho$ satisfies
+\[
+ \widehat W_j=\frac{2^{j+1}}{(s+2)^{j+2}}
+     \bigl(1+(s+1)^{-2}\bigr)^{-2},\qquad
+ W_j(t)=\frac{2^{j+1}e^{-2t} t^{j+1}}{(j+1)!}
+            (1+O(j^{-2})).
+\]
+The relative error holds with any fixed number of derivatives
+on bounded intervals. In fact the last transform factor minus one
+has smooth inverse $b(t)$ with $b(0)=0$ by partial fractions.
+The relative correction is
+$t\int_0^1(1-u)^{j+1}e^{2tu}b(tu)\dd u$, proving the estimate.
+
+At the distinct positive limits take derivatives of orders
+zero through multiplicity minus one. Their evaluations on $W_j$
+span all coordinates. In any nonzero annihilating functional the
+largest time, then highest derivative there, would dominate as
+$j\to\infty$ by the factor $t^{j+1}(j/t)^k$ for order $k$.
+Select finitely many independent columns. For a reading tending
+to zero use $F_\rho(0)=-2/M$ and add $z^2-z^3$ to vary the mean.
+
+Replace clustered values by successive divided differences within
+each cluster. These extend smoothly at collisions to derivatives
+divided by factorials, by the integral formula for divided
+differences. The Jacobian just proved invertible permits a small
+fixed reset rate $\delta>0$, multiplying the correlation by
+$e^{-\delta t}$, and all nearby times by the implicit function
+theorem. All off-diagonal rates are now strictly positive, so the
+cost is locally bounded. A subsequence argument gives uniformity.
+\hfill$\square$
+
+\paragraph{Only the later reading escapes to infinity.}
+If $x$ tends to a finite limit and $y\to\infty$, retain the
+one-reading family just built, including its fixed reset.
+Give total mass $1/y$ to two slow alternatives with correlations
+$e^{-t/y}$ and $e^{-4t/y}\cos(\pi t/y)$. Use a global reset
+of rate $1/y$. The alternatives are a symmetric pair and a
+uniform four-cycle with signs $++--$ and rates
+$(4\pm\pi)/(2y)$, as is seen by the first Fourier mode.
+Vary their shares from zero to one, refitting the fast part
+continuously at $x$ by the same nonsingular equation, using
+$F_\rho$ if needed. The fast correlation at $y$ is bounded by
+$e^{-\delta y}$, so the slow terms straddle $R(y)$.
+An interior share gives equality, bounded cost and a reversible
+signal.
+
+\next{11}{Completing the optimization}
+\paragraph{Both times escape.}
+If $x\to\infty$, put $s=t/x$. Mix four-cycles as above with
+rates $(a\pm\omega)/(2x)$, $0\le\omega<a$, and use a global
+reset of rate $1/x$. After removing $e^{-(a+1)s}$, we must fit
+$e^{-(x-a-1)s}\cos(xs)$ at $s=1,r$ by a convex mixture of
+$\cos(\omega s)$. The target tends to zero there. Pass to a limit
+of $r$ in $[1,\infty]$.
+
+For a finite limit $r_0>1$, the origin is interior to the convex
+hull of $(\cos\omega,\cos(r_0\omega))$. Each nonzero linear
+combination has long average zero and positive mean square,
+so takes both signs. By compactness of the unit circle finitely
+many frequencies suffice. At $r_0=1$ use the first value and the
+divided difference. The target derivative tends uniformly to
+zero for $s\ge1$, and $(\cos\omega,-\omega\sin\omega)$ at
+$0,\pi,\pi/2,3\pi/2$ brackets the origin. These interior
+properties persist by continuity. If $r\to\infty$, choose
+frequencies near zero and $\pi$ where $r\omega$ is an even or
+odd multiple of $\pi$, approaching all four corners of a square.
+In each case choose fixed $a$ larger than all used frequencies
+by at least one. The mixture costs $O(1/x)$ and its readout
+is reversible.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{local} supplies the proposed lower bound at $m=4$.
+Consider any competing sequence reaching $E/6-O(1)$ or higher.
+By Sections 9--11 it must have $y\to0$.
+Lemma~\ref{fit} now requires $\bar G=O(\tau)$, so the truncation
+is inactive, $y=O(\tau)$ and $x,y-x\gtrsim\tau$ by \eqref{G}.
+Take a subsequence with $r\to r_0>1$ and $x/\tau\to\alpha>0$.
+By \eqref{nonint} the limit $r_0$ must be an integer $m$.
+
+For each $m$, \eqref{clip} is largest in the limit at the
+unique minimizer $\alpha_m=(6/(m(m-1)))^{1/3}$, where
+$G/\tau\to(m+1)\alpha_m/2$. Minimizing
+$(m+1)^3/(m(m-1))$ over integers gives $m=4$ uniquely.
+Indeed the derivative changes sign at $2+\sqrt3$ on $(1,\infty)$,
+and $125/12<64/6$. This proves \eqref{best} and forces both
+limits for every asymptotically optimal sequence.
+Lemma~\ref{time} strengthens the second to $|y-4x|=O(\eps E)$.
+Every competitor used for an upper bound has reversible signs.
+\end{proof}
+
+\paragraph{Local generality.}
+For a $C^4$ target $1-t+c t^3+O(t^4)$ with $c>0$ the same
+argument in a sufficiently short fixed window replaces $1/3$
+in \eqref{G} by $c$. Then $\alpha_m^3=2/(cm(m-1))$ and four
+still wins. Indeed \eqref{brouwer} works uniformly for sufficiently
+small $y$ and $\eps$, giving bounded cost away from zero.
+
+\next{12}{The approach to equilibrium at powers of two}
+A direct proof for the optimal ratio also resolves costs too
+small for an additive $o(1)$. Let $m=2^p$, $p\ge1$ fixed, and
+$0\le\eps<\eps_*$. Set $q=R(x)-\eps$, $c=1-q$,
+$d=(1-R(mx)-\eps)/m$, $M=\binom m2$ and
+\[
+ D_0=q^m-R(mx)-\eps,\quad B_0=mc-1+q^m,\quad
+ F(s)=\sqrt s\at\sqrt s .
+\]
+\begin{theorem}\label{relative}
+As $x\to0$, with no lower cutoff on $D_0>0$,
+\[
+ S(x,mx;\eps)=F(D_0/B_0)+o\bigl(\min\{1,F(D_0/B_0)\}\bigr).
+\]
+This holds also with any cap of at least six and reversible signs.
+When $D_0=o(x^2)$, $S\sim D_0/(Mx^2)$ even at cap four.
+\end{theorem}
+
+\noindent\textit{Proof.}
+Write $c_j=1-\rho(jx)$. By the union bound on flips,
+$jd\le c_j\le jc$ for $j=1,2,4,\ldots,m$.
+Let $\Psi=F^{-1}$, increasing and concave by the positive power
+series of $F$. The two-step case of \eqref{entropy} and
+Lemma~\ref{pairs} give for $j<m$
+\[
+ c_j^2-(2c_j-c_{2j})\le c_j^2\Psi(jx\sigma/c_j)
+       \le (jc)^2\Psi(x\sigma/c).
+\]
+The second inequality uses concavity and $\Psi(0)=0$.
+Telescope $\rho(jx)^{m/j}-\rho(2jx)^{m/(2j)}$.
+The correlations are positive for small $x$ and the outer
+power is $m/(2j)$-Lipschitz. Thus $D_0\le Mc^2\Psi(x\sigma/c)$.
+Alternatively sum $2c_j-c_{2j}\ge (jd)^2(1-\Psi(x\sigma/d))$
+with weights $m/(2j)$. Since $mc_1-c_m\le B_0-D_0$, this gives
+\begin{equation}
+ \sigma\ge\max\left\{\frac cx F\left(\frac{D_0}{Mc^2}\right),
+ \frac dx F\left(\left[1-\frac{B_0-D_0}{Md^2}\right]_+\right)\right\}.
+ \label{double}
+\end{equation}
+Here $B_0\sim Mx^2$. For $D_0=o(x^2)$ the first term suffices.
+Otherwise take subsequences with $D_0/B_0$ tending to a positive
+limit. Theorem~\ref{local} applies because
+$1-D_0/B_0=2G(1+O(x))$ by expansion. The second term in
+\eqref{double} also gives this lower bound to $o(1)$.
+
+For a small gap use the uniform four-cycle $++--$ with rates
+$(a\pm j)/2$ on crossings and $(K\pm j)/2$ within signs,
+$K=x^{-1/2}$. On $f$ and $(1,-1,-1,1)$ the generator has
+columns $(-a,j)$ and $(-j,-K)$. For bounded small $b=j^2$,
+$\rho(t)=e^{-at}-bt^2(1/2+O(\sqrt x))$ up to $mx$, by the
+exponential series (every correction has two off-diagonal
+factors). Since $\partial_a\rho(x)\sim-x$, fit $\rho(x)=q$
+with $a=1+O(x)$. Then $q^m-\rho(mx)=bx^2(M+O(\sqrt x))$.
+Continuity fits $D_0$ with $b\sim D_0/(Mx^2)$, giving
+$\sigma=j(\at(j/a)+\at(j/K))\sim b$. Reflection preserves the
+signs and reverses the current. \hfill$\square$
+
+\next{13}{Explicit bounds at finite precision}
+The interval calculations below are independent of the limiting
+argument. Set $x=(6\eps/(m(m-1)))^{1/3}$ in each integer row.
+The bounds enclose $S$ at the specified pair of times. They also
+hold under any state cap of at least six and for reversible
+signs. Values are rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Tolerance & $m$ & Lower bound & Feasible upper bound\\
+\midrule
+$2\cdot10^{-36}$ & 2 & 13.660725 & 13.672694\\
+                 & 3 & 13.699979 & 13.711110\\
+                 & 4 & 13.703938 & 13.714560\\
+                 & 5 & 13.697899 & 13.708181\\
+\midrule
+$2\cdot10^{-72}$ & 2 & 27.476235 & 27.476284\\
+                 & 3 & 27.515496 & 27.515541\\
+                 & 4 & 27.519449 & 27.519492\\
+                 & 5 & 27.513426 & 27.513468\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lower bounds.}
+Use the largest allowed $u$ and smallest $v$ in $L$. In
+\eqref{pair} use these upper bounds on $u,L$ and a trial upper
+bound on $\sigma$. Divide by the smallest allowed $u$, clipping
+the resulting argument at one. If \eqref{entropy} with this
+argument and the smallest prefactor exceeds the trial cost after
+division by $x$, that trial is excluded. Use $\sqrt L$ for $m=2$
+and the stronger \eqref{double} for $m=4$.
+
+\paragraph{Feasible costs.}
+In \eqref{ring} take $\theta=x^{1/5}$, $d=(1-\theta)\eps$,
+\[
+ g=(m+1)\left(x/3+d/(m(m-1)x^2)\right),\qquad
+ a=1+gx-x^2/3+d/x .
+\]
+This choice is specific to the table. The verifier directly
+encloses the two matrix exponentials using degree 42 and the
+tail $e^z z^{43}/43!$ for $z\ge t\|Q\|_\infty$.
+
+\paragraph{A change of ratio.}
+At $x=10^{-12}$ and $\eps=2\cdot10^{-36}$ change only the second
+time from $4x$ to $(2+\sqrt3)x$. A 1024-site ring and a symmetric
+pair in \eqref{mix} now give
+\[
+ 6.82\cdot10^{-13}< S < 8.53\cdot10^{-9}.
+\]
+The lower bound uses \eqref{weak}. For the upper bound the script
+matches the Taylor coefficients through order three, then checks
+the actual correlations using the finite Fourier sum for the
+ring. Both errors are below $10^{-6}\eps$. The supremum law is asymptotic.
+
+\paragraph{Just below the equilibrium threshold.}
+At $m=4$, $x=10^{-8}$ and $\eps=\eps_*-10^{-40}$ we find
+$8.3333<10^{25}S<8.3430$. The verifier brackets $\eps_*$,
+uses \eqref{double} and checks the four-state rates of Section 12
+with $b=1.001 D_0/(6x^2)$ and $a=-\log(q)/x-0.50005 b x$.
+
+\next{14}{What changes with more readings?}
+\noindent
+\textit{Companion results.} This page summarizes the separate
+finite-resolution paper~\cite{full}. Its proofs are independent
+of the preceding two-lag argument. Impose a cap of six hidden
+states, keep the balanced sign and $R(t)=e^{-t}\cos t$, and
+allow the indicated number of positive times up to a fixed
+$0<b<\pi$. Maximize the entropy floor over those choices.
+With $L=\log E$, the following entries have additive error
+$O_b(1)$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Readings & $b<b_\dagger$ & $b_\dagger\le b<b_*$ & $b_*\le b<\pi$\\
+\midrule
+One & bounded & bounded & bounded\\
+Two or three & $E/6$ & $E/6$ & $E/6$\\
+Four & $E/6$ & $E/6$ & $5E/21+L/7$\\
+Five & $E/6$ & $E/4$ & $E/4+L/2$\\
+Six or more & $E/4+3L/4$ & $E/4+3L/4$ & $E/4+3L/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The critical horizons $b_\dagger\simeq0.47872247$ and
+$b_*\simeq0.93047458$ are defined by the reference functions
+in Theorems 10 and 9 of~\cite{full}. The upper range includes
+the threshold itself. See Section 145 there for the summary
+and Theorems 4 and 9--11 for the improved designs.
+
+\paragraph{Six samples.}
+For example, five fixed times $h,\ldots,5h$ with
+$0<h\le\min(10^{-4},b/5)$ and one time $\eps^{1/3}$ attain
+the six-state whole-curve cost to bounded error. The entire
+curve with uniform tolerance has leading coefficients
+$1,1/2,1/4,1/6$ at caps four, five, six and seven respectively.
+The coefficient remains $1/6$ at all larger caps and without
+a cap~\cite[Theorem 1]{full}.
+
+\paragraph{The quantifiers matter.}
+Theorem~\ref{local} here sharpens the two-reading row to $o(1)$
+on each fixed integer grid starting at scale $\tau$, even with
+the six-state cap. Theorem~\ref{main} optimizes over \emph{all}
+pairs when arbitrarily many finite states are allowed. Its
+noninteger competitors may need more than six. These results
+leave the best additive constant over all pairs at cap six open.
+The other open issue is timing precision between the sufficient
+and necessary scales of Lemma~\ref{time}.
+
+\paragraph{Statistical scope.}
+A deterministic tolerance controls two population values
+simultaneously. Translating it into observation duration requires
+a sampling model, including the dependence of the estimators at
+the two times. The optimizing lag in that problem may change.
+
+\next{15}{Relation to other information about the process}
+Trajectory relative entropy measures the arrow visible in sampled
+records~\cite{rp}. It vanishes for every reversible output built
+here. A different question is whether \emph{any} hidden model
+of a signal can be reversible. Dobrynin and Stroujkova~\cite{ds}
+analyze two switching statistics for a reversible sensor.
+Aznagulov~\cite{az} studies the cost of realizing a prescribed
+process and the role of hidden dimension. Here only two scalar
+autocorrelations and the balanced binary marginal are given.
+
+Two-time asymmetry bounds can use different observables at the
+two ends~\cite{raux}. Stroboscopic reconstruction can start
+with a sampled transition matrix~\cite{bau}. Our two numbers
+contain neither directional data nor a hidden transition matrix.
+The sign restriction supplies the parity identity in Section 4,
+and even microscopic states make the stationary adjoint the
+physical reversal. A process with odd variables, such as momenta,
+would require a different comparison.
+
+\paragraph{Within this project.}
+The endpoint argument at $m=2$ and its optimized leading error
+appeared in the binary and sampling papers~\cite{bin,grid}.
+The present argument uses disjoint first-pair events at arbitrary
+integer spacing and a separate construction for noninteger
+spacing. Sections 1--13 give the proof and examples without
+requiring the longer papers.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{rp} É. Roldán and J. M. R. Parrondo,
+Entropy production and Kullback-Leibler divergence between
+stationary trajectories of discrete systems,
+\href{https://arxiv.org/abs/1201.5613}{arXiv:1201.5613}.
+\bibitem{ds} A. V. Dobrynin and A. Stroujkova,
+When time-reversible sensor records require hidden dissipation,
+\href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
+\bibitem{az} M. Aznagulov,
+Thermodynamic realizability of hidden Markov processes,
+\href{https://arxiv.org/abs/2609.14623}{arXiv:2609.14623}.
+\bibitem{raux} P. Raux, A. M. Maier and U. Seifert,
+Lower bounds on entropy production from dynamical correlation
+functions, \href{https://arxiv.org/abs/2608.03619}{arXiv:2608.03619}.
+\bibitem{bau} M. T. Bauer, U. Seifert and J. van der Meer,
+Stroboscopic measurements in Markov networks,
+\href{https://arxiv.org/abs/2412.15642}{arXiv:2412.15642}.
+\bibitem{bin} Companion paper, \textit{Hidden dissipation and state
+count from two binary correlations}, Section 2.
+\bibitem{grid} Companion paper, \textit{One extra lag can expose
+divergent dissipation}, Section 18.
+\bibitem{full} Companion paper, \textit{How many states attain the
+entropy floor at finite resolution?} Sections 2, 103--145.
+\end{thebibliography}
+\noindent\textit{Reproduction.} Run \texttt{python -B verify\_handful.py}
+with mpmath, NumPy and SciPy. The interval tests check Section 13.
+The 640 random matrix comparisons are numerical diagnostics.\par
+\smallskip\noindent
+\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

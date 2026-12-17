@@ -1,0 +1,1568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={The cost of a small autocorrelation gap in Markov networks},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace TWO-LAG INFERENCE}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 16 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Id}{I}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small WORKING PAPER \enspace / \enspace 16 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}The cost of a small autocorrelation gap\\[3pt] in Markov networks\par}
+\vspace{3mm}
+\noindent
+A stationary scalar record can have the same law forward and backward while its correlations
+require microscopic driving. How small can the largest cycle affinity be if only two autocorrelations
+are fixed? We give an exact equilibrium variational formula for the leading cost, uniform over
+hidden dimension and kinetic scales. The smallest coefficient across first-lag correlations is
+$2\pi e$, uniquely at $r=1/e$. We evaluate the coefficient for every $r$ if simple cycles
+have length at most three or at most four. Weighted cycles give explicit bounds in general.
+For $r\ne1/e$, approaching the continuous-time relaxation requires cycles with increasingly
+many junctions. Separate obstructions cover driving through a common state, convex mixtures
+of such drives, and rings with balanced or rotationally symmetric links. Sections 17--27
+prove strictness of the capped bound for $N\ge7$ off the minimum, classify $N=6$
+and give six equality ratios at $N=5$.
+
+\head{1\quad The inverse problem}
+Consider stationary, irreducible, finite-state continuous-time Markov chains with time-independent
+rates and time-reversal-even microscopic states. For a centered unit-variance real state observable
+$f$, put $r=\rho(h)$ and $s=\rho(2h)$, with $\rho(t)=\mathbb E[f(X_0)f(X_t)]$.
+Ordinary detailed balance implies $s\ge r^2$ by the spectral representation~\cite{af}.
+This sign test has been used for a reversible binary sensor record~\cite{ds}. Our target is the
+amount of cycle driving required by a positive gap $d=r^2-s$. Spectral bounds constrain
+individual oscillatory modes~\cite{wind,xu}. Here the two measured numbers can also arise
+from a generator with purely real spectrum.
+
+For a simple directed cycle $c$, let $\F_c=\sum_{ij\in c}\log(q_{ij}/q_{ji})$ and
+$\F_{\max}=\max_c|\F_c|$. A one-way edge gives infinite cost. Rescale time to $h=1$, which
+preserves all affinities. Write $F_*(r,d)$ for the infimum of $\F_{\max}$ over chains and
+probes with these \emph{exact} data. State count, topology, rates and readout can all vary.
+
+\begin{theorem}\label{thm:main}
+For $0<r<1$, put $a=-\log r$. As $d\downarrow0$,
+\begin{equation}
+ F_*(r,d)=C(r)\sqrt d+O_r(d^{3/2}),\qquad
+ C(r)=\frac{2\pi}{\M(a)}\ge 2\pi e .
+ \label{eq:main}
+\end{equation}
+The equilibrium response $\M$ is defined in \eqref{eq:var}. Equality in $C(r)\ge2\pi e$
+holds precisely at $r=1/e$. The expansion is uniform on compact subintervals of $(0,1)$.
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../figures/prefactor.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} The shaded interval contains $C(r)$. The upper curve uses the
+explicit cycles of Section 5 at $b=1$ and $b=b_*(a)$, and the uniform cycle. The unrestricted coefficient remains open in scalar
+form away from $1/e$. See Section 17 for the new classification with a cycle cap.}
+
+\newpage
+\head{2\quad An equilibrium response with a cycle budget}
+Use the real inner product with weights $\mu_i>0$, allowing arbitrary total mass. A common
+scaling of masses and edge fluxes preserves the generator. On a connected finite graph choose
+conductances $c_{ij}=c_{ji}>0$ and a circulation $j_{ij}=-j_{ji}$ with zero divergence at each
+vertex. Put $\eta_{ij}=j_{ij}/c_{ij}$ on the support. Define
+\begin{align}
+ (Hf)_i&=\mu_i^{-1}\sum_j c_{ij}(f_i-f_j),&
+ (Bf)_i&=\mu_i^{-1}\sum_j j_{ij}f_j,&
+ \max_c\left|\sum_{ij\in c}\eta_{ij}\right|&\le\pi. \label{eq:budget}
+\end{align}
+Here $H$ is positive semidefinite, $B^*=-B$, and both annihilate constants.
+Each nonzero $j_{ij}$ is on a cycle aligned with the current, by flow balance.
+Consequently $|\eta_{ij}|\le\pi$ edgewise.
+
+Define the derivative of the propagator and its maximum on an equilibrium eigenmode by
+\begin{equation}
+ \R(H,B)=\int_0^1 e^{-(1-u)H}B e^{-uH}\dd u,\qquad
+ \M(a)=\sup_{\eqref{eq:budget},\,Hf=af,\,\norm f=1}\norm{\R(H,B)f}.
+ \label{eq:var}
+\end{equation}
+This is an optimization at detailed balance. It uses one reversible eigenvector and one
+divergence-free perturbation. For fixed $H,f$ the admissible currents form a compact polytope,
+and convexity allows the maximum at a vertex. The outer supremum includes arbitrary finite graphs.
+
+\paragraph{An exact parametrization.}
+For $t\ge0$ let $\chi(z)=z\coth z$, with $\chi(0)=1$. Form a row generator $Q(t)$ with
+off-diagonal fluxes
+\begin{equation}
+ \mu_i q_{ij}(t)=c_{ij}\chi(t\eta_{ij})+t j_{ij}. \label{eq:flux}
+\end{equation}
+The diagonal enforces zero row sums. The fluxes are positive, $\mu$ is stationary after
+normalization, and their forward-to-reverse log ratio is $2t\eta_{ij}$.
+Thus $\F_{\max}\le2\pi t$. Conversely, every finite positive-cost chain with finite affinity
+has this form at $t=\F_{\max}/(2\pi)$. For opposing stationary fluxes $p,q$ use
+$c=(p-q)/(\log p-\log q)$ and $j=(p-q)/(2t)$, with the continuous value $c=p$ at $p=q$.
+This choice controls the budget even for long cycles with cancellations.
+
+\paragraph{Uniform estimates.}
+The microscopic correlation bound~\cite{oik} applied to \eqref{eq:flux} gives
+$|\ip{u}{tBv}|\le t\sqrt{\E_t(u)\E_t(v)}$, where $\E_t$ uses conductances
+$c_{ij}\chi(t\eta_{ij})$. Divide by $t$ and let it decrease to zero. On the mean-zero space,
+\begin{equation}
+ \norm{H^{-1/2}BH^{-1/2}}\le1 . \label{eq:sector}
+\end{equation}
+The same operator norm holds after complexification. For complex $t$ close to zero the
+conductance term in $-Q(t)$ differs from $H$ in form by at most $O(|t|^2)H$ in absolute
+value, uniformly by $|\eta|\le\pi$. The perturbation $-tB$ costs at most $|t|H$ by
+\eqref{eq:sector}. Hence $-\lambda Q(t)$ is accretive on a fixed complex polydisc about
+$(0,1)$ in $(t,\lambda)$, and $\norm{\exp(\lambda Q(t))}\le1$ there.
+
+For real parameters write $P=e^{\lambda Q(t)}$, $S=(P+P^*)/2$, $D=(P-P^*)/2$.
+The adjoint changes $t$ to $-t$. Cauchy estimates and the exponential derivative give
+\begin{equation}
+ S=e^{-\lambda H}+O(t^2),\qquad
+ D=t\R(H,B)+O(t^3+|t|\,|\lambda-1|). \label{eq:taylor}
+\end{equation}
+The bounds, including the first clock derivative of the symmetric remainder, are independent
+of dimension, rate scale and stationary weights.
+
+\newpage
+\head{3\quad Why exact eigenmodes suffice}
+For a unit vector $f$ with $r=\ip f{Pf}$, expand $s=\ip{P^*f}{Pf}=\norm{Sf}^2-\norm{Df}^2$.
+This gives the exact identity
+\begin{equation}
+ d=\norm{Df}^2-\norm{(S-r\Id)f}^2. \label{eq:gap}
+\end{equation}
+One must control near eigenmodes uniformly as dimension and rates vary.
+
+\begin{lemma}[Pendant completion]\label{lem:leaf}
+For data satisfying \eqref{eq:budget} and a unit vector $x$ with $\delta=\norm{(H-a\Id)x}$
+small, $\norm{\R(H,B)x}\le\M(a)+O_a(\delta)$. The same statement holds upon restricting the
+supremum to graphs with one independent cycle, for an input graph in that class.
+\end{lemma}
+\begin{proof}
+The case $\delta=0$ is immediate. Write $u=(H-a\Id)x$. For each $u_i\ne0$, add one leaf
+at vertex $i$, with value $y_i$, conductance $p_i$, mass $m_i$ and zero current, where
+\[
+ y_i=\operatorname{sgn}(u_i)(2|x_i|+|u_i|/\delta),\qquad
+ p_i=\frac{\mu_i u_i}{y_i-x_i},\qquad m_i=\frac{\mu_i u_i}{a y_i}.
+\]
+All new masses and conductances are positive. Both vertex equations give
+$\widetilde H(x,y)=a(x,y)$, and the budget is unchanged. Moreover
+$p_i/\mu_i\le\delta$, $p_i/m_i\le2a$, and
+$\sum_i m_i y_i^2\le3\delta/a$ by Cauchy--Schwarz.
+
+In orthonormal coordinates compare $\widetilde H$ with $H\oplus L$,
+$L=\operatorname{diag}(p_i/m_i)$. The added parent diagonal has norm at most $\delta$,
+the off-diagonal block has norm at most $\sqrt{2a\delta}$, and
+$\widetilde B=B\oplus0$. For $|z|\le1/2$, the semigroup of $-(H\oplus L)+z\widetilde B$
+is contractive by \eqref{eq:sector}. In the Duhamel series at time one, the first-order
+parent-to-parent change is $O(\delta)$, the cross block is $O_a(\sqrt\delta)$, and terms of
+order two and higher sum to $O_a(\delta)$ by the exponential series bound.
+Differentiating at $z=0$ preserves these orders by Cauchy's estimate. Projecting the extended
+response of $(x,y)$ to its parent coordinates therefore gives $\R(H,B)x+O_a(\delta)$.
+Since $\norm{(x,y)}=1+O_a(\delta)$ and the response is uniformly bounded, the claim follows.
+\end{proof}
+
+\paragraph{Proof of the expansion.}
+For the lower bound use \eqref{eq:flux} at $\lambda=1$ and write $v=\norm{(S-r\Id)f}$.
+It suffices to treat small $t$. By \eqref{eq:gap} and \eqref{eq:taylor}, $v=O(t)$ and
+$\norm{(e^{-H}-r\Id)f}\le v+O(t^2)$. Project $f$ onto the spectrum $[0,a+1]$ of $H$ and
+normalize. The change in norm distance and the new eigenvector residual are both
+$O_a(v+t^2)$, by the gap to the discarded spectrum and the mean value theorem on the retained
+interval. The lemma gives
+\[
+ d\le t^2\M(a)^2+O_a(t^2 v+t^4)-v^2\le t^2\M(a)^2+O_a(t^4).
+\]
+For the reverse bound take an exact eigenmode in \eqref{eq:var}. Adjust the clock to
+$\lambda(t)=1+O_a(t^2)$ so that $\ip f{Pf}=r$ exactly. The derivative at $(0,1)$ in
+$\lambda$ is $-ar$, and \eqref{eq:taylor} makes the implicit neighborhood uniform. Now
+$d(t)=t^2\norm{\R f}^2+O_a(t^4)$. Choose the gain within $d$ of $\M(a)>0$ (Section 5).
+Continuity from $t=0$ to $t=\sqrt d/\M(a)+O_a(d^{3/2})$ with a sufficiently large positive
+correction realizes the target. Rescaling the clock preserves affinities. This proves the
+expansion and its local uniformity.\hfill$\square$
+
+\paragraph{A countable formula.}
+The search in \eqref{eq:var} can even be restricted to rational $\mu,c/a,j/(\pi a)$
+and probes proportional to rational vectors. Divide $H,B$ by $a$ so the target eigenvalue
+is one. On a fixed graph approximate masses, conductances, the probe and cycle-flow
+coordinates by rationals, shrinking the flow slightly to respect the finitely many budget
+constraints. Apply the leaf construction to the unnormalized approximate probe with a
+rational number between its residual norm and twice that norm in the denominator of $y_i$.
+All new masses and conductances are rational in the rescaled problem. The same estimates
+give convergence of the projected response after restoring the scale $a$. Thus enumerating
+finite rational data gives decreasing upper bounds on $C(r)$ converging to its exact value.
+
+\newpage
+\head{4\quad A scalar barrier and its unique best lag}
+For $a,b>0$ define
+\begin{equation}
+ m(a,b)=\sqrt{ab}\int_0^1 e^{-ua-(1-u)b}\dd u
+ =\sqrt{ab}\frac{e^{-a}-e^{-b}}{b-a},\quad
+ m(a,a)=ae^{-a},\quad M(a)=\max_{b>0}m(a,b). \label{eq:m}
+\end{equation}
+Put $J=H^{-1/2}BH^{-1/2}$ on the mean-zero space. For $Hf=af$, spectral decomposition
+in \eqref{eq:var} gives
+\begin{equation}
+ \R f=m(a,H)Jf,\qquad
+ \M(a)\le M(a),\qquad C(r)\ge 2\pi/M(a). \label{eq:barrier}
+\end{equation}
+For abstract continuous-time contractive dynamics obeying the sector constraint this step
+is sharp. Choose $H=\operatorname{diag}(a,b)$, $f=e_1$ and $J$ a quarter turn, and use
+$-H+tH^{1/2}JH^{1/2}$ as generator. The gain is $m(a,b)$ and the sector constant is $t$.
+The spectral cutoff argument of Section 3 also applies to this relaxation at leading order,
+since $m(a,H)Jf$ approximates $\R f$ on spectrally localized vectors.\footnote{For the
+abstract upper bound on gain, first cut off outside $[a-\delta,a+\delta]$. For fixed
+$0<\delta<a/2$ the discarded norm is $O_{a,\delta}(t)$. In the response integral replace
+$H^{1/2}e^{-uH}f$ by $\sqrt a\,e^{-ua}f$ on the retained band. The error is $O_a(\delta)$
+after integration against $(2e(1-u))^{-1/2}$. Take $t\to0$ and then $\delta\to0$.}
+
+\paragraph{The partner rate is unique.}
+Put $q(x)=1/x-1/(e^x-1)$ with $q(0)=1/2$. This is the mean of $u\in[0,1]$ under a density
+proportional to $e^{-xu}$, so $q'=-\operatorname{Var}(u)$. The maximum in \eqref{eq:m}
+is attained at the unique solution $b_*(a)$ of
+\begin{equation}
+ 2b\,q(b-a)=1,\qquad 1/2<b<3/2. \label{eq:partner}
+\end{equation}
+Indeed, the logarithmic derivative of $m$ in $b$ is $1/(2b)-q(b-a)$. For $b\ge3/2$,
+$2bq(b-a)>2bq(b)>1$ since $e^b>1+2b$. For $b\le1/2$ the left side of \eqref{eq:partner}
+is less than one. At each crossing the derivative of $bq(b-a)$ is at least
+$q-bq(1-q)=q(3/2-b)>0$. In particular $b_*(a)=a$ exactly for $a=1$.
+
+\paragraph{The global minimum.}
+Using $e^{-x}\le1/(ex)$ under the integral in \eqref{eq:m} gives
+\[
+ m(a,b)\le e^{-1}\sqrt{ab}\frac{\log b-\log a}{b-a}\le e^{-1}.
+\]
+The second inequality follows from $|\sinh v|\ge |v|$ at $v=\tfrac12\log(b/a)$.
+Joint equality requires $a=b=1$. Homogeneous rings approach $m(a,a)$ by Section 5.
+This proves the equality statement in Theorem~\ref{thm:main}.
+
+\paragraph{Even if the first correlation moves.}
+As $d\downarrow0$, the infimum of $\F_{\max}/\sqrt d$ over all first correlations tends
+to $2\pi e$. Any sequence approaching this value must have $r\to1/e$.
+Indeed, along any sequence with bounded ratio, $t=O(\sqrt d)$ and
+$\norm{(e^{-H}-r\Id)f}=O(t)$. A limit of $r$ lies in $[0,1]$. At either endpoint the
+spectral mass of $f$ concentrates at infinity or zero, respectively. Then
+$\norm{H^{1/2}e^{-uH}f}\to0$ for $0<u<1$, and the response integrand is dominated by
+$1/(2e\sqrt{u(1-u)})$ by \eqref{eq:sector}. This would force $\norm{\R f}\to0$, contradicting
+\eqref{eq:gap}. Interior limits are covered by local uniformity in Theorem~\ref{thm:main}.
+
+\newpage
+\head{5\quad Two finite Markov constructions}
+On an $n$-cycle let $\Delta=2\pi/n$, $\theta_i=i\Delta$ and let $c_i$ denote the
+conductance of edge $(i,i+1)$. Use $j=\pi/\sum_i c_i^{-1}$ along the positive orientation,
+so the budget is exact. For two eigenfunctions $X,Y$ with rates $a,b$, respectively, set
+\[
+ \Gamma_n=\frac{|\ip Y{BX}|}{\sqrt{\E(X)\E(Y)}},\qquad
+ \E(X)=\sum_i c_i(X_{i+1}-X_i)^2 .
+\]
+Projecting the response onto the normalized partner gives $\M(a)\ge m(a,b)\Gamma_n$.
+Uniform conductances and masses give $\Gamma_n=(\pi/n)\cot(\pi/n)$ for the first cosine
+and sine at $b=a$. The next constructions allow $a\ne b$.
+
+\paragraph{Smooth conductances.}
+Take $X_i=\cos\theta_i$, $Y_i=\sin\theta_i$, and
+$D(\theta)=a\cos^2\theta+b\sin^2\theta$. For sufficiently large $n$ set
+\begin{equation}
+ u_i=\tan(\Delta/2)\frac{(b-a)X_iY_i}{D(\theta_i)},\quad
+ \frac{c_i}{c_{i-1}}=\frac{1-u_i}{1+u_i},\quad
+ \mu_i=\frac{(1-\cos\Delta)(c_i+c_{i-1})}{D(\theta_i)}. \label{eq:smooth}
+\end{equation}
+Reflection pairs $u_i$ with $-u_i$, so the recurrence closes. The radial and tangential
+components of the conductance Laplacian on $(X,Y)$ are
+$(1-\cos\Delta)(c_i+c_{i-1})$ and $\sin\Delta(c_{i-1}-c_i)$. They give $HX=aX$ and
+$HY=bY$ exactly. The log conductance increment is
+$-\tfrac12\Delta(\log D)'(\theta_i)+O(\Delta^3)$, so after a common scaling the conductances
+converge uniformly to $c(\theta)=D(\theta)^{-1/2}$. Since $|\ip Y{BX}|=jn\sin\Delta$,
+Riemann sums give, with all integrals over $[0,2\pi]$,
+\begin{equation}
+ \Gamma_{\rm sm}(a,b)=\lim_n\Gamma_n=
+ \frac{2\pi^2}{\displaystyle\int c^{-1}\dd\theta\
+ \sqrt{\displaystyle\int c\sin^2\theta\dd\theta\int c\cos^2\theta\dd\theta}} .
+ \label{eq:smgamma}
+\end{equation}
+
+\paragraph{Two loaded vertices.}
+Let $\ell=\min(a,b)$, $v=\max(a,b)$ and $k=\sqrt{\ell/v}$. Take $4\mid n$, $c_i=1$,
+$\cos(k_n\Delta)=1-k^2(1-\cos\Delta)$ with $0<k_n\le1$. Use the slow mode
+$X_i=\sin(k_n(\pi/2-|\theta_i|))$ with angles represented in $[-\pi,\pi]$ and the fast
+mode $Y_i=\sin\theta_i$. Take mass $2(1-\cos\Delta)/v$ except at $0,\pi$, where it is
+$2(1-X_1/X_0)/\ell$. The interior difference equations and the two endpoint equations give
+rates $\ell,v$. Interchange the probes if the measured rate is $v$. As $k_n\to k$, symmetry
+of the quadrants and integration by parts reduce the efficiency to the normalized inner product
+of $\cos(ku)$ and $\cos u$ on $[0,\pi/2]$. Thus
+\begin{equation}
+ \Gamma_{\rm ld}(a,b)=
+ \frac{4\cos(\pi k/2)}{(1-k^2)\sqrt{\pi(\pi+\sin(\pi k)/k)}}\ge \frac{2\sqrt2}{\pi}.
+ \label{eq:loaded}
+\end{equation}
+The value at $k=1$ is one. For $0<k<1$ the log derivative is the difference of the
+means of $-u\tan(ku)$ under densities proportional to $\cos(ku)\cos u$ and $\cos^2(ku)$.
+Their density ratio and this function both decrease in $u$, giving a nonnegative difference
+by the covariance inequality. The lower limit is the value at $k=0$. Therefore for every $r$
+\begin{equation}
+ \frac{2\pi}{M(a)}\le C(r)\le\frac{\pi}{2\sqrt2}\frac{2\pi}{M(a)} .
+ \label{eq:globalgap}
+\end{equation}
+Either efficiency at any chosen $b$ also yields the explicit ceiling $2\pi/[m(a,b)\Gamma]$.
+
+\newpage
+\head{6\quad A strict obstruction for one independent cycle}
+Let $C_{\rm uni}$ denote the coefficient when the underlying undirected support consists of
+one cycle with arbitrary trees attached. The proof of Theorem~\ref{thm:main} holds within
+this class, including its pendant completion. Write $\M_{\rm uni}$ for its response supremum.
+
+\begin{theorem}\label{thm:rigid}
+For $a\ne1$, $\M_{\rm uni}(a)<M(a)$. Equivalently,
+$C_{\rm uni}(e^{-a})>2\pi/M(a)$. The strict inequality holds after taking the infimum over
+all such graphs, with no bound on size, stationary mass ratios or edge conductances.
+\end{theorem}
+\begin{proof}
+Suppose unit eigenvectors $Hf=af$ on a sequence of these graphs satisfy
+$\norm{m(a,H)Jf}\to M(a)$. Put $b=b_*(a)\ne a$. Uniqueness of the maximizer and decay
+of $m(a,\cdot)$ at zero and infinity imply $\norm{Jf}\to1$, with its spectral mass
+concentrated at $b$. Project $Jf$ onto shrinking intervals about $b$ sufficiently slowly and
+normalize, obtaining unit vectors $g$ with $\norm{g-Jf}\to0$. Write
+\[
+ X=H^{-1/2}f,\qquad Y=H^{-1/2}g .
+\]
+Then $\E(X)=\E(Y)=1$, $HX=aX$, $\norm{(H-b\Id)Y}=o(1)$, and
+$\ip Y{BX}=\ip g{Jf}\to1$. All current is on the cycle. Let $L=\sum_i1/c_i$ there and
+parameterize it by $u\in\mathbb R/\mathbb Z$ with edge intervals $1/(Lc_i)$. Linearly
+interpolate $X/\sqrt L$ and $Y/\sqrt L$ on the cycle and write the interpolants as
+$x+A$ and $y+D$, with $x,y$ of zero integral and $A,D$ constants. Then
+\begin{align*}
+ \int_0^1 |x'|^2\dd u&=\E_{\rm cyc}(X)\le1,\qquad
+ \int_0^1 |y'|^2\dd u=\E_{\rm cyc}(Y)\le1,\\
+ |\ip Y{BX}|&=2|j|L\left|\int_0^1 x'y\dd u\right|
+ \le\frac{|j|L}{\pi}\norm{x'}_2\norm{y'}_2\le1 .
+\end{align*}
+The last line uses the periodic Wirtinger inequality and $|j|L\le\pi$.
+Hence the tree energies vanish, and along a subsequence $x,y$ converge in $H^1$ to
+the first cosine and sine up to phase, orientation and common amplitude $1/(\sqrt2\pi)$.
+Indeed, near equality in Wirtinger's inequality forces all higher Fourier modes of $y$
+to vanish in $H^1$ by the spectral gap. Near equality in Cauchy--Schwarz then fixes $x'$.
+The mesh tends to zero, since a nonvanishing interval would leave an affine arc in the
+uniform limit. Below, $x,y$ also denote the limiting harmonics.
+
+For a smooth periodic $\phi$, sample it at the vertices and extend it constantly along each
+attached tree. With $\E(U,V)=\ip{HU}V$, the two eigenvalue equations imply
+\[
+ b\E(X,Y\phi)-a\E(Y,X\phi)=-a\ip{(H-b\Id)Y}{X\phi}=o(1).
+\]
+Tree contributions vanish by Cauchy--Schwarz. Divide by $N=\max(1,|A|,|D|)$ and pass to a
+subsequence with $(1,A,D)/N\to(\lambda,\alpha,\beta)$. Linear interpolation of the sampled
+products converges in $H^1$ after this normalization, by the edge difference product rule
+and vanishing mesh. Integration by parts on the circle gives
+\[
+ 0=(2\pi)^2\int_0^1\big[(b-a)\lambda xy+b\beta x-a\alpha y\big]\phi\dd u.
+\]
+The three harmonics $xy,x,y$ are linearly independent, so $\lambda=\alpha=\beta=0$.
+This contradicts the normalization. The argument is specific to a single independent cycle,
+where the constant extension to attached trees is available.
+\end{proof}
+
+\newpage
+\head{7\quad Shared arcs and junctions}
+Decompose the support into biconnected blocks, treating bridges as separate blocks.
+A junction has degree at least three \emph{within its block}. All cycle statements in
+Sections 7--9 concern simple cycles. A block of cycle rank $R\ge1$ has at most $2R-2$
+junctions by the degree sum. Two vertices joined by arbitrarily many internally disjoint
+paths have only two junctions but unbounded rank.
+
+\begin{theorem}\label{thm:blocks}
+Fix $a\ne1$. In any sequence approaching $M(a)$ in \eqref{eq:var}, the energy weight
+of cycles with at most $k$ junctions tends to zero for every fixed $k$ and every
+current-aligned decomposition. In particular a uniform bound on junctions per cycle
+forces a strictly larger cost coefficient than $2\pi/M(a)$.
+\end{theorem}
+\begin{proof}
+Assume saturation along a sequence and take $X,Y,b$ as in Theorem~\ref{thm:rigid}.
+For every vertex function $|\phi|\le1$ we have, uniformly,
+\[
+ \mathcal T(\phi):=b\E(X,Y\phi)-a\E(Y,X\phi)
+ =-a\ip{(H-b\Id)Y}{X\phi}=o(1).
+\]
+Orient nonzero currents positively. Decompose the circulation into positive cycles.
+For a term $i$ of current $p_i$, allocate to it the conductance
+$p_i/\theta_e$ on each of its edges, where $\theta_e=|j_e|/c_e$ uses the original
+current. These allocations sum to the full conductance on every current-carrying edge.
+Write $\E_i$ for this form, $w_i=(\E_i(X)+\E_i(Y))/2$ and $L_i=\sum_{e\in i}\theta_e\le\pi$.
+
+Interpolate each cycle with $w_i>0$ on a unit circle with edge intervals $\theta_e/L_i$.
+Divide the two probes by $\sqrt{w_i L_i/p_i}$ and write the results as $x+A,y+D$ as
+in Section 6. Their derivative energies sum to two. The cycle's contribution to
+$\ip{Y}{BX}$ divided by $w_i$ is $2L_i\int x'y$ up to orientation, at most one.
+Since $\sum w_i\le1$ and the total coupling tends to one, the energy on zero-current
+edges is $o(1)$. Cycles with ratio tending uniformly to one carry weight $1-o(1)$
+(discard deficits above the square root of the total deficit). Call these cycles good.
+Their normalized profiles converge uniformly in distance in $H^1$ to the compact family of
+harmonic pairs in Section 6, with vanishing mesh. Consequently
+$\sum_{\rm blocks}|\E_{\rm block}(X,Y)|=o(1)$ by orthogonality on good cycles and the
+energy bound on the remainder.
+
+Root the block-cut tree. Each block inherits a value $v\in[-1,1]$ at its parent cut vertex,
+with zero at the root. Use this baseline throughout the block. Mark all junctions and
+the entry vertex, adding a mark to any unmarked cycle block. Cutting at marks gives
+arcs with degree-two interiors. On an arc $P$ of current $j_P>0$ let $A_P$ be the maximum
+contribution to $\mathcal T$ on its edges from an added pulse, zero at both ends, lying in
+$[0,1]$ for $v\le0$ or $[-1,0]$ otherwise. It is nonnegative. Arc maximizers can all be
+used at once. Extend to child blocks using the assigned cut values. Baseline contributions
+sum to $o(1)$, so $\sum_P A_P=o(1)$.
+
+Each good cycle with at most $k$ junctions admits a pulse on some arc $P(i)$ with
+allocated contribution at least $c\,w_i$ for a fixed $c=c(a,b,k)>0$. Otherwise take a
+subsequence with converging marks (at most $k+1$), signs, normalized offsets and profiles.
+The limiting polynomial in Section 6 is nonzero and has zero mean. The required sign occurs
+on an open interval away from the limiting marks. A smooth pulse there of height at most
+$1/N$ with $N$ as in Section 6 gives a positive limit per unit weight, a contradiction.
+
+Every cycle using an arc traverses it in full. The allocated form on it is exactly
+$p_i/j_P$ times the original form. Assign each qualifying cycle one witnessing arc. Then
+\[
+ c\sum_{i\ {\rm qualifying}}w_i
+ \le\sum_P A_P \sum_{i:P(i)=P}\frac{p_i}{j_P}\le\sum_P A_P=o(1).
+\]
+This accounting allows arbitrary overlap along arcs. The discarded weight tends to zero,
+and adding leaves preserves the junction bound within each block.
+\end{proof}
+
+\newpage
+\head{8\quad Driving through one state}
+Consider a block with a vertex $o$ such that $\sum_C\eta=0$ on every cycle avoiding $o$.
+This allows nonzero currents on edges far from $o$. For example, a complete graph with a
+single perturbed edge can have this property at either endpoint.
+
+\begin{theorem}\label{thm:anchor}
+For fixed $a\ne1$, the response supremum is strictly less than $M(a)$ if each block
+has such a vertex, which may vary by block. No rank, degree or size bound is required.
+The conclusion also holds if some blocks instead have a common finite bound on junctions
+per cycle.
+\end{theorem}
+\begin{proof}
+Use the same saturation sequence, form $\mathcal T$, baseline $v$, and allocated cycles as
+in Section 7. The blocks with bounded junction count carry negligible weight. In each of
+the other nontrivial blocks split $o$ into one terminal per incident edge. The one-form
+$\eta$ is now exact, so choose a real potential $t$ with $t_j-t_i=\eta_{ij}$.
+The maximum and minimum are attained at terminals, since $t$ is conductance-harmonic
+elsewhere. Any simple terminal-to-terminal path closes at $o$, so their difference is
+at most $\pi$. Shift $t$ to $[0,\pi]$. Every positive cycle traverses $o$ and becomes
+an increasing path from $t_0$ to $t_0+L_i$. On good cycles $L_i\to\pi$, so $t_0\to0$.
+
+\paragraph{A test shared by all paths.}
+Write $Z=X+iY$, $W=Z(o)$ and $A_0=\max(a,b)$. For complex $z$ put
+\begin{align*}
+ U&=(1-e^{-2it})(z-W),&
+ Q&=b\operatorname{Re}U\operatorname{Im}z-a\operatorname{Im}U\operatorname{Re}z,\\
+ \Phi(t,z)&=\frac{\sigma[\sigma Q]_+}{4A_0(|W|^2+|z|^2)},&
+ F(t,z)&=z\Phi(t,z).
+\end{align*}
+Set $\Phi=0$ at a zero denominator. Either sign $\sigma=\pm1$ gives $|\Phi|\le1$ and
+$\Phi(t,W)=0$. Choose the sign pointing inward from $v$. Let $\tau$ be the potential
+at the entry cut vertex, taking $\tau=0$ if it is $o$ or there is no entry. Put
+\[
+ \phi=v+\sin^2(t-\tau)\Phi(t,Z).
+\]
+This gives the same value at all copies of $o$, preserves the entry value, and stays in
+$[-1,1]$. Assign values recursively along the block-cut tree.
+
+The map $F$ is uniformly Lipschitz in $z$ and satisfies
+$|F|+|\partial_tF|\le C|z-W|$ almost everywhere. Indeed, the numerator of $F$ is piecewise
+smooth of degree three in $(z,W)$ with derivatives bounded by a constant times
+$|z|^2+|W|^2$. Both the numerator and its time derivative contain the factor $z-W$
+in real coordinates. The same bounds hold for $F_\tau=\sin^2(t-\tau)F$.
+Thus on a zero-current edge the difference of $F_\tau$ is bounded by $C|\Delta Z|$. On a
+positive cycle, Cauchy--Schwarz along the path gives
+\[
+ \max|Z-W|^2\le 2w_i L_i/p_i,\qquad
+ \sum_{e\in i}\frac{p_i}{\theta_e}|\Delta F_\tau|^2\le C' w_i .
+\]
+The second inequality follows by summing the squares of
+$C(|\Delta Z|+\theta_e\max|Z-W|)$. By Cauchy--Schwarz, bad cycles and zero-current
+edges therefore contribute $o(1)$ in total.
+
+\paragraph{Limit on a good cycle.}
+Set $s_i=\sqrt{w_i L_i/p_i}$ and start the normalized coordinate $u$ at the first terminal.
+Along any sequence of good cycles take a subsequence with fixed sign and converging $\tau$.
+Then $t=t_0+L_i u\to\pi u$. In the positive orientation the normalized zero-mean
+harmonics satisfy $x+iy=A e^{-2\pi i u}$ with $|A|=1/(\sqrt2\pi)$, since
+$\int x'y>0$. Hence $(Z-W)/s_i\to x+iy-A$ uniformly and in $H^1$.
+\newpage
+\noindent
+Normalize $N_i=\sqrt{1+|W/s_i|^2}$ and pass to a further subsequence with
+$(1,W/s_i)/N_i\to(\lambda,w)$. Set $z_*=w+\lambda(x+iy-A)$, so
+$Z/(s_i N_i)\to z_*$ and $\lambda^2+|w|^2=1$. The phase identity
+\[
+ (1-e^{-2\pi i u})(x+iy-A)=4\sin^2(\pi u)(x+iy)
+\]
+determines the limiting test. Put $P=b\,x\operatorname{Im}z_*-a\,y\operatorname{Re}z_*$.
+In the interior $0<u<1$, the interpolant of $F_\tau/s_i$ converges pointwise to
+\[
+ z_*\,\frac{\sin^2(\pi u-\tau)\sin^2(\pi u)\,\sigma[\sigma P]_+}
+ {A_0(|w|^2+|z_*|^2)}.
+\]
+The denominator can vanish only at the endpoints. The estimates on the preceding page
+give uniform $H^1$ bounds for the interpolants and hence weak $H^1$ convergence.
+Pair their derivatives with the strongly convergent profile derivatives in $\mathcal T$.
+Both endpoints have zero added test. Integration by parts gives the limiting contribution
+of the added test per unit weight,
+\begin{equation}
+ (2\pi)^2\int_0^1
+ \frac{\sin^2(\pi u-\tau)\sin^2(\pi u)\,[\sigma P]_+^2}
+ {A_0(|w|^2+|z_*|^2)}\dd u>0 . \label{eq:pulse}
+\end{equation}
+Indeed $P=(b-a)\lambda xy+b\,x\operatorname{Im}(w-\lambda A)
+-a\,y\operatorname{Re}(w-\lambda A)$ is nonzero by independence of the harmonics
+and has zero mean. Both signs occur on open intervals. The subsequence argument gives
+a uniform positive lower bound on good cycles, including unbounded offsets. The baseline
+contributes $o(1)$ by Section 7. Summing contradicts $\mathcal T(\phi)=o(1)$.
+\end{proof}
+
+\head{9\quad A linear test for mixtures of drives}
+The obstruction survives convex mixing at fixed conductances. On each block orient edges
+arbitrarily and minimize the following linear program over real $p_v$ and nonnegative $z_v$,
+\begin{equation}
+ \tau_*=\min\sum_v z_v,\qquad
+ |\eta_{uv}+p_u-p_v|\le\tfrac\pi2(z_u+z_v)\quad(uv\text{ an edge}). \label{eq:lp}
+\end{equation}
+\textbf{Claim.} The test $\tau_*\le1$ is equivalent to the drive being a convex combination
+of budget-admissible drives through individual vertices, modulo potentials.
+
+For a drive through $o$, subtract its potential off $o$ and center the incident values
+on each component. Their span is at most $\pi$ by the terminal-path argument, so
+$z_o=1$ suffices. Convexity gives necessity. Conversely split each corrected edge value
+between its endpoints with respective absolute bounds $\pi z_u/2,\pi z_v/2$. The part
+at each vertex divided by its nonzero weight is supported on that star and has cycle
+sums bounded by $\pi$. Add the zero drive for any missing weight.
+
+For any cochain $\xi$, there is a unique representative modulo potential differences with
+$c_{uv}\xi_{uv}$ divergence-free, obtained by solving the weighted Laplacian equation.
+This projection is linear. Thus the actual $B$ is a convex combination of the corresponding
+operators, and the response norm is convex at fixed $H,f$. Taking independent mixtures
+in different blocks is valid since cycles stay within blocks. Consequently Theorem
+\ref{thm:anchor} extends to blocks passing \eqref{eq:lp}. Even a uniform bound
+$\tau_*\le1+o(1)$ along a saturating sequence would give a contradiction by rescaling.
+The program uses two vertex variables per state and two edge inequalities per edge.
+
+\newpage
+\head{10\quad Many disjoint driven cycles}
+There are natural examples with no bound on junctions or on \eqref{eq:lp}. Take $m\ge2$
+concentric $n$-cycles, join corresponding vertices on consecutive rings, and put
+$\eta=\pi/n$ around each ring, zero on the radial links. Choose positive conductances
+constant along each ring. The current is divergence-free. By planarity each simple cycle
+winds around the center at most once, so the budget holds. Summing \eqref{eq:lp} around
+each disjoint ring gives $\sum_{v\in C}z_v\ge1$. The assignment $z_v=1/n$, $p_v=0$
+shows $\tau_*=m$. The following argument works even as both $m,n\to\infty$.
+
+\begin{theorem}\label{thm:layers}
+Fix $a\ne1$. Suppose the current-carrying edges form vertex-disjoint cycles. On cycle $i$
+use the probability weights $\omega_i$ obtained by assigning half of each interval
+$\theta_e/L_i$ to each endpoint. For every pair of cycles joined by zero-current edges
+of total conductance $D_{ij}>0$, assume there is a coupling of $\omega_i,\omega_j$
+whose entries are at most $K c_{uv}/D_{ij}$ on those edges, with fixed $K<\infty$.
+Allow extra zero-current edges within cycles. If all vertices lie on these cycles,
+the response supremum is strictly below $M(a)$.
+\end{theorem}
+\begin{proof}
+Assume saturation. For vertices on cycle $i$ put $W_i=\sum_v\omega_i(v)Z_v$, the exact
+mean of the piecewise linear interpolant. Write $Z=X+iY$. The common test is now
+\[
+ \phi(z,W)=\frac{b\operatorname{Re}(z-W)\operatorname{Im}z
+             -a\operatorname{Im}(z-W)\operatorname{Re}z}
+ {2\max(a,b)(|z|^2+|W|^2)} ,
+\]
+with value zero at the origin. It is bounded by one and $z\phi$ is jointly Lipschitz in
+$(z,W)$ by homogeneity and smoothness on the unit sphere. Thus on current edges the
+energy of $Z\phi$ is bounded by a constant times the energy of $Z$. On links between
+two cycles, Jensen's inequality for the assumed coupling gives
+\[
+ D_{ij}|W_i-W_j|^2\le K\sum_{u\in i,v\in j} c_{uv}|Z_u-Z_v|^2.
+\]
+Summing the Lipschitz bound shows the energy of $Z\phi$ on zero-current edges is $o(1)$.
+Thus bad cycles and all zero-current edges together contribute $o(1)$ to $\mathcal T$.
+
+On a good cycle put $N_i=\sqrt{1+|W_i/s_i|^2}$ and take
+$(1,W_i/s_i)/N_i\to(\lambda,w)$ as in Section 8. Now $z_*=w+\lambda(x+iy)$.
+The same strong-weak pairing gives the limiting test contribution per unit weight
+\[
+ (2\pi)^2\int_0^1
+ \frac{(b\,x\operatorname{Im}z_*-a\,y\operatorname{Re}z_*)^2}
+ {2\max(a,b)(|w|^2+|z_*|^2)}\dd u > 0 .
+\]
+As before the numerator cannot vanish identically. Compactness supplies the uniform
+contradiction to $\mathcal T(\phi)=o(1)$.
+\end{proof}
+For corresponding links of equal conductance on each seam of the concentric example take
+$K=1$. A bounded ratio of largest to smallest link conductance per seam also suffices.
+The cost conclusion extends to added pendant trees by giving the whole tree its attachment
+test value. Its energy is part of the negligible zero-current term.
+
+\paragraph{An effective comparison.}
+Let $\bar U_i$ be the same cycle average of a real function $U$. A weaker sufficient
+condition is a uniform bound on the single generalized eigenvalue
+\begin{equation}
+ K_{\rm tr}=\sup_{\E(U)>0}
+ \frac{\sum_{i<j}D_{ij}(\bar U_i-\bar U_j)^2}{\E(U)} . \label{eq:transfer}
+\end{equation}
+Indeed, the Lipschitz estimate then gives $\E_0(Z\phi)=O(1+K_{\rm tr})$.
+The zero-current contribution to $\mathcal T$ still tends to zero by Cauchy--Schwarz
+since $\E_0(Z)=o(1)$. In \eqref{eq:transfer} one can delete a common reference vertex
+from both quadratic forms to remove the constant kernel.
+
+\newpage
+\head{11\quad How strong must the links be?}
+Keep the disjoint cycles of Section 10, with all vertices on them. Allow arbitrary
+zero-current links, including chords. Set $\kappa_i=p_i/L_i$ for the current $p_i$ of
+cycle $i$. Give it unit circumference in the resistance coordinate of Section 7. For
+an arc $I$ define $D_i(I)$ as the sum of zero-current conductances incident to its
+vertices, counting endpoints. Fix $0<\ell<1$ and $\Lambda\ge0$.
+
+\begin{theorem}\label{thm:windows}
+For fixed $a\ne1$ define the relative squared response deficit
+$\delta=1-\norm{\R f}^2/M(a)^2$ in \eqref{eq:var}. For all sufficiently small $\delta$,
+the cycle weights constructed below obey
+\begin{equation}
+ \sum_{i:\,\exists I,\ |I|=\ell,\ D_i(I)\le\Lambda\kappa_i} w_i
+ \ \le\ C_{a,\ell}(\sqrt\delta+\Lambda\delta). \label{eq:window}
+\end{equation}
+If every cycle has such a window then $\delta\ge c_{a,\ell}/(1+\Lambda)$.
+Under the coupling hypothesis of Theorem~\ref{thm:layers} one also has
+$\delta\ge c_a/\sqrt K$ for $K\ge1$. With \eqref{eq:transfer} the corresponding bound
+is $\delta\ge c_a/(1+K_{\rm tr})$. These constants are positive and independent of size.
+\end{theorem}
+\begin{proof}
+Set $b=b_*(a)$. Project $Jf$ onto the spectral band $[b/2,2b]$ and normalize to obtain $g$.
+Use $X=H^{-1/2}f$, $Y=H^{-1/2}g$ and the weights of Section 7. By \eqref{eq:partner}
+the maximum is nondegenerate, since the derivative at the crossing is positive.
+Consequently $1-m(a,x)^2/M(a)^2$ dominates a positive multiple of $(x-b)^2$ on
+the band and is bounded below away from zero outside. Equation \eqref{eq:barrier} gives
+\[
+ 1-\ip Y{BX}=O_a(\delta),\quad
+ \norm{(H-b\Id)Y}=O_a(\sqrt\delta),\quad
+ \E_0(Z)=O_a(\delta),
+\]
+where $\E_0$ denotes energy on zero-current edges and complex energy sums the two real
+energies. In particular $\mathcal T(\phi)=O_a(\sqrt\delta)$ for $|\phi|\le1$.
+
+On any cycle with sufficiently small \emph{individual} coupling deficit, choose the
+specified window and a pulse supported inside it. Its sign is free. The compactness
+argument of Section 7 gives a contribution at least $c_{a,\ell}w_i$ and
+$|Z\phi|\le C s_i$, $s_i=\sqrt{w_i/\kappa_i}$. Indeed the limiting nonzero trigonometric
+polynomial cannot vanish on an interval of length $\ell$, and dividing the pulse by the
+offset normalization controls $Z\phi$. This works at a fixed positive deficit threshold
+by contradiction. The total weight below the required quality is $O_{a,\ell}(\delta)$.
+
+Use these pulses simultaneously and zero elsewhere. If $q$ is the selected weight,
+$\E_0(Z\phi)\le C\sum_i D_i(I_i)s_i^2\le C\Lambda q$ over the selected cycles.
+Thus $c_{a,\ell}q\le C_a\sqrt\delta+C_a\sqrt{\delta\Lambda q}$ by Cauchy--Schwarz.
+Absorbing half the left side proves \eqref{eq:window}. The first lower bound follows
+since $\sum w_i=1-O_a(\delta)$. For the second bound use the centroid test of Section 10.
+Its current-edge contribution is bounded below by a positive constant for small $\delta$,
+whereas $\E_0(Z\phi)\le C(1+K)\E_0(Z)$. Hence $1\le C_a(\sqrt\delta+\sqrt K\,\delta)$.
+Under \eqref{eq:transfer} the same argument gives $1\le C_a\sqrt{\delta(1+K_{\rm tr})}$.
+Decreasing the constants covers larger deficits as well.
+\end{proof}
+
+\paragraph{Alternating strong and weak links.}
+Take concentric rings of even length $n$ with unit angular conductances. On each seam
+alternate links of strength $q$ with links in $[0,q]$, allowing the parity and $q\le L$
+to vary by seam. The direct coupling constant can diverge or be infinite. Yet
+$K_{\rm tr}\le\max(4,6L)$. Indeed $D_{ij}\le nq$, so Jensen bounds the numerator term
+by $q$ times the sum of squared differences across all corresponding positions.
+Route each weak position through the next strong one by three edges. Cauchy--Schwarz
+costs a factor three. Each strong link is used by one detour in addition to itself,
+and an angular edge belongs to at most two detours over all seams. The claimed bound
+follows even if every weak link is absent.
+
+\newpage
+\head{12\quad Rotational symmetry removes a strength limit}
+The alternating example has an exact comparison constant. Let $m$ be the number of
+rings, with common even length $n\ge4$. Alternate $q$ and $\beta q$ on every seam, with
+$0\le\beta\le1$ and arbitrary parity per seam. Then
+\begin{equation}
+ K_{\rm tr}=\left(1-\left(\frac{1-\beta}{1+\beta}\right)^2
+ \frac{\lambda_m}{\lambda_m+8/[q(1+\beta)]}\right)^{-1},
+ \qquad\lambda_m=4\cos^2\frac{\pi}{2m}. \label{eq:alternating}
+\end{equation}
+To see this, average a trial function over shifts by two sites. The numerator in
+\eqref{eq:transfer} is fixed and the energy can only decrease. The resulting values are
+$x_i+(-1)^j y_i$ at ring $i$, position $j$. Let $D$ be first differences between rings
+and $P$ the diagonal of seam parity signs. Put $z=PDx$, which is arbitrary.
+Dividing both forms by $nq(1+\beta)/2$ gives numerator $\norm z^2$ and denominator
+\[
+ \norm z^2+\norm{Dy}^2+2\frac{1-\beta}{1+\beta}\ip z{Dy}
+   +\frac{8}{q(1+\beta)}\norm y^2.
+\]
+Minimize in $y$ and use $\norm D^2=\lambda_m$ from the path Laplacian.
+For $\beta=0$, $K_{\rm tr}=1+q\lambda_m/8$ diverges with $q$. Yet the symmetry
+used in this computation rules out saturation even in that limit.
+
+\begin{theorem}\label{thm:rotation}
+Use the disjoint current cycles of Section 10 with arbitrary zero-current edges.
+Suppose a finite group of conductance-preserving graph automorphisms acts within each
+cycle by rotations, with a nontrivial action on every cycle. Then for $a\ne1$ the
+response supremum is strictly below $M(a)$, uniformly in the group, conductances and
+number of states. Stationary vertex masses may break the symmetry.
+\end{theorem}
+\begin{proof}
+Use the test of Theorem~\ref{thm:layers}, replacing each constant centroid by the
+vertex function $W=|G|^{-1}\sum_{g\in G} Z\circ g$. The same group acts on all cycles
+simultaneously. Jensen's inequality bounds the energy of $W$ by that of $Z$ separately
+on every cycle and on the union of zero-current edges. The joint Lipschitz estimate
+therefore controls bad cycles and zero-current edges, with no restriction on link strengths.
+
+On a good cycle rotations are translations in the resistance coordinate, since they
+preserve its edge conductances. Averaging commutes with the linear interpolation.
+On periodic $H^1$ the average is a contraction that preserves constants and kills the
+first harmonics exactly, by summing roots of unity in the nontrivial rotation image.
+Thus $(W-W_i)/s_i\to0$ in $H^1$ on good cycles, where $W_i$ is the original centroid.
+After division by $s_i$, the tested products differ uniformly from the constant-centroid
+products by $o(1)$ and remain bounded in $H^1$. Their weak derivative limits agree.
+The same positive integral as in Theorem~\ref{thm:layers} contradicts saturation.
+\end{proof}
+In particular, common rotation by two positions works for all the alternating examples,
+including arbitrarily strong surviving links and different strengths on different seams.
+The proof only averages the two test coordinates. It requires no symmetry of the
+eigenvectors or of the full Markov generator.
+
+\paragraph{A robust version.}
+Exact preservation of the conductances on the zero-current links can be relaxed. Keep
+the rotation symmetry on the current cycles and require only
+$\E_0(U\circ g)\le L\,\E_0(U)$ for every group element and every real $U$, with one
+finite $L$ throughout the family. Jensen now yields $\E_0(W)\le L\,\E_0(Z)$, still
+sufficient for the proof. For example, multiplying each nonzero radial conductance in
+the alternating construction by an arbitrary factor in $[1,3]$ preserves the obstruction,
+even when no nonidentity rotation preserves the individual radial conductances.
+
+\newpage
+\head{13\quad Exact costs for short cycles}
+For $N\ge3$ let $C_{\le N}$ denote the coefficient for networks whose simple cycles have
+at most $N$ vertices. The network itself can have arbitrarily many states. Adding the leaves
+in Section 3 preserves the restriction. Put
+\[
+ \gamma_N=\frac{\pi}{N}\cot\frac{\pi}{N}.
+\]
+The cycle-length version of the microscopic bound~\cite{oik} replaces the right side of
+\eqref{eq:sector} by $\gamma_N$, since $x\cot x$ decreases on $(0,\pi/2)$.
+Consequently $C_{\le N}(e^{-a})\ge 2\pi/[\gamma_N M(a)]$. At $a=1$ a uniform $N$-cycle
+achieves this coefficient in the small-gap limit, by its first sine and cosine.
+
+\begin{theorem}\label{thm:short}
+At every $0<r<1$ the two shortest cycle classes have coefficients
+\begin{equation}
+ C_{\le3}(r)=\frac{6\sqrt3}{M(-\log r)},\qquad
+ C_{\le4}(r)=\frac{8}{M(-\log r)}. \label{eq:short}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix target rates $a,b>0$. On a triangle use unit conductances and masses $(x,y,y)$.
+The modes $(0,1,-1)$ and $(-2y/x,1,1)$ have rates $3/y$ and $1/y+2/x$.
+Choose $y=3/\min(a,b)$ and $x=2/(\max(a,b)-1/y)>0$. The mean-zero space is
+two-dimensional. On the square take unit conductances with alternating masses
+$2/a,2/b,2/a,2/b$. The modes $(1,0,-1,0)$ and $(0,1,0,-1)$ have rates $a,b$.
+On either graph, use constant $j=\pi/N$ around the cycle. Direct substitution in
+Section 5 gives $\Gamma_N=\gamma_N$ in these bases. In both cases $B$ preserves their span.
+Choosing the measured mode of rate $a$ and $b=b_*(a)$ saturates the gain bound
+$\gamma_N M(a)$. Equations \eqref{eq:main} and \eqref{eq:barrier} give \eqref{eq:short}.
+\end{proof}
+
+\paragraph{An exact finite-gap embedding.}
+These same constructions realize a useful family of two-dimensional generators at finite
+driving. In an orthonormal basis after diagonalizing the symmetric part, write
+\[
+ G=\begin{pmatrix}-a&-w\\w&-b\end{pmatrix},\qquad
+ K=\frac{|w|}{\sqrt{ab}},\qquad a,b>0 .
+\]
+Keep the masses and use forward and backward fluxes $1+\delta,1-\delta$,
+choosing the orientation for the sign of $w$. The two-mode symmetric block is unchanged.
+The skew coupling divided by $\sqrt{ab}$ is $\delta\cot(\pi/N)$ by the same calculation.
+Whenever $K<\cot(\pi/N)$, take $\delta=K\tan(\pi/N)$. The resulting $N$-state Markov
+chain, for $N=3$ or $4$, has an invariant subspace with generator exactly $G$ and cost
+\begin{equation}
+ \F_{\max}=2N\operatorname{artanh}\big(K\tan(\pi/N)\big). \label{eq:embed}
+\end{equation}
+It reproduces the entire autocorrelation of any unit probe in that plane. The microscopic
+bound certifies optimality within the length cap for realizing the specified block, since
+$\cot(\pi/n)\tanh(\F_{\max}/(2n))$ increases with $n$. The latter follows by writing it as
+the product of $\gamma_n$, $\F_{\max}/(2\pi)$ and $\tanh u/u$ at $u=\F_{\max}/(2n)$.
+Fixing only two autocorrelations allows other blocks and other realizations.
+
+\paragraph{Reduction within the two-dimensional relaxation.}
+Choose the first basis vector along the probe. Every propagator with the two data has
+diagonal entries $r,z$ and off-diagonal entries $p,q$ satisfying $pq=-d$.
+For fixed $z$ the trace and determinant are fixed. Any real logarithm commutes with this
+nonscalar matrix and hence has the form $G=\alpha I+\beta T$ by the two-dimensional
+commutant identity. All matrices with these trace and determinant data are similar, so the
+same logarithm coefficients work for each. At fixed $\alpha,\beta$, making $p=-q=\sqrt d$
+minimizes $|p-q|$ and removes the symmetric off-diagonal term. The diagonal remains
+unchanged, preserving strict dissipativity and maximizing the determinant of the symmetric
+part. Thus this choice minimizes the sector constant at that $z$ for each log branch.
+The remaining continuous search has one scalar variable.
+
+\newpage
+\head{14\quad Recovering the other relaxation modes}
+The projection in Section 5 discards positive terms. We bound the full limiting gain
+of the smooth construction \eqref{eq:smooth}, for $a\ne b$. Write $y=\sin^2\theta$,
+$D=a+(b-a)y$, and $\langle\cdot\rangle$ for uniform angular averaging. Put
+\[
+ N_x=\langle(1-y)D^{-3/2}\rangle,\quad N_y=\langle yD^{-3/2}\rangle,\quad
+ q=1/\langle\sqrt D\rangle,\quad p=q^2/(4N_xN_y).
+\]
+With the limiting mass $D^{-3/2}\dd\theta/(2\pi)$ the generator and the input to the
+response integral, for normalized cosine $f$, are
+\[
+ H=-D^{3/2}\partial_\theta D^{-1/2}\partial_\theta,\qquad
+ Bf=-qD^{3/2}\sin\theta/\sqrt{N_x}.
+\]
+The squared projection of $Bf$ on the normalized sine is $p$. Remove that mode from the
+spectral measure of $Bf$ for $H$. Denote the residual measure by $\nu$. Its moments obey
+\begin{align}
+ Q_P&=(a+4(b-a)y)P+2DyP',\qquad \mathcal L P=Q_P-2(1-y)Q_P',\notag\\
+ \nu_j&=\frac{q^2}{N_x}\left\langle D^{3/2}y\,\mathcal L^j1\right\rangle-pb^j .
+ \label{eq:moments}
+\end{align}
+Indeed $H(D^{3/2}\sin\theta\,P)=D^{3/2}\sin\theta\,\mathcal LP$ by differentiation.
+
+\paragraph{Justification from finite rings.}
+Choose the common scale so $c_i\to D(\theta_i)^{-1/2}$, and divide masses, conductances
+and currents together by $2\pi\Delta$. The masses before this division satisfy
+$\mu_i/\Delta^2\to D^{-3/2}$, and
+$\mu_i/\mu_{i+1}=(D_{i+1}/D_i)(1+u_{i+1})/(1-u_i)$.
+The right side is a smooth function of $\theta_i,\Delta$ equal to one at $\Delta=0$.
+The first forward difference quotient of $\Delta^2/\mu_i$ is therefore this sequence
+times a smooth sampled multiplier. The discrete product rule gives convergence of all fixed
+orders of differences by induction. The finite $Bf$ has this same smooth factor times
+$-\sin\theta_i$ and a scalar tending to $q/\sqrt{N_x}$. For a mesh vector $v$,
+\[
+ (H_nv)_i=D_i\frac{2v_i-v_{i-1}-v_{i+1}+u_i(v_{i+1}-v_{i-1})}
+ {2(1-\cos\Delta)}.
+\]
+This converges with all fixed difference orders to the displayed differential expression
+on such data. Hence every fixed finite spectral moment converges to \eqref{eq:moments}.
+
+\paragraph{Converging certificates.}
+The coefficient sum norm of $\mathcal L$ on degree $j$ is $O_{a,b}((j+1)^2)$ and
+degree increases by at most one. Thus $\nu_j\le A^{j+1}(j!)^2$. Tightness and higher
+moment bounds give a subsequential measure with these moments, unique by the Stieltjes
+criterion~\cite{stieltjes}. The limiting squared gain is
+\[
+ p\,G(b)+\int G(x)\dd\nu(x),\qquad
+ G(x)=\left(\int_0^1 e^{-ua-(1-u)x}\dd u\right)^2 .
+\]
+The function $G$ is completely monotone. Hermite interpolation in values and first
+derivatives at $k$ distinct positive nodes gives a lower polynomial on $[0,\infty)$
+by the sign of $G^{(2k)}$. Adding a simple node at zero gives an upper polynomial by
+the sign of $G^{(2k+1)}$. At Gaussian and left Radau nodes the integrals converge to the
+same limit by positivity, moment matching and determinacy~\cite{gauss}. The two signs
+remain valid for rounded distinct nodes. The code integrates the polynomials by interval
+arithmetic, so node selection only affects tightness.
+
+\newpage
+\head{15\quad Numerical brackets and a finite-gap check}
+The first two rows below use fixed first correlations. The last two take the first correlation
+from a homogeneous five-state ring with rates $2,1$ and a cosine probe~\cite{finite},
+\[
+ r_h=e^{-3h(1-\cos\theta)}\cos(h\sin\theta),\qquad \theta=2\pi/5 .
+\]
+Each row keeps $r$ fixed while $d$ goes to zero. The right endpoint uses just one smooth ring
+sequence at the displayed partner rate. The left endpoint uses the unique root in
+\eqref{eq:partner}. All endpoints are rounded outwards.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input & $r$ (approx.) & Partner $b$ & Lower endpoint & Upper endpoint\\
+\midrule
+Fixed & 0.100000 & 0.8819 & 19.91250 & 20.36899\\
+Fixed & 0.500000 & 1.02254 & 17.51337 & 17.57654\\
+Ring, $h=0.100$ & 0.809107 & 1.0264 & 24.24612 & 25.38366\\
+Ring, $h=0.359$ & 0.447694 & 1.0153 & 17.23705 & 17.25992\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script checks the signs bracketing the scalar root. For \eqref{eq:moments} it expands
+$D^{-1/2}$ about $\max(a,b)$, integrating powers of $y$ and $1-y$ by beta moments.
+The positive tail is bounded by its first term times $\max(a,b)/\min(a,b)$. It uses
+$aN_x=\langle y/\sqrt D\rangle$ and $bN_y=\langle(1-y)/\sqrt D\rangle$ by integration by
+parts. Ten double nodes on each side bound the chosen ring's limiting cost to within
+$4\cdot10^{-8}$ in every row. The wider tabulated intervals concern the optimum over
+\emph{all} networks. Finite generators and Fr\'echet derivatives independently check the limit.
+
+\paragraph{The two-dimensional logarithm check.}
+At a fixed positive gap, the constant for a single propagator can understate the cost of its
+continuous-time generator. For $f=e_1$ and $y=\sqrt d$, the family
+\[
+ T(z)=\begin{pmatrix}r&-y\\y&z\end{pmatrix}
+\]
+has the same two data for every $z$. The fixed-lag contraction extremizer has
+$z=rd/(1-r^2)$, as derived in the accompanying operator note. For the original five-state
+ring at $h=0.1$, $y=e^{-3h(1-\cos\theta)}\sin(h\sin\theta)$ and that matrix has distinct
+positive eigenvalues $0.801543$ and $0.021521$. Its unique real log requires a sector constant
+of $0.421542$, compared with $0.267291$ in the fixed-lag inequality.
+
+For a dissipative real log $G$ with negative definite symmetric part, compute
+$K(G)=|G_{12}-G_{21}|/(2\sqrt{\det[-(G+G^\mathsf T)/2]})$.
+Taking $z=0.31068281$ and $0.34565832$ gives trial values of $2\pi K(G)$ equal to $1.906456$
+and $2.838555$ at $h=0.1$ and $0.359$, respectively. Formula \eqref{eq:embed} gives actual
+four-state realizations with affinities $2.506274$ and $3.895376$. In the first example
+this lowers the cost of reproducing the pair from $5\log 2=3.465736$ on the original ring.
+These finite-gap examples certify feasibility only.
+
+\paragraph{Interpreting the intervals.}
+For the last row the upper endpoint is within $0.133\%$ of the lower one.
+The first ring row has a larger remaining gap of about $4.69\%$. A reduction in the
+cost of a particular network sharpens the upper endpoint. Proving that all hidden
+networks must pay more would raise the lower endpoint. Sections 6--10 establish strict
+inequalities for specified classes. Section 11 gives estimates in terms of link strength
+up to constants.
+
+\paragraph{Network checks.}
+The accompanying programs solve the drive tests before and after potential shifts and
+exercise both pulse signs at different entry positions and offsets. The effective comparison
+is checked by generalized eigenvalues on stacks with alternating link conductances,
+including missing links. All correlations here are population quantities. Statistical
+confidence statements require a sampling model.
+
+\newpage
+\head{16\quad Which networks could still reach the barrier?}
+The distinction between the number of states and the arrangement of the currents matters.
+Figure 2 gives families of increasing size. At fixed $a\ne1$, none can attain the relaxed
+response $M(a)$ even in the limit described in the caption.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/networks.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 2.} Dark edges carry current and gray edges satisfy detailed
+balance. Left, arbitrarily many parallel paths still give at most two junctions per cycle.
+Middle, a necklace of $n$ diamonds has $2^n$ choices of a complete circuit. Put equal
+positive phase increments $\pi/(2n)$ on its forward edges. Each small diamond has zero
+period, so the highlighted vertex lies on every driven cycle. Right, all $m$ rings are
+driven. The linear program costs $m$, yet equal conductances around each radial seam
+give the coupling condition with $K=1$.}
+
+\paragraph{An unresolved regime.}
+At fixed $r\ne1/e$, a sequence reaching the scalar lower bound must shift its energy onto
+cycles with arbitrarily many junctions. Convex mixtures of single-state drives with a
+unit budget cannot suffice. Concentric networks allow large values of \eqref{eq:lp},
+but the averaging test rules out uniformly balanced seams. Concentrating all large
+conductances near a few angles can leave weak windows, where Section 11 applies.
+One unresolved regime combines many layers, irregular strong links evading the rotation
+test, and an unbounded comparison constant in \eqref{eq:transfer}.
+Failure of a sufficient test gives no claim that a network attains the scalar bound.
+
+
+\newpage
+\head{17\quad When does a cycle cap attain its scalar bound?}
+Fix an integer $N\ge5$ bounding the length of every simple cycle,
+with no bound on the number of states. Put $a=-\log r$,
+$b=b_*(a)$ from \eqref{eq:partner}, and
+\[
+ \tau=\max(a,b)/\min(a,b),\qquad
+ L_N(r)=2\pi/[\gamma_N M(a)],\qquad
+ \gamma_N=(\pi/N)\cot(\pi/N).
+\]
+Theorem~\ref{thm:main} applies within this class by the same proof.
+Section 13 gives $C_{\le N}(r)\ge L_N(r)$.
+
+\begin{theorem}\label{thm:caps}
+At $\tau=1$ equality holds for every cap. At $\tau>1$ the following
+statements hold for the small-gap coefficient.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Cap & Comparison with $L_N(r)$\\
+\midrule
+$N\ge7$ & Strict for every $\tau>1$.\\
+$N=6$ & Equality precisely at $\tau=2$.\\
+$N=5$ & Strict for $1<\tau<(5-\sqrt5)/2$.\\
+      & Equality at the six ratios for pentagons in Section 24.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five-cycle statement leaves other ratios open.
+\end{theorem}
+Equality refers to the supremum of the equilibrium response, or
+equivalently the infimum defining the leading coefficient.
+The constructions may use arbitrarily many polygons linked at
+single vertices. Their finite chains need not attain the limiting value.
+The strict comparisons have no specified size and are for fixed $N$.
+They do not imply strictness of the unrestricted coefficient.
+
+\paragraph{Reading the rate ratio.}
+The function $b_*(a)$ decreases continuously. Indeed the crossing in
+\eqref{eq:partner} has positive derivative in $b$ and the left side
+increases with $a$. Since $1/2<b_*<3/2$, $b_*(a)/a$ decreases
+from infinity to zero and equals one at $a=1$.
+Each ratio $\tau>1$ in the table selects one first correlation on each
+side of $1/e$.
+
+\paragraph{Proof plan.}
+Near equality only regular polygons of maximal length carry appreciable
+energy. Inside one biconnected block their coordinates agree up to a
+vanishing relative error. An articulation vertex can still pass an
+imbalance from one polygon to another. Sections 20--23 test whether
+this is possible. Sections 24--26 build chains that pass it along and
+apply them to two fixed positive gaps.
+
+\newpage
+\head{18\quad Energy on longest polygons}
+Suppose $\tau>1$ and the lower bound is approached.
+As in Section 6 project $Jf/\gamma_N$ to a shrinking spectral band
+around $b$ and normalize. Interchange the energy coordinates $X,Y$
+if necessary to list their rates in increasing order. Write these
+rates as $d_0\alpha,d_0(\alpha+1)$ with $d_0=|a-b|>0$ and
+$\alpha=1/(\tau-1)$. For $Z=(X,Y)$ put
+$W(Z)=(\alpha X,(\alpha+1)Y)$. Then
+\begin{equation}
+ \E(X)=\E(Y)=1,\qquad
+ \norm{HZ-d_0W(Z)}=o(1),\qquad
+ |\ip Y{BX}|\longrightarrow\gamma_N .
+ \label{eq:capmode}
+\end{equation}
+Here $H$ acts componentwise. Both coordinate norms are bounded.
+The concentration follows from the unique maximum of $m(a,\cdot)$
+and $\norm J\le\gamma_N$.
+
+Decompose currents and conductances as in Section 7. A directed
+$m$-cycle of current $p>0$ receives conductances $p/t_j$, with
+$t_j>0$ and $\sum t_j\le\pi$. The best absolute coupling divided
+by half the sum of the two energies on this cycle is the positive
+root $k$ of
+\[
+                    \sum_j\arctan(t_j/k)=\pi .
+\]
+Indeed the extremum is the largest generalized eigenvalue of the
+skew form multiplied by $i$ relative to the energy on the quotient
+by constants. Writing $\Delta_j$ for the complex increments, its
+equation up to conjugation is
+$(k/t_{j-1}-i)\Delta_{j-1}=(k/t_j+i)\Delta_j$.
+Closure gives the angle sum modulo $\pi$, and summing the equations
+gives zero total increment. The largest root uses the first multiple.
+Strict concavity gives $k\le\gamma_m\le\gamma_N$, with equality
+only for $m=N$, $t_j=\pi/N$.
+
+Weight each cycle by half its energy in $Z$. The total weight, including
+zero-current edges, is one. By \eqref{eq:capmode} the weight with
+absolute coupling deficit above the square root of the mean deficit
+tends to zero. On the remaining nonconstant cycles, uniformly, $m=N$ and
+$t_j=\pi/N+o(1)$ by compactness, including limits with zero entries.
+After translation and scaling to unit radius, their coordinates approach
+a regular $N$-gon in cyclic order. Indeed for equal $t_j$ the discrete
+Fourier modes have signed ratios $(\pi/N)\cot(j\pi/N)$,
+$1\le j<N$. Only a first harmonic in one orientation can maximize
+the absolute ratio. Compactness after fixing the mean and energy
+proves the assertion. Call these cycles good.
+
+\newpage
+\head{19\quad One polygon per biconnected block}
+\begin{lemma}\label{lem:longest}
+In a biconnected graph of circumference $N$, two cycles
+of length $N$ have at least two vertices in common. If they have only
+two, these vertices are antipodal on both cycles.
+\end{lemma}
+\begin{proof}
+For disjoint cycles there are two vertex-disjoint connecting paths with
+distinct endpoints, internally off the cycles. This is the two-path
+case of Menger's theorem, since deleting any one vertex leaves the
+graph connected. Using the longer arc on each cycle already accounts
+for at least $N$ edges. The paths give a longer cycle, impossible.
+If the cycles meet in one vertex, delete it to find a connecting path
+between the remaining arcs. Use that path and the two longer arcs back
+to the common vertex. For exactly two common vertices the two longer
+arcs can themselves be joined. Each must have length $N/2$.
+\end{proof}
+
+In each block containing a good cycle select one such cycle and a fitted
+polygon $w+R u_j$, $R>0$, where $u_j$ are consecutive unit directions.
+Every other good cycle in this block has, up to permutation, these
+same vertex coordinates to within $o(R)$, uniformly. To see this,
+compare a pair of shared points. Their separation is comparable to
+either radius, since $N$ is fixed. After normalizing the first radius
+and center the second polygon ranges over a compact set. At any limit
+three distinct common points force a common circle. Two antipodal
+points do the same by Lemma~\ref{lem:longest}. One common vertex
+on that circle fixes the entire set of corners. This direct comparison
+uses no bound on the number of overlapping cycles.
+
+\paragraph{A test of the two equations.}
+Write $U$ for rotation by $-\pi/2$, so
+$u\cdot U W=\det(u,W)$. For uniformly bounded scalar fields
+$\phi,\chi$ on vertices with $\chi\ge0$, put
+\[
+       V=U W(Z)\phi-\chi Z .
+\]
+By \eqref{eq:capmode}, summing the two real energy pairings gives
+\begin{equation}
+ \E(Z,V)=d_0\ip{W(Z)}V+o(1)\le o(1).
+ \label{eq:testcap}
+\end{equation}
+We will choose the fields so $V$ is uniformly Lipschitz in $Z$
+within each block. Bad cycles and zero-current edges then contribute
+$o(1)$ by their energy bound. On a perfect polygon of conductance $c$
+the pairing is
+$c\,2(1-\cos(2\pi/N))R\sum_j u_j\cdot V_j$.
+Constants added to $V$ do not change it.
+
+\newpage
+\head{20\quad A test on the circle of directions}
+Use $z_j=w+u_j$ at radius one, in counterclockwise order, and define
+\[
+ P_j=\det(u_j,W(z_j)),\qquad T_j=u_j\cdot z_j .
+\]
+The $P_j$ sum to zero. At angle $t_j$ of $u_j$,
+\begin{equation}
+ P_j=\tfrac12\sin(2t_j)+q\cos t_j+p\sin t_j,\qquad
+ p=-\alpha w_x,\quad q=(\alpha+1)w_y .
+ \label{eq:stress}
+\end{equation}
+These values are not all zero for $N\ge5$, by Fourier orthogonality.
+Consider configurations with $P_0>0$ and $P_j\le0$ for every $j>0$.
+Call them single-positive configurations. They form a compact family.
+A diverging center would leave, after division by its length, a
+nonzero first harmonic with at least two strictly positive entries.
+At a finite limit the zero sum keeps $P_0$ strictly positive.
+
+Let $v_j$ be the direction of $W(z_j)$ modulo $\pi$.
+If $z_j=0$, expressions $P_j h(v_j)$ and $T_j g(v_j)$ are defined
+to be zero. These expressions are continuous for continuous $g,h$.
+
+\begin{lemma}\label{lem:selector}
+Suppose there exist a smooth real function $h$ on the direction
+circle and a smooth nonnegative $g$, symmetric under reflection in
+the horizontal axis, such that on every single-positive configuration
+\begin{equation}
+               \sum_j P_j h(v_j)-\sum_j T_j g(v_j)>0 .
+ \label{eq:selector}
+\end{equation}
+Then \eqref{eq:capmode} is impossible. The hypothesis is vacuous
+when there are no such configurations.
+\end{lemma}
+
+\paragraph{A useful alternative.}
+If \eqref{eq:selector} fails with $g$ restricted to nonnegative
+multiples of one chosen function $g_0$, there is a probability
+measure on the compact family with
+\begin{equation}
+ \int\sum_j P_j h(v_j)=0\quad\text{for every continuous }h,\qquad
+ \int\sum_j T_j g_0(v_j)\ge0 .
+ \label{eq:dualcap}
+\end{equation}
+Indeed separate the convex cone of left sides from the open cone of
+strictly positive continuous functions. The separating functional
+is positive, hence integration against a finite positive measure,
+which can be normalized. Both signs of $h$ are allowed. Smooth
+approximation gives the continuous tests. In particular every
+negative corner of every configuration in the support must have
+a direction in the closed set of supported positive directions.
+Otherwise a nonnegative test localized near that angle contradicts
+\eqref{eq:dualcap}. Negative corners have $z_j\ne0$.
+
+\newpage
+\head{21\quad Passing a test through articulation vertices}
+\begin{proof}[Proof of Lemma~\ref{lem:selector}]
+Write $\bar v$ for reflection of a direction in the horizontal axis.
+At $z$ with direction $v$ of $W(z)$ require
+\[
+       -1+\epsilon h(v)\le\phi\le1-\epsilon h(\bar v),
+       \qquad \chi=\epsilon g(v) .
+\]
+Use $[-2,2]$ at zero and take $\chi=0$ there. Choose $\epsilon>0$
+small. Root the block-cut tree and inherit the parent's value of
+$\phi$ at each entry vertex. The root may have an arbitrary entry
+with value zero. The default extension to every point is projection
+of the inherited scalar onto its allowed interval. Multiplied by
+$W(z)$ this is uniformly Lipschitz, by homogeneity and the bounded
+angular derivatives. The same is true of $\chi z$.
+
+In a block with a good cycle use the polygon of Section 19, normalized
+by dividing all positions by $R$ without translating the origin.
+Take disjoint disks of a fixed small radius around its corners.
+At most one disk contains the entry. In the other disks interpolate
+from the default to either allowed endpoint by a Lipschitz cutoff
+equal to one near the corner. Use the same choice at equal positions.
+This preserves the entry scalar and permits recursion through the
+tree. Blocks without a good cycle use the default.
+
+For bounded centers choose the upper endpoint at positive corners,
+the lower at negative ones. Even if one corner $j$ is left arbitrary
+in its interval, $\sum_i u_i\cdot V_i$ on the perfect polygon is
+uniformly positive for all sufficiently small fixed $\epsilon$.
+Indeed at zero parameter its minimum over the free entry is
+$\sum_{i\ne j}|P_i|-|P_j|\ge0$. Equality requires one strict sign
+only at $j$. The coefficient of $\epsilon$ there is strictly positive
+by \eqref{eq:selector}, or by reflection for a single negative.
+The minimum is affine in $\epsilon$ and continuous in the shape
+even at zero coordinates. Compactness proves the assertion.
+
+For large $|w|$ use bumps of scalar height $c_0/(1+|w|)$ in the
+same direction at the selected corners with one sign only.
+Choose the upper direction at positive corners if the inherited scalar
+is nonpositive, the lower at negative corners otherwise. Use a small
+fixed $c_0>0$, leaving the others at default. At least two corners
+of the required sign have magnitude $|P_i|$ comparable to $|w|$
+by the first harmonic limit. The default varies by $O(\epsilon/|w|)$
+over the polygon. Since $\sum P_i=0$ and $z g(v)$ is Lipschitz,
+the default and radial terms cost at most $O(\epsilon)$.
+The bumps give a fixed positive gain.
+
+In both cases the vector test is uniformly Lipschitz after restoring
+scale. The smaller bump height compensates the factor $|W(z)|$
+for distant centers. The default then stays a fixed distance from
+the endpoint in the chosen direction. First fix a large cutoff for
+the centers, then take $\epsilon$ sufficiently small for both cases.
+
+On every good cycle the pairing divided by its weight differs by
+$o(1)$ from the ideal ratio. The allocated conductances agree to
+relative $o(1)$ and both coordinate and test increments are $O(R)$
+with errors $o(R)$ by Section 19. The total pairing stays positive,
+contradicting \eqref{eq:testcap}.
+\end{proof}
+
+\newpage
+\head{22\quad Seven or more sides and the pentagon obstruction}
+For $N\ge7$ the third Fourier coefficient of $P$ vanishes.
+A single-positive configuration would require every strict negative
+to have the same third harmonic as the positive point, by the
+equality case for a convex average on the unit circle.
+For $N=7$ this is impossible. For $N\ge8$ the fourth coefficient
+also vanishes and the two conditions together force the same point.
+Apply Lemma~\ref{lem:selector}.
+
+\paragraph{Five sides.}
+Suppose $\alpha>(3+\sqrt5)/2$. In Sections 22--24 write
+$s_t=\sin(t^\circ)$, $c_t=\cos(t^\circ)$ and measure angles
+in degrees. Put $t=t_0$. For a single-positive pentagon,
+$\sum_j P_j\exp(2i t_j\pi/180)=5i/4$.
+After extracting $\exp(2i t\pi/180)$ the sum is a nonnegative
+combination of $1-\exp(4\pi i j/5)$ for $1\le j\le4$,
+whose arguments range from $-54$ to $54$. Thus $18\le t\le72$
+modulo 180. Rotate the polygon and center by 180 if necessary.
+
+We have $p,q\ge0$ in \eqref{eq:stress}. For $t\le54$, $p<0$
+would force $q>|s_{t_3}|$ and $q<|s_{t_4}|$ by $P_3,P_4\le0$,
+impossible since $|s_{t_3}|\ge|s_{t_4}|$. When $c_{t_3}=0$,
+$p<0$ itself gives $P_3>0$. For $t\ge54$ use $t_2$
+in place of $t_3$. At $t=72$, $P_4\le0$ gives $q\le0$.
+Interchanging the two trigonometric coordinates and reversing
+the order gives the assertion for $q$.
+
+Set $u=t-18$, $v=72-t$. Then $P_1,P_4\le0$ give
+$p\le s_u+q s_u/c_u$ and $q\le s_v+p s_v/c_v$.
+Eliminating $q$ gives
+\[
+ p\le\frac{s_u c_v(c_u+s_v)}{c_{54}}
+   =\frac{2 c_{18}c_t s_u c_v}{c_{54}}
+   \le \frac{3+\sqrt5}{2}\,c_t .
+\]
+The last comparison uses $s_u c_v=s_{t-18}s_{t+18}$
+at its maximum $t=72$. Also $p/c_v\le
+c_{18}(1-s_{18})/c_{54}<(3+\sqrt5)/2$ since
+$2c_t s_u\le1-s_{18}$.
+
+In \eqref{eq:dualcap} take $g_0=0$. All positive directions
+are strictly in the first quadrant, since
+$W(z_j)=(\alpha c_{t_j}-p,(\alpha+1)s_{t_j}+q)$.
+A strict negative at 1 is outside this projective quadrant.
+At 4 the first coordinate is positive by the second bound on $p$,
+so a strict negative there must have a negative second coordinate.
+Consequently $P_1=P_4=0$ on the support.
+
+Select a supported configuration of least positive direction.
+At 2 the first coordinate is negative. If $P_2<0$ the second
+must also be negative. Its direction modulo 180 must then be
+less than $t_2-180=t-36$ by the sign of the determinant.
+This is smaller than the initial direction, which exceeds $t$.
+Thus only $P_3<0$ remains. The Fourier identity gives $t=72$.
+Here $c_{t_3}=c_t$ and $q=0$ by $P_4=0$, so the direction
+at 3 is excluded as well. This proves strictness.
+
+\newpage
+\head{23\quad Six sides and a radial constraint}
+For the hexagon the third harmonic argument forces
+$P_1=P_3=P_5=0$ in a single-positive configuration.
+Write $C=\alpha+1/2$. The odd equations in \eqref{eq:stress}
+give $p=-c_{3t}/2$, $q=s_{3t}/2$. Identifying the plane
+with complex numbers, we obtain
+\[
+ \frac{W(z_j)}{u_j}=
+ \begin{cases}
+ C+i s_{2t_j},&j\text{ even},\\
+ C-c_{2t_j},&j\text{ odd}.
+ \end{cases}
+\]
+In particular $P_j=s_{2t_j}$ at even indices.
+The three signs imply $30\le t\le60$ after a possible
+half turn. Write $A=\arctan(s_{60}/C)$ in degrees, so $0<A<60$.
+The direction of the positive corner is
+\[
+                 v_0(t)=t+\arctan(s_{2t}/C).
+\]
+It increases strictly from $30+A$ to $60+A$. Indeed its
+derivative is at least $1-C/(C^2+3/4)>0$.
+
+In \eqref{eq:dualcap} the negative corner at 2, present whenever
+$t<60$, has direction at least $150-A$ and less than 180.
+The lower estimate follows because $150\le t_2<180$ and
+$|s_{2t_2}|\le s_{60}$. Its direction strictly exceeds
+$v_0(t)$ since $120-2A>0$. Thus the largest supported
+positive direction must occur at $t=60$. Its negative corner
+at 4 has direction $120-A$. For $A>45$ this is below
+$30+A$, impossible. For $A<45$ the direction at 2 is
+above $60+A$ whenever present. Hence only $t=60$ can
+occur, requiring $60+A=120-A$. This gives $A=30$,
+$\alpha=1$, and $\tau=2$.
+
+\paragraph{Excluding the other candidate.}
+If $A=45$, the only possible supported angles are 30 and
+60. Indeed for $30<t<60$ the direction at 2 is strictly
+greater than $150-A=60+A$. At 60 the transfer is to the
+direction at 30, so the measure must give positive mass
+to the configuration at 60. Choose the allowed $g_0$ in
+\eqref{eq:dualcap} to be a nonnegative smooth symmetric
+bump at the horizontal direction.
+
+At $t=60$, corner 5 is horizontal. In the displayed formula
+$C-c_{2t_5}=\sqrt3/2-1<0$, so $T_5<0$.
+The remaining corners and all those at $t=30$ are
+nonhorizontal by the same formula. With sufficiently small
+support the radial integral in \eqref{eq:dualcap} is strictly
+negative, a contradiction. This use of the sign of the
+stationary masses is essential. The construction at $\tau=2$
+is included below.
+
+\newpage
+\head{24\quad Polygon pairs that pass the imbalance on}
+Use the parameters of \eqref{eq:stress}. A type has an entry at
+index zero and an exit at index $j$. At each of the following
+types $P_0=-P_j>0$ and all other $P_i$ are zero.
+\begin{center}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+Type & $N$ & $t$ & $p$ & $q$ & Exit $j$\\
+\midrule
+1&5&54&0&$c_{72}$&1\\
+2&5&18&0&$c_{36}$&2\\
+3&5&72&$c_{36}$&0&3\\
+4&5&36&$c_{72}$&0&4\\
+5&6&60&$1/2$&0&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write the entry vector of type $j$ in complex form as
+$w_j(\alpha)=(\alpha c_t-p)+i((\alpha+1)s_t+q)$.
+The exit vector is its conjugate up to sign. Therefore the exit
+of type $j$ and entry of type $l$ lie on the same line if
+\begin{equation}
+                 \operatorname{Im}(w_j(\alpha)w_l(\alpha))=0 .
+                 \label{eq:join}
+\end{equation}
+Use the positive root. The left side is quadratic with positive
+leading coefficient and negative constant at each listed pair.
+The ratios below are rounded, with exact values specified by
+\eqref{eq:join}.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Types & $\alpha$ & $\tau$ & Types & $\alpha$ & $\tau$\\
+\midrule
+3,3 &2.618034&1.38196601&4,4&.381966&3.61803399\\
+1,3 &.914092&2.09398188&1,4&.271681&4.68078795\\
+3,4 &.809017&2.23606798&2,4&.223109&5.48211572\\
+5,5 &1&2&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Gluing the chain.}
+At each type scale the whole polygon $z_i$ by $R=1/|w_j|$,
+where $j$ now labels its type. The two end vectors $W(Rz_i)$
+have unit length. Alternate the two types for $m$ polygons,
+identifying just successive exits and entries and changing
+the overall sign of a polygon if needed to agree exactly.
+All simple cycles have length $N$.
+
+Give each edge in a polygon conductance $c=1/(R^2 P_0)$
+and circulation $\pi c/N$ in increasing index order.
+With $\kappa=2(1-\cos(2\pi/N))$, its symmetric force at
+corner $i$ is $\kappa c R u_i$. At a join the determinants
+with the common $W$ are $-\kappa$ and $+\kappa$, hence cancel.
+The resulting force is parallel to $W$. Its dot product
+with $W$ is positive because $u_i\cdot W(z_i)>0$ at the ends.
+Use this dot product as the vertex mass.
+
+\newpage
+\head{25\quad Convergence on two coordinates}
+At a nonterminal corner write $W(z_i)=v_i u_i$. Direct substitution
+gives positive $v_i$ except for type 3 in pair $(3,4)$ at index 4.
+For example type 3 gives $\alpha+1$ at indices 1 and 2 and
+$\alpha-c_{36}$ at index 4. In pair $(3,4)$ substitution of
+$\alpha=c_{36}$ solves \eqref{eq:join} exactly. Use mass
+$\kappa c/v_i$ when $v_i>0$ and mass $m$ at the exceptional
+zero vector. Give the two unpaired ends mass one. The signs
+and root brackets are checked by \texttt{verify\_caps.py}.
+
+The total energies of $X,Y$ are identical and proportional to $m$,
+and their mutual energy is zero, by the regular polygon identities.
+The equations $HX=\alpha X$, $HY=(\alpha+1)Y$ hold exactly except
+at the two ends and the possible zero vectors. The combined squared
+residual in the mass norm is $O(1)$, since each zero vector contributes
+$O(1/m)$. Taking inner products gives $\norm X,\norm Y$ of order
+$\sqrt m$, and the relative errors vanish after normalization.
+The projection of each coordinate on constants has norm $O(1)$
+by testing its residual on the normalized constant vector.
+Thus the centered normalized modes $x,y$ are asymptotically
+orthogonal. Rates are uniformly bounded for this sequence.
+
+On the unnormalized coordinates we have exactly
+\begin{equation}
+                BX=-\gamma_N HY,\qquad BY=\gamma_N HX .
+                \label{eq:couplingcap}
+\end{equation}
+This holds polygon by polygon by differencing the sine and cosine
+and therefore also at shared vertices. In centered normalized
+coordinates the coupling magnitudes tend to
+$\gamma_N\sqrt{\alpha(\alpha+1)}$.
+Scale both forms by $d_0=|a-b|$ and use the appropriate coordinate
+as input for the rate $a$. The other has rate $b$.
+Duhamel's formula or uniform polynomial approximation on the bounded
+spectra then gives response norm tending to $\gamma_N m(a,b)$.
+Indeed the two unit modes have vanishing eigenvector residuals,
+so under the symmetric semigroup each evolves as its scalar
+exponential up to $o(1)$ uniformly over one time interval.
+The skew operator is uniformly bounded by the row rates and
+the sector estimate. Apply \eqref{eq:couplingcap} in the
+response integral.
+
+Lemma~\ref{lem:leaf} turns the input into an exact equilibrium
+eigenmode at vanishing cost in response. Leaves create no cycles.
+This proves the attainment statements and completes
+Theorem~\ref{thm:caps}. The endpoint defects explain the use of
+increasing networks even though each polygon is small.
+
+\newpage
+\head{26\quad Finite gaps from the same chains}
+The construction also realizes two-dimensional dynamics in the
+limit. For positive $A,B_0$ with ratio $B_0/A=\tau$ in Section 24
+and $0<w<\sqrt{AB_0}\cot(\pi/N)$, set
+\[
+ G=\begin{pmatrix}-A&w\\-w&-B_0\end{pmatrix},\qquad
+ \xi=\frac{w}{\sqrt{AB_0}}\tan(\pi/N).
+\]
+Use the masses of Section 25 before centering the coordinates and
+give edges forward and reverse fluxes
+$c(A/\alpha)(1\pm\xi)$ with the same orientation.
+Every simple cycle has absolute affinity $2N\operatorname{artanh}\xi$.
+By \eqref{eq:couplingcap} the generator $Q_m$ on the two normalized
+columns $U_m=(x,y)$ satisfies $\norm{Q_m U_m-U_m G}\to0$.
+Duhamel's formula and contraction give
+$\norm{e^{tQ_m}U_m-U_m e^{tG}}\to0$ on bounded times,
+uniformly on compact parameter sets. The Gram matrix tends to $I$.
+
+\paragraph{Exact pair matching.}
+For the measured pair set $y_*=\sqrt{r^2-s}>0$.
+Use the real logarithm of
+$T(x,y,z)=\left(\begin{smallmatrix}x&y\\-y&z\end{smallmatrix}\right)$
+near $(r,y_*,z)$ and write its entries as above without yet imposing
+the ratio. Suppose $B_0-\tau A$ has opposite strict signs at two
+values of $z$. Require the principal logarithm to be smooth, the
+decay rates positive and the bias strictly feasible on that closed
+interval. Enlarge to a small box in $x,y$ preserving these conditions.
+
+For every point of the box set the second decay rate to $\tau A$,
+keeping $A,w$. Use this adjusted block and its chains. Write
+$D_m,D_\infty$ for their pairs of first correlation and square
+root of the gap for the first coordinate. To keep the square root
+well defined, it suffices to take a small interval around a
+sign-changing zero where the adjusted gap is positive.
+The examples below have analytic logarithms, so such a zero
+exists. The three continuous functions
+\[
+ (x-r,y-y_*)+D_m-D_\infty,\qquad B_0-\tau A
+\]
+have opposite signs on their respective faces for large $m$.
+This uses uniform convergence and small fixed side lengths in
+$x,y$. They have a common zero by the box intermediate value
+theorem, equivalently Brouwer applied after a signed step and
+projection onto the box. There $D_\infty=(x,y)$, giving the
+two prescribed correlations exactly. By shrinking the box, any
+strict upper bound on the limiting price transfers to finite chains.
+
+\newpage
+\head{27\quad Two numerical consequences and scope}
+Consider the five-site observations of Section 15, and constrain
+every simple cycle to at most five vertices. The networks in
+Section 26 can have many more than five vertices.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Lag & Types & Interval in $z$ & Upper price\\
+\midrule
+0.100 & 2,4 & $(.32225119248,.32225119251)$ & 2.241740\\
+0.359 & 3,3 & $(.33330399313,.33330399317)$ & 3.409300\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intervals give opposite signs for the decay ratio test.
+For the principal logarithm write $u=(r+z)/2$, $D=rz+y_*^2$
+and $v=\sqrt{|u^2-D|}$. The multiplier of the traceless part
+is $\operatorname{artanh}(v/u)/v$ for $u^2>D$ and
+$\arctan(v/u)/v$ for $u^2<D$. The scalar part is
+$(\log D)/2$. These formulas follow by two-point interpolation
+or the power series of the traceless part.
+
+The checker reduces the corner identities modulo the cyclotomic
+polynomial $\Phi_{60}$. Interval arithmetic checks the signs of the
+mass factors, brackets the joins and checks the two endpoint signs.
+It bounds rates and prices on each closed interval at the given data.
+The strict inequalities persist in a neighborhood by continuity.
+The integer witnesses in Section 6 of the fixed-data companion
+give the other side of each bracket.
+The chain calculations at 8, 32 and 128 polygons are numerical
+diagnostics. They test the rate construction and semigroup limit.
+The exact finite-data argument specifies no required chain size.
+
+\paragraph{Scope.}
+For $\tau\ne1$ the unrestricted Markov coefficient remains
+open in scalar form. Theorem~\ref{thm:caps} proves strictness
+for fixed caps of seven or more. Its geometric argument requires
+near saturation by cycles of maximal length. In an uncapped
+sequence, cycles can grow indefinitely while remaining much
+shorter than the longest cycle. The theorem therefore makes
+no uniform assertion as $N\to\infty$. The pentagon table
+is a set of sufficient equality conditions. A complete
+classification for that cap remains open.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{af} D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs},
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch3.S5.html}{Sec.~3.5, Eq.~(3.51)}.
+\bibitem{ds} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require hidden
+dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898} (2026), Fig.~2(a) and Eq.~(S8.13).
+\bibitem{oik} N. Ohga, S. Ito and A. Kolchinsky, Thermodynamic bound on the asymmetry of cross-correlations,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett. \textbf{131}, 077101 (2023)}, Eq.~(3).
+\bibitem{wind} A. Kolchinsky, N. Ohga and S. Ito, Cycle affinity and winding localize eigenvalues of
+Markov generators, \href{https://arxiv.org/abs/2605.15884}{arXiv:2605.15884} (2026).
+\bibitem{xu} R. Xu and C. Meng, Kinetic heterogeneity tightens thermodynamic bounds on spectra of
+Markov cycles, \href{https://arxiv.org/abs/2608.22934}{arXiv:2608.22934} (2026).
+\bibitem{stieltjes} K. Schm\"udgen, On the multidimensional $K$-moment problem,
+\href{https://arxiv.org/abs/2011.04025}{arXiv:2011.04025} (2020), Theorem 1 in one dimension.
+\bibitem{gauss} G. H. Golub and G. Meurant,
+\href{https://www.gerard-meurant.fr/mmq_1993.pdf}{Matrices, moments and quadrature}, Secs.~3--4.
+\bibitem{finite} \emph{Cycle affinities bound correlation asymmetry at every time lag},
+\href{https://github.com/R1kieL/finite-lag-correlation-asymmetry/tree/v0.2}{working manuscript v0.2} (2026), pp.~2--3.
+\end{thebibliography}
+\noindent\textit{Research status.} This unsigned paper and its checks were developed with AI assistance.
+It is a local working draft awaiting independent review.}
+\end{document}

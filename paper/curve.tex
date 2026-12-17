@@ -1,0 +1,1045 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={The cost of a binary autocorrelation with four hidden states},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace BINARY CORRELATIONS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 15 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH NOTE \enspace / \enspace 15 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}The cost of a binary autocorrelation\\[2pt]with four hidden states\par}
+\vspace{3mm}
+\noindent
+We determine the least entropy production and the least maximum cycle
+affinity needed to preserve the entire autocorrelation of a balanced
+three-state binary sensor when a fourth state is allowed. A single square
+attains both minima. The worst ratios to the three-state costs are $9/16$
+and $9/(8\sqrt2)$, even if replacements of arbitrary finite size are allowed.
+For a damped cosine, four exact positive lags suffice under an explicit
+sampling condition. Six states can lower the entropy further for every
+damped cosine in the four-state range. A bound separating sign-changing
+and sign-preserving currents explains the role of the state limit. An explicit four-time statistic can reveal
+irreversibility in a less dissipative replacement.
+
+\head{1\quad Same signal statistics, different networks}
+Consider finite, irreducible stationary continuous-time Markov chains with
+constant rates $q_{ij}$, generator $Q$, probabilities $\mu_i$ and all states
+even under time reversal. Write $f=\pm1$ with mean zero, and
+$\rho(t)=\ip f{e^{tQ}f}_\mu$. We match this function for every $t\ge0$.
+The two costs, in natural units, are
+\[
+ \sigma=\sum_{i\ne j}\mu_iq_{ij}\log\frac{\mu_iq_{ij}}{\mu_jq_{ji}},
+ \qquad
+ \F=\max_{\gamma}\left|\sum_{ij\in\gamma}\log\frac{q_{ij}}{q_{ji}}\right|.
+\]
+The maximum runs over simple cycles. An absent pair of rates costs zero,
+a one-way edge makes both costs infinite. Entropy production $\sigma$ is
+a rate in units of $k_B$. A sampling lag $h$ costs $h\sigma$.
+
+The target family is
+\begin{equation}
+ \rho(t)=(e^{atM})_{11},\qquad
+ M=\begin{pmatrix}-1&-k\\ k&-\tau\end{pmatrix},\quad
+ a>0,\quad 0<k<\min(1,\tau),\qquad z=k/\tau .
+ \label{eq:target}
+\end{equation}
+Write $A(x)=\at x$. Our four-state range is the union of
+\begin{equation}
+ \tau\ge1,\qquad\text{or}\qquad
+ \tau<1\ \text{ and }\ \tau\ge\tfrac12+\sqrt2\,k .
+ \label{eq:range}
+\end{equation}
+It includes real and complex spectra and every target arising from a
+balanced binary triangle with $\rho(h)^2>\rho(2h)$ at some $h>0$.
+For $\tau=1$ it gives $e^{-at}\cos(akt)$. The sign law of the optimal
+square is reversible. Matching its autocorrelation need not reproduce
+its dwell times or its higher joint moments.
+
+\newpage
+\head{2\quad Exact minima and sharp ratios}
+\begin{theorem}\label{thm:square}
+For \eqref{eq:target}--\eqref{eq:range}, among all models on at most four
+states matching the curve, the two minima are
+\begin{equation}
+ \boxed{\displaystyle
+ \F_4=4[A(k)+A(z)],\qquad
+ \sigma_4=ak[A(k)+A(z)].}
+ \label{eq:square}
+\end{equation}
+Both are attained by the same square, unique up to relabeling and choice
+of sign. The entropy minimum also holds with any number of states if
+every simple cycle has length at most four. Under that cycle restriction
+the affinity formula holds as well when $\tau\ge1$.
+\end{theorem}
+
+\paragraph{Construction.}
+Use the uniform distribution on $(f,g)\in\{\pm1\}^2$ and switch just one
+sign at a time, at rates
+\begin{equation}
+ q_f=a(1-kfg)/2,\qquad q_g=a(\tau+kfg)/2 .
+ \label{eq:rates}
+\end{equation}
+The total incoming and outgoing rates agree. The action on $(f,g)$ is
+$aM$ in column coordinates. Thus the upper left entry gives the target.
+The net current $ak/4$ on each edge gives \eqref{eq:square}.
+The map $(f,g)\mapsto(f,-g)$ implements stationary reversal.
+
+\begin{theorem}\label{thm:ratio}
+Let $\mathcal T$ be the three-state, finite-cost models in Section 1 with
+$\rho(h)^2>\rho(2h)$ at some lag. For $c=\sigma$ or $\F$ let $c_{\le n}(\rho)$
+be the infimum among matching models of at most $n$ states.
+Use $n=\infty$ for arbitrary finite size. For every $4\le n\le\infty$,
+\begin{equation}
+ \boxed{\displaystyle
+ \sup_{T\in\mathcal T}\frac{\sigma_{\le n}(\rho_T)}{\sigma(T)}
+ =\frac9{16},\qquad
+ \sup_{T\in\mathcal T}\frac{\F_{\le n}(\rho_T)}{\F(T)}
+ =\frac9{8\sqrt2}.}
+ \label{eq:ratio}
+\end{equation}
+Neither supremum is attained. The values persist if the fitted sign
+process is required to be reversible in law.
+\end{theorem}
+
+The first result concerns each separate curve. The second optimizes
+a guarantee over all input triangles. More states can improve a particular
+curve even when they do not change the worst guarantee. Section 11
+gives an explicit family with this behavior. Sections 12--13 address
+the distinction between matching a function and matching a few samples.
+
+\paragraph{Proof strategy.}
+The curvature and the integral of the correlation control different
+currents. After a cycle decomposition their costs can be added. A
+geometric estimate handles the remaining affinity problem for $\tau<1$.
+The upper construction was given in the companion binary paper~\cite{binary}.
+Here we establish its optimality and the two unrestricted sharp ratios.
+
+\newpage
+\head{3\quad Two scalar measurements of the whole curve}
+For any chain from Section 1 let $a=-\rho'(0+)>0$. Divide the generator
+and all fluxes by $a$ until stated otherwise. Thus in the proof $\rho$
+is in rescaled time and $\sigma$ denotes $\sigma/a$ in physical units.
+Introduce the dimensionless quantities
+\begin{equation}
+ k^2=1-\rho''(0+),\qquad
+ D=\frac1{\int_0^\infty\rho(t)\dd t}-1 .
+ \label{eq:marks}
+\end{equation}
+In physical units use $\rho''(0+)/a^2$ and $a\int\rho$ in these formulas.
+For \eqref{eq:target} they give $k^2$ and $D=k^2/\tau=kz$, by
+squaring and inverting $M$. This section and the next two only require
+$k^2>0$ and $D>0$. It suffices to consider finite costs.
+
+Write $Q=-H+B$ with $H$ symmetric and $B$ antisymmetric in the stationary
+inner product, and set $\E(v)=\ip v{Hv}_\mu$.
+On each unordered edge choose an orientation $i\to j$. Write
+\[
+ p_{ij}=\mu_i q_{ij},\quad c_{ij}=(p_{ij}+p_{ji})/2,\quad
+ J_{ij}=p_{ij}-p_{ji},\qquad \eta_{ij}=|J_{ij}|/(2c_{ij}).
+\]
+Use only present edges. The energy is $\sum c_{ij}(\Delta v)^2$,
+$\Delta v=v_j-v_i$. Write $\times$ for sign-changing edges and $\mathrm{int}$ for
+the others. Then $\sum_\times c_{ij}=1/4$ by $\E(f)=1$.
+Define $e=2\sum_\times |J_{ij}|<1$.
+
+\begin{lemma}\label{lem:gate}
+The sign-changing contribution satisfies
+$\sigma_\times\ge\max\{eA(e),kA(k)\}$.
+\end{lemma}
+\begin{proof}
+Each edge contributes $2|J_{ij}|A(\eta_{ij})$. Weighting by $4c_{ij}$
+and using convexity of $xA(x)$ proves the first bound.
+For the other let $\lambda_i,\lambda_i^*$ be the sign-change rates
+out of state $i$ in the two time directions. Then $Q f=-2f\lambda$ and
+$Q^*f=-2f\lambda^*$. Hence $4\mathbb E_\mu\lambda\lambda^*=1-k^2$.
+The directed crossing fluxes $2p_{ij}$ and their reversals are probability
+laws. Their Hellinger affinity $R$ satisfies
+\[
+ R=\sum_\times 4c_{ij}\sqrt{1-\eta_{ij}^2}
+ \le 2\mathbb E_\mu\sqrt{\lambda\lambda^*}\le\sqrt{1-k^2}.
+\]
+The first inequality groups directed transitions by source. The decreasing
+function $x\mapsto vA(v)$, $v=\sqrt{1-x^2}$, has second derivative
+$(v/(1-v^2)-A(v))/v^3>0$ in the interior. Jensen with the same edge
+weights gives the second bound.
+\end{proof}
+
+\newpage
+\head{4\quad The time integral charges the other edges}
+Decompose the stationary net currents into positive flows around simple
+cycles oriented with the net current. This follows by repeatedly subtracting
+the smallest flow around a directed cycle. Discard the cycles wholly inside
+one sign. Write $J'$ for the sum of retained flows. It is divergence free,
+unchanged on the crossing edges, and $|J'|\le|J|$ with no sign changes.
+Write $2Z=2\sum_{\rm int} |J'_{ij}|$ and
+\[
+ S=\sum_{i<j} 2|J'_{ij}| A(\eta_{ij})\le\sigma .
+\]
+If all simple cycles have length at most $N$, each retained cycle uses at
+least two crossings and at most $N-2$ internal edges. For $m=(N-2)/2$,
+\begin{equation}
+ 2Z\le me,\qquad S\le (e/4)\F .
+ \label{eq:flow}
+\end{equation}
+The second bound holds without a cap. Indeed $S$ is the sum of the
+retained cycle fluxes times their affinities, since stationary mass
+factors cancel. Total retained cycle flux is at most $e/4$.
+
+\begin{lemma}\label{lem:poisson}
+For every such decomposition,
+\[
+ D\le\sum_{\rm int} (J'_{ij})^2/c_{ij}.
+\]
+\end{lemma}
+\begin{proof}
+Invert $-Q$ on centered functions. Its inverse is the time integral of
+the centered semigroup. The integral of $\rho$ is strictly positive as
+it is the positive energy of $(-Q)^{-1}f$. Put
+$g=(1+D)(-Q)^{-1}f-f$. Then $g\perp f$ and $Qg=-(1+D)f-Qf$.
+We have $\ip g{Qf}_\mu=\E(g)$ and $\ip g{Q^*f}_\mu=-D$. Therefore
+\begin{equation}
+ \frac{\E(g)+D}{2}=\ip g{Bf}_\mu
+ =-\sum_{\rm int} J'_{ij}f_i\Delta g .
+ \label{eq:split}
+\end{equation}
+Indeed $\ip g{Bf}_\mu=\sum J_{ij}\bar g\Delta f$ with
+$\bar g=(g_i+g_j)/2$. Only crossings enter, so $J'$ can replace $J$.
+Subtract the gradient of $fg$ and use $\bar f=0$ on crossings.
+Cauchy--Schwarz bounds the square of the last expression by
+$\E(g)\sum_{\rm int}(J'_{ij})^2/c_{ij}$. Apply the arithmetic--geometric mean
+inequality on the left.
+\end{proof}
+
+The retained internal cost is at least
+$2Z A(D/(2Z))$ by Jensen with weights proportional to $|J'|$,
+using $\sum_{\rm int} |J'|\eta\ge D/2$. Thus $Z>0$, $D<2Z$.
+In particular, in physical units \emph{regardless of size},
+\begin{equation}
+ \sigma/a\ge kA(k)+D,\qquad
+ \F\ge \frac4e\big(\max\{eA(e),kA(k)\}+D\big).
+ \label{eq:unrestricted}
+\end{equation}
+The first term is paid at sign changes. The second is paid inside the
+sign classes, even after removing internal circulations.
+
+\newpage
+\head{5\quad Sharp lower bounds under a cycle cap}
+Let $D=kz$, $0<k,z<1$, and $N\ge4$, so $m=(N-2)/2\ge1$.
+The function $xA(D/x)$ decreases in $x>D$ by the power series.
+Sections 3--4 give
+\begin{equation}
+ S\ge \max\{eA(e),kA(k)\}+me A(D/(me)).
+ \label{eq:envelope}
+\end{equation}
+If $z\le k$, dividing by $e$ minimizes the resulting right side at $e=k$.
+Indeed below $k$ both terms decrease. Above $k$ the derivative is
+\[
+ \frac1{1-e^2}-\frac{D/e^2}{1-(D/(me))^2}\ge0 ,
+\]
+strictly positive for $e>k$. The same calculation with $m=\infty$ uses
+$me A(D/(me))=D$ in the limit. Hence in physical units,
+\begin{equation}
+ \F\ge4[A(k)+m A(z/m)]\qquad(z\le k).
+ \label{eq:capF}
+\end{equation}
+
+For entropy, the right side of \eqref{eq:envelope} decreases below $k$.
+Above $k$ its derivative is
+\[
+ A(e)+\frac{e}{1-e^2}-m\,\psi(D/(me)),\qquad
+ \psi(x)=x/(1-x^2)-A(x).
+\]
+This increases strictly. At $k$ the last term in magnitude is at most
+$\psi(z)$ by its power series. For $z\le k$ the derivative is positive.
+For the second range in \eqref{eq:range}, $z\le2k$ and $z^2\le 2/9$
+since $k<1/\sqrt2$ and $\tau\ge1/2+\sqrt2 k$ there. Thus
+$\psi(z)\le z^3/(1-z^2)<2k$, again sufficient. In physical units,
+\begin{equation}
+ \sigma/a\ge k[A(k)+m A(z/m)] .
+ \label{eq:capS}
+\end{equation}
+At $m=1$ these are the two square costs, with the affinity proof so far
+restricted to $\tau\ge1$. These bounds use only $a,k,D$. Equality
+requires $e=k$ in both optimizations.
+
+\paragraph{Why the cap matters.}
+Every sign-changing cycle must spend at least two edges on the observed
+changes. With four available edges it can devote at most two to transitions
+that the instrument does not resolve. With a longer cycle the second cost
+in \eqref{eq:envelope} can fall. The limit in \eqref{eq:unrestricted} need
+not be the exact unrestricted minimum at a fixed curve.
+
+\newpage
+\head{6\quad Equality forces the square dynamics}
+Take $N=4$. Suppose there is equality in \eqref{eq:capS}, or in
+\eqref{eq:capF} when $\tau\ge1$. This forces equality in the crossing
+estimate and every internal comparison of Sections 3--5.
+We show that even for more than four states the chain projects onto
+\eqref{eq:rates} with rates independent of the choice of state within
+each projected class.
+
+Equality in the Hellinger argument gives $|\eta|=k$ on all crossings and
+a constant signed bias among the crossings leaving any one vertex, by
+equality in conditional Cauchy--Schwarz. Also
+$2\sqrt{\lambda_i\lambda_i^*}=\sqrt{1-k^2}$ everywhere. Consequently
+$\lambda_i+\lambda_i^*=1$. With $w=Bf/k$ we have
+\[
+ w_i=\pm1,\quad Hf=f,\quad Q f=-f+kw,\quad
+ \lambda_i=(1-k f_i w_i)/2.
+\]
+Across any crossing, the signed bias changes sign and $f$ changes sign,
+so $w$ stays fixed. Since $w$ is centered and orthogonal to $f$, the
+four pairs $(f,w)$ each have probability $1/4$.
+
+For $g$ in Lemma~\ref{lem:poisson}, equality forces $\E(g)=D$,
+$\Delta g=0$ at crossings, and
+$J'_{ij}=-c_{ij} f_i\Delta g$ on all internal edges. Also $2Z=k$.
+Jensen and the comparison with $|J|$ show that on every internal
+edge with $\Delta g\ne0$,
+\[
+ J=J',\qquad |J|/(2c)=z,\qquad |\Delta g|=2z .
+\]
+The row sums of $J'$ vanish. Hence at each vertex
+\[
+ (Hg)_i=f_i\sum_{j:\,f_j=f_i} J'_{ij}/\mu_i=(Bf)_i=kw_i .
+\]
+By $Qg=-Df-kw$ we have $Bg=-Df$. In its edge expression
+$(Bg)_i=\sum_j J_{ij}(g_j-g_i)/(2\mu_i)$ all nonzero terms have the
+same sign. It follows that
+\[
+ \sum_{j:\,\Delta g\ne0} c_{ij}/\mu_i=D/(2z^2)=\tau/2 .
+\]
+Thus $|(Hg)_i|=k=2z\cdot\tau/2$ saturates the triangle inequality.
+All nonzero increments out of $i$ equal $-2zw_i$.
+In particular $w$ changes sign on each such edge. For more than four states there might also be
+internal edges where $g$ stays fixed. We check them separately.
+
+\newpage
+\head{7\quad Four vertices and one invisible direction}
+In the forward dynamics the rate of all nonzero $g$ increments out of $i$ is
+$(\tau+k f_i w_i)/2$. These edges reverse $w$ and therefore already
+supply energy $\tau$ for $w$. A further internal edge that changes $w$
+would add positive energy. To exclude it, differentiate the correlation
+three times. Using $Q^* f=-f-kw$ and $Qf=-f+kw$ gives
+\[
+ \rho'''(0+)=-1+(2+\E(w))k^2.
+\]
+For \eqref{eq:target} this is $-1+(2+\tau)k^2$.
+Thus all other internal edges preserve $w$, and $g=zw$ follows.
+We have recovered the two rates in \eqref{eq:rates}. With at most four
+states each pair is a single vertex, proving uniqueness in these cases.
+The argument for the extra edges uses the third derivative in addition
+to the three quantities in Section 3.
+
+\paragraph{The remaining affinity problem.}
+We now take at most four states and $\tau<1$ in \eqref{eq:range}.
+On the centered space write $Q$ in the orthogonal splitting of $f$ and
+its complement as
+\[
+ Q=\begin{pmatrix}-1&l^\mathsf T\\h&C\end{pmatrix}.
+\]
+Comparing the top left resolvent entry with that of $M$ gives
+$l^\mathsf T(sI-C)^{-1}h=-k^2/(s+\tau)$ for $s>0$.
+In particular $l^\mathsf T h=-k^2$. In dimension at most two for $C$,
+either $Ch=-\tau h$ or $C^\mathsf T l=-\tau l$.
+Indeed $l$ annihilates both $(C+\tau I)h$ and its image by $C$, by
+expansion at infinity. If that vector is nonzero it spans the kernel
+of $l^\mathsf T$, so the kernel is invariant and the left eigenvalue is
+$-\tau$.
+
+Reverse time if necessary, which preserves the costs and every scalar
+correlation. Taking $v=h/\|h\|$ gives
+\begin{equation}
+ \E(f)=1,\qquad \E(v)=\tau,\qquad
+ \ip v{B f}_\mu=(\|h\|+k^2/\|h\|)/2\ge k .
+ \label{eq:plane}
+\end{equation}
+In particular $v$ has mean zero in each sign class and unit total variance.
+
+\newpage
+\head{8\quad A cycle comparison adapted to two signs}
+Put $P=A(k)+A(z)$. Choose positive $\lambda,\nu$ by
+\begin{equation}
+ \lambda/k+\nu/z=1,\qquad
+ \lambda/\nu=(\tau^2-k^2)/(1-k^2) .
+ \label{eq:dual}
+\end{equation}
+Then $\lambda+\nu\tau=k$ and $1/4\le\lambda/\nu<1$ by
+\eqref{eq:range}. For $u,w>0$ the minimum of $u/b+w/c$ subject to
+$A(b)+A(c)\le P$, $0<b,c<1$, is
+\begin{equation}
+ L(u,w)=(u+w)\coth P+2\sqrt{uw}/\sinh P .
+ \label{eq:hyper}
+\end{equation}
+Indeed minimize $u\coth t+w\coth(P-t)$ by differentiation.
+By \eqref{eq:dual} the minimizing pair for $(\lambda,\nu)$ is $(k,z)$,
+so $L(\lambda,\nu)=1$.
+
+Suppose $\F\le4P$. Split the entire net current into aligned cycles.
+On each edge of an aligned cycle of current $j>0$ allocate conductance
+$j/(2\eta_{ij})$. The allocations sum to the edge conductance, except
+that edges of zero current have not yet been used.
+For each cycle with a nonzero contribution to $\ip v{Bf}_\mu$ there
+are exactly two crossings. Put
+\[
+ s=\frac14\left|\sum_{\rm int\ on\ cycle} f_i\Delta v\right| .
+\]
+Its absolute contribution is $4js$. Define $b$ as the mean of the two
+crossing biases $\eta$, and $c$ as the mean of the internal biases,
+padding a single internal edge by zero. Then $A(b)+A(c)\le P$ by
+convexity and the cycle affinity bound. In units of $4j$ the cycle
+energies satisfy
+\[
+ E_f\ge1/b,\qquad E_v\ge s^2/c .
+\]
+These follow by Cauchy--Schwarz in the two edge groups. We now show
+$\lambda E_f+\nu E_v\ge s$.
+
+\paragraph{Internal edges in only one sign.}
+Here the crossing increments of $v$ must sum to a number of absolute
+value $4s$. This adds at least $s^2/b$ to $E_v$. Thus for $s>0$
+\[
+ \frac{\lambda E_f+\nu E_v}{s}
+ \ge\frac{L(\lambda+\nu s^2,\nu s^2)}s
+ \ge 2\sqrt{2\lambda\nu}\coth P+
+          2\sqrt{\lambda\nu}/\sinh P >1 .
+\]
+For the strict inequality use $2\sqrt{2\lambda\nu}>\lambda+\nu$
+throughout the stated ratio range. This covers triangles and the
+four-cycle with a singleton sign.
+
+\newpage
+\head{9\quad Geometry of a spanning square}
+For a cycle with one internal edge in each sign the four vertices
+exhaust the state space. Let $d_1,d_2$ denote the two signed increments
+$f_i\Delta v$. We have $|d_1+d_2|=4s$. In each sign the conditional
+variance is at most one quarter of the squared separation of the
+two values. Since the conditional means vanish,
+\[
+ d_1^2+d_2^2\ge8,\qquad (d_1-d_2)^2\ge16(1-s^2).
+\]
+The two crossing increments must sum to a number of magnitude
+$|d_1-d_2|$. Their contribution to the energy of $v$ is therefore at
+least $(1-s^2)_+/b$ in the units on page 8. This is where the four-state
+restriction enters the geometric comparison.
+
+For $0<s\le1$ we get
+\begin{align*}
+ \frac{\lambda E_f+\nu E_v}{s}
+ &\ge\frac{L(\lambda+\nu(1-s^2),\nu s^2)}s\\
+ &=\frac{\lambda+\nu}{s}\coth P+
+       \frac{2\sqrt{\nu(\lambda+\nu(1-s^2))}}{\sinh P}\ge1 .
+\end{align*}
+For $s\ge1$ we use
+\[
+ \frac{\lambda E_f+\nu E_v}{s}
+ \ge\frac{L(\lambda,\nu s^2)}s
+ =(\lambda/s+\nu s)\coth P+2\sqrt{\lambda\nu}/\sinh P\ge1 ,
+\]
+since $\nu>\lambda$. Both bounds are strict away from $s=1$.
+Cycles with no contribution require only nonnegative energies.
+Summing over the graph gives
+\[
+ k\le\ip v{Bf}_\mu\le\lambda\E(f)+\nu\E(v)=k .
+\]
+If $\F<4P$, \eqref{eq:hyper} is strict on every contributing cycle,
+a contradiction. Hence the affinity minimum is \eqref{eq:square}.
+
+\paragraph{Rigidity.}
+At equality every contributing cycle has $s=1$, $b=k$, $c=z$ with
+constant bias in each edge group. The crossing increments of $v$ vanish
+and the internal separations are both two. The conditional variances
+must each be one, forcing uniform masses and $v=\pm1$ in each sign.
+There can be no unused conductance, because distinct vertices have
+different $(f,v)$. All active edges must switch one coordinate, so
+the graph is precisely a square. The crossing energy fixes the common
+net current at $k/4$, which determines the rates up to orientation.
+Restoring time units gives \eqref{eq:rates}. This proves
+Theorem~\ref{thm:square}. \hfill$\square$
+
+\newpage
+\head{10\quad Why the two worst ratios cannot be improved}
+For clarity we recall the three-state reduction of~\cite{binary},
+Sections 30--32. A balanced sign on three states has one singleton.
+The other two states have masses $p/2,(1-p)/2$. In units of the total
+stationary rate flux $a/4$ out of the singleton, let $(U,1-U)$ and
+$(V,1-V)$ be the vectors of outgoing and incoming fluxes, and let
+$Z$ be the internal flux from the second state of the pair to the first.
+A positive gap forces $V<p<U$ after relabeling, by the off-diagonal
+product in the centered two-dimensional space. Set
+\[
+ v=(U-p)/p,\quad w=(p-V)/(1-p),\qquad
+ k=\sqrt{vw/2},\qquad
+ \tau=\tfrac12(1+v+w+Z/(p(1-p))).
+\]
+The normalized correlation is \eqref{eq:target}. Finite cost implies
+$k<1/\sqrt2$ and $\tau>1/2+\sqrt2 k$. At fixed $a,k,\tau$ the two
+three-state minima are
+\begin{equation}
+ F_3=4A(\sqrt2 k)+2A(\sqrt2 k/(\tau-1/2)),\qquad
+ \sigma_3=a\sqrt2\, k F_3/4 .
+ \label{eq:tri}
+\end{equation}
+They occur together at $p=1/2$, $v=w=\sqrt2 k$. The parameters are
+determined by the curve via \eqref{eq:marks}. The proof in~\cite{binary}
+compares flux ratios, keeping the current factor for entropy.
+
+At odd order $l$ the coefficient ratio in the series for $\F_4$ and $F_3$
+in $k$ is
+\[
+ 2^{-l/2}\frac{1+\tau^{-l}}{1+(\tau-1/2)^{-l}/2}.
+\]
+For $l=1$ this is $(1+1/(2\tau)-1/(2\tau^2))/\sqrt2\le9/(8\sqrt2)$.
+For $l\ge3$ it is at most $2^{1-l/2}\le1/\sqrt2$.
+This proves both strict upper ratios by \eqref{eq:square} and
+\eqref{eq:tri}.
+
+\paragraph{The matching lower bounds allow any number of states.}
+Take these minimizing triangles at $\tau=2$ and let $k\downarrow0$.
+Their leading affinity is $(16\sqrt2/3)k$ and entropy is
+$(8/3)ak^2$. Every finite binary replacement satisfies
+\[
+ \F\ge4[A(k)+k/2]\sim6k,\qquad
+ \sigma\ge a[kA(k)+k^2/2]\sim\tfrac32 ak^2
+\]
+by \eqref{eq:unrestricted} and Section 5. Dividing proves
+Theorem~\ref{thm:ratio}. \hfill$\square$
+
+\paragraph{Unrestricted weak driving.}
+More generally fix $a,\tau>0$ and let $k\downarrow0$ in \eqref{eq:target}.
+Write the infima over arbitrary finite models with this whole curve as
+$\sigma_\infty,\F_\infty$. Equations \eqref{eq:unrestricted} and
+\eqref{eq:rates}, with Section 5 for the affinity, yield
+\[
+ \sigma_\infty/a=(1+1/\tau)k^2+O_\tau(k^4),\qquad
+ \F_\infty=4(1+1/\tau)k+O_\tau(k^3)\quad(\tau\ge1\text{ for }\F).
+\]
+The square is a valid upper trial for all sufficiently small $k$ even
+outside \eqref{eq:range}. Only the three scalars $a,k,D$ were used
+for these lower bounds.
+
+Consequently matching just $a,k,D$ and the balanced sign marginal
+also gives the two worst ratios in \eqref{eq:ratio}, although the minimum
+for a particular curve may differ.
+
+\newpage
+\head{11\quad Six states can do better}
+The next construction allows $\tau=1$ and every $0<k<1$. More generally
+take \eqref{eq:target}. Use units $a=1$. Let $x>0$, $b=\sqrt{1+x}$
+and require $kb<1$, $zx/b<1$. In each sign $f=\pm1$ add a coordinate
+$u\in\{-b,0,b\}$, with conditional masses $(1/2,x,1/2)/b^2$.
+Use the following rates, with $s=\pm1$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Destination & Rate\\
+\midrule
+$(f,u)$ & $(-f,-u)$ & $(1-ku)/2$\\
+$(f,sb)$ & $(f,0)$ & $\tau+sk/b$\\
+$(f,0)$ & $(f,sb)$ & $\tau/(2x)-sk/(2b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outer hexagon carries a common net current $k/(4b)$.
+The middle edge carries no net current. This verifies stationarity.
+With $g=fu$, the jump rules give $Qf=-f+kg$ and $Qg=-kf-\tau g$.
+The two signs of $f$ are equiprobable, $f\perp g$ and $\|g\|=1$,
+so the entire curve is preserved. Restoring time units, the costs are
+\begin{equation}
+ \frac{\sigma_6(x)}a=\frac{k}{b}\big[A(kb)+A(z/b)+A(zx/b)\big],
+ \qquad \F_6(x)=4b\sigma_6(x)/(ak).
+ \label{eq:six}
+\end{equation}
+Indeed each half of the oriented hexagon has the same log ratio,
+and the chord closes cycles of half the full affinity.
+
+\begin{theorem}\label{thm:six}
+The entropy in \eqref{eq:six} extends continuously at zero to $\sigma_4$.
+It has a unique improving minimizer $x>0$ exactly when
+\[
+ \psi(k)<\psi(z)+2[A(z)-z].
+\]
+Otherwise the infimum in this family is $\sigma_4$ at the limit $x=0$.
+In particular every damped cosine $0<k<1,\ \tau=1$ has a six-state
+realization strictly cheaper in entropy than every four-state fit.
+\end{theorem}
+\begin{proof}
+The derivative at zero divided by $ak$ is half the left side minus
+half the right side of the test. The series consists of positive
+multiples of $(1+x)^j$ and $(1+x^{2j+1})/(1+x)^{j+1}$ for $j\ge0$.
+The $j=0$ terms are constant. For $j\ge1$ the reciprocal power is
+strictly convex and $x^{2j+1}/(1+x)^{j+1}$ is convex by differentiation.
+The cost diverges at the other endpoint. For $z=k$ the test is strict.
+\end{proof}
+Only this family is optimized. Its small-$k$ transition at fixed $\tau$
+is $\tau^3=2$ to leading order by the cubic terms. For $x=1$ the
+permutation $u\mapsto-u$ reverses the chain. At $k=.1$, $\tau=.65$
+even this reversible-sign example strictly improves on the square.
+
+\newpage
+\head{12\quad Four exact positive lags}
+Let $h$ be the sampling interval and write $r_j=\rho(jh)$, $r_0=1$, now in physical time.
+Suppose $r_1^2>r_2$. Define
+\[
+ R=\sqrt{2r_1^2-r_2},\quad \alpha=-\log R,\quad
+ \beta=\arccos(r_1/R)\in(0,\pi).
+\]
+Test the two identities
+\begin{equation}
+ r_3=2r_1 r_2-R^2r_1,\qquad r_4=2r_1r_3-R^2r_2 .
+ \label{eq:fourlags}
+\end{equation}
+These identities are tests on exact population values.
+
+\begin{theorem}\label{thm:lags}
+Under \eqref{eq:fourlags} and a cap of four states, finite cost is
+possible precisely when $\alpha>\beta$. In that case the two minima
+given just these four samples are
+\begin{equation}
+ \boxed{\displaystyle
+ \F_{\min}=8A(\beta/\alpha),\qquad
+ h\sigma_{\min}=2\beta A(\beta/\alpha).}
+ \label{eq:samplecost}
+\end{equation}
+The same square attains both. If $\alpha<2\pi-\beta$, every fitting
+chain has the same entire autocorrelation. No such upper bound on
+$\alpha$ is needed for the minimum costs.
+\end{theorem}
+\begin{proof}
+On the centered space the sampled propagator $P=e^{hQ}$ has dimension
+at most three. Its characteristic polynomial annihilates the sample
+sequence under the forward shift by Cayley--Hamilton. The sequence
+$R^j\cos(j\beta)$ has an annihilator of degree two. The difference
+therefore satisfies a monic recurrence of order at most five.
+The samples at indices zero through four agree, so the sequences agree
+for all nonnegative indices.
+
+The two nonreal roots $Re^{\pm i\beta}$ must occur in $P$ since both
+exponential coefficients are nonzero. Each is simple, by reality and
+the dimension bound. At most one real mode remains. Its coefficient
+vanishes in the sampled sequence and hence in continuous time, since it
+is a separate real one-dimensional eigenspace. Thus every fit has
+$\rho(t)=e^{-\alpha t/h}\cos(\omega t/h)$, where
+$\omega=|\beta+2\pi l|$ for an integer $l$. The sine coefficient is
+zero because the two sampled coefficients are both $1/2$.
+
+On at most four vertices $|\operatorname{Im}\lambda|\le
+-\operatorname{Re}\lambda$ for generator eigenvalues. To see this, split
+stationary flux into directed simple cycles. On a length-$n$ cycle
+the Fourier modes give sector constant $\cot(\pi/n)\le1$.
+Finite cost gives strict inequality for nonreal eigenvalues by retaining
+positive bidirectional two-cycle flux on every edge before splitting
+the remainder. Thus $\omega<\alpha$. By Theorem~\ref{thm:square} both
+minimum costs increase strictly with $\omega$ at fixed $\alpha$.
+The smallest branch is $\beta$, proving all claims.
+\end{proof}
+
+\newpage
+\head{13\quad A finite example and a missing sample}
+Take $h=1$ and the four exact correlations
+\[
+ (r_1,r_2,r_3,r_4)=(.5,.24,.11,.0476).
+\]
+The roots are $.5\pm .1i$, so $\alpha=-\log(.26)/2$ and
+$\beta=\arctan(.2)$. Put $a=\alpha$, $k=\beta/\alpha$ and $\tau=1$.
+Theorem~\ref{thm:lags} forces this full curve at a cap of four.
+All fits below generate exactly that curve. The last row uses $x=1/5$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Maximum affinity & Entropy per lag\\
+\midrule
+Three-state minimum & 4.13342822 & 0.28847142\\
+Four-state minimum & 2.41539904 & 0.11919726\\
+Six-state example & 2.64232481 & 0.11903453\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the fourth state cuts both costs. The six-state example lowers entropy
+further by about $0.137\%$ at an increased affinity. The difference can be
+certified without resolving small experimental errors, since these are
+synthetic exact inputs. The three-state optima using only the first two
+lags were approximately $3.215646$ and $0.252638$~\cite{binary}.
+
+\paragraph{Three lags need not identify the curve.}
+On four uniformly occupied states take the three orthonormal signs
+$f,g,fg$ as the centered basis. Consider
+\[
+ Q_{\rm cen}=
+ \begin{pmatrix}
+ -u&-w&\delta\\
+ w&-v&0\\
+ \delta&0&-c
+ \end{pmatrix},
+ \qquad c=11\alpha/10 .
+\]
+Append the constant mode with generator zero. At $u=v=\alpha$, $w=\beta$,
+$\delta=0$, all microscopic off-diagonal rates are positive since
+$2\beta<c<2\alpha$. This persists under small perturbations.
+The Laplace transform of $\rho$ is
+$G(s)=[s+u+w^2/(s+v)-\eta/(s+c)]^{-1}$ with $\eta=\delta^2$.
+
+At $\eta=0$, the derivatives in $u,v,w$ are linearly independent
+rational functions, as seen after dividing by $G^2$.
+Their inverse transforms have just the pair $-\alpha\pm i\beta$
+of poles of order at most two. Thus the first three samples have
+nonsingular Jacobian in $u,v,w$, since the sample at zero is fixed
+and the four exponential-polynomial sequences are independent.
+Consequently these three samples can be held exactly by the implicit
+function theorem as $\eta$ increases from zero. The fourth changes to
+first order in $\eta$. The derivative in $\eta$ contributes a distinct
+simple pole $-c$ since $c\ne\alpha$. The four derivatives are therefore
+independent on samples one through four by the same argument with
+five initial values. The exponential-polynomial independence here also
+follows by taking generating functions, which have distinct sampled
+poles with their indicated multiplicities. This shows failure of
+curve identification with three positive samples. No claim is made
+about the minimum cost with those three samples alone.
+
+\newpage
+\head{14\quad Four samples with simultaneous errors}
+We now give lower bounds that tolerate perturbations of the cosine data.
+Retain the state cap of four. Set $h=1$ in the proof, and take
+$\zeta=x+iy=R e^{i\beta}$, $x,y>0$, $R<1$, $\beta<\alpha=-\log R<\pi$.
+Suppose the unknown population values obey
+\begin{equation}
+ |\rho(j)-\operatorname{Re}\zeta^j|\le\epsilon,\qquad j=1,2,3,4 .
+ \label{eq:errors}
+\end{equation}
+There is no rate or mixing bound. We use $\epsilon>0$ small enough for
+the tests below. The condition $\alpha<\pi$ leaves room to exclude
+aliasing for the entropy estimate.
+
+\paragraph{Finding the oscillatory pair.}
+Let $p$ be the monic characteristic polynomial on the centered space,
+padded with zero roots to degree three if needed. The sum of the absolute
+coefficients is at most eight. Applying its recurrence at indices zero
+and one gives
+\[
+ |\operatorname{Re} p(\zeta)|,\quad
+ |\operatorname{Re}(\zeta p(\zeta))|\le8\epsilon,\qquad
+ |p(\zeta)|\le8\epsilon W,\quad
+ W=\sqrt{1+(1+|x|)^2/y^2}.
+\]
+Set $\delta_0=8\epsilon W/y^2$. Require $\delta_0<y$. All roots cannot
+be real. There is one conjugate pair $\xi,\bar\xi$ with
+$\operatorname{Im}\xi>0$ and one real root $q\in[0,1)$, since the
+remaining generator eigenvalue is real when present.
+Two factors in $|p(\zeta)|$ are at least $y$, so $|\xi-\zeta|\le\delta_0$.
+A simple improvement that can be iterated is
+\begin{equation}
+ \delta\ \longleftarrow\ \min\left\{\delta,
+ \frac{2(1+R+\delta)^2\epsilon W}{y(2y-\delta)}\right\}.
+ \label{eq:disk}
+\end{equation}
+Indeed the coefficient sum is now bounded by $2(1+R+\delta)^2$ and
+$|\zeta-\bar\xi|\ge2y-\delta$.
+
+Put $U=R+\delta<1$ and require $\delta<x$ and $-\log(R-\delta)<\pi$.
+The sector bound on page 12 then selects the principal logarithm on
+the actual centered space. The microscopic cycle bound~\cite{oik}
+gives the following affinity floor, with the lag restored:
+\begin{equation}
+ \boxed{\displaystyle \F\ \ge\
+ 8 A\left(\frac{\beta-\arcsin(\delta/R)}{-\log(R-\delta)}\right).}
+ \label{eq:noiseF}
+\end{equation}
+In fact the ratio of imaginary to negative real part of a generator
+eigenvalue is at most $\tanh(\F/8)$ by the cycle bound with at most
+four vertices. The disk subtends angle $\arcsin(\delta/R)$ on either
+side of its center. This bound loses only $O(\epsilon)$ for fixed data.
+
+\newpage
+\head{15\quad Controlling an unknown fast or slow mode}
+The remaining real eigenvalue $q$ can be near zero or one. Taking the
+logarithm of an estimate of it would not uniformly bound its decay rate.
+Instead, we estimate an auxiliary sampled chain at a finer time mesh.
+For any function $F$ on the five spectral points write
+\[
+ \Delta F=\ip f{F(P)f}_\mu-\tfrac12(F(\zeta)+F(\bar\zeta)).
+\]
+Use the centered space and omit a padded zero mode. The sampled roots
+are simple on that space. Thus $\Delta$ is a signed or complex linear
+combination of evaluations, with total weight zero. Put
+\[
+ H(w)=\Delta\big[(w-\cdot)^{-1}\big],\quad
+ C=2(1+R)^2(1+U)^2,\quad C_0=\frac{C}{x^2(x-\delta)^2}.
+\]
+Its denominator can be taken to be
+$(w-q)(w-\xi)(w-\bar\xi)(w-\zeta)(w-\bar\zeta)$, even with cancellations.
+The numerator has degree at most three, with each coefficient bounded
+by $C\epsilon$. Indeed multiply the denominator by the series at infinity
+with coefficients $\Delta[(\cdot)^j]$, which vanish for $j=0$ and are
+bounded by $\epsilon$ for $1\le j\le4$.
+For $v>0$ and $L>1$ this gives
+\begin{align}
+ |H(-v)|&\le \frac{\epsilon C_0}{v(1+v)},&
+ |H(L)|&\le \epsilon C_L,\qquad
+ C_L=\frac{C(1+L+L^2+L^3)}{(L-1)(L-U)^4}.
+ \label{eq:rational}
+\end{align}
+For the first inequality use $v+x\ge x(1+v)$ and the analogous
+estimate with $x-\delta$. Also $1+v+v^2+v^3\le(1+v)^3$.
+
+For $0<t<1$ the beta integral on the positive real line and analytic
+continuation to the right half-plane give
+\[
+ w^t=\frac{\sin(\pi t)}{\pi}\int_0^\infty
+                  \frac{w}{w+v} v^{t-1}\dd v .
+\]
+Since $\Delta 1=0$, the first estimate in \eqref{eq:rational} implies
+$|\Delta[(\cdot)^t]|\le\epsilon C_0$ also with the endpoints $0,1$
+interpreted directly. Dividing the difference of this integral at $L,w$
+by $L-w$ gives
+\[
+ \left|\Delta\left[\frac{L^t-(\cdot)^t}{L-\cdot}\right]\right|
+ \le\epsilon C_0 L^{t-1}.
+\]
+Indeed the integrand before applying $\Delta$ is
+$v^t/((L+v)(w+v))$ times $\sin(\pi t)/\pi$.
+Use $|H(-v)|\le\epsilon C_0/v$ and the beta integral again.
+
+\newpage
+\head{16\quad A regularized entropy certificate}
+Take an integer $n\ge2$, $t=1/n$, $K>1$, $L=K^n$.
+Writing $(K-w^t)^{-1}=\sum_{j=0}^{n-1}K^{n-1-j}w^{j/n}/(L-w)$
+and using page 15 gives
+\begin{equation}
+ \left|\Delta[(K-(\cdot)^t)^{-1}]\right|
+ \le\epsilon\left[\frac{nL}{K}C_L+\frac{n-1}{K}C_0\right]=:\mathcal R .
+ \label{eq:reg}
+\end{equation}
+The first coefficient comes from replacing $w^{j/n}$ by $L^{j/n}$.
+The $j=0$ divided difference is zero. Define the following computable
+quantities with $c_t=R^t\cos(\beta t)$:
+\begin{align*}
+ a_\pm&=1-c_t\pm\epsilon C_0,&
+ k_-&=\sqrt{(c_t-\epsilon C_0)^2-c_{2t}-\epsilon C_0}/a_+,\\
+ V_+&=\frac{K-c_t}{K^2-2Kc_t+R^{2t}}+\mathcal R,&
+ D_-&=\min\{k_-^2,(1/V_+-K+1-a_+)/a_+\}.
+\end{align*}
+Use the next bound only for $a_->0$, $c_t>\epsilon C_0$,
+$0<k_-<1$ real and $D_->0$.
+
+\begin{theorem}\label{thm:noisy}
+Under the tests in Sections 14--16 the entropy per original sampling lag
+satisfies
+\begin{equation}
+ \boxed{\displaystyle h\sigma\ge
+ n a_- k_- \big[A(k_-)+A(D_-/k_-)\big].}
+ \label{eq:noiseS}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use $Q'=P^t-I$ as a jump generator. The spectral test makes $P^t$
+the true transition matrix over the shorter lag. Entropy production of
+$Q'$ is exactly the stationary endpoint divergence over that lag,
+at most $h\sigma/n$ by relative entropy contraction.
+The initial rate $a'=1-\rho(t)$ is between $a_\pm$.
+Its curvature parameter is $\sqrt{\rho(t)^2-\rho(2t)}/a'\ge k_-$.
+
+Lemma~\ref{lem:poisson} still holds for a discounted integral with
+$D_s=1/V-s-1$, where $V=\ip f{(sI-Q)^{-1}f}_\mu$, for a normalized
+generator and $s>0$. In the proof use $g=(sI-Q)^{-1}f/V-f$.
+Then $\E(g)$ on the left of \eqref{eq:split} becomes
+$\E(g)+s\|g\|^2$, which only helps. For $Q'/a'$ at $s=(K-1)/a'$,
+$V=a'\ip f{(K-P^t)^{-1}f}_\mu\le a' V_+$.
+Thus $D_s\ge D_-$. In \eqref{eq:envelope} use the two lower marks
+$k_-,D_-$ in place of the exact ones. The same scalar minimization
+applies since $D_-\le k_-^2$, proving \eqref{eq:noiseS}.
+\end{proof}
+
+\newpage
+\head{17\quad Calibration and scope}
+\paragraph{Convergence.}
+For fixed target data as in Section 14 take
+$n\asymp\epsilon^{-1/3}$ and $K=1+n^{-2}$.
+Then $C_0=O(1)$, $C_L=O(n)$, $\mathcal R=O(\epsilon n^2)$.
+By expansion of the target exponential,
+\[
+ na_-=\alpha+O(1/n),\qquad
+ k_-=\beta/\alpha+O(1/n+\epsilon n^2),\qquad
+ V_+/n=\alpha/(\alpha^2+\beta^2)+O(1/n).
+\]
+Hence $D_-=(\beta/\alpha)^2+O(1/n)$ and all the positivity
+tests hold eventually. Thus the entropy bound has additive loss
+$O(\epsilon^{1/3})$ relative to the exact-data minimum. These are
+guaranteed error orders for this method. We do not claim optimal
+exponents.
+
+\paragraph{Example with error bars.}
+For the four numbers on page 13, the following lower endpoints are
+rounded down. Use five disk refinements and $K=1+2^{-j}/n$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Absolute error per observation & $n$ & $j$ & $\F$ floor & $h\sigma$ floor\\
+\midrule
+$10^{-6}$ & 3 & 4 & 2.30146 & .067767\\
+$10^{-7}$ & 7 & 5 & 2.40409 & .094825\\
+$10^{-8}$ & 16 & 6 & 2.41426 & .107545\\
+$10^{-9}$ & 34 & 7 & 2.41528 & .113719\\
+$0$ & \multicolumn{2}{c}{exact} & 2.41539 & .119197\\
+\bottomrule
+\end{tabular}
+\end{center}
+The errors must be simultaneous and valid. No confidence level is assigned.
+No data at the auxiliary spacings are required. A failed positivity test
+is inconclusive. For the affinity column alone the mesh is unnecessary.
+
+\paragraph{Limits of identification.}
+More generally, for a specified curve \eqref{eq:target}, matching its
+first four samples fixes the grid sequence by the same recurrence.
+Suppose both decay exponents of $-ahM$ have real part below $\pi$.
+The two sampled roots then have unique admissible logarithms by the
+sector constraint, including a repeated real root with its linear
+prefactor. A remaining real or complex spectral component with a new
+sampled root cannot contribute to the scalar sequence. In detail,
+the sampled sequence has order two since its first Hankel determinant
+is nonzero under this sampling condition. A different invisible alias
+pair would require at least two more dimensions. Coincidence with a
+visible root permits only its principal logarithm. The distinct
+exponential-polynomial sequences therefore recover the continuous
+curve. This statement concerns exact data. The error analysis on
+pages 14--16 uses the distinct nonreal roots of a damped cosine.
+
+\newpage
+\head{18\quad A time arrow that first appears at four times}
+The six-state family on page 11 has a simple observational distinction
+from the square. Use time units $1/a$ and write
+\[
+ C(t,s,r)=\mathbb E[f(0)f(t)f(t+s)f(t+s+r)] .
+\]
+Here $r$ denotes a gap. Changing the sign of $f$ while preserving $u$
+is a symmetry. Thus all odd products vanish. The joint law at any three
+times is determined by pair correlations and is invariant under reversal.
+
+\begin{theorem}\label{thm:arrow}
+In this six-state family the sign law is reversible exactly at $x=1$.
+For $t>r>0$ and $s>0$ in the first positive intervals specified below,
+\[
+ \operatorname{sign}\big(C(t,s,r)-C(r,s,t)\big)
+   =\operatorname{sign}(1-x).
+\]
+For $\tau=1$ every entropy improvement over the square within this family
+has $0<x<1$. Thus the less dissipative realization can reveal a direction
+of time that is absent from the optimal four-state sign process.
+\end{theorem}
+\begin{proof}
+Put $v=u^2-1$, $w=fv$, $\gamma=1+\tau+\tau/x$.
+The functions $f,g,w$ are orthogonal with squared norms $1,1,x$.
+The rates give
+\[
+ Qu=-(1+\tau)u+kv,\quad Qv=-ku-\tau(1+1/x)v,\quad
+ Qw=k(x-1)g-\gamma w .
+\]
+Write $P_t f=R(t)f+Y(t)g$, $P_s u=U(s)u+V(s)v$, and
+$W(t)=\int_0^t e^{-\gamma l}Y(t-l)\dd l$.
+Transposing in the weighted basis gives
+$P_t^*f=R(t)f-Y(t)g+k(1-x)W(t)w/x$.
+Using $C(t,s,r)=\ip{fP_t^*f}{P_s(fP_r f)}_\mu$ yields
+\begin{equation}
+ C(t,s,r)-C(r,s,t)=k(1-x)V(s)[W(t)Y(r)-W(r)Y(t)] .
+ \label{eq:arrow}
+\end{equation}
+Take $t,r$ before the first positive zero of $Y$ and $s$ before the
+first positive zero of $V$, with absent zeros interpreted as infinity.
+Both derivatives at zero are $k$. On this interval $Y$ is strictly log
+concave, being an exponential times a positive multiple of a sine, a
+hyperbolic sine or the time variable. Hence $Y(t-l)/Y(t)$ increases
+strictly with $t>l$ for each $l>0$, and $W/Y$ increases.
+At $x=1$ reversal follows by the reflection on page 11.
+For $\tau=1$, if $x=1$ is admissible its order-$2j+1$ coefficient
+in $\sigma_6/(ak)$ is proportional to $2^j+2^{-j}$ versus $2$ at zero.
+Strict convexity now gives the last claim. If $x=1$ is inadmissible the
+whole domain lies below one.
+\end{proof}
+
+For the six-state row on page 13, in original lag units,
+$C(2,1,1)-C(1,1,2)\simeq 8.44\cdot10^{-7}$. This small population
+difference is a separate statistic from the four autocorrelations.
+There is no claim of easy detection in a finite trajectory.
+
+\newpage
+\head{19\quad Context and reproducibility}
+\paragraph{Which data are fixed?}
+Waiting-time and switching statistics provide tests of hidden driving
+in binary data~\cite{amann,sensor}. Fixed-law optimization asks for an
+entire observed path distribution~\cite{azna}. A binary triangle and
+its optimal four-state replacement here have different path laws.
+Only one sign on the triangle has an exponential visit duration. On
+the square, exchanging both coordinates preserves the dynamics and
+interchanges the signs, so their duration laws agree.
+
+The crossing argument uses a symmetric divergence comparison related to
+\cite{sason}. Variational bounds for correlation times in steady
+diffusions were developed in~\cite{dgs}. Here a discrete Poisson equation
+and current decomposition charge a second cost entirely to edges that
+preserve the observed sign. The sector estimate in Section 14 uses the
+microscopic cycle inequality of~\cite{oik}. Our sampling argument deals
+with the logarithm ambiguity known as system aliasing~\cite{alias}.
+The triangle formula and the original replacement construction are
+from~\cite{binary}. This note supplies the lower bounds needed for
+optimality.
+
+\paragraph{Checks and open cases.}
+The script \texttt{curve\_cost.py} gives interval certificates for the
+exact and perturbed cosine examples. With errors, it also accepts data
+slightly off the recurrence by adding the largest central residual in
+$r_3,r_4$ to the common error radius. The two predictions are both
+formed from $r_1,r_2$. The script \texttt{verify\_curve.py}
+checks the edge decompositions, the two possible invariant directions,
+the square geometry, the six-state family and the four-lag reconstruction and the four-time identity.
+The tests check examples and algebra. The global results use the proofs.
+The five-state optimum and the unrestricted entropy minimum for a fixed
+curve are open in general. In particular, Section 11 does not decide
+whether one extra state above four suffices for its improvement.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{binary} Companion working paper, Hidden dissipation and state
+count from two binary correlations, Sections 29--34,
+\texttt{paper/binary\_clock.tex} in this project.
+\bibitem{oik} N. Ohga, S. Ito and A. Kolchinsky, Thermodynamic bound
+on the asymmetry of cross-correlations,
+\href{https://arxiv.org/abs/2303.13116}{arXiv:2303.13116}.
+\bibitem{amann} C. P. Amann, T. Schmiedl and U. Seifert, Can one identify
+non-equilibrium in a three-state system by analyzing two-state trajectories?
+\href{https://arxiv.org/abs/1001.0528}{arXiv:1001.0528}.
+\bibitem{sensor} A. V. Dobrynin and A. Stroujkova, When time-reversible
+sensor records require hidden dissipation,
+\href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
+\bibitem{azna} M. Aznagulov, Thermodynamic realizability of hidden Markov
+processes, \href{https://arxiv.org/abs/2609.14623v2}{arXiv:2609.14623v2}.
+\bibitem{sason} I. Sason, Tight bounds for symmetric divergence measures
+and a refined bound for lossless source coding,
+\href{https://arxiv.org/abs/1403.7164}{arXiv:1403.7164}.
+\bibitem{dgs} A. Dechant, J. Garnier-Brun and S.-i. Sasa,
+Thermodynamic bounds on correlation times,
+\href{https://doi.org/10.1103/PhysRevLett.131.167101}{Phys. Rev. Lett.
+\textbf{131}, 167101 (2023)}.
+\bibitem{alias} Z. Yue, J. Thunberg and J. Goncalves,
+Inverse problems for matrix exponential in system identification,
+\href{https://arxiv.org/abs/1605.06973}{arXiv:1605.06973}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

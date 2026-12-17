@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Two autocorrelations and one moment bound hidden dissipation},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace MOMENT BOUNDS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 14 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\cost}{\Sigma_*}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH NOTE \enspace / \enspace 14 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Two autocorrelations and one moment\\[2pt]
+bound hidden dissipation\par}
+\vspace{3mm}
+\noindent
+A scalar stationary record can be time reversible while requiring positive
+hidden dissipation. Two normalized autocorrelations alone allow the entropy
+production rate to approach zero. We show how any absolute moment above order
+two changes that conclusion. We give a computable lower bound and determine
+the uniform order of the optimum near the reversible region. At most eight
+states suffice for matching upper bounds, including when the recorded process
+itself must be time reversible.
+
+\head{1\quad A bound that needs no network parameters}
+Take a finite irreducible stationary continuous-time Markov chain of constant
+rates $q_{ij}$, with all states even under time reversal. Let $\mu$ be its
+stationary law and $f$ a real instantaneous readout, centered and divided by
+its standard deviation. For a lag $h>0$ write
+\[
+ r=\rho(h),\quad s=\rho(2h),\qquad
+ \rho(t)=\EE[f(X_0)f(X_t)],\qquad M=\EE_\mu |f|^{2\alpha},\quad\alpha>1.
+\]
+We bound the entropy produced in one lag in units of Boltzmann's constant,
+\[
+ \Sigma=h\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}}.
+\]
+A one-way transition makes this infinite. No cycle cap, affinity budget,
+mixing estimate or known range of the readout is assumed.
+
+For $0<x<1$ let $p=B_\alpha(x,M)$ be the unique solution in $(0,x]$ of
+\begin{equation}
+ \frac{x^\alpha}{p^{\alpha-1}}+
+ \frac{(1-x)^\alpha}{(1-p)^{\alpha-1}}=M .
+ \label{eq:binary}
+\end{equation}
+The left side decreases from infinity to one. Set $B_\alpha(0,M)=0$,
+$F_M(x)=2\sqrt p\,\operatorname{artanh}\sqrt p$ and
+\[
+ d=(r^2-s)_+,\quad x_d=d\left(1+\frac{r^2}{2-d}\right),\qquad
+ x_n=(-r)_+,\quad x_b=(s-r)_+/4 .
+\]
+\begin{theorem}\label{thm:lower}
+For exact stationary data and any upper bound $M$ on the stated moment,
+\begin{equation}
+ \boxed{\displaystyle\quad
+ \Sigma\ \ge\ \max\{ F_M(x_d),\,2F_M(x_n),\,2F_M(x_b)\} .\quad}
+ \label{eq:lower}
+\end{equation}
+\end{theorem}
+For the fourth moment $\alpha=2$ a stable formula, with $v=M-1$, is
+\begin{equation}
+ B_2(x,M)=\frac{2x^2}{2x+v+\sqrt{v^2+4vx(1-x)}}\qquad (x>0).
+ \label{eq:fourth}
+\end{equation}
+Dividing \eqref{eq:lower} by $h$ gives a rate bound. The moment is the
+standardized fourth moment in \eqref{eq:fourth}, without subtracting three.
+
+\newpage
+\head{2\quad Endpoint asymmetry and the readout}
+At any time $t>0$ let $P=e^{tQ}$ act on readouts and let $P^*$ denote its
+stationary adjoint. Write $S=(P+P^*)/2$, $W=(P-P^*)/2$ and
+\[
+ m_{ij}=\mu_i S_{ij},\qquad
+ \xi_{ij}=\frac{\mu_i P_{ij}-\mu_j P_{ji}}{\mu_i P_{ij}+\mu_j P_{ji}},
+ \qquad g_i=\sum_j S_{ij}\xi_{ij}^2,\qquad y=\EE_\mu g .
+\]
+Then $m$ is a symmetric probability law, $\xi$ is antisymmetric and
+$\sum_j S_{ij}\xi_{ij}=0$. The relative entropy of a stationary path and its
+reversal over $t$ is $t\Sigma/h$. Indeed the holding factors cancel, and
+stationarity gives mean jump counts $t\mu_i q_{ij}$. Keeping just the
+endpoints and applying the log-sum inequality~\cite{rp,rms} gives
+\begin{align}
+ t\Sigma/h
+ &\ge \sum_{ij}\mu_i P_{ij}\log\frac{\mu_i P_{ij}}{\mu_j P_{ji}}
+ =\EE_m[2\xi\operatorname{artanh}\xi]\ge 2\sqrt y\operatorname{artanh}\sqrt y .
+ \label{eq:kl}
+\end{align}
+The last step uses the nonnegative power series in $\xi^2$.
+
+\paragraph{Turning a moment into a probability.}
+If $w\ge0$, $\EE_\mu w=1$, $\EE_\mu w^\alpha\le M$ and
+$\EE_\mu wg\ge x$, then $y\ge B_\alpha(x,M)$.
+Indeed when $0<y<x$, Jensen's inequality under the two weights $g$ and
+$1-g$ gives \eqref{eq:binary} with inequality $\le M$, with $p=y$ and
+$x$ replaced by $\EE_\mu wg$. The expression increases in this last argument
+above $y$. The remaining cases are immediate. This is the binary form of
+data processing for a convex moment.
+
+\paragraph{The skew component.}
+For every real vector $u$ one has two estimates
+\begin{equation}
+ \norm{Wu}_2^2\le \EE_\mu[g u^2],\qquad
+ \norm{Wu}_2^2\le \EE_\mu[g(S(u^2)-(Su)^2)] .
+ \label{eq:skew}
+\end{equation}
+Indeed $(Wu)_i=\sum_j S_{ij}\xi_{ij}u_j$. Jensen and symmetry of
+$m_{ij}\xi_{ij}^2$ give the first inequality. Subtract $(Su)_i$ from
+$u_j$ and use rowwise Cauchy--Schwarz for the second.
+
+\paragraph{The gap at lag $h$.}
+Take $t=h$ and put $b=Sf$. If $d>0$, then
+$d=\norm{Wf}_2^2+r^2-\norm b_2^2$ and $\ip f b=r$.
+Thus \eqref{eq:skew} gives $\EE_\mu gf^2\ge d$. As $0\le g\le1$,
+\[
+ \EE_\mu[(1+g)b^2]\ge
+ \frac{r^2}{\EE_\mu[f^2/(1+g)]}\ge\frac{r^2}{1-d/2}.
+\]
+The second bound in \eqref{eq:skew} now gives
+$\EE_\mu[g S(f^2)]\ge d-r^2+r^2/(1-d/2)=x_d$.
+Use $w=S(f^2)$ and Jensen. For admissible data $d<1-r^2$,
+so $x_d<1$. This proves the first term of \eqref{eq:lower}.
+
+\newpage
+\head{3\quad All three departures from reversibility}
+\paragraph{The half-lag witnesses.}
+At $t=h/2$,
+$r=\norm{Sf}_2^2-\norm{Wf}_2^2$, so $\EE_\mu gf^2\ge x_n$.
+For the rebound write $S_h=(P_h+P_h^*)/2$ and $u=(I-S_h)f$.
+The operator $S_h$ is a self-adjoint contraction. Hence
+\[
+ \ip u{S_hu}
+ =\ip f{(S_h-S_h^2)f}-\ip f{S_h^2(I-S_h)f}\le r-s ,
+\]
+since $s\le\norm{S_h f}_2^2$. Applying the same half-lag identity to $u$
+yields $\norm{Wu}_2^2\ge(s-r)_+$. Now
+$u^2/4\le(f^2+S_h(f^2))/2$, and this last expression can serve as $w$.
+Equation \eqref{eq:kl} with $t=h/2$ completes Theorem~\ref{thm:lower}.
+
+\paragraph{The inverse problem.}
+Let $\cost(r,s,M)$ be the infimum of $\Sigma$ with both correlations
+and the moment \emph{exactly} prescribed. Define
+\begin{equation}
+ \Delta=\max\{0,-r,r^2-s,s-r\}.
+ \label{eq:deviation}
+\end{equation}
+At detailed balance $r,s$ are the first two moments of a multiplier in
+$(0,1)$, giving $0<r<1$, $r^2\le s<r$. The zero set of $\Delta$ is the
+closure of this region. For $\Delta>0$, at least one term of
+\eqref{eq:lower} is strictly positive.
+
+\begin{theorem}\label{thm:scaling}
+Fix $\alpha>1$ and $0<r_0<1$. Uniformly for $r\le r_0$, $M\ge1$ and
+sufficiently small $\Delta>0$,
+\begin{equation}
+ \boxed{\displaystyle
+ \cost(r,s,M)\asymp_{\alpha,r_0}
+ \Delta\left(\frac{\Delta}{M-1+\Delta}\right)^{1/(\alpha-1)} .}
+ \label{eq:scaling}
+\end{equation}
+The same order holds if the full stationary readout must have a
+time-reversal-invariant law. The upper bound uses no more than eight states.
+\end{theorem}
+
+The symbol $\asymp$ means two positive multiplicative constants. We do not
+claim the exact prefactor in this theorem. In particular, for the fourth
+moment the order is $\Delta^2/(M-1+\Delta)$.
+To prove the lower bound, observe that for $p=B_\alpha(x,M)$,
+\begin{equation}
+ x\left(\frac{x}{M-1+\alpha x}\right)^{1/(\alpha-1)}
+ \ \le p\le\
+ x\left(\frac{x}{M-1+x}\right)^{1/(\alpha-1)} .
+ \label{eq:scalar}
+\end{equation}
+Indeed, the second summand in \eqref{eq:binary} lies between
+$(1-x)^\alpha\ge 1-\alpha x$ and $1-x$. Now use
+$\max(x_d,x_n,x_b)\ge\Delta/4$ and $\operatorname{artanh} u\ge u$.
+
+\paragraph{Zero-cost classification.}
+For any fixed finite $M\ge1$, among feasible data the infimum of $\Sigma$
+is zero exactly for $0\le r<1$ and $r^2\le s\le r$. This remains true when
+requiring a reversible readout process. The positive side follows directly
+from Theorem~\ref{thm:lower}. We give the constructions for the zero side
+at the end of Section 5.
+
+\newpage
+\head{4\quad A small active component and reversible modes}
+Use $h$ as the time unit. We first construct a mixture in the plane of
+correlation pairs. A reversible two-state mode with symmetric rate $a/2$
+and signs $+1,-1$ gives $(e^{-a},e^{-2a})$.
+A square with clockwise and counterclockwise rates $(a\pm\omega)/2$,
+$a>\omega>0$, and signs $+1,+1,-1,-1$ gives
+\begin{equation}
+ u=e^{-a}\cos\omega,\qquad v=e^{-2a}\cos(2\omega).
+ \label{eq:square}
+\end{equation}
+Its full autocorrelation is $e^{-at}\cos(\omega t)$. We call $(u,v)$ the
+active pair.
+
+\begin{lemma}\label{lem:mix}
+For $r\le r_0$ and small $\Delta>0$ there is a choice from a fixed finite
+list of active pairs and a weight $w=C_{r_0}\Delta<1/2$ such that
+\[
+ (r',s')=\frac{(r,s)-w(u,v)}{1-w}
+ \quad\text{satisfies}\quad 0<r'<1,\qquad r'^2<s'<r'.
+\]
+\end{lemma}
+\begin{proof}
+Consider the compact boundary consisting of $(t,t^2)$ and $(t,t)$ for
+$0\le t\le r_0$. We move from a boundary point away from a chosen active pair.
+At $(t,t^2)$ with $t>0$, choose $u=t$, $v=t^2-y^2$ for small $y>0$.
+This is \eqref{eq:square} with
+$a=-\tfrac12\log(t^2+y^2)$ and $\omega=\arctan(y/t)$.
+The derivative of $s'-r'^2$ at $w=0$ equals $y^2>0$.
+At $(t,t)$ with $t>0$, use $\omega=\pi$ and $a>\pi$, so $u<0<v$ and
+the derivative of $r'-s'$ is $v-u>0$.
+At the origin use $\omega=2\pi/3$ and $a>2\pi/3$, giving $u<v<0$.
+Both derivatives and that of $r'$ are positive.
+
+In each case constraints that are strict at the point remain strict for a
+neighborhood and small $w$, and derivatives of active constraints remain
+bounded below by a positive number. Take a finite subcover.
+As $\Delta\downarrow0$ all pairs in question approach this union of
+neighborhoods, since any limit lies on the boundary. Each initial violation
+is at most $\Delta$. A sufficiently large fixed multiple of $\Delta$
+therefore suffices.
+\end{proof}
+
+The residual pair is a mixture of two reversible modes. Put
+$V=s'-r'^2$. Choose $0<l<r'$ with $V<(r'-l)(1-r')$ and set
+$u'=r'+V/(r'-l)<1$. The law on $l,u'$ with mean $r'$ has variance $V$.
+Write its two positive probabilities as $\eta_1,\eta_2$.
+The three components now have correlation weights
+$w,(1-w)\eta_1,(1-w)\eta_2$. These weights specify how much of the
+probe variance lies in each component.
+
+\newpage
+\head{5\quad Exact data in a connected chain}
+Set $p=B_\alpha(w,M)$. Assign the square and the two pairs of states
+stationary masses $p,(1-p)\eta_1,(1-p)\eta_2$, denoted $\pi_i$.
+Within each component use the uniform law. Multiply the square signs by
+$\sqrt{w/p}$ and both reversible probes by $\sqrt{(1-w)/(1-p)}$.
+The total mean is zero and the variance is one. The moment equation
+\eqref{eq:binary} gives exactly $M$.
+
+\paragraph{Connecting the components.}
+From every state in component $i$, reset into component $j\ne i$ at rate
+$\tau\pi_j$, choosing the target uniformly. These edges satisfy detailed
+balance. Compensate their effect by reducing the internal decay parameter
+$a_i$ in component $i$ to
+\[
+ a_i'=a_i-\tau(1-\pi_i).
+\]
+The square retains its frequency $\omega$. Choose $\tau>0$ below all
+reversible decay rates and below $(a-\omega)/2$ for the square.
+All internal rates are positive. On any zero-mean mode supported in one
+component the reset generator acts by $-\tau(1-\pi_i)$.
+Therefore the resulting irreducible chain reproduces the mixture
+\emph{at every time}. The only entropy production comes from the square,
+\begin{equation}
+ \Sigma=p\,\omega\log\frac{a'+\omega}{a'-\omega}
+ \le p\,\omega\log\frac{a+3\omega}{a-\omega}. \label{eq:upper}
+\end{equation}
+The final factor is bounded over the finite list of active pairs.
+Equations \eqref{eq:scalar} and \eqref{eq:upper} give the upper estimate
+in Theorem~\ref{thm:scaling}. Reflection $j\mapsto1-j$ modulo four
+in the square fixes its signs and conjugates the generator to its
+time reverse. It preserves all reset rates and the stationary law.
+Thus every stationary finite-dimensional distribution of the readout
+is time-reversal invariant.
+
+\paragraph{A six-state formula for positive first correlation.}
+For fixed $0<r<1$, choose $d_0>0$ so that
+\[
+ a=-\tfrac12\log(r^2+d_0)>\omega=\arctan(\sqrt{d_0}/r).
+\]
+For $0<d=r^2-s<d_0$ a single reversible pair of multiplier $r$ and
+a square with these $a,\omega$ suffice. Set $w=d/d_0$ and use the
+two-component construction above. The entire correlation is
+\[
+ \rho(th)=(1-w)r^t+w e^{-at}\cos(\omega t).
+\]
+At fixed $r,d,d_0$ this curve is independent of $M$. As $M$ increases,
+the active population $p$ decreases and the dissipation tends to zero.
+For $M=1$ the whole readout is binary, since $p=w$. This example separates
+the information in the correlation function from the information in the
+single-time distribution.
+
+\paragraph{The zero set.}
+If $0<r<1$ and $r^2\le s<r$, use two reversible pairs with positive
+correlation weights giving the specified first two moments as in Section 4.
+When $s=r^2$ both multipliers can equal $r$. Choose the component masses
+and probe amplitudes by the same binary moment equation and connect by
+resets as above. This gives exactly zero entropy production.
+For $0\le r=s<1$, use the active pair specified at that boundary point
+in Section 4 with \emph{any sufficiently small} weight $w>0$.
+The residual pair is strictly interior by the derivative test.
+Equation \eqref{eq:upper} tends to zero because $p\le w\to0$.
+Here the data are exact throughout the sequence. The limiting cost is an
+infimum since reversible finite chains require $s<r$.
+
+\newpage
+\head{6\quad Reading the bound}
+The cost in \eqref{eq:scaling} changes scale when $M-1$ is comparable
+to the departure $\Delta$. For $M=1$ the normalized probe has $|f|=1$
+almost surely and the cost is of order $\Delta$. For fixed $M>1$ and
+moment order $q=2\alpha$, the cost is of order $\Delta^{q/(q-2)}$.
+Constants need not be uniform as $r_0\uparrow1$ or $\alpha\downarrow1$.
+
+\paragraph{A numerical example.}
+Take $h=1$, $r=1/2$, $s=0.24$, so $d=0.01$. Use $\alpha=2$,
+$d_0=0.04$ and $\tau=0.02$ in Section 5.
+The lower bound uses only $(r,s,M)$. The costs are rounded outwards for
+explicit six-state chains, all with the same autocorrelation curve.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ & Active stationary mass & Lower bound & Construction cost\\
+\midrule
+1    & 0.25000000 & 0.02259760 & 0.14107035\\
+1.01 & 0.20931783 & 0.00908643 & 0.11833887\\
+1.10 & 0.14020564 & 0.00208872 & 0.07952321\\
+2    & 0.04428109 & 0.00024789 & 0.02522959\\
+10   & 0.00662515 & 0.00002808 & 0.00378148\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code \texttt{moment\_bound.py} evaluates \eqref{eq:lower} and
+\texttt{verify\_moment.py} checks the examples from the full generators.
+An empirical fourth moment is not automatically an upper confidence bound
+on the stationary fourth moment. The results here concern exact data or
+a valid moment upper bound.
+
+For simultaneous intervals on $r,s$, the calculator uses the smallest
+$r^2$ and largest $s$ in the gap term, the largest $r$ in the negative
+term, and the smallest $s$ and largest $r$ in the rebound term.
+Monotonicity of $B_\alpha$ in $x$ makes all three substitutions conservative.
+The calculator supplies no sampling coverage guarantee.
+
+\paragraph{Other information about the probe.}
+If the full marginal distribution is known, write $T(p)$ for the integral
+of the upper $p$ fraction of the distribution of $f^2$, counting only the
+needed part of an atom. In \eqref{eq:lower}, $B_\alpha(x,M)$ may be replaced
+by the least $p$ with $T(p)\ge x$. Indeed the relevant weights are $f^2$,
+$S(f^2)$ or $(f^2+S_h(f^2))/2$. Their pairing with $g$ is at most $T(y)$
+by moving each stochastic operator onto $g$, which preserves its mean and
+the interval $[0,1]$, and filling the largest values first.
+
+\paragraph{Context.}
+Endpoint relative entropy is a standard tool for thermodynamic inference
+\cite{rp,rms}. A binary sensor with reversible records and hidden dissipation,
+including a three-point autocorrelation test, is studied in~\cite{ds}.
+Geometry and two-probe asymmetry supply different inputs in~\cite{ma}.
+Here the additional datum is a single absolute moment of one probe.
+No sharp finite-data constant or claim of publication priority is made.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{rp} E. Rold\'an and J. M. R. Parrondo, Entropy production and Kullback--Leibler divergence
+between stationary trajectories of discrete systems, \href{https://arxiv.org/abs/1201.5613}{arXiv:1201.5613}.
+\bibitem{rms} P. Raux, A. M. Maier and U. Seifert, Lower bounds on entropy production
+from dynamical correlation functions, \href{https://arxiv.org/abs/2608.03619}{arXiv:2608.03619}.
+\bibitem{ds} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require
+hidden dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}, Eq.~(S8.13).
+\bibitem{ma} H. Ma, W. Zhang and J. Gu, Inferring entropy production from correlation
+asymmetry, \href{https://arxiv.org/abs/2611.38858}{arXiv:2611.38858}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

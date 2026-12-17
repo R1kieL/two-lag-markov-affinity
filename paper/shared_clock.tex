@@ -1,0 +1,1339 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,color,microtype,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdftitle={Two autocorrelations on a shared clock},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Two autocorrelations on a shared clock}
+\fancyhead[R]{\small\itshape Working paper \enspace 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\next}[2]{\newpage\section*{\normalfont\large\scshape #1\quad #2}\pdfbookmark[1]{#1. #2}{s#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{D_{\rm KL}}
+\newcommand{\scl}{\mathcal T}
+\newcommand{\rec}{\mathcal N}
+\newcommand{\osc}{\mathcal U}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. What does the clock change?}{s1}
+\noindent\small\textsc{Stochastic thermodynamics}\hfill
+\textit{Working paper, 16 December 2026}\par
+\noindent\rule{\linewidth}{.65pt}\par
+\vspace{5mm}
+\noindent{\huge Two autocorrelations on a shared clock\par}
+\vspace{3mm}
+\noindent{\large\itshape Calibration, drift and the minimum hidden dissipation\par}
+\vspace{5mm}
+\normalsize
+\noindent
+An unknown constant clock speed preserves the optimal fourfold
+spacing for a binary autocorrelation test. Linear drift of the
+clock speed changes its precision law. We obtain a uniform
+estimate for every pair of lags, use it to optimize under joint
+timing errors, and distinguish experimental design from the
+reinterpretation of two recorded numbers.
+
+\section*{\normalfont\large\scshape 1\quad What does the clock change?}
+Consider a finite irreducible stationary Markov jump process
+with constant generator $Q$ on functions and invariant law $\mu$.
+All microscopic states are even under time reversal.
+Let $f=\pm1$ have mean zero. In physical decay units with $k_B=1$,
+\[
+ \rho(t)=\ip f{e^{tQ}f},\qquad R(t)=e^{-t}\cos t,\qquad
+ \sigma=\sum_{i\ne j}\mu_i q_{ij}\log\frac{\mu_i q_{ij}}{\mu_j q_{ji}}.
+\]
+Absent flows contribute zero. A one-way edge costs infinity.
+State count and rates have no uniform bound.
+Let $S(X,Y;\eps)$ be the infimum of $\sigma$ with
+$|\rho(t)-R(t)|\le\eps$ at both physical lags $0<X<Y$.
+
+A setting $t$ produces elapsed time $c(t)$ from a common
+origin, $c(0)=0$. We study two experiments.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Experiment & Actual lags & Centers of the error bars\\
+\midrule
+Design before observation & $c(x),c(y)$ & $R(c(x)),R(c(y))$\\
+Fixed recorded values & $c(x),c(y)$ & $R(x),R(y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In each row we minimize over admissible calibrations and chains.
+Each datum is a population value with absolute error at most
+$\eps$. A nonlinear calibration applies to durations measured
+from the specified origin. We make no claim of stationarity
+under a nonlinear change of the time coordinate.
+All principal results remain true if the entire observed sign
+law is required to be time reversible.
+
+\next{2}{One unknown constant speed}
+For the design experiment let $c(t)=\lambda t$ with
+$\lambda\in[a,b]$, $0<a\le b<\infty$. Write $k=b/a$,
+$E=\log(1/\eps)$ and
+\[
+ V_k=\sup_{0<x<y}\ \inf_{a\le\lambda\le b}
+       S(\lambda x,\lambda y;\eps).
+\]
+The speed is shared by both lags. Only $k$ matters because
+the nominal settings can be rescaled.
+
+\begin{theorem}\label{rate}
+Even for varying $k\ge1$, if $\eps k^2\to0$, put
+\[
+ u_*=\left(\frac{(k+1)\eps}{4k^2}\right)^{1/3}.
+\]
+Then
+\begin{equation}
+ V_k=\frac12\log\frac{6(k+1)}{5u_*(k^2+k+1)}+o(1).
+ \label{v}
+\end{equation}
+Choose $x=u_*/a$ and $y=4x$. Every design within $o(1)$ of
+the supremum obeys $ax/u_*\to1$ and $y/x\to4$.
+If $\eps k^2$ stays bounded away from zero, $V_k$ stays bounded.
+\end{theorem}
+
+\noindent
+The loss relative to a calibrated clock is
+\[
+ V_1-V_k=
+ \frac12\log\left[
+ \frac{2^{2/3}(k^2+k+1)}{3(k(k+1))^{2/3}}
+ \right]+o(1).
+\]
+In particular an unknown but fixed speed in $[1,2]$ costs
+only a constant. If $k=\eps^{-\alpha}$ with
+$0<\alpha<1/2$, the coefficient of $E$ becomes
+$(1-2\alpha)/6$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Speed range factor $k$ & 1 & 2 & 5 & 10\\
+\midrule
+$u_*/\eps^{1/3}$ & .793701 & .572357 & .391487 & .301841\\
+Limiting cost lost & 0 & .057445 & .265004 & .469681\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why four is preserved.}
+For a fixed integer $m\ge2$ the short-lag result
+of~\cite[Theorem 2]{pair} gives
+$S(u,mu;\eps)=\tfrac12\log(2/G_m(u))+o(1)$ when $G_m\to0$,
+where
+\begin{equation}
+ G_r(u)=(r+1)\left(\frac u3+\frac{\eps}{r(r-1)u^2}\right).
+ \label{G}
+\end{equation}
+Convexity makes the largest value over $[u,ku]$ occur at an
+endpoint. Its unique minimum occurs at
+$u^3=3(k+1)\eps/(k^2m(m-1))$ by equalizing the endpoints,
+or by differentiation at $k=1$. Substituting leaves only the
+factor $(m+1)/(m(m-1))^{1/3}$ to minimize. Its cube decreases
+then increases around $2+\sqrt3$, with four beating three.
+
+\next{3}{Ruling out other time scales}
+\begin{proof}[Completion of Theorem~\ref{rate}]
+Write $D=(\eps k^2)^{1/3}$. At the displayed times the largest
+$G_4$ is comparable to $D$. Section 2 gives \eqref{v} as a
+lower bound uniformly by the sequential form of the integer
+result.
+
+For the converse take any sequence reaching
+$\tfrac12\log(1/D)-O(1)$. Set $u=ax$, $r=y/x$.
+The second lag at the fastest speed must satisfy $kru\to0$,
+by the bounded exact fits of~\cite[Sections 9--11]{pair}.
+For arbitrary $r>1$ the six-state secant construction
+of~\cite[Sections 4 and 6]{wide} gives an upper bound
+$\tfrac12\log(2/G_r(t))+o(1)$ at first lag $t$ when $G_r(t)\to0$.
+It uses errors $-\eps,+\eps$ at the two times. If $G_r$ does
+not tend to zero one may use a smaller error to make it tend
+to zero arbitrarily slowly. Consequently both endpoint values
+must be $O(D)$.
+
+Thus $kru=O(D)$ and $\eps/(ru^2)=O(D)$. Inserting
+$\eps=D^3/k^2$ forces $r=O(1)$, $ku\asymp D$ and, by
+\eqref{G}, $r-1\gtrsim1$. A noninteger limiting ratio gives
+exact fits of cost $O(u)$ by~\cite[Section 7]{pair}.
+For an integer limit $m$ the two endpoint upper bounds agree
+to $o(1)$ with the ones computed at ratio $m$.
+The minimization on page 2 now proves \eqref{v}.
+For uniqueness, pass to limits in $1/k\in[0,1]$ and $ku/D$.
+At $1/k=0$ the two normalized endpoint expressions are
+proportional to $(ku/D)^{-2}$ and $ku/D$, so the minimizer
+remains unique there as well.
+
+Finally a divergent guarantee would require $kru\to0$ and
+$\eps/(ru^2)\to0$. Their product after squaring the first
+quantity is $\eps k^2r$, proving the last assertion.
+\end{proof}
+
+\paragraph{Changing the question.}
+Suppose instead the values are already recorded, with centers
+$R(x),R(y)$. Under a common constant speed the exact cost is
+\begin{equation}
+ \inf_{\lambda\in[a,b]}\ \inf_Q \sigma(Q)
+     =S(x,y;\eps)/b .
+ \label{nominal}
+\end{equation}
+Indeed $Q'=\lambda Q$ reproduces the same observations at
+nominal lags and $\sigma(Q')=\lambda\sigma(Q)$. This identity
+holds at every tolerance. An unbounded conversion factor
+removes a positive lower bound in physical rate units whenever
+a finite-cost fit exists.
+
+\next{4}{A rule for any joint set of actual times}
+To go beyond a common scale, define $\Phi(0)=0$,
+$\Phi(t)=t/(1+\log(1/t))$ for $0<t<1$, and $\Phi(t)=1$
+for $t\ge1$. For $r=Y/X\ge3/2$ set
+\begin{equation}
+ T_\eps(X,Y)=\min\left\{1,\ Y+\frac{\eps}{XY}
+        +\frac{X^3}{Y^4}\Phi(\dist(r,\mathbb Z))\right\}.
+ \label{score}
+\end{equation}
+For $1<r<3/2$ put $T_\eps=1$.
+This cutoff discards only bounded costs. It is not a physical
+transition at $3/2$.
+
+\begin{theorem}\label{any}
+Uniformly over $0<X<Y<\infty$ and $\eps\ge0$,
+\begin{equation}
+ S(X,Y;\eps)=\tfrac12\log(1/T_\eps(X,Y))+O(1)
+ \label{uniform}
+\end{equation}
+with an absolute additive constant. In particular for any
+nonempty family of allowed settings $d$ and nonempty joint sets
+$\osc_d$ of possible physical lag pairs,
+\begin{equation}
+ \sup_d\inf_{(X,Y)\in\osc_d} S(X,Y;\eps)
+ =\tfrac12\log\frac1{\displaystyle\inf_d\sup_{(X,Y)\in\osc_d}
+                 T_\eps(X,Y)}+O(1).
+ \label{sets}
+\end{equation}
+\end{theorem}
+
+\noindent
+The three contributions in \eqref{score} measure late-time
+decay, uncertainty in the two values, and departure from integer
+spacing. The set in \eqref{sets} can be a curve, a finite set,
+a rectangle or a family with gaps. For instance two possible
+common speeds can both preserve an integer ratio. Enlarging
+their joint set to the rectangle of marginal intervals can
+introduce a noninteger ratio and erase a divergent guarantee.
+
+\paragraph{What requires proof.}
+The construction in~\cite{wide} already gives the upper
+estimate for $r\ge3/2$. Its lower argument required either
+a growing number of periods or comparable logarithms of the
+two small scales. Here $T_\eps$ can decay arbitrarily slowly
+compared to $X$. A path comparison using both endpoints
+closes that gap in Sections 9--18.
+
+\paragraph{A consequence for a single instrument.}
+If the relative error in the ratio is of order $x$ at short
+lags, even a very accurate clock can move the data outside
+the high-precision timing window. The effect depends on both
+the ratio and the absolute size of the lags.
+
+\next{5}{A clock whose speed drifts}
+Take a fixed common scale range $1\le\lambda\le k$.
+On a short fixed horizon $b_0$ let the clock map be
+\begin{equation}
+ c(t)=\lambda g(t),\quad g(0)=0,\quad
+ |g'(t)-1|\le Kt^\beta,\qquad K>0,\quad\beta>0 .
+ \label{clock}
+\end{equation}
+Here $g$ is absolutely continuous, the derivative bound holds
+almost everywhere, and $K b_0^\beta\le1/4$. Allow all such maps.
+Use physical centers $R(c(x)),R(c(y))$. Let $V$ be the best
+worst-case guarantee over $0<x<y\le b_0$ and $V_{\rm b}$ the
+one with $y/x$ constrained to a fixed compact interval in
+$(1,\infty)$ containing an integer in its interior.
+
+\begin{theorem}\label{drift}
+As $\eps\downarrow0$, with $E=\log(1/\eps)$, the following
+entries hold up to bounded additive error.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Drift exponent & Free ratio $V$ & Bounded ratio $V_{\rm b}$\\
+\midrule
+$0<\beta\le2/3$ & $3E/22$ & bounded\\[2pt]
+$2/3<\beta<1$ & $(E+\tfrac12\log E)/(8-\beta)$ & bounded\\[2pt]
+$\beta=1$ & $E/7+(\log E)/14$ & $(\log E)/2$\\[2pt]
+$1<\beta<2$ & $(E+\tfrac12\log E)/(8-\beta)$
+ & $\dfrac{\beta-1}{2(\beta+1)}E+\dfrac{\log E}{\beta+1}$\\[6pt]
+$\beta\ge2$ & $E/6$ & $E/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\beta\ge2$ the free design retains \eqref{v} to $o(1)$.
+\end{theorem}
+
+\paragraph{Linear speed drift.}
+When $\beta=1$, set
+\[
+ t=(\eps^2/E)^{1/7},\qquad
+ x=\eps/t^2,\qquad y=x\lceil 4t/x\rceil .
+\]
+Then $x=\eps^{3/7}E^{2/7}$ and the ratio grows as
+$\eps^{-1/7}E^{-3/7}$ up to constant factors.
+This gives the free guarantee in the table. Under bounded
+ratios even the best guarantee grows only as a double logarithm.
+
+\paragraph{The meaning of the drift bound.}
+The rate constraint is relative to the starting speed.
+A differentiable rate with bounded derivative obeys the
+linear bound. A quadratic bound can model a clock whose first
+speed derivative vanishes at the start.
+
+\next{6}{Optimizing against drift}
+Let $t$ be the least scale at least $\eps^{1/3}$ satisfying
+\begin{equation}
+ p^3\Phi(t^{1+\beta}/p)\le t^5,\qquad p=\eps/t^2 .
+ \label{trial}
+\end{equation}
+For $0<\beta\le2/3$ take $t=\eps^{3/11}$. At that point
+$t^{1+\beta}/p\ge1$. For $2/3<\beta<2$ and sufficiently small $\eps$, $t$ solves
+\[
+ t^{8-\beta}\left(1+\log(\eps/t^{3+\beta})\right)=\eps^2,
+ \qquad t^{3+\beta}<\eps,
+\]
+so $t\asymp(\eps^2/E)^{1/(8-\beta)}$. For $\beta\ge2$ use
+$t=\eps^{1/3}$. These conclusions follow by substitution.
+In the unsaturated branch the left side of \eqref{trial}
+divided by $t^5$ has logarithmic slope at most $2\beta-5$
+for $\beta<2$.
+
+\paragraph{Finite scales.}
+At $t=\eps^{1/3}$ the test is already satisfied when
+$\exp((2-\beta)E/3)\le1+\beta E/3$. This condition can persist
+well before the asymptotic branch is reached.
+
+\paragraph{Achievability.}
+Set $x=p$, $y=x\lceil4t/x\rceil$. Every actual ratio is
+within $O(t^{1+\beta}/p)$ of that integer. The actual times
+are comparable to $p$ and $t$. Equation~\eqref{score} is then
+$O(t)$ since $\Phi(Cz)\lesssim_C\Phi(z)$.
+For $\beta\ge2$, use instead the design of Theorem~\ref{rate}.
+The physical second time differs from four times the first by
+$O(\eps)$. The uniform zero-loss range of~\cite[Theorem 2]{timing}
+applies. The possible first times change by relative $o(1)$,
+so \eqref{v} follows by comparison with the constant clocks.
+
+\paragraph{Necessity.}
+If a sequence beats $\tfrac12\log(1/t)$ by a divergent amount,
+all true scores are $o(t)$. Thus $y=o(t)$, $x\gg p$ and
+$y/x\ge3/2$. Varying $g'(s)=1+a s^\beta$ over $0\le a\le K$
+sweeps out a ratio interval of length comparable to
+$y^{1+\beta}/x$. Therefore
+\[
+ x^3\Phi(y^{1+\beta}/x)=o(ty^4).
+\]
+For $\beta<2$, replacing $y$ by $t$ costs at most
+$C(t/y)^{1+\beta}(1+\log(t/y))$ inside $\Phi$.
+Indeed $\Phi(bz)\le b(1+\log b)\Phi(z)$ for $b\ge1$.
+Replacing $x$ by $p<x$ can only decrease the full expression
+because $z^3\Phi(c/z)$ increases. This contradicts
+\eqref{trial} at equality. For $\beta\ge2$ the value constraint
+alone excludes an improvement.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(407,150)
+\put(44,28){\vector(1,0){338}}
+\put(44,28){\vector(0,1){104}}
+\put(44,144){\makebox(0,0)[l]{\small Leading coefficient of $\log(1/\eps)$}}
+\put(396,28){\makebox(0,0){$\beta$}}
+\put(34,118){\makebox(0,0)[r]{\small$1/6$}}
+\put(34,101.64){\makebox(0,0)[r]{\small$3/22$}}
+\put(34,28){\makebox(0,0)[r]{\small$0$}}
+\put(134,15){\makebox(0,0){\small$2/3$}}
+\put(179,15){\makebox(0,0){\small$1$}}
+\put(314,15){\makebox(0,0){\small$2$}}
+\put(41,118){\line(1,0){6}}\put(41,101.64){\line(1,0){6}}
+\put(134,25){\line(0,1){6}}\put(179,25){\line(0,1){6}}
+\put(314,25){\line(0,1){6}}
+\qbezier[23](314,28)(314,73)(314,118)
+\put(154,117){\makebox(0,0){\small Free ratio}}
+\put(234,47){\makebox(0,0)[l]{\small Bounded ratio}}
+\thicklines
+\put(44,101.64){\line(1,0){90}}
+\qbezier(134.00,101.64)(156.50,103.31)(179.00,105.14)
+\qbezier(179.00,105.14)(201.50,106.98)(224.00,109.00)
+\qbezier(224.00,109.00)(246.50,111.02)(269.00,113.26)
+\qbezier(269.00,113.26)(291.50,115.50)(314.00,118.00)
+\put(314,118){\line(1,0){53}}
+\put(44,28){\line(1,0){135}}
+\qbezier(179.00,28.00)(192.50,41.44)(206.00,52.55)
+\qbezier(206.00,52.55)(219.50,63.66)(233.00,73.00)
+\qbezier(233.00,73.00)(246.50,82.35)(260.00,90.31)
+\qbezier(260.00,90.31)(273.50,98.27)(287.00,105.14)
+\qbezier(287.00,105.14)(300.50,112.01)(314.00,118.00)
+\put(134,101.64){\circle*{4}}
+\put(179,28){\circle*{4}}
+\put(314,118){\circle*{4}}
+\end{picture}
+\end{center}
+\noindent
+At $\beta=1$ the bounded-ratio coefficient vanishes, but a
+double logarithm survives. Both designs have the same leading
+coefficient once $\beta$ reaches two.
+
+\next{7}{Why matching the individual error bars can fail}
+\paragraph{Bounded ratios in Theorem~\ref{drift}.}
+When the ratio is bounded the largest score over the clocks
+is bounded below, up to a constant, by
+\begin{equation}
+ \min\left\{1,\ x+\eps/x^2+
+          \frac{x^{\beta-1}}{1+\log(1/x)}\right\}
+ \label{bounded}
+\end{equation}
+for small $x$, by the same ratio sweep. If an interior integer
+is used, the reverse estimate holds as $x\to0$.
+For $1<\beta<2$ balance the last two terms at
+$x=(\eps E)^{1/(1+\beta)}$ up to factors independent of $\eps$.
+For $\beta=1$ take $x=\sqrt{\eps E}$.
+The last term then has order $1/E$, and at smaller $x$ the
+value error costs at least this much. For $\beta<1$ the
+uncapped expression is bounded away from zero, while at
+$\beta\ge2$ the choice $x=\eps^{1/3}$ suffices.
+
+\paragraph{Two speeds with the same marginal ranges.}
+Compare a common $\lambda\in[1,2]$ to allowing
+$X\in[x,2x]$ and $Y\in[y,2y]$ freely, with $2x<y$.
+For the latter experiment the optimal guarantee is
+\begin{equation}
+ V_{\rm rectangle}=3E/22+O(1).
+ \label{rect}
+\end{equation}
+Indeed the ratio interval always contains a half-integer,
+so a worst score at least of order
+$\min(1,y+\eps/(xy)+x^3/y^4)$ is unavoidable. The reverse
+bound holds for $y\ge3x$. Requiring all three terms to be at
+most $t$ implies $y\le t$, $x\ge\eps/t^2$ and
+$x^3\le t^5$, whence $t\ge\eps^{3/11}$.
+Use $x=\eps^{5/11}$ and $y=\eps^{3/11}$ for the converse.
+
+At the particular ratio four the rectangle contains the ratio
+$7/2$. By~\cite[Theorem 2]{pair}, the cost there is of order
+$x$ at $x\asymp\eps^{1/3}$. With the common clock the same
+nominal design still yields $E/6+O(1)$.
+The distinction comes from which pairs are jointly possible.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(406,142)
+\put(36,24){\vector(1,0){108}}\put(36,24){\vector(0,1){108}}
+\put(36,24){\line(1,1){84}}
+\put(36,24){\circle*{4}}\put(120,108){\circle*{4}}
+\put(36,12){\makebox(0,0){\small$1$}}
+\put(120,12){\makebox(0,0){\small$2$}}
+\put(25,108){\makebox(0,0){\small$2$}}
+\put(17,132){\makebox(0,0){\small$Y/y$}}
+\put(158,24){\makebox(0,0){\small$X/x$}}
+\put(125,123){\makebox(0,0){\small Shared}}
+\put(236,24){\vector(1,0){108}}\put(236,24){\vector(0,1){108}}
+\put(236,24){\framebox(84,84){}}
+\multiput(236,30)(0,7){12}{\line(1,0){84}}
+\put(248,24){\circle*{6}}
+\put(248,24){\line(1,2){12}}
+\put(264,52){\makebox(0,0)[l]{\colorbox{white}{\small$(8/7,1)$}}}
+\put(236,12){\makebox(0,0){\small$1$}}
+\put(320,12){\makebox(0,0){\small$2$}}
+\put(225,108){\makebox(0,0){\small$2$}}
+\put(217,132){\makebox(0,0){\small$Y/y$}}
+\put(358,24){\makebox(0,0){\small$X/x$}}
+\put(319,123){\makebox(0,0){\small Separate}}
+\end{picture}
+\end{center}
+
+\paragraph{A common translation of timestamps.}
+Subtracting two timestamps cancels an additive offset shared by
+both. This statement concerns elapsed times. Adding a fixed
+offset directly to two durations would in general change their
+ratio.
+
+\next{8}{Two fixed numerical readings}
+We turn to the second row of Section 1. Assume the recorded
+values have centers $R(x),R(mx)$ at the nominal settings.
+Use $c(t)=\lambda g(t)$, $a\le\lambda\le b$, with
+$g(0)=0$, $g'(0)=1$, $g'$ absolutely continuous and
+\[
+ |g''|\le2A,\qquad 0\le A\le A_{\max}<\infty .
+\]
+Use increasing maps on the measured interval. Write $\rec_m$
+for the least physical entropy rate over all such maps and
+models for these two readings. Set
+$\HH(D)=z\at z$, $z=\sqrt{(1-2D)_+}$.
+
+\begin{theorem}\label{recorded}
+For any fixed integer $m\ge2$, as $x\to0$,
+\begin{equation}
+ b\rec_m=\HH\bigl(A+G_m(x)\bigr)+o(1).
+ \label{fixed}
+\end{equation}
+The estimate allows $A$ and $\eps\ge0$ to vary with $x$.
+For $0<x<y\le b_\eps$ with $b_\eps\to0$ and
+$b_\eps\ge4(\eps/2)^{1/3}$, the supremum of the corresponding
+recorded-data floors obeys
+\[
+ b\sup_{x,y}\rec(x,y)=
+ \HH\left(A+\frac52(\eps/2)^{1/3}\right)+o(1).
+\]
+The fourfold design of Section 1 of~\cite{pair} attains it.
+\end{theorem}
+
+\noindent
+For any fixed $0<A<1/2$ and $\eps=o(x^2)$ the normalized
+cost tends to a finite positive number. For $A\ge1/2$ its
+limit is zero. The proof is in Sections 19--20. Section 21 gives the exact
+finite threshold.
+
+\paragraph{An exact equilibrium explanation.}
+The calibration
+\[
+ g_*(t)=-\log R(t)=t-\log\cos t
+\]
+is increasing near zero, with $g_*'(0)=1$ and
+$g_*''(t)=\sec^2 t$. A symmetric pair switching at rate
+$1/(2\lambda)$ has correlation $e^{-s/\lambda}$ at physical
+time $s$. At $s=\lambda g_*(t)$ this gives the whole target
+on any short interval where $g_*$ is admissible.
+Every fixed $A>1/2$ allows such an interval. At equality
+the vanishing asymptotic cost alone does not assert a zero-cost
+fit at finite $x$.
+
+\next{9}{Upper estimates and the limit of equal lags}
+We prove Theorem~\ref{any} by sequences. For $Y$ bounded
+away from zero, exact bounded-cost fits follow
+from~\cite[Sections 9--11]{pair}, including arbitrarily late
+lags. Assume $Y\to0$ and first take $r\ge3/2$.
+The competitors of~\cite[Sections 4--6]{wide} give each of
+the three terms in \eqref{score}. Here is how to read the pointwise bound.
+
+Suppose the claimed upper bound fails by a divergent amount.
+Then $S$ diverges and $e^{-2S}=o(T_\eps)$.
+Use the pointwise proof of~\cite[Eq.~(5)]{wide}.
+If the first term
+dominates, the exact six-state fit suffices. Otherwise choose
+$D\to0$ with $e^{-2S}\ll D$ and $D$ arbitrarily small relative
+to the dominant term. If the second term dominates, move the
+two readings toward the allowed extremes to add $d$ to the
+secant as in~\cite[Section 4]{wide}.
+For the last use a sign ring of scaled cost $O(r^2 D)$,
+$D=1+\log(1/\delta)$, $\delta=\dist(r,\mathbb Z)>0$.
+It has $1-C(r)-r(1-C(1))\asymp\delta$ at lags $1,r$.
+At physical mass $w$, speeding it up by $1/X$ costs
+$O(wr^2D/X)$. Take $w$ so that
+$w\delta/(Y(Y-X))$ equals the chosen secant increment.
+Then $w=o(X/(r^2 D))$. As in~\cite[Section 6]{wide},
+the resulting fit costs at most half the logarithm of the
+inverse increment plus a bounded term, a contradiction.
+
+\paragraph{When $r\downarrow1$.}
+In fact one can fit exactly at cost $O(X)$ uniformly for
+$1<r\le3/2$. Only the limit one is new, by~\cite[Section 7]{pair}.
+Use the uniform ring with even size $n$, semicircle signs and
+rates $2n\omega,n\omega$, $\omega=1+1/16$. Then
+$1-C(t)=4\E\dist(Z_t/n,\mathbb Z)$ for the displacement in sites.
+Near one this tends to $4(\omega t-1)$ with its first derivative.
+For the derivative, apply the generator to the distance function.
+Its first differences are exactly affine away from the two
+corners, uniformly bounded after multiplying by $n$, and the
+probability of a corner neighborhood tends to zero by Chebyshev.
+
+Fix $n$ large, so $B(r)=1-C(r)-r(1-C(1))$ has $B'(1)>0$.
+Mix mass $w$ of this accelerated ring with a symmetric pair
+and reset from stationarity at rate $X^2$. After fitting
+$R(X)$ the second reading is
+\[
+ e^{-rX^3}\{(1-w)^{1-r}(R(X)e^{X^3}-wC(1))^r+wC(r)\}.
+\]
+At zero mass the excess $R(X)^r-R(Y)$ is positive and
+$O((r-1)X^2)$ by Taylor expansion. The mass derivative divided by $r-1$ extends smoothly
+with limit $-B'(1)$ at $(r,X,w)=(1,0,0)$.
+Thus $w=O(X^2)$ suffices and the pair still has positive rates.
+
+\next{10}{Changing a lag under two endpoint conditions}
+We need a comparison that retains information at both ends of
+a selected path. Use any stationary finite jump chain in this
+section, with generator $Q_0$, adjoint $Q_0^*$ and finite entropy
+rate. Write $\ell_I$ for the path log likelihood ratio against
+stationary reversal on an interval $I$.
+Let $E$ be a conjunction of a restriction on finitely many signs
+before $I$, a specified finite word inside $I$ and a restriction
+on finitely many signs after $I$. Endpoints may be included. Denote the
+probabilities of the two outer restrictions by $a,b$.
+
+\begin{lemma}\label{bridge}
+Let $p=\Prb(E)>0$. Change the lengths between prescribed times
+inside $I$, including the gaps to its boundaries. Keep the
+outer histories and their internal spacings. If each ratio of
+old to new length lies in a fixed compact subinterval of
+$(0,\infty)$ and differs from one by at most $\theta$, the new
+probability $q$ satisfies
+\begin{equation}
+ p\log(p/q)\le C\left\{
+ p\log(a/p)+p\log(b/p)+\theta^2\E[\ind_E(\ell_I)_+]\right\}
+ \label{bridgeeq}
+\end{equation}
+where the constant depends only on the compact speed range.
+\end{lemma}
+
+\noindent\textit{Proof.}
+Condition the path on $E$. Between constrained times its law is
+Markov by conditional independence. Its forward rates are the
+original rates multiplied by the ratio of future success
+probabilities at destination and source. Its backward evolution
+has the analogous representation. This use of the reversed
+rates is the finite-state case of the general entropy-based
+time-reversal framework~\cite{cl}.
+
+Write $\alpha_i$ for the conditional mass and $F_{ij}$ for
+the actual conditional directed flows. The backward flows are
+$F_{ji}$ by Bayes' formula. Put $D(z,w)=z\log(z/w)-z+w$ with
+the usual limiting conventions. Let
+\[
+ I_f=\int_I\sum_{i\ne j}D(F_{ij},\alpha_i(Q_0)_{ij})\,dt,
+ \qquad
+ I_b=\int_I\sum_{i\ne j}D(F_{ji},\alpha_i(Q_0^*)_{ij})\,dt .
+\]
+The total entropy relative to the original path law is
+$\log(1/p)$. Its initial segment through the left endpoint
+costs at least $\log(1/a)$ by restriction to the first history.
+By the chain rule and the jump likelihood,
+$I_f\le\log(a/p)$. In reverse, $I_b\le\log(b/p)$.
+These estimates supply the two logarithms in \eqref{bridgeeq}.
+
+For example take the two outer histories to require unequal
+signs within each pair at times $0,q$ and $c,c+q$. A specified
+sign in the middle at $b$ leaves two adjustable intervals.
+The outer spacings are held fixed when moving that sign.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(402,72)
+\put(17,34){\line(1,0){368}}
+\put(17,34){\circle*{5}}\put(59,34){\circle*{5}}
+\put(177,34){\circle*{5}}\put(251,34){\circle{6}}
+\put(343,34){\circle*{5}}\put(385,34){\circle*{5}}
+\put(17,20){\makebox(0,0){\small$0$}}
+\put(59,20){\makebox(0,0){\small$q$}}
+\put(177,20){\makebox(0,0){\small$b$}}
+\put(251,20){\makebox(0,0){\small$b'$}}
+\put(343,20){\makebox(0,0){\small$c$}}
+\put(385,20){\makebox(0,0){\small$c+q$}}
+\put(183,48){\vector(1,0){62}}
+\put(38,55){\makebox(0,0){\small First mark}}
+\put(364,55){\makebox(0,0){\small Last mark}}
+\end{picture}
+\end{center}
+
+
+\next{11}{The cost of moving conditional flows}
+\noindent\textit{Proof of Lemma~\ref{bridge}, continued.}
+Define $d_i=\frac12\sum_{j\ne i}
+(\sqrt{(Q_0)_{ij}}-\sqrt{(Q_0^*)_{ij}})^2$.
+The generator with geometric-mean rates has log likelihood
+$-\ell_I/2+\int_I d_{X_t}\,dt$ against the original process,
+since forward and reverse escape rates agree. Comparing the
+conditional process to this generator gives
+\[
+ \int_I\sum_i\alpha_i d_i\,dt\le I_f+\tfrac12\E[\ell_I\mid E].
+\]
+By $(\sqrt z-\sqrt w)^2\le D(z,w)$, comparison of square
+roots along
+$F_{ij},\alpha_i(Q_0)_{ij},\alpha_i(Q_0^*)_{ij},F_{ji}$
+now yields
+\begin{equation}
+ \int_I\sum_{i<j}\frac{(F_{ij}-F_{ji})^2}{F_{ij}+F_{ji}}\,dt
+ \le C\bigl(I_f+I_b+\int_I\sum_i\alpha_i d_i\,dt\bigr).
+ \label{traffic}
+\end{equation}
+Absent edges are omitted.
+
+On an interval of speed $s$ (old length divided by new length)
+prescribe the marginal $\alpha$ at the rescaled time. On
+each pair with flows $z\ge w$ replace $z$ by
+$z'=z+(s-1)(z-w)$ and keep $w$. Net currents are multiplied
+by $s$, giving exactly the required forward equation.
+This finite time change uses the current and traffic principle
+of~\cite{sh}. For the reference flow $v$,
+\[
+ D(z',v)\le C D(z,v)+C(s-1)^2(z-w)^2/(z+w).
+\]
+Indeed put $z'=(1+t)z$, expand the divergence, and use
+$|z-v|\le C(D(z,v)+\sqrt{zD(z,v)})$ on the cross term.
+All constants depend only on the speed range.
+
+The new path follows the required word almost surely.
+The entropy costs outside $I$ are unchanged. Inside, changing
+variables and using \eqref{traffic} bounds the cost by
+$C I_f+C\theta^2(I_f+I_b+\int\sum_i\alpha_i d_i)$.
+The new total cost is at least $\log(1/q)$. Subtract the old
+cost $\log(1/p)$ and multiply by $p$ to finish.
+
+For rigor at a terminal restriction, work on half-open
+intervals. The original conditional expected jump count is
+finite by division by $p$, and new flows are bounded by a
+constant times the old ones. On compact interior intervals the
+rates are bounded. The marginal equation and finite integrated
+flow exclude explosion at the endpoint. Continuity of the
+marginals gives the required sign there, and the entropy bound
+extends by monotone convergence of the cost integrals.
+\hfill$\square$
+
+\next{12}{What remains after the integer estimate}
+Let the first physical step be $h$, after removing any common
+speed. Write $Y_t$ for the sign in units of $h$, $s=h\sigma$,
+\[
+ F(t)=\Prb(Y_t\ne Y_0),\quad u=F(1),\quad
+ L_k=(ku-F(k))/2,\quad H=\log(1/h).
+\]
+The quantity $L_k$ is the expected number of disjoint pairs
+of flips in chronological order on the unit grid. It is
+nonnegative and superadditive. We collect the earlier estimates
+used below, with their ranges explicit.
+
+\paragraph{Grid entropy.}
+Suppose $u\sim h/2$, $s=O(hH)$ and $k\ge2$ with
+$k^2hH=o(1)$. Put $N=\binom k2$, $B=\log(4Nu^2/L_k)$.
+The geometric overlap on a unit flip is at most
+$\sqrt{L_k/N}(1+o(1))$, by~\cite[Sections 8--9]{wide}.
+In particular
+\begin{equation}
+ s\ge u B-o(u)\quad(B\to\infty),\qquad B\le s/u+O(1).
+ \label{grid}
+\end{equation}
+For a fixed $k$ one also has~\cite[Sections 3--4]{pair}
+\begin{equation}
+ s\ge 2u\,\HH\left(\frac{L_k(1+o(1))}{2Nu^2}\right).
+ \label{finite}
+\end{equation}
+The overlap proof keeps the factor $N$ by counting the
+disjoint locations of the first two flips.
+
+\paragraph{An entropy charge on a selected set.}
+Suppose $B\asymp M\to\infty$, with $s=O(hM)$, and write
+$J=s-uB+u\gtrsim h$. For any event $A$ of mass $p$ and any
+interval $I$ of bounded length,
+\begin{equation}
+ \E[\ind_A(\ell_I)_+]\lesssim J+Mp .
+ \label{localized}
+\end{equation}
+For a unit block this is the likelihood tail estimate of
+\cite[Sections 9--10]{wide}, which uses only the overlap above.
+Cover $I$ by a bounded number of unit intervals arranged end
+to end. Each of the two extra end pieces contributes at most
+$Mp+O(s e^{-M})$ in negative log ratio by pairing paths of
+opposite log ratio. This proves \eqref{localized}. Without a
+grid estimate we use $O(s+p)$ because log ratios above one
+have first moment $O(s)$ by the same pairing.
+
+\next{13}{Rare changes with two outer marks}
+The new estimates address sequences satisfying
+\begin{equation}
+ u\sim h/2,\quad s=O(hM),\quad 1\le M=o(H),\quad
+ L_k\le h^{2-o(1)} .
+ \label{gap}
+\end{equation}
+Here $k$ is fixed or $O(H)$. All powers tending to zero in
+exponents are understood along the sequence under study.
+We give a uniform way to bound a disjoint family of words
+of the kind used in Lemma~\ref{bridge}.
+
+Suppose the changed words have total reference probability
+at most $h^{2-o(1)}$ (a sum is enough). The original words
+are disjoint. The sum of their first outer probabilities and
+that of their last outer probabilities are each at most
+$h^{1-o(1)}$. Use the same bounded interval $I$ with a common
+bound $\theta=O(1)$ on speed changes. For their total original
+probability $P$,
+\begin{equation}
+ P\lesssim h^{1+\gamma}+\theta^2 Z/H
+ \label{rare}
+\end{equation}
+for some fixed $\gamma>0$. Initially one can use $Z=hM$.
+When $B\asymp M\to\infty$ one can use $Z=J$.
+
+\paragraph{Proof.}
+Sum \eqref{bridgeeq} and apply log-sum on both sides.
+By the rough bound on page 12, or \eqref{localized} on the
+union in the second case,
+\[
+ P\log(P/h^{2-o(1)})\le
+ C P\log(h^{1-o(1)}/P)+C\theta^2(Z+MP).
+\]
+When $P\ge h^{1+\gamma}$ the left logarithm is at least
+$(1-\gamma-o(1))H$, and the logarithm on the right is at most
+$(\gamma+o(1))H$. Choose $\gamma$ small relative to the
+comparison constants and use $M=o(H)$ to absorb the terms in
+$P$. This proves \eqref{rare}. The exponent can be decreased
+as needed. Explicitly, log-sum gives
+\[
+ \sum_i p_i\log(a_i/p_i)\le P\log\bigl(\textstyle\sum_i a_i/P\bigr)
+\]
+for the initial histories, and the same for the terminal ones.
+The changed events need not be disjoint, as the bound uses
+the sum of their individual reference probabilities.
+
+\paragraph{Why use two marks?}
+Conditioning on an initial event of mass $p$ alone can leave
+an information term of order $p\log(1/p)$. The logarithms in
+Lemma~\ref{bridge} compare the mass to two already rare outer
+events. This saves a factor of order $H$ in \eqref{rare},
+which matters even when the entropy rate itself is bounded.
+
+\next{14}{Near a fixed integer}
+Take $k=m\ge2$ fixed in \eqref{gap}. For $|\eta|\le h^{1-o(1)}$
+we prove
+\begin{equation}
+ F(m+\eta)\le F(m)+\eta u+
+      O(|\eta| Z/H)+o(h^3).
+ \label{local}
+\end{equation}
+
+For $m-1\le c-q<c<c+q\le m+1$, $0<q\le1/2$, put
+$A=\{Y_0\ne Y_q\}$, $D=\{Y_c\ne Y_{c+q}\}$.
+Twice the centered second difference is the expectation of
+$(Y_0-Y_q)(Y_c-Y_{c+q})$. On $A\cap D$ there must be some
+$i=0,q$ and $j=c,c+q$ with $Y_i\ne Y_b\ne Y_j$ for a chosen
+middle time $b$. Partition by the five signs. Both outer marks
+have probability $O(hM)$ since $F(q)\lesssim u+s$ by reversible
+comparison~\cite[Section 8]{wide}.
+
+Move the middle time to $i+1$ and the last pair as a unit
+so $j$ becomes $i+m$. Each reference probability is at most
+$L_m$ by stationarity. Take $b=3/4$. The two lengths between
+$q$ and $c$ before and after the move are uniformly bounded
+away from zero, including $m=2$. Thus \eqref{rare} gives a
+bound $O(Z/H)$ on the absolute second difference.
+Interpolating between $m$ and $m\pm1$ by repeated midpoint
+averages gives
+\[
+ F(m\pm t)\le (1-t)F(m)+tF(m\pm1)+O(Z/H)
+ \quad(0\le t\le1).
+\]
+Indeed use the nearer integer and the point twice as far from
+it, with residual weight halved at each iteration.
+Use $F(m+1)\le F(m)+u$ by subadditivity and
+$F(m-1)\le F(m)-u+2L_m$ by parity. Only the upper
+interpolation is required.
+
+\paragraph{Small second differences.}
+At $c=m\pm q$, $q\le1/8$, take $b=1$, giving
+$\theta=O_m(q)$. For $q\ge h^{\gamma/4}$ the bound improves to
+$O(q^2 Z/H)$, absorbing the first term in \eqref{rare}.
+
+\next{15}{Finishing the secant estimate}
+At $q<h^{\gamma/4}$ use the small-step comparison
+of~\cite[Section 9]{timing}. We give the argument to specify
+its required hypotheses. Retain the mark $A$ only.
+For $i=0,q$ and $j=c,c+q$, let
+$p_{ij}=\Prb(A,Y_i\ne Y_1\ne Y_j)$.
+The alternating sum in $i,j$ cancels on $A^c$ even without
+the mark. Twice its absolute value is the absolute second
+difference. Its reference terms
+$\Prb(A,Y_i\ne Y_{1+i}\ne Y_{m+i})$ are independent of $j$
+and cancel.
+
+From time $1/2$ retain $Y_i$ on $A$ and change the two
+reference lengths to $1/2,j-1$. By~\cite[Lemma 3]{timing}
+the entropy cost is $K=O(q^2 h H^2)$, since the marked
+mass $p\le C hM$, the initial information is at most
+$p\log(2/p)$, and the expected stationary path log ratio
+on the mark is $O_m(s)$ by conditioning at $1/2$.
+Projection onto the double flip bounds the difference of
+each probability from its reference by
+$2K+\sqrt{2K L_m}$.
+
+\paragraph{Secants.}
+For $h^4\le|\eta|\le1/8$ start with the secant from $m$ to
+$m+\eta$ and double its length until that length lies in
+$[1/8,1/4]$. Each change of slope is bounded by the second
+difference divided by twice the old length. The very small
+steps just considered contribute
+\[
+ O_m(h^{\gamma/4} h H^2+H^2\sqrt{h L_m})=o(h/H).
+\]
+The remaining doubling steps contribute $O_m(Z/H)$
+by the geometric sum, and the last secant is bounded in the
+needed direction by page 14 since $L_m=o(h/H)$. For $|\eta|<h^4$ use the
+derivative estimate~\cite[Eq.~(3)]{timing},
+\[
+ t|F'(t)|\le F(t)+\sqrt{tsF(t)}
+\]
+with an inessential absolute factor. Near $m$,
+$F(t)=O_m(h)$ by continuity up to a possible first doubling
+from $F(m)\le mu$. This proves \eqref{local}.
+
+\paragraph{Integer loss.}
+Consequently, for $r=m+\eta$ in this range,
+\begin{equation}
+ 2L_m\le ru-F(r)+O_m(|\eta| Z/H)+o(h^3).
+ \label{cost}
+\end{equation}
+
+\next{16}{Many periods and a slowly growing cost}
+For clarity we first treat the range of \eqref{gap} with
+$n=\lfloor r\rfloor\to\infty$, $n\le H$.
+Let $l=\lfloor\kappa n\rfloor$, $k=n-l$ for small fixed
+$\kappa>0$, and $\delta=\dist(r,\mathbb Z)\le h^{1-o(1)}$.
+Then
+\begin{equation}
+ (2-O(\kappa))L_k\le ru-F(r)+
+ O_\kappa(\delta Z/(H n^2))+o(h^3).
+ \label{many}
+\end{equation}
+
+\paragraph{Changing a single phase.}
+Here are the details of the modification of the array argument
+in~\cite[Sections 11--14]{wide}. For $0<q\le1/2$ let $K$ be
+the largest power of two at most $l/256$ and $z=q/K$.
+Row $j$ contains $Y_{j+iz}$, $0\le i\le2K$, and $Y_{j+1}$.
+A nonconstant triple at $0,q,2q$ in row zero gives a first
+adjacent change at some index $i$. Require the same adjacent
+change (either orientation) in row five, and a double flip at
+\[
+             2+iz,\qquad 3+(i+1)z,\qquad 4+iz .
+\]
+These events are disjoint in $i$. Partition further by the
+signs on the two outer pairs and the three middle signs. Each
+outer restriction has probability $O(hM)$, with $O(K)$ terms.
+The first-change condition can be included in the initial mark.
+Changing the middle time back by $z$ gives reference
+probabilities with sum $O(K L_2)=O(L_{4l})$.
+Take $I=[1,5]$ in \eqref{rare}, with speed change $O(z)$.
+For $q\ge h^{\gamma/4}$ we get $O(q^2 Z/(H l^2))$.
+
+For $c=l+q,l+1-q$ this bounds the absolute second difference
+at $c$ up to a factor and $O(L_{4l})$. Indeed the product on
+page 14 requires two nonconstant triples separated by $l$ or
+$l+1$ rows (translate by $q$ in the second case).
+Unless some coarse column flips twice, there are at least
+$l-1$ nonconstant triples in the surrounding $3l+2$ rows,
+by~\cite[Lemma 3]{wide}. Except with probability $O(L_{4l})$
+the number of fine-column changes is at most $l/16$ by
+counting one per column plus twice the number of paired flips.
+Excluding five rows per change still leaves at least $l/2$
+nonconstant rows with five identical successors.
+Use stationarity. The additional restriction at row five
+therefore costs only an absolute factor.
+
+\next{17}{Interpolation and the ranges of the proof}
+For $q<h^{\gamma/4}$ use the original marked comparison
+of~\cite[Sections 11--14]{wide}. It bounds the same
+second differences by
+\[
+ O(L_{4l}+q^2 h H^2/l^2).
+\]
+Indeed the marked mass is at most $C hM$ by reversible
+comparison. The initial information over $O(l)$ classes is at
+most $p\log(C l/p)=O(hH^2)$, the path term is $O(s)$,
+and the reference event has mass $O(L_{4l})$. Equivalently
+one can drop the row-five restriction in this range, apply the
+one-sided finite speed comparison with a mark at time one
+and project onto the double flip. A split by a recorded sign
+costs at most $p\log2$.
+
+For $t=r-n$, interpolate $F(l+t)$ by the midpoint procedure
+of page 14. The successive half-steps are
+$q_j=\dist(2^jt,\mathbb Z)$ with weights $2^{-j-1}$.
+As $q_j\le2^j\delta$, we have
+\[
+ \sum_{q_j\le d}2^{-j}q_j^2=O(d\delta),\qquad 0<d\le1,
+\]
+by splitting at $2^j\delta=d$.
+The smaller steps contribute $O(\delta h^{1+\gamma/4} H^2/l^2)$,
+absorbed in the larger-step estimate. Use $F(l+i)\le(l+i)u$
+for $i=0,1$ and $F(r)\le F(n-l)+F(l+t)$.
+Since $L_{4l}=O(\kappa L_k)$ by superadditivity this proves
+\eqref{many}.
+
+\paragraph{Reduction of Theorem~\ref{any}.}
+It remains to bound $S$ from below when
+$T=T_\eps(X,Y)\to0$ and $r=Y/X\ge3/2$.
+Put $h=X$, $H=\log(1/h)$ and $M=\log(1/T)\le H$.
+We may assume $\sigma\le M$.
+From \eqref{score} and the observations,
+\begin{equation}
+ u/h=1/2+O(YT),\quad ru-F(r)\lesssim TY^2,\quad
+ \Phi(\delta)\le T Y^4/h^3 .
+ \label{data}
+\end{equation}
+If $M=o(H)$ and $n=\lfloor r\rfloor\le H$,
+$\delta\lesssim T h r^4 H$ by monotonicity of $\Phi$
+(or separate $\delta<h^2$). At the nearest integer $m$
+we have $L_m\le h^{2-o(1)}$ by \eqref{data} and the rough
+derivative bound on page 15, starting from $F(m)\le mu$.
+This also bounds $L_{n-l}$ when $n\to\infty$.
+
+\next{18}{Proof of the uniform estimate}
+Pass to subsequences so that each ratio of scales used below
+has a limit in the extended half-line.
+
+\paragraph{The new range.}
+Let $M=o(H)$, $n\le H$.
+For bounded $n$ use \eqref{cost} at the nearest integer,
+passing to fixed $m$. For $n\to\infty$ use \eqref{many}.
+Write $k=m$ or $n-l$ respectively. In either case
+\begin{equation}
+ L_k\lesssim TY^2+\frac{\delta Z}{H r^2}
+       \lesssim TY^2(1+Z/h).
+ \label{bootstrap}
+\end{equation}
+First use $Z=hM$. Then $B\ge M-O(\log M)$ by
+$k^2u^2\asymp Y^2$, and $B=O(M)$ by \eqref{grid}.
+Next use $Z=J$ and put $z=J/h$. The same bound gives
+$B\ge M-\log(1+z)-O(1)$, so
+\[
+ \sigma=(u/h)(B-1)+z\ge
+ \tfrac12 M-\tfrac12\log(1+z)+z-O(1).
+\]
+This proves the desired lower estimate.
+
+\paragraph{Bounded ratios with $M\gtrsim H$.}
+Here $T\le h^{c}$ for some $c>0$.
+At a fixed nearest integer $m$, $|\eta|=|r-m|\lesssim h T H$,
+and $L_m=O(h^2 T H^{3/2})$ by the same rough derivative
+estimate. Thus $B\asymp H$. The local slope proof
+of~\cite[Sections 5--9]{timing} applies here since it uses only
+$u\sim h/2$, $s=O(hH)$, $L_m\le h^{2+c/2}$ and $B\asymp H$.
+It gives \eqref{cost} with $Z=J$ (its smaller excess is also
+sufficient). The last step above now applies.
+
+\paragraph{Remaining growing ratios.}
+For $n\to\infty$ and $H=O(M+n)$ use
+\cite[Sections 7--15]{wide}. To check the hypotheses there,
+if $h\ge(TY^4)^{1/3}$ then \eqref{data} gives the grid
+conditions of that argument with $v=Y$. Otherwise round
+$(TY^4)^{1/3}$ up to a multiple of $h$. Its ratio to $Y$
+is of order $(TY)^{1/3}$. The log condition and phase bound
+then hold automatically. The first rounded-grid flip chance
+is bounded by the number of steps times $u$ by subadditivity,
+which is the only required observation estimate at that grid
+point. Thus the lower proof there gives $\tfrac12 M-O(1)$.
+This exhausts the cases. Taking the infimum and supremum of
+the uniform additive inequalities proves \eqref{sets}.
+
+\next{19}{Curvature in the calibration of a record}
+We prove Theorem~\ref{recorded}. Absorb the common speed in the
+generator by \eqref{nominal}. Put $h=g(x)$ and
+$r=g(mx)/g(x)=m+\eta$. Define
+\[
+ C=\frac{g(mx)/(mx)-g(x)/x}{(m-1)x},\qquad
+ D=A+G_m(x).
+\]
+Since $g(t)/t=\int_0^1 g'(ut)\,du$, we have
+$|C|\le A$ and
+$\eta=m(m-1)x C/(g(x)/x)$.
+The choice $g(t)=t+A t^2$ attains the maximum.
+
+\paragraph{Lower bound.}
+It suffices to take $D$ tending to a limit below $1/2$.
+We may restrict to $\sigma\le\HH(D)+1$ in the rescaled problem.
+Here $u=x/2+O(x^2 D)$, $h=x(1+O(xD))$ and
+\begin{equation}
+ 4\cdot\frac{ru-F(r)}2
+ \le (m^3-m)x^3/3+(m+1)\eps+\eta x+o(x^2D)
+ \le m(m-1)x^2D+o(x^2D).
+ \label{curv}
+\end{equation}
+In particular $D\gtrsim x$ and $|\eta|\lesssim xD$.
+
+We claim $2L_m\le ru-F(r)+o(x^2D)$.
+Let $M=1+\log(1/D)$ and $H=\log(1/h)$.
+The rough derivative estimate gives $L_m=O(x^2D\sqrt M)$.
+When $M=o(H)$, \eqref{cost} with $Z=hM$ proves the claim,
+even for bounded $M$.
+When $M\gtrsim H$, $D\le h^c$ for some $c>0$ and
+$B\ge M-O(\log M)$, with $B=O(M)$ by \eqref{grid}.
+Use the bounded-ratio argument on page 18 to get
+$2L_m\le ru-F(r)+O(|\eta|J/H)+o(h^3)$.
+Here $J=O(h\log(2M))$ already follows from
+$\sigma\le\HH(D)+1$, $u/h=1/2+O(xD)$ and the lower bound
+on $B$. This proves the claim.
+
+Therefore $L_m/(2Nu^2)\le D(1+o(1))$.
+By \eqref{finite} we get $\sigma\ge\HH(D)-o(1)$, since
+$\HH(D)=\tfrac12\log(2/D)+o(1)$ at zero and is continuous
+at positive arguments. The error in $2u/h$ times
+$\HH(D)$ is $o(1)$.
+
+\next{20}{Matching the recorded values}
+For $0<x<y\to0$ use $g(t)=t+C t^2$, $0\le C\le A$.
+Take the two desired values $R(x)-e,R(y)+e$ at $g(x),g(y)$
+with $0\le e\le\eps$. Let $G$ be the slope between the two
+resulting values of $(\rho(t)-1)/t$ in calibrated time.
+By expansion of $(R(t)-1)/(t+C t^2)$ and division by
+$g(y)-g(x)$,
+\begin{equation}
+ G=\left(C+\frac{x+y}3+
+    \frac{e(x+y)}{xy(y-x)}\right)(1+O(y)).
+ \label{secant}
+\end{equation}
+The error is uniform even when the points coalesce, since
+the derivative of the discarded term is $O(C^2 y+y^2)$
+for bounded $C$. The first divided value is $-1+O(y)$
+when the parenthesis stays bounded, since $e/x=O(y)$.
+
+For $y=mx$ use $C=A,e=\eps$ if $D$ tends to a limit
+below $1/2$. When $D\to0$, the reversible-sign six-state
+fit~\cite[Lemma 1]{wide} costs at most $\HH(D)+o(1)$.
+If $D\to d\in(0,1/2)$, the same construction with middle
+mass parameter $\theta=g(y)^{1/12}$ gives this bound by
+\cite[Section 6]{pair}. Its interpolation uses just the first
+divided value and the target secant, with curvature in a
+fixed small neighborhood of $d$.
+When $\liminf D\ge1/2$ reduce $C,e$ proportionally to achieve
+any fixed limiting slope below and arbitrarily close to $1/2$.
+Monotonicity of the feasible class gives the zero limit.
+
+\paragraph{Optimizing over the shrinking window.}
+Write $\tau=\eps^{1/3}$. The fourfold design gives the asserted
+lower bound. If $A/\tau\to\infty$, \eqref{secant} with $e=0$
+gives the matching upper bound uniformly (reduce $C$ near
+$1/2$ as needed). Indeed $G\ge A(1-O(y))$ at $C=A$.
+For $A=O(\tau)$, any contender must attain $E/6-O(1)$
+with the identity calibration. By~\cite[Corollary 1]{timing}
+$x\asymp\tau$ and the limiting ratio along a subsequence is
+an integer $m\ge2$. Use \eqref{secant} with $C=A,e=\eps$.
+The minimization on page 2 at $k=1$ gives the matching
+upper bound. This completes Theorem~\ref{recorded}.
+
+\next{21}{The first calibration compatible with equilibrium}
+For fixed readings one can locate the exact boundary even at
+finite precision. Take $0<x<y$ sufficiently short that
+$0<R(y)<R(x)<1$. First assume
+\[
+ 0<q=R(y)+\eps<p=R(x)-\eps<1,\qquad
+ r=\frac{\log q}{\log p}>\frac yx .
+\]
+Define $e=rx-y>0$ and $t_0=e/(r-1)\in(0,x)$.
+
+\begin{theorem}\label{thresh}
+Under the calibration conditions of Section 8, set
+\begin{equation}
+ A_*=\frac{e}{y^2-rx^2+2e^2/(r-1)} .
+ \label{switch}
+\end{equation}
+If $2A_*y<1$, the recorded-data floor is strictly positive
+for $A<A_*$ and is zero for $A\ge A_*$. At the threshold a
+symmetric two-state chain reproduces both readings within
+their error bars.
+\end{theorem}
+
+\begin{proof}
+A reversible chain must have $q\ge p^{g(y)/g(x)}$
+by Jensen applied to the spectral mixture. In fact even for
+irreversible chains comparison with the symmetric generator
+gives~\cite[Eq.~(6)]{pair}
+\[
+ \sigma\ge [p^{g(y)/g(x)}-q]_+/(2\lambda g(y)).
+\]
+Two integrations give
+\[
+ g(y)-rg(x)=-e+\int_0^y
+ \bigl((y-t)-r(x-t)_+\bigr)g''(t)\,dt .
+\]
+The kernel changes from negative to positive at $t_0$.
+Its absolute integral is
+$(y^2-rx^2)/2+e^2/(r-1)$. Thus below $A_*$ the ratio stays
+uniformly below $r$, proving strict positivity.
+At equality take $g(t)=t+A_*(2(t-t_0)_+^2-t^2)$.
+This is increasing by the assumed bound, has the required
+curvature almost everywhere, and satisfies $g(y)=rg(x)$.
+A symmetric pair with rates $-\log p/(2\lambda g(x))$
+has the required values $p,q$.
+\end{proof}
+\noindent
+If the identity clock already admits equilibrium, the threshold
+is zero. For overlapping intervals one can reduce $\eps$
+until the endpoint equality holds, as in
+\cite[Section 3]{pair}. For $y=mx$ and exact data, expanding
+$-\log R(t)=t+t^2/2+t^4/12+O(t^6)$ gives
+\[
+ A_*=\frac12+\frac{(m-1)^2}{12}x^2+O_m(x^3).
+\]
+
+\next{22}{A comparison over a continuum of speeds}
+Take $a=1$, $\eps=(16/3)10^{-72}$, $x=u_*$ and $y=4x$ from
+Theorem~\ref{rate}. The table encloses the guarantee of
+this design for every allowed speed interval, using outward
+rounding. Each lower bound applies throughout $[1,k]$.
+Each upper bound uses a feasible model at $\lambda=1$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $10^{24}x$ (rounded) & Lower bound & Feasible upper bound\\
+\midrule
+1   & 1.386723 & 27.355977 & 27.356023\\
+2   & 1.000000 & 27.298532 & 27.298584\\
+5   & 0.683990 & 27.090973 & 27.091033\\
+10  & 0.527364 & 26.886296 & 26.886362\\
+100 & 0.237914 & 26.137470 & 26.137560\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lower test.}
+For $t=\lambda x$ put $c=1-R(t)+\eps$ and
+$d=(1-R(4t)-\eps)/4$. The doubling bound
+in~\cite[Eq.~(17)]{pair} gives
+$\sigma\ge (d/t)z\at z$ with $z^2=1-(4c-4d)/(6d^2)$.
+Since $t\le v=kx$ and $R^{(4)}=-4R$,
+\[
+ d/t\ge d_0=1-16v^2/3-\eps/(4x),\qquad
+ 4c-4d\le20t^3+5\eps+2t^4/3.
+\]
+Thus $1-z^2\le(2G_4(x)+v^2/9)/d_0^2$ by endpoint convexity.
+This uses the full speed interval without discretizing it.
+
+\paragraph{Upper test.}
+In the six-state ring of~\cite[Section 4]{wide} use
+$\theta=v^{1/5}$, $e=(1-\theta)\eps$ and the coefficients
+\[
+ B=5\left(x/3+e/(12x^2)\right),\qquad
+ A=1+Bx-x^2/3+e/x.
+\]
+The verifier checks the physical generator, stationary flows,
+entropy and both correlations by interval arithmetic. It uses a
+degree 31 exponential and the tail $e^z z^{32}/32!$ with
+$z\ge t\|Q\|_\infty$ at each of the two physical times.
+
+\paragraph{Free choice inside the rectangle.}
+For the same $k=2$ settings allow speeds $8/7$ and $1$.
+The actual ratio is $7/2$. A 512-site ring mixed with a
+symmetric pair now costs less than $2.579\cdot10^{-21}$.
+The script checks the ring by its finite Fourier sum and both
+values by the reset formula of~\cite[Section 7]{pair}.
+This example concerns one design, whereas \eqref{rect}
+optimizes over all nominal pairs.
+
+\next{23}{Finite calibration thresholds and verification}
+At $y=4x$, $\eps=0$ the following inequalities follow by
+interval evaluation of \eqref{switch}. The last column gives the
+time at which the extremizing calibration changes curvature.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$x$ & $A_*$ exceeds & $A_*$ is below & $t_0$ (rounded)\\
+\midrule
+$10^{-1}$ & .510463528276 & .510463528277 & .016487855149\\
+$10^{-2}$ & .500078265739 & .500078265740 & .000195188924\\
+$10^{-3}$ & .500000753326 & .500000753327 & .000001995019\\
+$10^{-4}$ & .500000007503 & .500000007504 & .000000019995\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first row illustrates the difference between the exact
+finite threshold and its limit. A budget $A=1/2$ is still
+too small for zero cost at these lags.
+
+\paragraph{Independent calculations.}
+Run \texttt{python -B verify\_shared\_clock.py} with mpmath,
+NumPy and SciPy and keep assertions enabled. The certificates
+on pages 22--23 use 145 decimal digits of interval arithmetic.
+The program also checks the curvature switch, the small-lag
+expansion at five integer ratios and the direction of change
+under a positive tolerance.
+
+\paragraph{Path diagnostics.}
+For eight finite chains and eight sign words per chain the
+script computes the two conditional flows from forward and
+backward matrix products. It checks their forward equations
+under finite changes of speed, both entropy bounds, the
+geometric-mean potential, \eqref{traffic} and projection onto
+the moved word. Quadratures of two orders after endpoint
+smoothing are compared numerically. These 64 diagnostics
+do not certify the analytic inequalities.
+
+\paragraph{Scale diagnostics.}
+The verifier compares 9401 endpoint choices and independently
+bisects the scale condition \eqref{trial} at 45 parameter
+pairs. At finite $\eps$ the lower constraint $t\ge\eps^{1/3}$
+may still bind when $\beta<2$. For instance this occurs for
+$\beta=1.9$, $\eps=10^{-30}$. Section 6 describes the
+eventual branch at each fixed exponent.
+
+\paragraph{Scope.}
+These calculations assume a known physical decay unit and
+known deterministic timing constraints. Inferring those
+constraints or estimating the correlations and their joint
+uncertainty from a finite path requires additional data.
+
+\next{24}{Related questions and proof dependencies}
+An internal stochastic clock can be used to estimate time
+from observations of a Markov process~\cite{prech}.
+Here a separate clock labels two measurement durations, and
+its unknown calibration is a nuisance parameter.
+No distribution on clock errors is assumed.
+
+\paragraph{Where the probabilistic input enters.}
+The bridge comparison uses the elementary finite-state
+jump likelihood in both time directions. Entropy bounds on
+time reversal of jump processes are developed in~\cite{cl}.
+The finite change of probability flow is related to current
+rescaling in thermodynamic uncertainty relations~\cite{sh}.
+The additional term in \eqref{bridgeeq} is localized using
+two outer histories. It allows the value scale of Section 4
+to vanish much more slowly than either observation time.
+
+\paragraph{Companion results.}
+The three earlier working papers are required for the proof.
+The fixed-integer expansion, six-state construction and
+bounded-cost fits away from zero come from~\cite{pair}.
+The small-displacement comparison and the sharp fourfold
+timing scale come from~\cite{timing}. The many-period
+argument of~\cite{wide} is used in Sections 9, 12 and
+16--18. The present uniform estimate extends that argument
+to individual pairs without a timing interval.
+
+\paragraph{Remaining questions.}
+Equation~\eqref{uniform} is accurate to bounded additive error.
+The transition constants for arbitrary joint sets and the
+effect of a fixed cap on the number of microscopic states
+remain open. An average of correlations over random lags
+would also be a different experiment.
+
+{\small
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{pair} Companion paper, \textit{Choosing two lags for a
+binary clock}, Sections 1--13.
+\bibitem{timing} Companion paper, \textit{How precisely must two
+lags be aligned?} Sections 1--13 and 15--16.
+\bibitem{wide} Companion paper, \textit{How far apart should two
+measurements be?} Sections 1--16.
+\bibitem{prech} K. Prech, G. T. Landi, F. Meier, N. Nurgalieva,
+P. P. Potts, R. Silva and M. T. Mitchison, Optimal time estimation
+and the clock uncertainty relation for stochastic processes,
+\href{https://arxiv.org/abs/2406.19450}{arXiv:2406.19450}.
+\bibitem{cl} G. Conforti and C. Léonard, Time reversal of Markov
+processes with jumps under a finite entropy condition,
+\href{https://arxiv.org/abs/2104.10948}{arXiv:2104.10948}.
+\bibitem{sh} N. Shiraishi, Optimal thermodynamic uncertainty relation
+in Markov jump processes,
+\href{https://arxiv.org/abs/2106.11634}{arXiv:2106.11634}.
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

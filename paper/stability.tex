@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Near the maximal autocorrelation gap in Markov networks},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace NEAR EQUALITY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 14 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small WORKING PAPER \enspace / \enspace 14 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Near the maximal autocorrelation gap\\[2pt]
+in Markov networks\par}
+\vspace{3mm}
+\noindent
+Two autocorrelations can nearly saturate a bound on cycle driving. What then
+follows about dissipation and the hidden dynamics? We derive a sharp asymptotic
+entropy production bound using one additional scalar moment. For bounded readouts
+with a uniform mixing estimate, we prove convergence of the observed mode and of
+all transition operators on a partition to those of a uniform ring. No upper
+bound on jump rates or state count is imposed. We also find the exact minimum
+number of output levels that can approach the gap ceiling.
+
+\head{1\quad The cost in entropy production}
+Fix $N\ge3$ and $\Phi>0$. Consider finite irreducible stationary jump processes
+with constant rates, bidirectional edges and time-reversal-even states. Every
+simple cycle has length at most $N$ and absolute affinity at most $\Phi$,
+where affinity is the sum of the log forward-to-reverse rate ratios.
+Use the sampling interval $h$ as time unit and write $A=-hQ$, $P_t=e^{-tA}$
+on $L^2(\mu)$ for the stationary law $\mu$. For a real centered unit probe $f$ set
+\[
+ \rho(t)=\ip f{P_t f},\quad d=\rho(1)^2-\rho(2)>0,\quad M_4=\EE_\mu f^4 .
+\]
+Our dimensionless entropy production $\Sigma$ is the stationary rate times $h$
+in units of Boltzmann's constant. Set
+\begin{equation}
+ \gamma=2\pi/N,\quad b=\tanh(\Phi/(2N)),\quad k=b\cot(\pi/N),\quad
+ \theta=\arctan k,\quad L=\theta/k,\quad Y=e^{-L}\sin\theta .
+ \label{eq:theta}
+\end{equation}
+The sharp gap bound~\cite{sharp} gives $d\le Y^2$. Define the deficit
+$\delta=1-\sqrt d/Y$. The uniform ring attaining equality has rates per interval
+and entropy production
+\begin{equation}
+ q_\pm=\frac{L(1\pm b)}{2(1-\cos\gamma)},\qquad
+ \Sigma_*=(q_+-q_-)\Phi/N .
+ \label{eq:ring}
+\end{equation}
+
+\begin{theorem}\label{thm:entropy}
+For a constant $C$ depending only on $N,\Phi$,
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\Sigma M_4}{\Sigma_*}\ge \chi_N (1-C\sqrt\delta)_+^2, \qquad
+ \chi_3=\tfrac98,\quad \chi_4=1,\quad \chi_N=\tfrac32\ \ (N\ge5).}
+ \label{eq:entropy}
+\end{equation}
+For fixed $M_4=M$, the least limiting $\Sigma/\Sigma_*$ as $\delta\to0$
+is $\chi_N/M$ for every $M\ge1$ if $N=3,4$ and every $M\ge3/2$ if $N\ge5$.
+For $N\ge5$ any such sequence has $\liminf M_4\ge3/2$.
+\end{theorem}
+The coefficient $\chi_N$ and the square-root order of the error are sharp.
+No assumption on the mixing speed or the range of $f$ is needed for
+Theorem~\ref{thm:entropy}.
+
+\paragraph{A second observable restriction.}
+Theorem~\ref{thm:levels} shows that approaching $Y^2$ requires at least
+$\lceil N/2\rceil$ distinct readings. Even if some values diverge while
+their stationary probabilities vanish, fewer levels leave a strictly
+positive deficit.
+
+\newpage
+\head{2\quad When a single ring can be recovered}
+Let $H=(A+A^*)/2$, $J=(A-A^*)/(2i)$ on the complexified space, with the
+inner product linear in its second argument. Define $\E(v)=\ip v{Hv}$.
+The extra assumptions for the next result are
+\begin{equation}
+ \norm f_\infty\le B_0,\qquad
+ \E(v)\ge g_0\norm{v-\EE_\mu v}_2^2,\qquad g_0>0 .
+ \label{eq:prior}
+\end{equation}
+The second inequality is a Poincar\'e bound on the symmetric part of the
+generator measured on the sampling time scale. Write $R_t$ for the transition
+operator on the $N$-ring with rates \eqref{eq:ring}. Label the sites modulo $N$.
+
+\begin{theorem}\label{thm:global}
+Under \eqref{eq:prior} and for sufficiently small $\delta$ there exist a map
+$\ell$ onto the ring and a phase $\phi$. Write $Uv=v\circ\ell$. Then
+\begin{align}
+ \norm{f-\sqrt2\cos(\phi-\gamma\ell)}_2
+ +\sum_j|\mu(\ell=j)-1/N|&\le C\sqrt\delta,\label{eq:read}\\
+ \sup_{t\ge0,\ \norm v_\infty\le1}\norm{P_t Uv-U R_t v}_2
+ &\le C\sqrt\delta,\qquad
+ \Sigma/\Sigma_*\ge 1-C\sqrt\delta . \label{eq:agg}
+\end{align}
+The same bound holds for the reversed transition operators on both sides.
+Here $C$ and the smallness threshold may depend on $N,\Phi,B_0,g_0$.
+The exponent $1/2$ in the transition estimate is optimal.
+\end{theorem}
+
+For an indicator of one ring site, \eqref{eq:agg} estimates the root-mean-square
+error of the conditional probability of reaching that class, given the precise
+initial microscopic state. One partition works for all observation times.
+With an upper bound on exit rates a generator estimate follows as well.
+Section 13 explains why that additional assumption matters.
+
+\paragraph{Two obstructions.}
+Nearly isolated subsystems can carry unrelated cosine phases and amplitudes.
+More surprisingly, a slowly mixing path of triangles can approach the maximal
+gap with a binary readout of constant modulus. It realizes the coefficient $9/8$
+in Theorem~\ref{thm:entropy}. Under \eqref{eq:prior}, the required cosine on
+three sites instead has fourth moment $3/2$. At the other extreme, fast
+reversible excursions can prevent the instantaneous class rates from converging
+even when the transition estimate holds.
+
+\paragraph{Proof strategy.}
+Section 3 filters out modes too fast to be controlled by sampled data.
+Sections 4--5 resolve the filtered vector on individual cycles. Sections 6--8
+use this resolution to bound entropy production and construct sharp examples.
+Sections 9--12 use a potential for signed areas to align the centers of the
+cycle polygons and recover all ring modes. Sections 14--15 treat finite
+readout alphabets. Section 16 gives context and reproduction details.
+
+Throughout, $\lesssim$ and $O(\cdot)$ allow dependence on $N,\Phi$, and
+in Sections 9--12 also on $B_0,g_0$. All estimates are uniform in the network,
+its stationary masses and its rate scales. We write $\epsilon=\sqrt\delta$.
+
+\newpage
+\head{3\quad From a sampled gap to a generator estimate}
+The microscopic sector inequality~\cite{oik} gives $-kH\preceq J\preceq kH$.
+Section 4 also proves this directly. Write $D=H-J/k$, $\lambda=L+i\theta$,
+$P=P_1$, $W=(P-P^*)/2$ and $a=\norm{Wf}_2$. The identity
+\[
+ d=a^2-\norm{(P+P^*)f/2-\rho(1)f}_2^2
+\]
+gives $a\ge\sqrt d$. The unit vector $\xi=(f+iWf/a)/\sqrt2$ satisfies
+$\ip\xi{(\im P)\xi}=-a$. Put $B=A-\lambda I$ and
+$\eta=\int_0^1 e^{-tB}\xi\dd t$.
+
+\paragraph{Retaining the central pole.}
+The proof of the sharp semigroup bound~\cite[Sections 2--3]{sharp} gives
+\begin{equation}
+ D[\eta]+\tfrac1{27}\norm{B\eta}_2^2\le 1-a/Y\le\delta ,
+ \qquad D[v]=\ip v{Dv}. \label{eq:filter}
+\end{equation}
+For clarity, let $c=\sin\theta-i\cos\theta$, $T=\bar c(I-e^{-B})$.
+In the open sector the paired-pole estimate there gives
+$\re(T^{-1}-c B^{-1})\succeq (\sin\theta/27) I$.
+Test it on $T\xi=\bar c B\eta$. The three terms are
+$\re\ip{\xi}{T\xi}=\sin\theta(1-a/Y)$,
+$\re\ip{B\eta}{c\eta}=\sin\theta\,D[\eta]$ and
+$(\sin\theta/27)\norm{B\eta}_2^2$. A positive scalar shift of $A$ followed by
+continuity covers boundary eigenvalues, keeping $\xi$ fixed in the limit.
+
+One has $\norm{\eta-\xi}_2\lesssim\epsilon$. Indeed
+$\eta-\xi=m(B)B\eta$ with $m(w)=1/w-1/(1-e^{-w})$ and a removable singularity
+at zero. The shifted sector $|\im(w+\lambda)|\le k\re(w+\lambda)$ contains
+no other pole and $m$ is bounded there. Apply Crouzeix--Palencia~\cite{cp}.
+For $p=2,4,\infty$, Markov contraction of $P_t$ and $P_t^*$ gives
+$\norm\eta_p\lesssim\norm f_p$ for $\delta\le1/2$.
+
+\paragraph{Smoothing the symmetric part.}
+Let $\norm v_V^2=\norm v_2^2+\E(v)$, with dual norm $V'$ relative to $\mu$.
+As $0\preceq D\preceq2H$, \eqref{eq:filter} and
+$B=(1+ik)(H-LI)-ikD$ give $\norm{(H-LI)\eta}_{V'}\lesssim\epsilon$.
+Define $z=(1+L)(I+H)^{-1}\eta$. Thus
+$\norm{z-\eta}_V=\norm{(H-LI)\eta}_{V'}$. In particular
+\begin{align}
+ \norm{z-\xi}_2+\norm{(H-LI)z}_2+\norm{Bz}_{V'}+\sqrt{D[z]}
+ &\lesssim\epsilon,\qquad \E(z)=L+O(\epsilon), \label{eq:z}\\
+ \norm z_p+\norm{Hz}_p&\lesssim\norm f_p . \notag
+\end{align}
+Here $Hz=(1+L)\eta-z$, the resolvent is a Markov average, and
+$|\ip u{Av}|\le\sqrt{1+k^2}\sqrt{\E(u)\E(v)}$ by factoring $J$ through
+$H^{1/2}$. These two filters avoid multiplying a sample error by the largest
+jump rate. The vector $z$ is a proof device and need not be reconstructed
+from observations.
+
+\newpage
+\head{4\quad How the sector deficit splits across cycles}
+For $i\ne j$ set $p_{ij}=h\mu_i q_{ij}$, $c_{ij}=(p_{ij}+p_{ji})/2$.
+Orient unbalanced edges along $j_{ij}=p_{ij}-p_{ji}>0$ and put
+$\ell_e=\log(p_{ij}/p_{ji})$, $\beta_e=\tanh(\ell_e/2)$.
+Then $j_{ij}=2c_{ij}\beta_e$. Balanced edges are kept separately.
+Decompose the positive circulation into simple directed cycles of weights
+$j_C>0$ and allocate both fluxes on edge $e$ to each cycle in proportion
+$j_C/j_{ij}$. The resulting forms add, and
+\[
+ \Sigma=\sum_{e:\,j_{ij}>0}j_{ij}\ell_e=\sum_C j_C\Phi_C,\qquad
+ \Phi_C=\sum_{e\in C}\ell_e\le\Phi .
+\]
+The stationary probabilities cancel around a cycle. Write $\Delta_i z=z_{i+1}-z_i$
+in its cyclic order. The real and imaginary forms of $A$ on this cycle are
+\begin{equation}
+ E_C=\frac{j_C}{2}\sum_i\frac{|\Delta_i z|^2}{\beta_i},\qquad
+ I_C=-j_C\sum_i\im(\bar z_i z_{i+1}),\qquad D_C=E_C-I_C/k.
+ \label{eq:cycle}
+\end{equation}
+A balanced edge contributes $c_{ij}|z_j-z_i|^2$ to both $\E(z)$ and $D[z]$.
+
+\paragraph{The exact cycle sector constant.}
+For an $m$-cycle, the maximum of $I_C/E_C$ over nonconstant complex vectors
+is the unique positive solution $t_C$ of
+\[
+ \sum_i\arctan(\beta_i/t_C)=\pi .
+\]
+Indeed after quotienting out constants, the generalized eigenvalue equation
+for $t>0$ is
+$(t/\beta_{i-1}-i_{\rm c})\Delta_{i-1}z
+ =(t/\beta_i+i_{\rm c})\Delta_i z$ with $i_{\rm c}=\sqrt{-1}$.
+A periodic nonzero solution requires the sum of angles to be an integer
+multiple of $\pi$. Conversely at each such value the recurrence closes.
+Summing the equations forces the increments to sum to zero. The largest
+eigenvalue corresponds to the first multiple of $\pi$.
+Concavity of $x\mapsto\arctan(\tanh(x/2)/t)$ gives
+$t_C\le\tanh(\Phi_C/(2m))\cot(\pi/m)\le k$.
+The latter comparison follows from monotonicity of $x\cot x$ and
+$\tanh x/x$. Conjugation gives the lower sector bound.
+
+\paragraph{Quantitative uniformity.}
+Put $w(x)=\arctan(\tanh(x/2)/k)$, $u=\Phi/N$. By concavity of arctangent,
+$\sum w(\ell_i)\ge\pi t_C/k$. For $m=N$ we obtain
+\begin{equation}
+ E_C\left(\Phi-\Phi_C+\sum_i(\ell_i-u)^2\right)\lesssim D_C .
+ \label{eq:force}
+\end{equation}
+Indeed $Nw(u)=\pi$ and
+$w(u)+w'(u)(x-u)-w(x)\ge c_0(x-u)^2$ on $[0,\Phi]$ for some $c_0>0$ by
+strict concavity and $w''(u)<0$. For $m<N$ there is a strictly positive
+gap from $k$ depending only on $N,\Phi$.
+
+\newpage
+\head{5\quad Local regular polygons}
+Call a cycle good if it has length $N$ and all its forces $\ell_i$ are in
+$[u/2,3u/2]$. The other cycles, together with the balanced edges, have total
+energy $O(\epsilon^2)$ by \eqref{eq:z} and \eqref{eq:force}. Unless otherwise
+specified, sums from now on run over good cycles. Write $\zeta=e^{-i\gamma}$,
+$\alpha=2(1-\cos\gamma)$, $w_C=j_C/(2b)$ and $W_C=N\alpha w_C$.
+On each good cycle use the orthogonal Fourier expansion
+\[
+ z_i=c_C+r_C\zeta^i+e_i,\quad e\perp 1,\,(\zeta^i)_i,\quad
+ a_C=|r_C|,\quad l_C=\norm{\Delta z}_{\ell^2(C)},\quad
+ t'_C=\max_i|b/\beta_i-1|.
+\]
+Here $c_C$ is the polygon center. The norms on a single cycle use counting
+measure. Constants below absorb factors depending on $N$.
+
+\begin{lemma}\label{lem:shape}
+For $s_C=\norm e_{\ell^2(C)}+t'_C l_C$,
+\begin{align}
+ \sum_C w_C s_C^2&\lesssim\epsilon^2,\qquad
+ \sum_C w_C l_C^2\lesssim 1,\label{eq:shape}\\
+ \sum_C W_C a_C^2&=L+O(\epsilon),\qquad
+ \sum_C W_C(\Phi_C/\Phi)a_C^2=L+O(\epsilon). \label{eq:mass}
+\end{align}
+The estimates hold for every choice of circulation decomposition.
+\end{lemma}
+\begin{proof}
+For constant bias $b$ the form $D_C/w_C$ in Fourier mode $\zeta^{mi}$
+equals the squared increment norm times $1-\cot(m\pi/N)/\cot(\pi/N)$
+for $1\le m<N$, by substitution in \eqref{eq:cycle}. Only $m=1$ gives
+zero among the nonconstant modes. Hence it controls $\norm e^2$.
+The correction for nonuniform bias is
+$\sum_i(b/\beta_i-1)|\Delta_i z|^2$.
+The coefficients sum to a nonnegative number by convexity of $\coth(x/2)$
+and $\Phi_C\le\Phi$. The first mode alone has constant increment modulus.
+Subtracting that constant square in the correction gives a lower bound
+$-C t'_C l_C\norm e$. Since $E_C$ is comparable to $w_C l_C^2$ and
+$E_C(t'_C)^2\lesssim D_C$, completing the square proves
+$w_C s_C^2\lesssim D_C$. The second bound in \eqref{eq:shape} follows by
+summing the energies.
+
+The energy on a good cycle differs from $W_C a_C^2$ by at most
+$C w_C l_C s_C$, by substitution. Cauchy--Schwarz, the bound on the remaining
+energy and \eqref{eq:z} prove the first formula in \eqref{eq:mass}.
+The second follows from \eqref{eq:force}, since $W_C a_C^2\lesssim E_C$.
+\end{proof}
+The bounds weight cycles by the energy of the measured mode. Total edge
+traffic can be arbitrarily large even on edges invisible to this mode.
+
+\newpage
+\head{6\quad A fourth-moment test for dissipation}
+Write $x=\sqrt2\re z$. Then
+$\norm{x-f}_2+\norm{(H-LI)x}_2\lesssim\epsilon$. For $m>0$ put
+$R^2=32N\chi_N m$ and $\tau(x)=x\min(x^2,R^2)$ on the real line.
+It is increasing and $3R^2$-Lipschitz. The upper estimate
+\begin{equation}
+ \ip{\tau(x)}{Hx}\le L M_4+O(m\epsilon) \label{eq:upper}
+\end{equation}
+uses $\norm{\tau(x)}_2\le R^2\norm x_2$, replacement of $x$ by $f$ in
+$\ip{\tau(x)}x$, and $f\tau(f)\le f^4$. This truncation makes the error
+independent of all probe moments.
+
+\paragraph{A scalar inequality on each polygon.}
+Take $X_i=x_0+\sqrt2 a\cos(\varphi-i\gamma)$ and let angular brackets denote
+the average on $N$ sites. We claim
+\begin{equation}
+ \langle \tau(X)(X-x_0)\rangle\ge\chi_N(2ma^2-m^2) .
+ \label{eq:trunc}
+\end{equation}
+If every $|X_i|\le R$, put $U=\sqrt2\cos(\varphi-i\gamma)$. The left side is
+\[
+ 3x_0^2a^2+3x_0a^3\langle U^3\rangle+a^4\langle U^4\rangle
+ \ge a^4\left(\langle U^4\rangle-\tfrac34\langle U^3\rangle^2\right).
+\]
+For $N=3$ the two moments are $\cos(3\varphi)/\sqrt2$ and $3/2$.
+For $N=4$ they are zero and $(3+\cos(4\varphi))/2$. For $N\ge5$ they are
+zero and $3/2$. Thus the last expression is at least $\chi_N a^4$.
+Otherwise choose a site $i$ maximizing $|X_i|\ge R$.
+On the first quarter of any segment from $X_i$ to $X_j$ the derivative
+of $\tau$ is at least $R^2/4$ almost everywhere. The covariance identity
+as a sum of pairwise differences gives a lower bound
+\[
+ \frac{R^2}{16 N^2}\sum_j(X_i-X_j)^2\ \ge\ \frac{R^2 a^2}{16N}.
+\]
+This proves \eqref{eq:trunc} also in the second case.
+
+\paragraph{Summing and optimizing.}
+Each edge contributes nonnegatively to \eqref{eq:upper}. On a good cycle,
+replacing the bias by $b$ and $x$ by its constant and first modes changes
+the contribution by at most $C m w_C l_C s_C$. Indeed use the edge form
+$\sum_i w_C(b/\beta_i)\Delta_i\tau(x)\Delta_i x$ and the Lipschitz estimate.
+On the ideal polygon the symmetric Laplacian acts by $\alpha$ on the
+first mode, giving $W_C$ times the left side of \eqref{eq:trunc}.
+We may reduce its nonnegative weight to $W_C\Phi_C/\Phi$. By \eqref{eq:mass}
+and $\sum W_C\Phi_C/\Phi\le L\Sigma/\Sigma_*$,
+\[
+ L M_4\ge\chi_N L(2m-m^2\Sigma/\Sigma_*)-C m\epsilon .
+\]
+Optimizing in $m>0$ proves \eqref{eq:entropy}. Enlarging $C$ makes the bound
+trivial for $\delta>1/2$.
+
+\newpage
+\head{7\quad Why fewer than five vertices are exceptional}
+We prove that $\liminf M_4\ge3/2$ for $N\ge5$ without a uniform bound on
+the readout. Pass to a sequence approaching the liminf and suppose $M_4$
+stays bounded. Let $\nu$ be a subsequential limit of
+\[
+ \nu_\epsilon=\sum_C (W_C a_C^2/L)\,\delta_{(c_C,r_C)}
+\]
+on $\mathbb C^2$, and let $\mu_z$ be a simultaneous weak limit of the laws of
+$z$. Here $\delta_{(c,r)}$ denotes a point mass. The following bounds ensure
+tightness, and \eqref{eq:mass} makes $\nu$ a probability measure.
+
+First $\norm z_4+\norm{Hz}_4$ stays bounded by Section 3. The edge form gives
+\[
+ \sum_{i<j}c_{ij}(|z_i|^2+|z_j|^2)|z_i-z_j|^2
+ \le 2\re\ip{|z|^2z}{Hz}\lesssim \norm z_4^3\norm{Hz}_4.
+\]
+For fixed $N$ the corresponding sum on one good cycle controls
+$w_C l_C^2\max_i|z_i|^2$. Indeed, if all moduli exceed half their maximum
+this follows at once. Otherwise a path from a maximum to a small modulus
+contains, before or at its first crossing of the half-maximum, an increment
+at least $\max|z_i|/(2N)$. Also $l_C\le 2\sqrt N\max|z_i|$.
+Thus $\nu_\epsilon$ has bounded second moment.
+
+\paragraph{A limiting identity.}
+For smooth compactly supported $G$ on $\mathbb C$, with products interpreted
+without conjugation,
+\begin{equation}
+ \int G(z)z\dd\mu_z
+ =\int\frac{\langle G(c+r\zeta^i)\,r\zeta^i\rangle}{|r|^2}\dd\nu(c,r).
+ \label{eq:limit}
+\end{equation}
+At $r=0$ the integrand is defined by continuity. The linear Taylor terms give
+$\partial_{\bar z}G(c)$ since $\langle\zeta^{2i}\rangle=0$.
+To prove \eqref{eq:limit}, replace $Lz$ by $Hz$ in the expectation, then use
+the edge form and replace good cycles by their ideal polygons as in Section 6.
+The error is $O_G(\epsilon)$. Remaining edges contribute $O_G(\epsilon^2)$.
+The right integrand is bounded by the Lipschitz constant of $G$.
+
+The identity also holds for cubic monomials. Multiply them by smooth cutoffs
+at radius $T$ with gradient $O(1/T)$ and pass to the limit in the two
+\emph{limiting} measures. After subtracting the constant $G(c)$ on the right,
+the integrands are dominated by $C(|c|^2+|r|^2)$. The left uses the finite
+fourth moment of $\mu_z$.
+With $N\ge5$, testing $G=z^3$ gives $\int z^4\dd\mu_z=0$.
+Testing $G=z^2\bar z$ and using the conjugate version of \eqref{eq:limit} with
+$G=z^3$ gives $\int z^3\bar z\dd\mu_z=\int c^2\dd\nu=3\int c^2\dd\nu=0$.
+Since $\int|z|^2\dd\mu_z=1$ by uniform integrability and $x-f\to0$ in $L^2$,
+\[
+ \liminf M_4\ge\int(\sqrt2\re z)^4\dd\mu_z
+ =\tfrac32\int|z|^4\dd\mu_z\ge\tfrac32.
+\]
+
+\newpage
+\head{8\quad Sharpness from rings and a binary chain}
+For $N\ge5$ the unit cosine on the uniform ring has $M_4=3/2$.
+For $N=4$ use phase $\pi/4$ to obtain $M_4=1$. In both cases
+$\delta=0$ and $\Sigma=\Sigma_*$.
+
+\paragraph{Three vertices per cycle.}
+Take an even number $m$ of triangles along a path $v_0,\ldots,v_m$,
+with the $j$th oriented as $v_j,v_{j+1},u_j,v_j$ for $0\le j<m$.
+On each directed edge use stationary forward and reverse fluxes
+$L(1\pm b)/(8m)$. Assign mass $3/(4m)$ to each interior path vertex,
+half of that to each endpoint, and $1/(4m)$ to each tip $u_j$.
+Divide the fluxes by the source masses to get the rates. Each simple cycle
+is a triangle of affinity $\Phi$ in its preferred direction, and
+\[
+ \Sigma=m\frac{2Lb}{8m}\Phi=\tfrac98\Sigma_* .
+\]
+Define a complex coordinate and a real probe by
+\[
+ \psi(v_j)=(-1)^j(1+i/\sqrt3),\qquad
+ \psi(u_j)=(-1)^j(-1+i\sqrt3),\qquad f=\re\psi.
+\]
+Then $f$ is a centered binary probe with unit modulus. Each triangle is
+regular in the complex plane, centered at $\psi(u_j)/3$. The two centers at
+an interior path vertex cancel. In fact the allocated contribution to
+$\mu_i(A\psi)_i$ from one triangle of center $c$ is
+$3\lambda(\psi_i-c)/(8m)$ by the first Fourier mode calculation.
+It follows that $A\psi=\lambda\psi$ except at the endpoints.
+Their combined mass is $O(1/m)$ and their residuals are bounded.
+Integrating $P_s(A-\lambda I)\psi\,e^{-(t-s)\lambda}$ over $0\le s\le t$
+and using $L^1(\mu)$ contraction gives
+$\rho(t)=e^{-Lt}\cos(t\theta)+O(1/m)$ uniformly in $t$, since
+$\EE_\mu f\im\psi=0$. Thus $M_4=1$ and $\delta\to0$.
+
+\begin{center}
+\includegraphics[page=1,width=0.96\linewidth]{../figures/stability.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} Left, a finite segment of the binary chain.
+Right, the two alternating triangles in the complex readout plane. Distinct centers
+allow the horizontal coordinate to take only two values.}
+
+\paragraph{Prescribing the fourth moment.}
+For any of these base examples with fourth moment $M_0$, put $p=M_0/M$
+for $M>M_0$. Scale all stationary masses and fluxes by $p$, add a single
+passive state of mass $1-p$ with one reversible bridge, and scale the active
+readout by $p^{-1/2}$, using zero on the new state.
+Now the fourth moment is exactly $M$ and the entropy production is multiplied
+by $p$. For each fixed base choose a positive bridge conductance small enough
+that the two correlations approach their disconnected values, by continuity.
+This completes Theorem~\ref{thm:entropy}.
+
+\newpage
+\head{9\quad A potential for signed edge areas}
+We now assume \eqref{eq:prior}. In particular $z$ and $Hz$ are uniformly
+bounded by Section 3. Write $\Omega_{ij}=\im(\bar z_i z_j)$,
+$\nabla_{ij}u=u_j-u_i$, and $b_0=\tfrac12\cot(\pi/N)$.
+There exists a real potential $U_0$, of mean zero, with
+\begin{equation}
+ |\Omega_{ij}-\nabla_{ij}U_0|\le b_0|\nabla_{ij}z|^2 .
+ \label{eq:potential}
+\end{equation}
+Indeed, on every simple cycle the absolute sum of $\Omega$ is bounded
+by $b_0$ times the sum of squared increments by the Fourier formula in
+Section 5 applied at its own length. In both directions give each edge
+weight $\Omega_{ij}+b_0|\nabla_{ij}z|^2$. No directed closed walk has negative
+weight. Shortest-path distances from one vertex, shifted by their mean, work.
+
+Use the edge norm $\norm v_c^2=\sum_{i<j}c_{ij}|v_{ij}|^2$ on antisymmetric
+fields. A circulation $j$ gives a field $j_{ij}/c_{ij}$ orthogonal to gradients.
+Define $V_0$ by summing such circulations, one on each good cycle with
+constant oriented flow
+\[
+ -w_C b_0 |\zeta-1|^2 a_C^2.
+\]
+We claim
+\begin{equation}
+ \norm{\Omega-\nabla U_0-V_0}_c\lesssim\epsilon .
+ \label{eq:field}
+\end{equation}
+In a good cycle the allocated conductance is $d_i=w_C b/\beta_i$.
+We may estimate the squared error using each allocated conductance separately
+by convexity, dividing the allocated flow by $d_i$. Let
+$S_i=\Omega_{i,i+1}+b_0|\Delta_i z|^2-\Delta_i U_0\ge0$.
+Its sum around the cycle is at most $C\norm e^2$ since the constant and
+first modes vanish in this quadratic form and Fourier modes are orthogonal.
+Since $z$ is bounded, $\sum d_i S_i^2\lesssim w_C\norm e^2$.
+Replacing $|\Delta_i z|^2$ by $|\zeta-1|^2a_C^2$ and multiplying this last
+square by $\beta_i/b$ costs at most $Cw_C s_C^2$ in squared error.
+All other pieces have total squared error $O(\epsilon^2)$ by
+\eqref{eq:potential}, boundedness of $z$ and the discarded energy estimate.
+This proves \eqref{eq:field}.
+
+Pair with $\nabla U_0$. Integration by parts gives
+\[
+ \big|\langle\nabla U_0,\Omega\rangle_c\big|
+ =\left|\sum_i\mu_i U_{0,i}\im\{\bar z_i ((H-LI)z)_i\}\right|
+ \lesssim\epsilon\norm{U_0}_2\lesssim\epsilon\norm{\nabla U_0}_c .
+\]
+Orthogonality to $V_0$ now gives
+\begin{equation}
+ \norm{\nabla U_0}_c+\norm{\Omega-V_0}_c\lesssim\epsilon .
+ \label{eq:area}
+\end{equation}
+This is the first use of the mixing assumption.
+
+\newpage
+\head{10\quad Aligning centers without bounding traffic}
+\paragraph{The center estimate.}
+In the proof of \eqref{eq:field}, the bound on the sum of squared errors
+holds \emph{before} averaging the allocated flows. Add $\nabla U_0$ back
+using \eqref{eq:area}, then replace the area by that of the ideal polygon.
+This replacement costs at most $C w_C\norm e^2$ per cycle in squared error
+by boundedness of $z$. Replacing $\beta_i/b$ by one costs
+$O(w_C s_C^2)$. On the ideal polygon
+\[
+ \Omega_{i,i+1}^{\rm ideal}+b_0|\zeta-1|^2 a_C^2
+ =\im\{\bar c_C r_C\zeta^i(\zeta-1)\}.
+\]
+The mean square on the right is $|c_C|^2 a_C^2|\zeta-1|^2/2$. We conclude
+\begin{equation}
+ \sum_C w_C h_C^2\lesssim\epsilon^2,\qquad
+ h_C=s_C+|c_C|a_C .
+ \label{eq:center}
+\end{equation}
+A large center is harmless on a cycle whose radius is small enough.
+
+\paragraph{A phase map.}
+Set $\Psi(u)=|u|^2 e^{iN\arg u}$, with $\Psi(0)=0$.
+This map is invariant under multiplication by $\zeta$ and obeys
+$|\Psi(u)-\Psi(v)|\le C_N(|u|+|v|)|u-v|$ by its polar derivatives.
+At consecutive ideal vertices we may rotate either point before comparing
+them. The distance to use is then at most $2\min(a_C,|c_C|)$, so the
+difference of their images is at most $C_N a_C|c_C|$.
+Restoring the errors and including the discarded edges gives
+$\E(\Psi(z))\lesssim\epsilon^2$ by \eqref{eq:center}.
+The quadratic radial factor is useful even when an arbitrarily large
+traffic passes through a small polygon.
+
+By \eqref{eq:prior}, $\Psi(z)$ is within $O(\epsilon)$ in $L^2$ of its
+mean, whose modulus is $1+O(\epsilon)$ because
+$\EE_\mu|\Psi(z)|=\norm z_2^2=1+O(\epsilon)$.
+Choose $\phi$ with $e^{iN\phi}$ in the direction of the mean.
+Assign each state the nearest point $Z_i=e^{i\phi}\zeta^{\ell(i)}$.
+Then
+\begin{equation}
+ \norm{z-Z}_2\lesssim\epsilon . \label{eq:round}
+\end{equation}
+Indeed the radial error is controlled by $\big||z|^2-1\big|$ and the
+nearest angular error by $|e^{iN\arg z}-e^{iN\phi}|$ away from zero.
+For $|z|\le1/2$ use the radial bound alone.
+This proves the readout part of \eqref{eq:read}. To identify all the
+transition probabilities one still needs the higher Fourier modes.
+Rounding directly inside a generator would incur errors depending on
+the maximum jump rate.
+
+\newpage
+\head{11\quad Recovering higher Fourier modes}
+Let $A_*$ be minus the generator of the ring in \eqref{eq:ring}. Its
+eigenvalues on $\zeta^{mi}$ are
+\[
+ \lambda_m=L\frac{1-\cos(m\gamma)}{1-\cos\gamma}
+             +i\theta\frac{\sin(m\gamma)}{\sin\gamma}.
+\]
+We prove $\norm{Az^m-\lambda_m z^m}_{V'}\lesssim\epsilon$ for $1\le m<N$.
+Here powers of functions are pointwise. The case $m=1$ is \eqref{eq:z}.
+
+\paragraph{A product estimate.}
+For $u$ an arbitrary test vector,
+\begin{equation}
+ \E(uz)+\sum_{i<j} c_{ij}(|u_i|^2+|u_j|^2)|\nabla_{ij}z|^2
+ \lesssim\norm u_V^2 . \label{eq:product}
+\end{equation}
+Indeed $\E(|u|z)$ equals
+$\re\ip{|u|^2 z}{Hz}+
+\sum_{i<j} c_{ij}\re(\bar z_i z_j)(|u_i|-|u_j|)^2$
+by expansion. Boundedness of $z,Hz$ bounds this by $C\norm u_V^2$.
+The product rule on each edge then bounds the sum and $\E(uz)$.
+In particular multiplication by $z$, its conjugate or their fixed powers
+is bounded on $V$.
+
+\paragraph{The local cancellation.}
+Write $a_m=\lambda_m/\lambda$ and consider
+$Az^m-a_m z^{m-1}Az$. Discarded pieces contribute $O(\epsilon)$ in $V'$
+by the sector form bound, \eqref{eq:product}, and their $O(\epsilon^2)$
+energy on $z$. On each good cycle let $T_C$ be its allocated matrix of
+$A$ in the counting form divided by $w_C$. Thus it has zero row and column
+sums and is within $O(t'_C)$ of the circulant $T_0$ with rates $1\pm b$
+and the same negative-generator convention. Put
+\[
+ V_C=T_C z^m-a_m z^{m-1}T_C z .
+\]
+On $y_i=r_C\zeta^i$ the analogous expression with $T_0$ vanishes.
+For any $1\le j\le m$,
+$\norm{z^j-c_C^j-y^j}\lesssim h_C$
+by the binomial formula and boundedness. Therefore
+$\norm{V_C}\lesssim h_C$.
+Also $|\sum_i (V_C)_i|\lesssim l_C h_C$. Indeed the sum of the first
+term vanishes. Subtract $c_C^{m-1}$ in the second, replace the two factors
+by $y^{m-1}$ and $T_0 y$ with error $O(l_C h_C)$, and use
+$\sum_i y_i^m=0$. These arguments use $2\le m<N$.
+
+Subtracting the cycle mean $\bar u_C$ of the test vector, the total pairing
+is bounded by
+\[
+ C\sum_C w_C h_C(\norm{\Delta u}_{\ell^2(C)}+|\bar u_C|\,l_C)
+ \lesssim\epsilon\norm u_V .
+\]
+For the mean term use \eqref{eq:product} after bounding $|\bar u_C|$
+at any vertex $i$ by $|u_i|+C_N\norm{\Delta u}$, and use boundedness of $l_C$.
+This proves the desired estimate by \eqref{eq:z} and the product bound.
+
+\newpage
+\head{12\quad Transition probabilities and entropy under mixing}
+For $1\le m<N$ we have $\re\lambda_m>0$. Pair the Duhamel identity
+for $P_t z^m-e^{-t\lambda_m}z^m$ against any unit $v$.
+The estimate of Section 11 gives a bound
+\[
+ C\epsilon\int_0^t e^{-(t-s)\re\lambda_m}\norm{P_s^* v}_V\dd s
+ \lesssim\epsilon
+\]
+uniformly in time. Indeed $\norm{P_s^* v}_2\le1$ and
+$2\int_0^t\E(P_s^*v)\dd s\le1$ by differentiation.
+Replace $z^m$ by $Z^m$ using \eqref{eq:round}. Expanding a function on $N$
+points in the discrete Fourier basis proves the first assertion of
+\eqref{eq:agg}. Taking expectations as $t\to\infty$ shows that all the
+nonconstant Fourier coefficients of the class masses are $O(\epsilon)$.
+This proves \eqref{eq:read} and, for small $\epsilon$, surjectivity.
+
+For the reversed chain $A^*$ we have
+$\norm{(A^*-\bar\lambda I)z}_{V'}\lesssim\epsilon$
+since $A^*=2H-A$. The same proof of Section 11 uses transposed local
+matrices and conjugate eigenvalues. Thus the same partition works in reverse.
+
+\paragraph{Entropy production.}
+For a good cycle the contribution to
+$\re\ip{|z|^2z}{Hz}$ equals, up to $O(w_C l_C s_C)$,
+\[
+ W_C\,\re\langle |c_C+y|^2\overline{(c_C+y)}\,y\rangle
+ =W_C(a_C^4+2|c_C|^2a_C^2).
+\]
+Here $\langle\cdot\rangle$ is a cycle average. The approximation follows
+by boundedness and the edge argument of Section 6.
+All other contributions are nonnegative. The global pairing is
+$L\EE_\mu |z|^4+O(\epsilon)=L+O(\epsilon)$ by \eqref{eq:round}.
+Hence $\sum W_C a_C^4\le L+O(\epsilon)$.
+Cauchy--Schwarz applied with weights $W_C\Phi_C/\Phi$, together with
+\eqref{eq:mass}, gives
+\[
+ (L+O(\epsilon))^2\le (L\Sigma/\Sigma_*)(L+O(\epsilon)).
+\]
+This completes Theorem~\ref{thm:global}.
+
+\paragraph{Two refinements.}
+If all exit rates per interval are bounded by $M$, then
+$\norm H\le2M$, $\norm A\le 2M\sqrt{1+k^2}$, and $V'$ controls $L^2$.
+Consequently $\norm{AUv-UA_*v}_2\lesssim_M\epsilon\norm v_\infty$ by
+Section 11 and \eqref{eq:round}. For a bounded number of time points, even
+without an exit cap, the stationary joint law of class labels is within
+$O(\epsilon)$ in total variation of the stationary ring law. Expand each
+atom by successive transition operators and indicator multiplications.
+A telescoping replacement of the ring transitions by the original ones
+uses \eqref{eq:agg} and $L^2$ contraction at each step, and the initial
+masses differ by \eqref{eq:read}.
+
+\newpage
+\head{13\quad Two scales of hidden dynamics}
+\paragraph{Fast reversible excursions.}
+Start from the ring of \eqref{eq:ring}, double both ring rates, attach
+one leaf per site and use rate $M$ in each direction on every leaf edge.
+The law is uniform on $2N$ states. The affinity and $\Sigma_*$ are unchanged.
+Give each leaf the same cosine reading as its parent.
+On ring Fourier mode $m$, the negative generator acts by
+\[
+ A_m=\begin{pmatrix}2\lambda_m+M&-M\\-M&M\end{pmatrix}.
+\]
+For the symmetric part replace $\lambda_m$ by $\re\lambda_m$.
+Its first nonzero eigenvalue stays bounded away from zero as $M\to\infty$.
+The eigenvalues of $A_m$ are $M+\lambda_m\pm\sqrt{M^2+\lambda_m^2}$.
+The bounded one tends to $\lambda_m$ and its spectral projection tends to
+projection onto the constant pair. Thus $d\to Y^2$ and all fixed-time
+transitions on the parent partition converge to those of the ring.
+
+Yet for \emph{every} partition of these states into $N$ classes, each leaf
+has direct access to at most one of the two required neighboring classes.
+The stationary mean squared discrepancy of the two class rates is at least
+$q_-^2/2$ for all $M$. This rules out the corresponding generator conclusion
+of Section 12 without some further control.
+
+\begin{center}
+\includegraphics[page=2,width=0.96\linewidth]{../figures/stability.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 2.} Fast leaves on the five-site example.
+Each spoke is reversible. Right, root-mean-square discrepancies over initial
+states, using the Euclidean norm over destination classes. The sampling
+interval is one.}
+
+\paragraph{Slow exchange.}
+Two copies of the ring joined by one reversible bridge of vanishing conductance
+can retain distinct amplitudes and phases. For example, give each copy half
+the mass, use $\sqrt2$ times the unit cosine on one copy and zero on the other.
+The limiting readout law has an atom of mass at least $1/2$ at zero.
+For $N\ne4$ this is incompatible with a uniform cosine on $N$ sites. For
+$N=4$ take phase zero on the active copy, giving probability $3/4$ at zero.
+The limiting gap is still $Y^2$.
+
+\paragraph{Optimal error exponents.}
+Multiply both ring rates by $1+s$. The deficit is of exact order $s^2$
+near zero by the strict quadratic maximum of $e^{-Lt}\sin(\theta t)$
+at $t=1$. The transition discrepancy at time one is of order $|s|$
+on the first Fourier mode. Every surjective labeling is a permutation.
+Those not intertwining the time-one matrix have error bounded away from zero.
+For the remaining permutations the norm of the difference is unchanged.
+
+For entropy production take $s<0$. The cost is multiplied by $1+s$ with
+unchanged fourth moment. For $N\ge4$ take a ring phase giving $M_4=\chi_N$.
+For $N=3$ use the binary chain of Section 8 with $m^{-1}=o(s^2)$ and scale
+all rates by $1+s$. In either case
+$\Sigma M_4/(\chi_N\Sigma_*)=1+s$ while
+$\delta\sim (L^2+\theta^2)s^2/2$. Thus an error of smaller order than
+$\sqrt\delta$ in \eqref{eq:entropy} is impossible.
+
+\newpage
+\head{14\quad How many distinct readings are necessary?}
+\begin{theorem}\label{thm:levels}
+For fixed $N,\Phi$, probes with fewer than $\lceil N/2\rceil$ distinct
+real readings are uniformly separated from the maximal gap.
+In other words, there is a number $\eta_{N,\Phi}>0$ such that every such
+probe with $d>0$ has $\delta\ge\eta_{N,\Phi}$. No bound on the amplitudes,
+stationary masses, jump rates or mixing time is required. A uniform ring
+can attain the maximum with exactly $\lceil N/2\rceil$ readings.
+\end{theorem}
+
+\paragraph{Angular moments.}
+The proof needs a finite-order version of the two tests in Section 7.
+Allow a real unit probe $v$ that need not be centered, and define its
+gap from the raw inner products. All arguments through Section 5 still
+apply with $v$ replacing $f$. Let $T\ge1$ satisfy $\norm v_\infty\le T$.
+Use $z$ from Section 3 for this probe, so $\norm z_\infty\lesssim T$.
+For integers $a,b'\ge0$ with $2\le p=a+b'<N$ and $a\ne b'$, one has
+\begin{equation}
+ |\EE_\mu z^a\bar z^{b'}|\lesssim T^{p-2}\epsilon .
+ \label{eq:angular}
+\end{equation}
+Indeed for $a\ge1$ substitute $Hz$ for $Lz$ in one factor. The $L^2$ norm
+of the other factors is $O(T^{p-2})$. The polynomial
+$G(z)=z^{a-1}\bar z^{b'}$ has Lipschitz constant $O(T^{p-2})$ on the
+disk containing all values and their ideal polygons. Applying the same
+edge estimate as in Section 6 gives
+\[
+ L\EE_\mu z^a\bar z^{b'}=
+ \sum_C W_C\sum_{j=1}^{\min(a,b')}
+ {a-1\choose j-1}{b'\choose j}
+ c_C^{a-j}\bar c_C^{b'-j}|r_C|^{2j}
+ +O(T^{p-2}\epsilon).
+\]
+Only equal powers of the rotating mode and its conjugate have nonzero
+average because $p<N$. If $b'=0$ the sum is empty. Otherwise substituting
+$H\bar z$ in a conjugate factor gives the same formula with coefficients
+$\binom{a}{j}\binom{b'-1}{j-1}$. The ratio of the first coefficients to the
+second is $b'/a$, proving \eqref{eq:angular}. Conjugation covers $a=0$.
+
+Let $U$ be uniform on $[0,2\pi]$, independent of the state, and
+$X=\sqrt2 |z|\cos U$. Expanding powers of $\sqrt2\re z$ and using
+$\norm{v-\sqrt2\re z}_2\lesssim\epsilon$ yields
+\begin{equation}
+ |\EE_\mu v^p-\EE X^p|\lesssim T^{p-2}\epsilon,\qquad 2\le p<N .
+ \label{eq:angular2}
+\end{equation}
+For $p=1$ the error is $O(\epsilon)$ by testing $(H-LI)z$ on the constant.
+These moment estimates describe an average over continuous angles up to
+degree $N-1$. They do not assert equality in distribution.
+
+\newpage
+\head{15\quad Rare levels cannot evade the threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:levels}]
+Suppose a sequence with at most $m$ readings has $\delta\to0$ and
+$2m<N$. Pass to subsequences so the number of readings is fixed and
+each value, its probability, its contribution to the second moment and
+all ratios of nonzero absolute values have limits in the extended reals.
+Identically zero levels may be ignored in the next decomposition.
+
+Group nonzero levels by whether their absolute-value ratio tends to a
+finite positive number. Write the probe as the sum of its disjoint
+restrictions to the groups, with zeros elsewhere. Cross terms between
+different groups vanish at both lags. Indeed for $u$ from the smaller group
+and $v$ from the larger, both orders of the inner product are bounded by
+\[
+ \norm{u}_\infty\norm v_1
+ \le\frac{\norm{u}_\infty}{\min_{v_i\ne0}|v_i|}\norm v_2^2=o(1).
+\]
+Here both the propagator and its reverse contract $L^\infty$.
+Groups of vanishing squared norm can be discarded. Normalize each remaining
+restriction by its $L^2$ norm. The limiting pair of inner products is a
+convex combination of the corresponding group pairs. Pass to a further
+subsequence for these pairs if needed. By convexity of $(r,s)\mapsto r^2-s$
+and the common upper bound $Y^2$, each positive-weight group must itself
+approach the maximal gap. Choose one such normalized probe $v$.
+
+If $\norm v_\infty$ stays bounded, $v$ has at most $m$ values including
+any new zero, since a discarded group frees at least one level. Let
+$P(x)=\prod_j(x-v_j)^2$ over the distinct readings. This polynomial has
+bounded coefficients and degree at most $2m<N$. By \eqref{eq:angular2},
+$\EE P(X)\to0$. Yet $\EE_\mu |z|^2\to1$ and $|z|$ is uniformly bounded.
+A fixed positive probability lies in a compact interval of radii bounded
+away from zero. On this interval the angular average of $P(\sqrt2 r\cos U)$
+is uniformly positive by compactness, since a monic polynomial cannot
+vanish on an interval.
+
+Otherwise take $T=\norm v_\infty\to\infty$. All nonzero levels of $v$
+are at least $cT$ in magnitude for some fixed $c>0$. The probe must also
+have a zero level, since $\norm v_2=1$. Take
+$P(x)=x^2\prod_{v_j\ne0}(x-v_j/T)^2$ over the distinct nonzero levels.
+Again its degree is at most $2m$, and there are no constant or linear terms.
+Equation \eqref{eq:angular2} now gives
+$T^2\EE P(X/T)=O(\epsilon)$.
+But the average of $P(\sqrt2 r\cos U)$ is bounded below by a positive
+constant times $r^2$ for $0\le r\lesssim1$. After division by $r^2$ this
+follows by compactness also at zero, since all nonzero roots stay away
+from zero. Taking $r=|z|/T$ gives the same contradiction.
+
+Finally use $\sqrt2\cos(\phi-\gamma j)$ on the ring. For odd $N$ choose
+$\phi=0$, pairing sites by reflection with one fixed site. For even $N$
+choose $\phi=\pi/N$, pairing every site. This gives exactly $\lceil N/2\rceil$
+levels with gap $Y^2$.
+\end{proof}
+
+\newpage
+\head{16\quad Interpretation and verification}
+\paragraph{An exact versus a limiting statement.}
+At exact equality the companion paper~\cite[Theorem 4]{sharp} forces a uniform
+ring partition for every finite minimizer. Then $\Sigma\ge\Sigma_*$ by the
+log-sum inequality applied to the fluxes between classes, and the readout
+law is a cosine with uniform phases. The limiting statement without mixing
+can differ even with a fixed fourth moment. With $N=3$ the smallest possible
+fourth moment at equality is $3/2$, whereas the binary chain approaches equality
+with fourth moment one. With $N\ge5$ a centered unit binary signal of equal
+probabilities cannot approach the gap ceiling. Its fourth moment is one.
+The moment restrictions are on the stationary readout distribution.
+
+\paragraph{What the extra information supplies.}
+Theorems~\ref{thm:entropy} and~\ref{thm:global} use an upper budget on affinity
+and a cycle-length cap. Close agreement between a gap-based lower bound and a
+known upper budget is what makes the estimates useful. Without control of
+$M_4$, a passive population can lower the required entropy production to zero
+along nearly extremal networks. With mixing and a bounded readout, the same
+construction is excluded. No finite-sample confidence guarantee is assumed
+or deduced here. Inferring the budget, mixing or fourth moment from a short
+record requires additional statistical arguments.
+
+\paragraph{Relation to earlier bounds.}
+The cycle estimate of Ohga, Ito and Kolchinsky~\cite{oik} motivates our
+decomposition. The sharp semigroup estimate is used in the strengthened
+form \eqref{eq:filter}. The numerical-range bound of Crouzeix and
+Palencia~\cite{cp} transfers a sampled residual to a filtered vector.
+Other approaches constrain entropy production through two-probe asymmetry,
+dynamical activity, or the geometry of observable values~\cite{vu,ma}.
+Here the input for dissipation is one scalar probe's gap and fourth moment
+near a prescribed affinity ceiling.
+
+\paragraph{Checks.}
+The script \texttt{verify\_stability.py} compares cycle roots against generalized
+eigenvalues, tests the filtered inequality on heterogeneous networks, constructs
+edge potentials and evaluates examples from their full rate matrices.
+The numerical checks illustrate the proofs. The quantitative estimates contain
+unspecified constants and should not be read as calibrated experimental bounds.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{sharp} \emph{Sharp finite-time asymmetry and the cost of an autocorrelation gap},
+companion working paper (2026), Sections 2--5 and 7--8.
+\bibitem{oik} N. Ohga, S. Ito and A. Kolchinsky, Thermodynamic bound on the
+asymmetry of cross-correlations,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Phys. Rev. Lett. \textbf{131}, 077101 (2023)}.
+\bibitem{cp} M. Crouzeix and C. Palencia, The numerical range as a spectral set,
+\href{https://arxiv.org/abs/1702.00668}{arXiv:1702.00668} (2017).
+\bibitem{vu} T. V. Vu, V. T. Vo and K. Saito, Dissipation, quantum coherence, and asymmetry
+of finite-time cross-correlations,
+\href{https://doi.org/10.1103/PhysRevResearch.6.013273}{Phys. Rev. Research \textbf{6}, 013273 (2024)}.
+\bibitem{ma} H. Ma, W. Zhang and J. Gu, Inferring entropy production from correlation
+asymmetry, \href{https://arxiv.org/abs/2611.38858}{arXiv:2611.38858} (2026).
+\end{thebibliography}
+\noindent\textit{Status.} Unsigned AI-assisted working paper awaiting independent review.}
+\end{document}

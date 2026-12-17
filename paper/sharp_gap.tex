@@ -1,0 +1,570 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{171717}
+\definecolor{sea}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Sharp finite-time asymmetry and the cost of an autocorrelation gap},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}MARKOV NETWORKS \enspace / \enspace SHARP GAP BOUND}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Working paper \enspace 16 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small RESEARCH NOTE \enspace / \enspace 16 DECEMBER 2026}\par
+\vspace{3mm}
+\noindent{\LARGE\bfseries\color{ink}Sharp finite-time asymmetry and the cost\\[2pt]
+of an autocorrelation gap\par}
+\vspace{3mm}
+\noindent
+A single normalized autocorrelation gives a scalar gap $d=\rho(h)^2-\rho(2h)$.
+We compute the least possible maximum cycle affinity for each $0<d<1$, with and
+without a bound on simple-cycle length. The key estimate is a sharp norm bound
+on the skew part of a sectorial semigroup. It holds in all finite dimensions,
+including for nonnormal generators. At equality the measured correlation is a
+damped cosine. Uniform rings reproduce its entire curve at different thermodynamic
+costs. Every finite minimizer under a cycle cap projects onto the corresponding ring.
+
+\head{1\quad The sharp cost of one number}
+Consider a finite irreducible stationary continuous-time Markov chain with constant
+rates $q_{ij}$. The microscopic states are even under time reversal. In the stationary
+inner product take a centered real unit observable $f$ and write $\rho(t)=\ip f{e^{tQ}f}$
+for $t\ge0$. Let $\F_{\max}$ be the largest absolute simple-cycle affinity,
+each directed cycle having affinity $\sum_{ij\in C}\log(q_{ij}/q_{ji})$.
+We use bidirectional edges for finite affinity. Fix any sampling lag $h>0$.
+The state count, transition rates and readout can all vary. A cycle cap limits
+the number of vertices on each simple cycle and permits larger networks.
+
+For $0<\theta<\pi/2$ put
+\begin{equation}
+ k=\tan\theta,\quad L=\theta\cot\theta,\quad R=e^{-L},\quad
+ X=R\cos\theta,\qquad Y=R\sin\theta . \label{eq:curve}
+\end{equation}
+The map $\theta\mapsto Y$ increases from zero to one, since
+$(\log Y)'=\theta\csc^2\theta$. For a measured $d>0$, let $\theta_d$ solve
+$Y(\theta_d)=\sqrt d$ and write $k_d=\tan\theta_d$.
+
+\begin{theorem}\label{thm:gap}
+Over all such models and probes realizing $d$,
+\begin{equation}
+ \boxed{\quad \inf\F_{\max}=2\pi k_d,\qquad
+ \inf_{\text{cycles of length }\le N}\F_{\max}
+    = 2N\operatorname{artanh}\!\left(k_d\tan\frac{\pi}{N}\right) .\quad}
+ \label{eq:cost}
+\end{equation}
+The second formula holds for integers $N\ge3$ when $k_d<\cot(\pi/N)$.
+Otherwise there is no finite-affinity model with that cap. The finite capped value
+is attained. The unrestricted value is an infimum approached by longer rings.
+Both formulas still hold when the two correlations are fixed separately at
+\begin{equation}
+ r=\rho(h)=X(\theta_d),\qquad s=\rho(2h)=X(\theta_d)^2-Y(\theta_d)^2 .
+ \label{eq:pair}
+\end{equation}
+\end{theorem}
+For general pairs the right sides of \eqref{eq:cost} are lower bounds. Section 4 proves
+that fixing a different $r$ at the same gap makes each finite bound strictly larger
+as an infimum. As $d\downarrow0$, $k_d=e\sqrt d+e^3d^{3/2}/6+O(d^{5/2})$, recovering
+the leading minimum in the separate small-gap problem.
+
+\paragraph{Why two measurements suffice here.}
+At ordinary detailed balance, $P=e^{hQ}$ is self-adjoint, so
+$s=\norm{Pf}^2\ge\ip f{Pf}^2=r^2$. A positive gap certifies a departure from that
+symmetry even though a scalar stationary autocorrelation is always even in time.
+The quantitative problem has two parts. We first find the largest possible skew
+part of $P$ under a sector bound on $-Q$. We then combine this with a microscopic
+cycle inequality~\cite{oik} and realize equality with an explicit choice of rates.
+In particular, the proof does not assume that oscillations are visible in the data.
+
+\newpage
+\head{2\quad A sharp semigroup inequality}
+Work in a finite-dimensional complex Hilbert space with the inner product linear
+in its second entry. Write $\re A=(A+A^*)/2$ and $\im A=(A-A^*)/(2i)$.
+Suppose the numerical range of $A$ lies in the sector
+$\Sigma_\theta=\{z:|\im z|\le k\re z\}$, using \eqref{eq:curve}. Scaling by a
+positive time preserves the sector.
+
+\begin{theorem}\label{thm:skew}
+For $P=e^{-A}$, $\norm{\im P}\le Y$. More precisely, with $w_0=X-iY$,
+\begin{equation}
+ YI+\im P\succeq \frac{Y}{27R^2}(P-w_0 I)^*(P-w_0 I).
+ \label{eq:residual}
+\end{equation}
+Replacing $A$ by $A^*$ gives the opposite sign. The sharp norm is attained
+already by $A=L+i\theta$, or by its real two-dimensional representation.
+\end{theorem}
+
+\begin{proof}
+Set $\lambda=L+i\theta$, $c=\sin\theta-i\cos\theta$ and
+$B=A-\lambda I$. Use the two positive semidefinite forms
+\[
+ E=\frac{\re A+k^{-1}\im A}{2L},\qquad
+ F=\frac{\re A-k^{-1}\im A}{2L},\qquad
+ B=\lambda(E-I)+\bar\lambda F.
+\]
+For a Hermitian form write $E[v]=\ip v{Ev}$. First move $A$ into the open sector by
+adding a positive multiple of $I$. Then $B$ has no eigenvalue $2\pi i n$ for any
+integer $n$, since all $\lambda+2\pi i n$ lie on or outside the boundary.
+
+The scalar identity for $\coth$~\cite{dlmf} gives the norm-convergent expansion
+\begin{equation}
+ D^{-1}=\frac{c}{2}I+c B^{-1}
+       +\sum_{n=1}^{\infty}2cB(B^2+\omega_n^2 I)^{-1},\qquad
+ D=\bar c(I-e^{-B}),\quad \omega_n=2\pi n.
+ \label{eq:series}
+\end{equation}
+Indeed $(1-e^{-z})^{-1}=(1+\coth(z/2))/2$. Local uniform convergence off the
+poles justifies the matrix identity. The central pole has nonnegative real part.
+Testing $cB^{-1}$ on $Bv$ gives
+$\re\ip{Bv}{cv}=2L\sin\theta\,F[v]$.
+
+By Lemma~\ref{lem:pair} the real part of summand $n$ is bounded below by
+$-100 L\sin\theta/(9\omega_n^2)$ times the identity. With
+$\sum_{n\ge1}\omega_n^{-2}=1/24$ and $L\le1$, this gives
+\[
+ \re D^{-1}\succeq \sin\theta\left(\tfrac12-\tfrac{25}{54}L\right)I
+ \succeq \tfrac1{27}\sin\theta\, I .
+\]
+Multiply on the left by $D^*$ and on the right by $D$.
+Now $D=-i(P-w_0 I)/R$, so $\re D=(YI+\im P)/R$.
+This proves \eqref{eq:residual}. Remove the positive shift by continuity.
+\end{proof}
+
+\paragraph{Choice of the pole.}
+On the upper boundary of $\Sigma_\theta$ the scalar objective is
+$-\im e^{-t(1+ik)}=e^{-t}\sin(kt)$. Its global maximum occurs at $t=L$,
+giving the pole $\lambda$ and the proposed bound $Y$. This calculation proves
+sharpness and suffices for normal matrices. The expansion above handles arbitrary
+matrices. Grouping the translates of the central pole in pairs keeps the estimates
+uniform as $\theta$ approaches $\pi/2$.
+
+\newpage
+\head{3\quad Uniform control of the paired poles}
+\begin{lemma}\label{lem:pair}
+In the setting of Section 2, for $\omega=2\pi n$ with $n\ge1$,
+\[
+ \re\!\left(2cB(B^2+\omega^2 I)^{-1}\right)
+ \succeq -\frac{100 L\sin\theta}{9\omega^2} I .
+\]
+\end{lemma}
+\begin{proof}
+Set $T=B/\omega=z(E-I)+\bar z F$ with $z=\lambda/\omega$ and
+$\sigma=|z|=\theta/(\omega\sin\theta)\le1/4$. Take a unit vector $w$ and write
+\[
+ u=Tw,\quad v=w+Tu,\quad p=\norm u,\quad q=\norm v,\quad
+ t=E[w]+F[u],\qquad b=F[w]+E[u].
+\]
+The vector $v$ ranges over all directions by invertibility. We have
+$B(B^2+\omega^2 I)^{-1}v=u/\omega$.
+Since $\re(cz)=2L\sin\theta/\omega$ and $\re(c\bar z)=0$, expanding the two
+terms in $\ip v{cu}$ gives
+\begin{equation}
+ \re\ip v{2cB(B^2+\omega^2 I)^{-1}v}
+ =\frac{2}{\omega}\re\big(c\ip w u+c\ip{Tu}u\big)
+ =\frac{4L\sin\theta}{\omega^2}(t-1). \label{eq:pairtest}
+\end{equation}
+Thus it suffices to show $q\ge(3/5)\sqrt{1-t}$ when $0\le t<1$.
+
+To control $b$, use $\ip u w=\overline{\ip w{Tw}}$ in
+$\ip u v=\ip u w+\ip u{Tu}$. The identity
+$\ip u v=z(b-p^2)+\bar z(t-1)$ yields
+$b\le p^2+1-t+pq/\sigma$. By Cauchy--Schwarz first for each positive form and
+then for the sum, both $|\ip u{Tw}|$ and $|\ip w{Tu}|$ are at most
+\[
+ \sigma\left(p+\sqrt{E[u]E[w]}+\sqrt{F[u]F[w]}\right)
+ \le \sigma(p+\sqrt{tb}).
+\]
+The former is $p^2$, the latter is at least $1-q$. Consequently, for
+$M=\max(p^2,1-q)$,
+\[
+ M\le \sigma p+\sqrt{t\big(\sigma^2(p^2+1-t)+\sigma pq\big)}
+ \le \tfrac14\left(\sqrt M+\sqrt{t(M+1-t+4q\sqrt M)}\right).
+\]
+Suppose $q<(3/5)\sqrt{1-t}$. Then $M>0$ and
+\begin{equation}
+ 4\sqrt M\le1+\sqrt{t\left(1+\frac{1-t}{M}+\frac{4q}{\sqrt M}\right)}.
+ \label{eq:scalar}
+\end{equation}
+For $a\le q\le b_1$ take $M_0=1-b_1$ and $t_0=1-25a^2/9$.
+The left side is at least $4\sqrt{M_0}$. On the right replace $M$ by $M_0$ and
+$q$ by $b_1$. The resulting expression increases up to $t=1$ since
+$1+4b_1/\sqrt{M_0}\ge1/M_0$. Substitution of $t_0$ gives the following outward
+bounds, each verifiable by squaring.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$[a,b_1]$ & $t_0$ & Lower bound on left & Upper bound on right\\
+\midrule
+$[0,9/20]$ & $1$ & $2.96$ & $2.86$\\
+$[9/20,11/20]$ & $7/16$ & $2.68$ & $2.56$\\
+$[11/20,3/5]$ & $23/144$ & $2.52$ & $2.06$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row contradicts \eqref{eq:scalar}. Returning to \eqref{eq:pairtest} proves
+the claimed form bound.
+\end{proof}
+
+\newpage
+\head{4\quad Autocorrelation and stability}
+Return to a real contraction semigroup and complexify it. With $P=e^{-A}$
+write $S=(P+P^*)/2$, $W=(P-P^*)/2$ and $a=\norm{Wf}$. For real unit $f$,
+\begin{equation}
+ d=r^2-s=a^2-\norm{Sf-rf}^2\ \le\ a^2\ \le\ Y^2 .
+ \label{eq:gap}
+\end{equation}
+The identity follows from $s=\ip{P^*f}{Pf}$, and the last inequality follows from
+Theorem~\ref{thm:skew}. Also the largest possible absolute difference of cross-correlations
+of two unit probes is at most $2Y$ since $\norm{P-P^*}\le2Y$. This normalization
+uses probe variances. The decay-normalized asymmetry in~\cite{oik} asks a different
+question.
+
+\paragraph{A strict improvement away from the equality curve.}
+For $d>0$ let $g=Wf/a$ and $\xi=(f+ig)/\sqrt2$. These real vectors $f,g$ are
+orthonormal and $\ip\xi{(\im P)\xi}=-a$. Hence \eqref{eq:residual} gives
+\begin{equation}
+ \norm{(P-w_0 I)\xi}^2\le27R^2(1-a/Y)
+          \le27R^2(1-\sqrt d/Y). \label{eq:almost}
+\end{equation}
+The real part of $\ip f{(P-w_0 I)\xi}$ equals $(r-X)/\sqrt2$. Thus
+\[
+ (r-X)^2\le54R^2(1-\sqrt d/Y).
+\]
+If a sequence of sector costs tends to $k_d$ with the same pair $(r,s)$,
+continuity forces $r=X(\theta_d)$. This excludes approximation of the sharp
+gap cost at every other fixed pair.
+
+\paragraph{An entire curve from near equality.}
+For $\tau\ge0$ define
+\[
+ m_\tau(z)=\frac{e^{-\tau z}-e^{-\tau\lambda}}{e^{-z}-e^{-\lambda}},
+ \qquad M_\theta=\sup_{\tau\ge0,\ z\in\Sigma_\theta}|m_\tau(z)|.
+\]
+The singularity at $\lambda$ is removable and no other denominator zero belongs
+to the sector. The supremum is finite. At infinity the denominator stays away
+from zero. Near $\lambda$ the derivative in the numerator is bounded uniformly by
+$\sup_{\tau\ge0}\tau e^{-\tau L/2}$, and the remaining region is compact in $z$.
+The numerical-range theorem of Crouzeix and Palencia~\cite{cp} gives
+$\norm{m_\tau(A)}\le(1+\sqrt2)M_\theta$. Factoring the difference of exponentials
+in \eqref{eq:almost} and taking the real part against $\sqrt2 f$ yields
+\begin{equation}
+ \sup_{\tau\ge0}\left|\rho(\tau h)-e^{-\tau L}\cos(\tau\theta)\right|
+ \le \sqrt{54}\,(1+\sqrt2)R M_\theta\sqrt{1-\sqrt d/Y}.
+ \label{eq:stability}
+\end{equation}
+Here $\rho(\tau h)=\ip f{e^{-\tau A}f}$. In particular equality in \eqref{eq:gap}
+at $d=Y^2$ fixes the entire autocorrelation. The square-root order cannot be improved
+for fixed $\theta$. Taking $A$ to be the real representation of $(1+\epsilon)\lambda$
+changes the first correlation linearly in $\epsilon$, while the loss in $Y$ is
+quadratic at its strict maximum. The stability conclusion requires a sector upper
+bound in addition to the measured gap.
+
+\newpage
+\head{5\quad Rings attaining the bounds}
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Set $A=-hQ$ in the stationary inner product. Let $K$ be the least $k\ge0$ such
+that $|\im\ip v{Av}|\le k\re\ip v{Av}$ for complex $v$.
+For real $u,v$ this is equivalent to
+\[
+ |\ip u{(A-A^*)v}|\le 2k\sqrt{\ip u{Au}\ip v{Av}} ,
+\]
+as seen by testing $u+itv$ for all real $t$. In particular the short-time cycle
+inequality of Ohga, Ito and Kolchinsky~\cite{oik} gives
+\begin{equation}
+ K\le \max_C\cot(\pi/n_C)\tanh\frac{|\F_C|}{2 n_C}
+ \le \cot(\pi/N)\tanh\frac{\F_{\max}}{2N}
+ <\frac{\F_{\max}}{2\pi} .
+ \label{eq:cycle}
+\end{equation}
+Here $n_C$ is the number of vertices on the cycle and $N$ is any upper bound.
+The middle comparison follows because $x\cot x$ and $\tanh x/x$ decrease with
+$x$ on the relevant positive intervals. The strict step uses finite positive
+affinity, which is the only finite case to consider for $d>0$.
+
+By \eqref{eq:gap} and monotonicity we must have $K\ge k_d$. Inverting
+\eqref{eq:cycle} proves both lower bounds and the feasibility threshold.
+For the converse set $\theta=\theta_d$ in \eqref{eq:curve}. On a ring of $N$
+vertices use forward and reverse rates
+\begin{equation}
+ q_\pm=\frac{L}{2h(1-\cos\gamma)}(1\pm k_d\tan(\gamma/2)),\qquad
+ \gamma=\frac{2\pi}{N}.
+ \label{eq:ring}
+\end{equation}
+The threshold makes both rates positive. The uniform stationary law and the
+centered probe $\sqrt2\cos(\gamma j)$ give
+\[
+ \rho(t)=\exp[-(q_++q_-)(1-\cos\gamma)t]
+ \cos[(q_+-q_-)\sin\gamma\,t]=e^{-Lt/h}\cos(\theta t/h).
+\]
+Thus \eqref{eq:pair} holds and the gap is $Y^2$. The cycle affinity is
+$N\log(q_+/q_-)=2N\operatorname{artanh}(k_d\tan(\pi/N))$.
+Letting $N\to\infty$ gives the unrestricted infimum. Section 4 and the strict
+monotonicity of the inverse cycle bounds give the asserted strict improvement
+when $r\ne X(\theta_d)$.
+\end{proof}
+
+\paragraph{What else is sharp.}
+The normalized first sine and cosine give a cross-correlation difference of
+magnitude $2Y$. Thus the same inverse formulas apply to the absolute difference
+of two unit-variance cross-correlations with $\sqrt d$ replaced by half that
+difference. If only the cosine is recorded, reflection of the ring preserves the
+readout and interchanges the two rates. The recorded stationary process has the
+same law forward and backward. The inferred affinity is a constraint on hidden
+dynamics and carries no sign.
+
+The phase of the readout changes this conclusion about the signal. On the very
+same ring, use $\sqrt2\cos(\pi/(2N)-\gamma j)$ in place of the unshifted cosine.
+Its autocorrelation is identical at every time by orthogonality of the sine and
+cosine modes. Its $N$ values are distinct, since equality for distinct indices
+would require $2(j+j')\equiv1\pmod{2N}$. It therefore reveals the entire state
+trajectory and its directional bias. Autocorrelation alone cannot distinguish
+these two observational situations.
+
+\paragraph{A minimum cycle length.}
+Inverting the feasibility threshold gives another inference without an affinity
+budget. For finite affinity at least one simple cycle must have more than
+$\pi/(\pi/2-\theta_d)$ vertices. The smallest possible value of the longest
+cycle length is therefore $\lfloor\pi/(\pi/2-\theta_d)\rfloor+1$.
+The same ring construction attains this minimum for the gap alone.
+
+\newpage
+\head{6\quad Keeping the first correlation fixed}
+Write $y=\sqrt d$, $x_d=X(\theta_d)$, and denote the infimum at the exact
+pair $(r,r^2-d)$ by $F_N(r,d)$. Allow $N=\infty$ for unrestricted networks.
+Define $\Phi_N(k)=2N\operatorname{artanh}(k\tan(\pi/N))$ below its threshold,
+with $\Phi_\infty(k)=2\pi k$.
+
+\begin{theorem}\label{thm:growth}
+Fix $N\ge3$ or $N=\infty$ and a compact interval $I\subset(0,1)$.
+There are positive constants $c_I,C_I$ such that for all $r\in I$ and
+sufficiently small $d>0$,
+\begin{equation}
+ c_I y(r-x_d)^2\le F_N(r,d)-\Phi_N(k_d)
+ \le C_I y(r-x_d)^2. \label{eq:growth}
+\end{equation}
+In particular, put $b_N=\tan(\pi/N)$, $a_N=2Nb_N$ for finite $N$ and
+$b_\infty=0$, $a_\infty=2\pi$. Uniformly for $r=1/e+O(d)$,
+\begin{equation}
+ F_N(r,d)=a_N e\sqrt d+
+ a_N e^3\left(\tfrac16+\tfrac13 b_N^2\right)d^{3/2}+O(d^{5/2}).
+ \label{eq:fixed}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider a model of sector cost $K\ge k_d$. Use $X,Y,R$ as smooth functions
+of $K$ through $\theta=\arctan K$, including their limits at zero.
+When $K\le1$, the residual estimate in Section 4 gives
+\[
+ (r-X(K))^2\le54 R(K)^2\frac{Y(K)-y}{Y(K)}
+ \le C\frac{K-k_d}{y}.
+\]
+Also $|X(K)-x_d|\le C'(K-k_d)$. Thus $y(r-x_d)^2\le C''(K-k_d)$.
+This remains true for $K>1$ by boundedness of $r,x_d$ and $k_d\to0$.
+The derivative of $\Phi_N$ is at least $2\pi$, proving the lower bound by
+\eqref{eq:cycle}.
+
+For the upper bound put
+\[
+ U(r,y)=\frac{\arctan(y/r)}{-\tfrac12\log(r^2+y^2)} .
+\]
+Take the rings of \eqref{eq:ring} with $L$ replaced by
+$-\tfrac12\log(r^2+y^2)$ and $k_d$ by $U(r,y)$. Their first Fourier multiplier
+is $r+iy$ up to conjugation. This gives $F_N(r,d)\le\Phi_N(U(r,y))$,
+using the large-ring limit when $N=\infty$.
+Enlarge $I$ slightly within $(0,1)$ to include a neighborhood of $1/e$.
+On this interval $U/y$ extends smoothly to $y=0$ and $U$ is uniformly
+below the threshold for small $y$. Theorem~\ref{thm:gap} gives
+$U(r,y)\ge k_d$ with equality at the interior point $x_d$.
+Taylor's theorem in $r$ now gives $U-k_d\le C y(r-x_d)^2$. The bounded
+derivative of $\Phi_N$ near zero proves the upper estimate.
+
+Finally $x_d=e^{-1}-ed/6+O(d^2)$, so for the stated $r$ the extra cost
+is $O(d^{5/2})$. Substitution of the expansion of $k_d$ into $\Phi_N$
+gives \eqref{eq:fixed}.
+\end{proof}
+For unrestricted networks at $r=1/e$ the first correction is
+$(\pi e^3/3)d^{3/2}$. The full leading coefficient at other fixed $r$
+still requires an optimization over the network.
+
+\newpage
+\head{7\quad What a finite minimizer must look like}
+\begin{theorem}\label{thm:lump}
+Assume a finite-affinity network attains the capped value in Theorem~\ref{thm:gap}
+for $d>0$. Its states admit a partition into $N$ nonempty classes indexed
+modulo $N$. From every state of class $j$ the total rates to classes $j+1$ and
+$j-1$ are exactly $q_+,q_-$ of \eqref{eq:ring}, respectively, and there are no
+other interclass jumps. The readout on class $j$ is
+$\sqrt2\cos(\phi-2\pi j/N)$ for a common phase $\phi$.
+Thus the chain is strongly lumpable to the homogeneous ring.
+\end{theorem}
+
+\begin{proof}
+Use $A=-hQ$ and the notation of Sections 2 and 4 with $\theta=\theta_d$.
+Equality forces $K=k_d$ and $d=Y^2$, so \eqref{eq:almost} gives
+$P\psi=w_0\psi$ for $\psi=f+ig$. In the sector $\Sigma_\theta$ the only preimage
+of $w_0$ under $z\mapsto e^{-z}$ is $\lambda=L+i\theta$. The zero of
+$e^{-z}-w_0$ there is simple. Factoring out $z-\lambda$ gives
+$A\psi=\lambda\psi$. Hence $F[\psi]=0$ in Section 2, so $F\psi=0$ and
+$E\psi=\psi$. In particular
+\begin{equation}
+ (\re A)\psi=L\psi .
+ \label{eq:symm}
+\end{equation}
+
+\paragraph{Edge fluxes and regular polygons.}
+Write $\mu$ for the stationary law and $p_{ij}=\mu_i q_{ij}$. Orient each
+unbalanced edge along its positive current $J_{ij}=p_{ij}-p_{ji}$. These currents
+form a circulation. Decompose it into simple directed cycles, each with a positive
+current $j_C$. This follows by following positive edges until a vertex repeats
+and subtracting the smallest current on the cycle. Allocate to $C$ both fluxes
+on each of its edges in proportion $j_C/J_{ij}$. Balanced edges remain separate.
+The complex form $\ip{\psi}{A\psi}$ is the sum of the corresponding forms
+since it is linear in the stationary fluxes.
+
+Each cycle form has imaginary part at most $k_d$ times its real part by
+\eqref{eq:cycle}. Indeed, it has constant net current, its affinity is unchanged
+by the allocation, and its stationary masses can be taken uniform with rates
+chosen to give the allocated fluxes. A balanced edge contributes only a nonnegative
+real part. The total form is on the upper boundary ray, so every summand is there
+as well. A balanced edge must have equal endpoint values of $\psi$.
+
+Any cycle on which $\psi$ varies must have length $N$ and affinity
+$\F_{\max}$, by strict monotonicity in \eqref{eq:cycle}. It must also saturate
+the single-cycle inequality. The unicyclic equality conditions of~\cite{oik}
+give constant forward and reverse fluxes on that cycle and a regular polygon
+after relative scaling of the two coordinates. Here their Dirichlet energies
+must be equal by equality in $2\sqrt{ab}\le a+b$ when converting the two-probe
+bound to the complex sector bound. For a regular polygon with constant edge
+conductance these energies agree, so the relative scaling is one. All nonconstant
+cycles have the same orientation, since their imaginary parts are positive.
+Every edge with unequal values of $\psi$ thus has the same directed flux ratio
+$\exp(\F_{\max}/N)$.
+
+\paragraph{An example with hidden states.}
+Several otherwise disjoint $N$-rings may share their vertex of phase zero.
+Give each ring a positive weight, with weights summing to one. At the shared
+vertex split both outgoing rates $q_\pm$ among rings in these proportions.
+Elsewhere keep the rates of \eqref{eq:ring}. The weights cancel in every cycle
+affinity. Grouping vertices of equal phase gives the uniform ring, with the same
+gap and cost. Thus the partition in the theorem allows genuine microscopic
+multiplicity. The rest of the proof establishes why such a partition is necessary.
+
+\newpage
+\head{8\quad Why the polygon centers coincide}
+Contract each connected component of edges with equal endpoint values of $\psi$,
+including isolated vertices. Keep the other edges with multiplicities.
+The projected directed currents still form a circulation. Every simple directed
+cycle of this graph lifts to a simple cycle of the original graph by joining its
+ports inside each component by simple paths. It therefore has length at most $N$.
+This also covers two opposite parallel edges in the contracted graph.
+
+The complex form is unchanged by contraction. Decompose the projected currents
+again. A cycle of length $m$ has flux affinity $m\F_{\max}/N$, by the edge ratio
+above. For $m\ge3$ the same sector argument applies. For $m=2$ the two contributions
+combine into a balanced edge and cannot give equality. Thus every directed simple
+cycle is a regular $N$-gon of the same orientation in the $\psi$ plane.
+Indeed any chosen directed simple cycle can be included first with sufficiently
+small positive weight.
+
+\paragraph{A tree of edge classes.}
+Group edges by the equivalence relation generated by belonging to a common directed
+simple cycle. Each class is strongly connected. Within a class all polygons have
+the same center, since a shared oriented side fixes the center of an oriented regular
+$N$-gon. The incidence graph between edge classes and contracted vertices is a tree.
+It is connected. If it had a simple cycle, join its successive vertex nodes by
+directed paths in the intervening classes. This gives a directed closed walk using
+one path per participating class. Decomposing the walk into directed simple cycles
+would make its edge counts balanced within each class, contradicting the distinct
+endpoints of the single path in that class.
+
+\paragraph{Eliminating the centers.}
+Sum \eqref{eq:symm} against the stationary masses inside each contracted vertex $v$.
+Writing $\mu_v$ for the total mass and $z_D$ for the center of edge class $D$ gives
+\[
+ L\mu_v\psi_v=\sum_{D\ni v} a_{vD}(\psi_v-z_D),\qquad a_{vD}>0 .
+\]
+Indeed each incident cycle in a decomposition has constant allocated conductance $c_C$
+and contributes $2h c_C(1-\cos(2\pi/N))(\psi_v-z_D)$. Every edge is covered.
+
+Root the incidence tree at an edge class and work from the leaves toward the root.
+For a class $D$ all incident vertices except possibly its parent have only other
+classes whose centers are already zero. At each such vertex the equation forces
+$z_D$ to be a real multiple of $\psi_v$. If $z_D\ne0$ this places at least $N-1$
+distinct corners of one polygon on a line through its center. For $N\ge4$ this is
+impossible, and for $N=3$ the two corners are not antipodal. Hence all centers vanish.
+
+Connectivity now gives a single radius $\sqrt2$ since $\norm\psi^2=2$. Each directed
+edge left after contraction changes the argument by $-2\pi/N$. A collapsed edge preserves it.
+The sign follows from $\im\ip{\psi}{A\psi}>0$. Group equal phases, which gives
+all $N$ classes. Dividing the equation $Q\psi=-\lambda\psi/h$ by $\psi_i$
+at each original state fixes the sum and difference of its two interclass rates
+as in \eqref{eq:ring}.
+\end{proof}
+
+\newpage
+\head{9\quad A sampling time that recovers the full capped cost}
+Take the first cosine on the five-site ring with rates $2$ and $1$. Write
+$\alpha=3(1-\cos(2\pi/5))$, $\nu=\sin(2\pi/5)$ and $k=\nu/\alpha$.
+The raw gap $d(h)=e^{-2\alpha h}\sin^2(\nu h)$ has its unique global maximum at
+\[
+ h_*=\frac{\arctan k}{\nu}=0.452278994780\ldots .
+\]
+Indeed the positive critical point in the first lobe satisfies
+$\nu\cos(\nu h)=\alpha\sin(\nu h)$ and later lobes are exponentially smaller.
+At $h_*$ the two autocorrelations are $r\approx0.355914514519$ and
+$s\approx0.100011049117$. They satisfy \eqref{eq:pair} exactly.
+
+\begin{center}
+\includegraphics[width=0.97\linewidth]{../figures/sharp_gap.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} Lower bounds using only $d(h)$. The dark curve uses
+a cap of five and touches the true affinity. The gray curve allows arbitrary
+finite networks. No optimization over the two data separately enters these curves.}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Maximum simple-cycle length & 3 & 4 & 5 & 10 & Unrestricted\\
+\midrule
+Infimum at $h_*$ & 6.503621 & 3.966261 & 3.465736 & 3.003808 & 2.882688\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cap of five gives exactly $5\log2$. With no cap the answer is $2\pi k$.
+Every ring in the table has a realization with the same full autocorrelation,
+so even specifying the entire damped cosine cannot improve either infimum.
+Equality identifies a least possible cost. A model with that readout can carry
+additional hidden currents. The calculation assumes exact stationary correlations.
+The best lag for inference from noisy estimates can depend on sampling error.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{oik} N. Ohga, S. Ito and A. Kolchinsky, Thermodynamic bound on the
+asymmetry of cross-correlations, \href{https://doi.org/10.1103/PhysRevLett.131.077101}
+{Phys. Rev. Lett. \textbf{131}, 077101 (2023)}, Eq.~(3).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/4.36.E3}{Eq.~4.36.3}, partial fractions for $\coth$.
+\bibitem{cp} M. Crouzeix and C. Palencia, The numerical range as a spectral set,
+\href{https://arxiv.org/abs/1702.00668}{arXiv:1702.00668} (2017).
+\bibitem{az} Yu. Arlinski\u{\i} and V. Zagrebnov, Numerical range and quasi-sectorial
+contractions, \href{https://arxiv.org/abs/0810.3072}{arXiv:0810.3072} (2008).
+\bibitem{vu} T. V. Vu, V. T. Vo and K. Saito, Dissipation, quantum coherence, and
+asymmetry of finite-time cross-correlations, \href{https://doi.org/10.1103/PhysRevResearch.6.013273}
+{Phys. Rev. Research \textbf{6}, 013273 (2024)}.
+\end{thebibliography}
+\noindent\textit{Context.} See~\cite{az} for semigroup numerical ranges and~\cite{vu}
+for finite-time dissipation bounds. This unsigned AI-assisted working paper awaits
+independent review.}
+\end{document}

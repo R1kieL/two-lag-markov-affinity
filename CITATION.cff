@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+title: "What two autocorrelation lags reveal about Markov networks (verification code)"
+message: >-
+  This record cites the verification software maintained by R1kieL.
+  Cite the unsigned working papers by title using the corresponding BibTeX
+  entries in the repository.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2026-12-17"
+repository-code: "https://github.com/R1kieL/two-lag-markov-affinity"
+url: "https://github.com/R1kieL/two-lag-markov-affinity/tree/v0.1"
+license: MIT
+keywords:
+  - "Markov jump processes"
+  - "autocorrelation"
+  - "cycle affinity"
+  - "stochastic thermodynamics"
+abstract: >-
+  AI-assisted software for checking bounds on hidden thermodynamic driving
+  from scalar autocorrelations and reproducing the associated working papers.
