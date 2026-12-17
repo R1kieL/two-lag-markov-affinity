@@ -75,26 +75,20 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
-      - name: Reproduce both follow-ups
+      - name: Verify the reading paths and rebuild all papers and figures
         run: |
-          mkdir -p reproduction/followup/rigidity/output/pdf "$RUNNER_TEMP/ordered"
-          python -B followup/rigidity/reproduce.py --full --keep "$RUNNER_TEMP/rigidity" 2>&1 | tee reproduction/rigidity-checks.txt
-          cp "$RUNNER_TEMP/rigidity/output/pdf/rigidity.pdf" reproduction/followup/rigidity/output/pdf/
-          cp followup/{ordered.tex,check_ordered.py} "$RUNNER_TEMP/ordered"
-          (cd "$RUNNER_TEMP/ordered" && python -I -B check_ordered.py) | tee reproduction/ordered-checks.txt
-          (cd "$RUNNER_TEMP/ordered" && SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted --keep-logs ordered.tex)
-          if grep -E 'Overfull|undefined references|Missing character|LaTeX Warning:|^!' "$RUNNER_TEMP/ordered/ordered.log"; then
-            exit 1
-          fi
-          cp "$RUNNER_TEMP/ordered/ordered.pdf" reproduction/followup/
-
-      - name: Run the 45 checks and rebuild 19 papers, the reference volume and ten figures
-        run: |
-          python -B reproduce.py --full --keep "$RUNNER_TEMP/rebuilt" 2>&1 | tee reproduction/collection-checks.txt
-          mkdir -p reproduction/output/pdf reproduction/figures
-          cp "$RUNNER_TEMP"/rebuilt/output/pdf/*.pdf reproduction/output/pdf/
-          cp "$RUNNER_TEMP"/rebuilt/figures/*.pdf reproduction/figures/
-          cp "$RUNNER_TEMP"/rebuilt/two_lags.png reproduction/
+          mkdir -p reproduction/output/pdf/readers reproduction/figures reproduction/followup/rigidity/output/pdf
+          python -B checks/check_guide.py | tee reproduction/guide-checks.txt
+          python -B checks/core_package.py "$RUNNER_TEMP/two-lags.zip"
+          python -m zipfile -e "$RUNNER_TEMP/two-lags.zip" "$RUNNER_TEMP/core"
+          (cd "$RUNNER_TEMP/core/two-lags" && sha256sum --check --strict SHA256SUMS && python -B reproduce.py --core) 2>&1 | tee reproduction/core-checks.txt
+          build="$RUNNER_TEMP/rebuilt"
+          python -B reproduce.py --full --keep "$build" 2>&1 | tee reproduction/collection-checks.txt
+          cp "$build"/output/pdf/*.pdf reproduction/output/pdf/
+          cp "$build"/output/pdf/readers/*.pdf reproduction/output/pdf/readers/
+          cp "$build"/figures/*.{pdf,png} reproduction/figures/
+          cp "$build"/followup/ordered.pdf reproduction/followup/
+          cp "$build"/followup/rigidity/output/pdf/rigidity.pdf reproduction/followup/rigidity/output/pdf/
 
       - name: Compare the papers and figures and record the environment
         run: |

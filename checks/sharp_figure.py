@@ -23,7 +23,7 @@ def k_from_root_gap(root):
 
 
 def draw():
-    output = Path(__file__).resolve().parent / "figures" / "sharp_gap.pdf"
+    output = Path(__file__).resolve().parents[1] / "figures" / "sharp_gap.pdf"
     output.parent.mkdir(exist_ok=True)
     canvas = Canvas(str(output), pagesize=(480, 171), invariant=1)
     canvas.setTitle("What one autocorrelation gap reveals on the five-state ring")

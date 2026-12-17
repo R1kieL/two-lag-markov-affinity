@@ -36,16 +36,20 @@ def main():
     papers = sorted(Path("output/pdf").glob("*.pdf")) + [
         Path("followup/ordered.pdf"), Path("followup/rigidity/output/pdf/rigidity.pdf")
     ]
-    figures = sorted(Path("figures").glob("*.pdf")) + [Path("two_lags.png")]
-    assert len(papers) == 22 and len(figures) == 10
-    files = papers + figures
+    readers = sorted(Path("output/pdf/readers").glob("*.pdf"))
+    figures = sorted(Path("figures").glob("*.pdf")) + [Path("figures/two_lags.png")]
+    assert len(papers) == 22 and len(readers) == 2 and len(figures) == 10
+    files = papers + readers + figures
     assert set(files) == {x.relative_to(out) for x in out.rglob("*") if x.suffix in {".png", ".pdf"}}
-    identical, total = 0, 0
+    identical, total, extra = 0, 0, 0
     for path in files:
         new = out / path
         if path in papers:
             with PdfReader(new) as reader:
                 total += len(reader.pages)
+        elif path in readers:
+            with PdfReader(new) as reader:
+                extra += len(reader.pages)
         if path.read_bytes() == new.read_bytes():
             identical += 1
             continue
@@ -55,8 +59,9 @@ def main():
         else:
             print("Checking image pixels for", path, flush=True)
             compare_pixels(path, new)
-    assert total == 1022
-    print(f"Matched 21 papers, one collection ({total} pages in all) and 10 figures.")
+    assert total == 1022 and extra == 46
+    print(f"Matched 21 papers, one collection ({total} pages including repeats), "
+          f"two reading copies ({extra} pages) and 10 figures.")
     print(f"Byte matches {identical}/{len(files)}. All remaining outputs matched by rendering.")
 
 

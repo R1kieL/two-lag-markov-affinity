@@ -128,7 +128,7 @@ def draw_slopes(output):
 
 
 if __name__ == "__main__":
-    figures = Path(__file__).resolve().parent / "figures"
+    figures = Path(__file__).resolve().parents[1] / "figures"
     figures.mkdir(exist_ok=True)
     draw_rings(figures / "binary_clock.pdf")
     draw_slopes(figures / "entropy_prefactor.pdf")

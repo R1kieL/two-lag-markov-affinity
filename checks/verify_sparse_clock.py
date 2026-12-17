@@ -375,7 +375,7 @@ def figure():
     for face, tag in (("Book", ""), ("Bold", "Bol"), ("Italic", "Italic")):
         path = Path(get_data_path())/"fonts"/"ttf"/("STIXGeneral"+tag+".ttf")
         pdfmetrics.registerFont(TTFont(face, str(path)))
-    plate = Path("figures/sparse_clock.pdf")
+    plate = Path(__file__).resolve().parents[1] / "figures" / "sparse_clock.pdf"
     plate.parent.mkdir(exist_ok=True)
     c = Canvas(str(plate), pagesize=(460, 452), invariant=1, initialFontName="Book")
     c.setTitle("Four speeds and a recursive clock")

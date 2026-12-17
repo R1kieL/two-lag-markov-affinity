@@ -22,7 +22,7 @@ def costs(p):
 
 
 def draw():
-    output = Path(__file__).resolve().parent / "figures" / "dimension.pdf"
+    output = Path(__file__).resolve().parents[1] / "figures" / "dimension.pdf"
     output.parent.mkdir(exist_ok=True)
     canvas = Canvas(str(output), pagesize=(480, 158), invariant=1)
     canvas.setTitle("A gap between two and three dimensions")

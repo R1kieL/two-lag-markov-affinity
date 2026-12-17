@@ -4,7 +4,7 @@
 
 [Read the 22-page follow-up](ordered.pdf) · [TeX](ordered.tex) · [Checks](check_ordered.py) · [Original variational problem](../output/pdf/prefactor.pdf) · [Cite by title](CITATION.bib)
 
-This first follow-up to the [December collection](../GUIDE.md) has its own build. Its text records the state of the argument before the unrestricted proof.
+This first follow-up to the [December collection](../guide/README.md) has its own build. Its text records the state of the argument before the unrestricted proof.
 
 ## Read by question
 
@@ -63,4 +63,4 @@ python -B followup/check_ordered.py
 tectonic --outdir followup followup/ordered.tex
 ~~~
 
-The rational checks cover the sign of the two-path interval and all simple cycles of seven small counterexample graphs. The remaining quadrature, graph-metric, matrix and spectral checks are numerical diagnostics. The stack examples use matched angular profiles across the layers. They do not optimize over all networks. The arguments in the draft supply the limiting claims. This unsigned, AI-assisted research draft awaits independent review.
+The rational checks cover the sign of the two-path interval and all simple cycles of seven small counterexample graphs. The remaining quadrature, graph-metric, matrix and spectral checks are numerical diagnostics. The stack examples use matched angular profiles across the layers. They do not optimize over all networks. The arguments in the draft supply the limiting claims. This unsigned draft was developed with OpenAI Codex and awaits independent review.

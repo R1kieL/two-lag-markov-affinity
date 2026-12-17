@@ -4,7 +4,7 @@
 
 **At only one first correlation, $r=1/e$, if the budget applies to every simple cycle.** The proof allows arbitrarily many states, arbitrarily slow hidden dynamics and arbitrary standardized readout amplitudes. It also explains how the answer changes if a smaller set of cycles is charged.
 
-This is an unsigned, AI-assisted working paper for independent review. The main arguments and both figures are in the TeX source. The two main questions can be reviewed independently.
+This unsigned working paper was developed with OpenAI Codex and awaits independent review. The main arguments and both figures are in the TeX source. The two main questions can be reviewed independently.
 
 ## Two numbers and two prices
 

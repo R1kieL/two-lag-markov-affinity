@@ -135,7 +135,7 @@ def twins(c):
 
 
 if __name__ == "__main__":
-    out = Path(__file__).resolve().parent / "figures" / "stability.pdf"
+    out = Path(__file__).resolve().parents[1] / "figures" / "stability.pdf"
     out.parent.mkdir(exist_ok=True)
     plot = Canvas(str(out), pagesize=(480, 150), invariant=1)
     plot.setTitle("Near the maximal gap: triangle chains and fast leaves")

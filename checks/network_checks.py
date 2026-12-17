@@ -216,7 +216,7 @@ def draw_networks():
     pos = [rad * np.exp(2j * np.pi * i / 12) for rad in (0.40, 0.7, 1.0) for i in range(12)]
     coords = np.column_stack((np.real(pos), np.imag(pos)))
     draw(axes[2], layers(3, 12), coords, [], "Coupled rings", "Balanced radial links")
-    path = Path(__file__).resolve().parent / "figures" / "networks.pdf"
+    path = Path(__file__).resolve().parents[1] / "figures" / "networks.pdf"
     path.parent.mkdir(exist_ok=True)
     fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)

@@ -1,6 +1,6 @@
 # Two autocorrelation lags distinguish cycle affinity from entropy production
 
-[Overview](README.md) · [Sharp bound](output/pdf/sharp_gap.pdf) · [Fixed data](output/pdf/finite_gap.pdf)
+[Overview](../README.md) · [Sharp bound](../output/pdf/sharp_gap.pdf) · [Fixed data](../output/pdf/finite_gap.pdf)
 
 Research note, 12 December 2026. The statements below concern exact population correlations.
 
@@ -19,11 +19,11 @@ The feasible region is $-1<r<1$ and $2r^2-1<s<1$. Within this region the followi
 | $\sigma_*=0$ | Every feasible pair |
 | A realization with a time-reversible scalar record exists | Every feasible pair |
 
-**Update, 14 December 2026.** The zero entropy-production infimum in this table allows the single-time distribution of the probe to change freely. With an additional finite bound on any standardized absolute moment of order greater than two, the zero set of the entropy-production infimum becomes the same as the zero set of $F_*$ among feasible data. The [moment note](output/pdf/moment.pdf) gives the explicit bound and the small-departure scaling. A separate [stability result](output/pdf/stability.pdf) applies when a known cycle-length cap and affinity ceiling are nearly saturated.
+**Update, 14 December 2026.** The zero entropy-production infimum in this table allows the single-time distribution of the probe to change freely. With an additional finite bound on any standardized absolute moment of order greater than two, the zero set of the entropy-production infimum becomes the same as the zero set of $F_*$ among feasible data. The [moment note](../output/pdf/moment.pdf) gives the explicit bound and the small-departure scaling. A separate [stability result](../output/pdf/stability.pdf) applies when a known cycle-length cap and affinity ceiling are nearly saturated.
 
-In particular, the line $0\le r=s<1$ excludes detailed balance while allowing arbitrarily weak driving at exactly the specified data. Outside the closed equilibrium region the affinity bound below is positive. The [follow-up working paper](output/pdf/prefactor.pdf) studies the regime $s\uparrow r^2$ for fixed $0<r<1$. It writes $F_*(r,d)$ with the second argument $d=r^2-s$.
+In particular, the line $0\le r=s<1$ excludes detailed balance while allowing arbitrarily weak driving at exactly the specified data. Outside the closed equilibrium region the affinity bound below is positive. The [follow-up working paper](../output/pdf/prefactor.pdf) studies the regime $s\uparrow r^2$ for fixed $0<r<1$. It writes $F_*(r,d)$ with the second argument $d=r^2-s$.
 
-![Regions for exact two-lag data and a six-state family with identical normalized correlations](two_lags.png)
+![Regions for exact two-lag data and a six-state family with identical normalized correlations](../figures/two_lags.png)
 
 The solid parabola belongs to the equilibrium region for $0<r<1$. The dashed segment $s=r$ for $0<r<1$ and the origin have zero infimum without attainment. The outer dashed boundary is excluded. The right panel varies the fraction of time spent on the ring in the six-state example below.
 
@@ -84,7 +84,7 @@ $$
 4\pi\frac{\sqrt z}{1-z}\le F_*\le 2\pi\frac{\phi}{-\log b}.
 $$
 
-For fixed $0<r<1$ and $d\downarrow0$, these initial lower and upper bounds are asymptotic to $4\pi\sqrt d/\sqrt{1-r^2}$ and $2\pi\sqrt d/[r(-\log r)]$, respectively. The square-root order is sharp in the Markov class. The [variational analysis](paper/prefactor.tex) gives the optimal coefficient as an equilibrium optimization. The [unrestricted equality test](followup/rigidity/README.md) proves that the leading operator lower bound $2\pi/M(-\log r)$ is strict except at $r=1/e$.
+For fixed $0<r<1$ and $d\downarrow0$, these initial lower and upper bounds are asymptotic to $4\pi\sqrt d/\sqrt{1-r^2}$ and $2\pi\sqrt d/[r(-\log r)]$, respectively. The square-root order is sharp in the Markov class. The [variational analysis](../paper/prefactor.tex) gives the optimal coefficient as an equilibrium optimization. The [unrestricted equality test](../followup/rigidity/README.md) proves that the leading operator lower bound $2\pi/M(-\log r)$ is strict except at $r=1/e$.
 
 ## What an additional measurement buys
 
@@ -106,10 +106,10 @@ Thus $\|B_{h/2}g\|^2\ge V(s-r)$, proving (4). The same conditioning and Pinsker 
 
 ## Concrete six-state example
 
-The [five-state ring](OPERATOR.md#five-state-ring-and-choice-of-lag) has rates $2,1$. Use a single five-site ring in (2) with rates $3/2,1/2$ and $\gamma=1-\cos(2\pi/5)$. This preserves its entire normalized cosine autocorrelation, since both the decay and frequency agree. Now $\mathcal F_{\max}=5\log 3$ and $\sigma=\epsilon\log 3$. At $h=0.36$, every realization of the two normalized numbers satisfies $\mathcal F_{\max}\ge 2.3087759\ldots$. Even this reversible scalar signal can therefore force a positive affinity floor while admitting arbitrarily small entropy production.
+The [five-state ring](OPERATOR.md#five-state-ring-and-choice-of-lag) has rates $2,1$. Use a single five-site ring in (2) with rates $3/2,1/2$ and $\gamma=1-\cos(2\pi/5)$. This preserves its entire normalized cosine autocorrelation, since both the decay and frequency agree. Now $\mathcal F_{\max}=5\log 3$ and $\sigma=\epsilon\log 3$. At $h=0.36$, the earlier [one-step estimate](OPERATOR.md) gives every realization of the two normalized numbers the lower bound $\mathcal F_{\max}\ge 2.3087759\ldots$. Stronger [continuous-time bounds](affinity.md) are now available. Even this reversible scalar signal can force a positive affinity floor while admitting arbitrarily small entropy production.
 
 ## Related work and checks
 
 The sign of $s-r^2$ already appears in [Dobrynin and Stroujkova, Fig. 2(a) and Eq. (S8.13)](https://arxiv.org/pdf/2611.24898#page=24). Their four-rate binary sensor has an equilibrium-realizability criterion and dissipation bounds using additional switching statistics. [Amann, Schmiedl and Seifert](https://arxiv.org/abs/1001.0528) treat on-off records of three-state systems. [Petkov](https://hexagonmath.org/2611.00658v1) treats equilibrium realizations of full observed laws and higher-order tests. Here the infima constrain only two scalar normalized autocorrelations, with the readout law free to vary. These comparisons leave priority open.
 
-Run `python -B verify.py` for the fixed-lag estimates, `python -B verify.py --region` for an additional heterogeneous-chain check of (1) and (4), and `python -B check_region.py` for the Markov constructions and figure. The calculations use NumPy, SciPy and Matplotlib. This working note and its checks were prepared with AI assistance and await independent review.
+From the repository root, run `python -B checks/verify.py` for the fixed-lag estimates, `python -B checks/verify.py --region` for an additional heterogeneous-chain check of (1) and (4), and `python -B checks/check_region.py` for the Markov constructions and figure. The calculations use NumPy, SciPy and Matplotlib. This working note and its checks were prepared with OpenAI Codex and await independent review.

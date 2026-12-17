@@ -8,10 +8,10 @@ message: >-
 authors:
   - name: R1kieL
     website: "https://github.com/R1kieL"
-version: "0.1"
-date-released: "2026-12-17"
+version: "0.2"
+date-released: "2026-12-18"
 repository-code: "https://github.com/R1kieL/two-lag-markov-affinity"
-url: "https://github.com/R1kieL/two-lag-markov-affinity/tree/v0.1"
+url: "https://github.com/R1kieL/two-lag-markov-affinity/tree/v0.2"
 license: MIT
 keywords:
   - "Markov jump processes"
@@ -19,5 +19,5 @@ keywords:
   - "cycle affinity"
   - "stochastic thermodynamics"
 abstract: >-
-  AI-assisted software for checking bounds on hidden thermodynamic driving
+  Software developed with OpenAI Codex for checking bounds on hidden thermodynamic driving
   from scalar autocorrelations and reproducing the associated working papers.

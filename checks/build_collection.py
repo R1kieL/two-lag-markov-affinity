@@ -19,7 +19,7 @@ from pypdf.generic import (ContentStream, DecodedStreamObject, DictionaryObject,
 from reportlab.pdfgen.canvas import Canvas
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/"output"/"pdf"
 BOOK = OUT/"collection.pdf"
 PARTS = ("I   Precision, sampling and hidden states",

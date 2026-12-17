@@ -347,7 +347,7 @@ def figure(c1, c2):
     for name, suffix in (("Book", ""), ("Book-Bold", "Bol"), ("Book-Italic", "Italic")):
         file = "STIXGeneral"+suffix+".ttf"
         pdfmetrics.registerFont(TTFont(name, str(font_dir/file)))
-    path = Path("figures/clock_mesh.pdf")
+    path = Path(__file__).resolve().parents[1] / "figures" / "clock_mesh.pdf"
     path.parent.mkdir(exist_ok=True)
     c = Canvas(str(path), pagesize=(450, 405), invariant=1, pageCompression=1, initialFontName="Book")
     c.setTitle("Equal spacing and paired settings")

@@ -31,11 +31,16 @@ FIGURES = ("binary_clock clock_mesh dimension entropy_prefactor networks prefact
            "sharp_gap sparse_clock stability").split()
 
 
-def prepare(work):
-    for pattern in ("*.py", "paper/*.tex", "certificates/*.json", "requirements.txt"):
+def prepare(work, core, full):
+    patterns = (["checks/verify_sharp_gap.py", "checks/sharp_figure.py", "paper/sharp_gap.tex",
+                 "checks/readers.py"] if core else
+                ["checks/*.py", "paper/*.tex", "checks/certificates/*.json"])
+    if full and not core:
+        patterns += ["followup/ordered.tex", "followup/check_ordered.py"]
+    for pattern in [*patterns, "requirements.txt"]:
         for src in ROOT.glob(pattern):
             dst = work/src.relative_to(ROOT)
-            dst.parent.mkdir(exist_ok=True)
+            dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
     for folder in ("figures", "output/pdf", "tmp"):
         (work/folder).mkdir(parents=True)
@@ -87,47 +92,74 @@ def check_manuscripts(work, papers):
 
 
 def run(work, args):
-    prepare(work)
+    prepare(work, args.core, args.full)
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                MKL_NUM_THREADS="1", MPLCONFIGDIR=str(work/"tmp"/"mpl"),
                PYTHONUTF8="1", PYTHONHASHSEED="0")
     for key in ("SOURCE_DATE_EPOCH", "PYTHONOPTIMIZE", "PYTHONPATH"):
         env.pop(key, None)
     py = [sys.executable, "-B"]
-    checks = FULL if args.full else QUICK
+    if args.core:
+        checks = ["verify_sharp_gap"] + (["sharp_figure"] if args.full else [])
+    else:
+        checks = FULL if args.full else QUICK
     for index, entry in enumerate(checks, 1):
         name, *flags = entry.split()
         print(f"[{index}/{len(checks)}] {entry}", flush=True)
-        subprocess.run([*py, name+".py", *flags], cwd=work, env=env, check=True)
+        subprocess.run([*py, f"checks/{name}.py", *flags], cwd=work, env=env, check=True)
     print(f"Passed {len(checks)} Python runs.", flush=True)
+
+    # Reuse the standalone driver's own clean build. No compiled file is an input.
+    follow = Path("followup/rigidity")
+    if args.core or args.full:
+        options = ["--full", "--tectonic", args.tectonic] if args.full else []
+        subprocess.run([*py, str(ROOT/follow/"reproduce.py"), *options,
+                        "--keep", str(work/follow)], cwd=work, env=env, check=True)
     if not args.full:
         return
 
+    def compile_tex(src, out, epoch):
+        subprocess.run([args.tectonic, "--untrusted", "--keep-logs", "--outdir", out, src],
+                       cwd=work, check=True, env=dict(env, SOURCE_DATE_EPOCH=epoch))
+        log = (work/out/(Path(src).stem+".log")).read_text(encoding="utf8", errors="replace")
+        warnings = [line for line in log.splitlines()
+                    if re.search(r"Overfull|LaTeX Warning|Missing character|undefined references|^!", line)]
+        if warnings:
+            raise RuntimeError(f"Check {src} layout and references: {warnings}")
+
     papers = {s: t for t, names in EDITIONS.items() for s in names.split()}
-    assert {p.stem for p in (work/"paper").glob("*.tex")} == {*papers, "reader"}
-    assert set(p.stem for p in work.glob("verify*.py")) <= set(checks)
+    if args.core:
+        papers = {"sharp_gap": papers["sharp_gap"]}
+    else:
+        assert {p.stem for p in (work/"paper").glob("*.tex")} == {*papers, "reader"}
+        assert {p.stem for p in (work/"checks").glob("verify*.py")} <= set(checks)
     for stem, epoch in papers.items():
         print(f"Building {stem}", flush=True)
-        subprocess.run([args.tectonic, "--keep-logs", "--outdir", "output/pdf",
-                        f"paper/{stem}.tex"], cwd=work, check=True,
-                       env=dict(env, SOURCE_DATE_EPOCH=epoch))
-        log = (work/f"output/pdf/{stem}.log").read_text(encoding="utf8", errors="replace")
-        warnings = [line for line in log.splitlines()
-                    if re.search(r"Overfull|LaTeX Warning|undefined references|^!", line)]
-        if warnings:
-            raise RuntimeError(f"Check {stem} layout and references: {warnings}")
-    subprocess.run([*py, "build_collection.py", "--tectonic", args.tectonic],
-                   cwd=work, env=env, check=True)
-    check_manuscripts(work, papers)
-    paths = ([Path("figures", s+".pdf") for s in FIGURES] + [Path("two_lags.png")] +
-             [Path("output/pdf", s+".pdf") for s in (*papers, "collection")])
+        compile_tex(f"paper/{stem}.tex", "output/pdf", epoch)
+
+    paths = [Path("output/pdf", s+".pdf") for s in papers]
+    paths += [follow/"output/pdf/rigidity.pdf", Path("output/pdf/readers/two-lags.pdf")]
+    if args.core:
+        paths.append(Path("figures/sharp_gap.pdf"))
+    else:
+        subprocess.run([*py, "checks/build_collection.py", "--tectonic", args.tectonic],
+                       cwd=work, env=env, check=True)
+        check_manuscripts(work, papers)
+        subprocess.run([*py, "followup/check_ordered.py"], cwd=work, env=env, check=True)
+        compile_tex("followup/ordered.tex", "followup", "1797379200")
+        paths += [Path("figures", s+".pdf") for s in FIGURES]
+        paths += [Path("figures/two_lags.png"), Path("output/pdf/collection.pdf"),
+                  Path("followup/ordered.pdf"), Path("output/pdf/readers/resolution-map.pdf")]
+
+    flags = ["--core"] if args.core else []
+    subprocess.run([*py, "checks/readers.py", *flags], cwd=work, env=env, check=True)
     diff = []
     for rel in paths:
         digest = sha256((work/rel).read_bytes()).hexdigest()
         if not (ROOT/rel).is_file() or sha256((ROOT/rel).read_bytes()).hexdigest() != digest:
             diff.append(str(rel))
             print(f"Missing or different reference file: {rel}  rebuilt sha256 {digest}")
-    print(f"Rebuilt {len(papers)} papers, one collection and {len(FIGURES)+1} figures. "
+    print(f"Rebuilt {'two core papers and their reader' if args.core else 'all papers, readers and figures'}. "
           f"Byte matches: {len(paths)-len(diff)}/{len(paths)}.")
     if diff and args.identical:
         raise SystemExit("Byte comparison failed.")
@@ -137,11 +169,15 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable Python assertions.")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--core", action="store_true", help="Only the two core papers and their tests")
     parser.add_argument("--full", action="store_true", help="Run the full suite and compile all PDFs")
     parser.add_argument("--tectonic", default="tectonic", help="Tectonic executable")
     parser.add_argument("--identical", action="store_true", help="Fail on any byte mismatch (full only)")
     parser.add_argument("--keep", type=Path, help="Retain rebuild at a new path for inspection")
     args = parser.parse_args()
+    if (ROOT / ".core-only").is_file():
+        args.core = True
+        print("Using the two-paper archive.", flush=True)
     if args.identical and not args.full:
         parser.error("--identical requires --full")
     if args.full:

@@ -193,7 +193,7 @@ def draw_figure(r, s):
         cost.text(0.95, 0.10, f"r = {r:.4f}    s = {s:.4f}", ha="right", weight="bold")
         for axis in (plane, cost):
             axis.spines[["top", "right"]].set_visible(False)
-        fig.savefig(Path(__file__).with_name("two_lags.png"), dpi=160, facecolor="white")
+        fig.savefig(Path(__file__).resolve().parents[1] / "figures" / "two_lags.png", dpi=160, facecolor="white")
         plt.close(fig)
 
 

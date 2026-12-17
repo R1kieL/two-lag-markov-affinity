@@ -67,7 +67,7 @@ def draw_figure():
     from reportlab.lib.colors import HexColor
     from reportlab.pdfgen.canvas import Canvas
 
-    path = Path(__file__).resolve().parent / "figures" / "prefactor.pdf"
+    path = Path(__file__).resolve().parents[1] / "figures" / "prefactor.pdf"
     path.parent.mkdir(exist_ok=True)
     canvas = Canvas(str(path), pagesize=(494, 196), invariant=1)
     canvas.setTitle("Bounds on the small-gap coefficient")

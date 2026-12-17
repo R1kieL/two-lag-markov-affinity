@@ -1,6 +1,6 @@
 # What two nonzero autocorrelation lags say about cycle affinity
 
-[Overview](README.md) · [Continuous-time improvement](output/pdf/finite_gap.pdf) · [Sharp cost of the gap](output/pdf/sharp_gap.pdf)
+[Overview](../README.md) · [Continuous-time improvement](../output/pdf/finite_gap.pdf) · [Sharp cost of the gap](../output/pdf/sharp_gap.pdf)
 
 The [two-lag classification](TWO_LAGS.md) gives the full feasible region, the exact region where the infimum of the maximum cycle affinity vanishes, and the contrasting result for entropy production. It also specifies what a known measurement range adds. The fixed-lag operator estimate proved below is one ingredient.
 
@@ -38,7 +38,7 @@ Among all such contractions and unit vectors with the specified $r=\langle f,Tf\
 
 For $T=P$, the propagation estimate in the finite-lag project gives (1) with the generator sector constant $K_0$. The microscopic cycle bound gives $K_0\le\mathcal F_{\max}/(2\pi)$. These two results transfer the operator lower bound to the Markov model. The operator estimate also has a complex Hilbert-space formulation for sectorial semigroups. [Finite-lag project, pp. 1–2](https://github.com/R1kieL/finite-lag-correlation-asymmetry/blob/v0.2/output/pdf/finite_lag.pdf) · [Ohga, Ito and Kolchinsky](https://arxiv.org/abs/2303.13116) · [Arlinskiĭ and Zagrebnov, Eq. (2.2) and Theorem 2.7](https://arxiv.org/abs/0810.3072)
 
-For a fixed finite network with $0<\mathcal F_{\max}<\infty$, the conversion to affinity is strict. Indeed, every cycle factor $\cot(\pi/n_c)\tanh(|\mathcal F_c|/(2n_c))$ is strictly below $\mathcal F_{\max}/(2\pi)$. Additional Markov and cycle constraints can therefore improve the estimate. A separate [equality test](followup/rigidity/README.md) treats the leading small-gap cost at unrestricted size. Its Theorem 3 distinguishes sector cost from maximum affinity over all simple cycles. [Microscopic cycle bound, Eq. (3)](https://arxiv.org/abs/2303.13116)
+For a fixed finite network with $0<\mathcal F_{\max}<\infty$, the conversion to affinity is strict. Indeed, every cycle factor $\cot(\pi/n_c)\tanh(|\mathcal F_c|/(2n_c))$ is strictly below $\mathcal F_{\max}/(2\pi)$. Additional Markov and cycle constraints can therefore improve the estimate. A separate [equality test](../followup/rigidity/README.md) treats the leading small-gap cost at unrestricted size. Its Theorem 3 distinguishes sector cost from maximum affinity over all simple cycles. [Microscopic cycle bound, Eq. (3)](https://arxiv.org/abs/2303.13116)
 
 ## Proof
 
@@ -108,8 +108,8 @@ $$
 
 Later lobes have a larger denominator at the same phase. In the first half-lobe the interior critical point solves $\omega(1-e^{-2\alpha h})=\alpha\tan(\omega h)$. The difference of the two sides starts at zero with positive derivative, is strictly concave, and tends to $-\infty$ at the right endpoint. In the second half-lobe the numerator decreases. Thus the unique global maximum is at $h=0.358813907962\ldots$.
 
-The raw gap $d=e^{-2\alpha h}\sin^2(\omega h)$ attains its global maximum at $h=\arctan(\omega/\alpha)/\omega=0.452278994780\ldots$. For estimated correlations, the first-order variance of $\hat d$ is $4r^2\operatorname{Var}(\hat r)+\operatorname{Var}(\hat s)-4r\operatorname{Cov}(\hat r,\hat s)$. Detection power also depends on how the trajectory is sampled.
+For the [sharp continuous-time bound using only the gap](affinity.md), optimize a different quantity. The raw gap $d=e^{-2\alpha h}\sin^2(\omega h)$ attains its global maximum at $h=\arctan(\omega/\alpha)/\omega=0.452278994780\ldots$. For estimated correlations, the first-order variance of $\hat d$ is $4r^2\operatorname{Var}(\hat r)+\operatorname{Var}(\hat s)-4r\operatorname{Cov}(\hat r,\hat s)$. Detection power also depends on how the trajectory is sampled.
 
 ## Reproduce the checks
 
-Run `python -B verify.py` in this directory with NumPy and SciPy. The calculation was checked with Python 3.12.5, NumPy 2.2.6 and SciPy 1.15.3. It verifies rational equality examples by exact arithmetic, compares the ring formulas with matrix exponentials, locates both lag optima and checks the single-lag and generator inequalities on heterogeneous Markov chains. The checks use a fixed random seed.
+Run `python -B checks/verify.py` from the repository root with NumPy and SciPy. The calculation was checked with Python 3.12.5, NumPy 2.2.6 and SciPy 1.15.3. It verifies rational equality examples by exact arithmetic, compares the ring formulas with matrix exponentials, locates both lag optima and checks the single-lag and generator inequalities on heterogeneous Markov chains. The checks use a fixed random seed.
